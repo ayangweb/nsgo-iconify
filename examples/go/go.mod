@@ -71,6 +71,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/fxemoji v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/game-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/garden v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/gcp v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/geo v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ginetex v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/gis v0.0.0
@@ -308,6 +309,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/fxemoji => ../../icons/fxemoji
 	github.com/ayangweb/nsgo-iconify/icons/game-icons => ../../icons/game-icons
 	github.com/ayangweb/nsgo-iconify/icons/garden => ../../icons/garden
+	github.com/ayangweb/nsgo-iconify/icons/gcp => ../../icons/gcp
 	github.com/ayangweb/nsgo-iconify/icons/geo => ../../icons/geo
 	github.com/ayangweb/nsgo-iconify/icons/ginetex => ../../icons/ginetex
 	github.com/ayangweb/nsgo-iconify/icons/gis => ../../icons/gis
