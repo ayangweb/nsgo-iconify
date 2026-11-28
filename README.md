@@ -1,6 +1,6 @@
 # NSGo Iconify
 
-An offline, generated Iconify icon pack for NSGo. Each icon is an independent Go source file, each Iconify prefix is its own Go package, and the generated API returns the `*core.SVG` value NSGo already renders. The project includes the complete Lucide collection as a working pack; the generator accepts prefixes from the pinned Iconify catalog and checks their SVG compatibility before emitting a pack.
+An offline, generated Iconify icon library for NSGo. Each icon is an independent Go source file, each Iconify prefix is its own Go package, and the generated API returns the `*core.SVG` value NSGo already renders. The complete collections listed below are included as importable Go packages; the generator accepts additional prefixes from the pinned Iconify catalog and checks their SVG compatibility before emitting a pack.
 
 Use the Go version and NSGo dependency declared in `go.mod` (currently Go 1.27.3 and NSGo v0.3.4). Install the included pack with:
 
@@ -40,11 +40,18 @@ Measured with Go 1.27.4 on macOS arm64 using `-trimpath -buildvcs=false -ldflags
 
 Some names share SVG data. Section alignment explains equal file sizes for small counts; inspecting the payloads establishes removal directly.
 
-## Included collection
+## Included collections
+
+These complete packs are checked in and can be installed directly with `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest`. No generation step is required to use them. Counts include canonical entries and aliases, including hidden upstream entries.
+
+| Collection | Import path suffix | Accessors | Icon-data license |
+| --- | --- | ---: | --- |
+| Bootstrap Icons | `icons/bi` | 2,090 | MIT |
+| Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 
 `icons/lucide` contains the pinned Iconify Lucide set: 2,209 canonical JSON entries and 248 aliases at the recorded source revision. This includes hidden upstream entries; the generated metadata separates canonical entries, aliases and hidden entries. Every accessor is a file such as `icons/lucide/search.go`, and its static source SVG is beside it under `icons/lucide/svg/search.svg`.
 
-The checked-in catalog lists 281 Iconify collections and their author, license, SPDX identifier, version, tags and category. At the pinned revision those collections report 564,705 icons in total. The other sets are generated on demand so the initial checkout does not contain hundreds of thousands of additional Go and SVG files.
+The checked-in catalog lists 281 Iconify collections and their author, license, SPDX identifier, version, tags and category. At the pinned revision those collections report 564,705 icons in total. Collections outside the table can be generated on demand, subject to their individual licenses and SVG compatibility.
 
 The [additional collection verification report](docs/collection-compatibility-results.json) records generation, read-only regeneration, compilation, exhaustive accessor tests and vet in an independent module:
 
@@ -59,7 +66,7 @@ The [additional collection verification report](docs/collection-compatibility-re
 | Noto | `red-heart`, `grinning-face` | 2 |
 | Flag | `cn-4x3`, `us-4x3` | 2 |
 
-These 27,958 accessors are generated in a temporary module during verification; only Lucide is checked in. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
+These 27,958 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
 The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 20,401 canonical entries and aliases in six collections through the source checks and NSGo parser:
 
@@ -83,7 +90,7 @@ The generator uses only the Go standard library plus NSGo's existing SVG parser.
 go run ./cmd/iconiforge generate -set mdi
 
 # Generate only named icons from one set
-go run ./cmd/iconiforge generate -set tabler -icons search,home,arrow-left
+go run ./cmd/iconiforge generate -set tabler -icons search,home,arrow-left -out generated-subset
 
 # Generate several complete sets
 go run ./cmd/iconiforge generate -set lucide,mdi,tabler
@@ -176,7 +183,7 @@ The NSGo TSX bundler embeds local SVG assets in the application bundle and esbui
 ```sh
 go test ./...
 go vet ./...
-go test -race ./cmd/iconiforge ./icons/lucide
+go test -race ./cmd/iconiforge ./icons/...
 python3 scripts/verify-treeshaking.py
 # Downloads pinned collection JSON and tests temporary independent packs:
 python3 scripts/verify-collections.py

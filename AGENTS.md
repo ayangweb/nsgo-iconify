@@ -4,7 +4,7 @@
 
 - This Go module (`github.com/ayangweb/nsgo-iconify`) generates offline Iconify icon packs for NSGo. The public Go API returns `*core.SVG`; the optional TSX workflow uses the generated standalone SVG assets.
 - `cmd/iconiforge` is the generator, `data/collections.json` is the collection metadata catalog, and `data/source.json` pins the Iconify `icon-sets` source commit.
-- `icons/<prefix>` is one Go package per Iconify prefix. Lucide is the only collection checked in by default; other collections are generated on demand.
+- `icons/<prefix>` is one Go package per Iconify prefix. README lists the complete collections checked in as importable packages; additional collections can be generated on demand.
 - Each generated pack contains `cache_gen.go` for zero-value, per-icon SVG caching and a test-only accessor catalog in `icons_gen_test.go`. Packs can be generated directly into other modules without an internal import dependency. `examples` contains Go and TSX usage examples; `scripts/verify-treeshaking.py` checks linked SVG payloads.
 
 ## Generated files and source data

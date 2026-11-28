@@ -27,9 +27,14 @@ jobs:
         run: |
           go test ./...
           go vet ./...
-          go test -race ./cmd/iconiforge ./icons/lucide
-      - name: Verify generated Lucide pack
-        run: go run ./cmd/iconiforge generate -set lucide -check
+          go test -race ./cmd/iconiforge ./icons/...
+      - name: Verify all bundled generated packs
+        run: |
+          go build -o "$RUNNER_TEMP/iconiforge" ./cmd/iconiforge
+          for manifest in icons/*/upstream.json; do
+            prefix="$(basename "$(dirname "$manifest")")"
+            "$RUNNER_TEMP/iconiforge" generate -set "$prefix" -check
+          done
       - name: Verify linked SVG payloads
         run: python3 scripts/verify-treeshaking.py
       - name: Verify additional collections in an independent module
