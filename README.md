@@ -380,6 +380,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Collection | Prefix | Packed | Source entries | Not renderable | License |
 | --- | --- | ---: | ---: | ---: | --- |
 | Akar Icons | `akar-icons` | 454 | 464 | 10 | MIT |
+| Arcticons | `arcticons` | 15,765 | 15,865 | 100 | CC-BY-SA-4.0 |
 | Basil | `basil` | 495 | 497 | 2 | CC-BY-4.0 |
 | Bitcoin Icons | `bitcoin-icons` | 328 | 330 | 2 | MIT |
 | BPMN | `bpmn` | 109 | 112 | 3 | OFL-1.1 |
