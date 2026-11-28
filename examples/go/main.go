@@ -63,6 +63,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/fe"
 	"github.com/ayangweb/nsgo-iconify/icons/feather"
 	"github.com/ayangweb/nsgo-iconify/icons/file-icons"
+	"github.com/ayangweb/nsgo-iconify/icons/flat-ui"
 	"github.com/ayangweb/nsgo-iconify/icons/flowbite"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-color"
@@ -290,6 +291,7 @@ var showcases = []showcase{
 	{"Feather Icons", "feather", "search", feather.Search()},
 	{"File Icons", "file-icons", "image", fileicons.Image()},
 	{"Firefox OS Emoji", "fxemoji", "star", fxemoji.Star()},
+	{"Flat UI Icons", "flat-ui", "settings", flatui.Settings()},
 	{"Flex color icons", "streamline-flex-color", "magnifying-glass", streamlineflexcolor.MagnifyingGlass()},
 	{"Flex free icons", "streamline-flex", "magnifying-glass", streamlineflex.MagnifyingGlass()},
 	{"Flowbite Icons", "flowbite", "add-column-after-outline", flowbite.AddColumnAfterOutline()},

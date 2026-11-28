@@ -63,6 +63,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/fe v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/feather v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/file-icons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/flat-ui v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/flowbite v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent-color v0.0.0
@@ -309,6 +310,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/fe => ../../icons/fe
 	github.com/ayangweb/nsgo-iconify/icons/feather => ../../icons/feather
 	github.com/ayangweb/nsgo-iconify/icons/file-icons => ../../icons/file-icons
+	github.com/ayangweb/nsgo-iconify/icons/flat-ui => ../../icons/flat-ui
 	github.com/ayangweb/nsgo-iconify/icons/flowbite => ../../icons/flowbite
 	github.com/ayangweb/nsgo-iconify/icons/fluent => ../../icons/fluent
 	github.com/ayangweb/nsgo-iconify/icons/fluent-color => ../../icons/fluent-color
