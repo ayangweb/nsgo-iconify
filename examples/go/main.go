@@ -132,6 +132,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/simple-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/simple-line-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/stash"
+	"github.com/ayangweb/nsgo-iconify/icons/streamline"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-block"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-emojis"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-flex"
@@ -353,6 +354,7 @@ var showcases = []showcase{
 	{"Simple line icons", "simple-line-icons", "magnifier", simplelineicons.Magnifier()},
 	{"SmartIcons Glyph", "si-glyph", "magnifier", siglyph.Magnifier()},
 	{"Stash Icons", "stash", "search", stash.Search()},
+	{"Streamline", "streamline", "magnifying-glass", streamline.MagnifyingGlass()},
 	{"Streamline Block", "streamline-block", "arrowheads-down", streamlineblock.ArrowheadsDown()},
 	{"Streamline Emojis", "streamline-emojis", "grinning-face", streamlineemojis.GrinningFace()},
 	{"Subway Icon Set", "subway", "search", subway.Search()},
