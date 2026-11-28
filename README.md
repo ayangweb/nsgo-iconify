@@ -402,6 +402,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Google Cloud Icons | `gcp` | 207 | 214 | 7 | Apache-2.0 |
 | Glyphs Poly | `glyphs-poly` | 862 | 863 | 1 | MIT |
 | Grommet Icons | `grommet-icons` | 633 | 637 | 4 | Apache-2.0 |
+| Iconoir | `iconoir` | 1,980 | 2,020 | 40 | MIT |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |
 | Kubernetes Icons | `k8s` | 24 | 38 | 14 | Apache-2.0 |
 | Lineicons | `lineicons` | 961 | 962 | 1 | MIT |
