@@ -35,6 +35,9 @@ jobs:
       - name: Verify additional collections in an independent module
         if: runner.os == 'Linux'
         run: python3 scripts/verify-collections.py
+      - name: Audit complete color and UI collections without generating packs
+        if: runner.os == 'Linux'
+        run: go run ./cmd/iconiforge audit -set bi,flag,heroicons,logos,noto,solar > docs/compatibility-audit-results.json
       - name: Upload measured reports
         uses: actions/upload-artifact@v4
         with:
@@ -46,3 +49,9 @@ jobs:
         with:
           name: collection-verification-${{ runner.os }}
           path: docs/collection-compatibility-results.json
+      - name: Upload complete collection compatibility findings
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-audit-${{ runner.os }}
+          path: docs/compatibility-audit-results.json

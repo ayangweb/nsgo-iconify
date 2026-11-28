@@ -50,6 +50,8 @@ The [additional collection verification report](docs/collection-compatibility-re
 
 | Collection | Verified scope | Generated accessors |
 | --- | --- | ---: |
+| Bootstrap Icons | Complete collection, including aliases | 2,090 |
+| Heroicons | Complete collection, including aliases | 1,297 |
 | Tabler | Complete collection, including aliases | 6,806 |
 | MDI | Complete collection, including aliases | 14,001 |
 | Simple Icons | Complete collection, including aliases | 3,757 |
@@ -57,7 +59,20 @@ The [additional collection verification report](docs/collection-compatibility-re
 | Noto | `red-heart`, `grinning-face` | 2 |
 | Flag | `cn-4x3`, `us-4x3` | 2 |
 
-These 24,571 accessors are generated in a temporary module during verification; only Lucide is checked in. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
+These 27,958 accessors are generated in a temporary module during verification; only Lucide is checked in. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
+
+The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 20,401 canonical entries and aliases in six collections through the source checks and NSGo parser:
+
+| Collection | Entries checked | Compatible | Rejected |
+| --- | ---: | ---: | ---: |
+| Bootstrap Icons | 2,090 | 2,090 | 0 |
+| Heroicons | 1,297 | 1,297 | 0 |
+| Logos | 2,341 | 2,254 | 87 |
+| Noto | 4,123 | 3,660 | 463 |
+| Flag | 548 | 532 | 16 |
+| Solar | 10,002 | 9,981 | 21 |
+
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
 
 ## Generate a collection
 
@@ -135,7 +150,7 @@ Each collection is prepared in a temporary sibling directory before replacing it
 
 On first generation of a collection, the tool obtains its upstream license text and locks it under `data/licenses/<prefix>.txt` and `.json`. GitHub license URLs are resolved to immutable commit URLs; other hosts are locked by the downloaded text and SHA-256. Later generation reuses the lock and verifies its digest, so it does not depend on a moving license URL. Keep these snapshots in version control. `licenses -set PREFIX` explicitly refreshes them; if a catalog URL serves HTML, use `licenses -set PREFIX -url https://.../LICENSE` with the actual upstream text URL. A changed catalog license requires a refreshed lock. `-check` never creates snapshots.
 
-Some upstream license files contain only short Apache notices. For Apache-2.0 collections the tool also locks the [complete Apache terms](https://www.apache.org/licenses/LICENSE-2.0.txt) as `<prefix>.terms.txt` and distributes them in `LICENSE-TERMS`, alongside the original upstream notices. Catalog URLs can become stale: the checked Tabler and Logos snapshots use their verified `main` branch paths, and Noto uses its moved `2D/svg/LICENSE`. The snapshot metadata retains both the catalog URL and the actual pinned text URL.
+Some upstream license files contain only short Apache notices. For Apache-2.0 collections the tool also locks the [complete Apache terms](https://www.apache.org/licenses/LICENSE-2.0.txt) as `<prefix>.terms.txt` and distributes them in `LICENSE-TERMS`, alongside the original upstream notices. Catalog URLs can become stale: the checked Tabler and Logos snapshots use their verified `main` branch paths, Noto uses its moved `2D/svg/LICENSE`, and Bootstrap Icons uses `LICENSE` rather than the catalog's `LICENSE.md`. The snapshot metadata retains both the catalog URL and the actual pinned text URL.
 
 `update -all` refreshes and generates every collection in the catalog. That may create hundreds of thousands of files and consume substantial disk space. Iconify collections do not all share a license: generated packs record their own SPDX license, author, source URL and upstream commit. Review the pack's `ATTRIBUTION.md` and upstream terms before distributing or using it commercially; the library's Apache-2.0 license does not relicense icon data. This includes collections with non-commercial, share-alike or copyleft terms.
 
@@ -165,11 +180,13 @@ go test -race ./cmd/iconiforge ./icons/lucide
 python3 scripts/verify-treeshaking.py
 # Downloads pinned collection JSON and tests temporary independent packs:
 python3 scripts/verify-collections.py
+# Records whole-collection findings, including unsupported icons:
+go run ./cmd/iconiforge audit -set bi,flag,heroicons,logos,noto,solar > docs/compatibility-audit-results.json
 ```
 
 The generator validates all selected SVGs before writing a pack. `icons/lucide/upstream.json` records the exact source commit, the SHA-256 of the **raw downloaded JSON bytes**, and the license snapshot URL and digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license. Lucide's bundled `LICENSE` preserves both its ISC terms and the inherited Feather MIT notices.
 
-GitHub Actions runs the Go suite, vet, race checks, pinned regeneration and executable payload checks on Linux and macOS. Linux also verifies the additional collections. Measured reports are uploaded as workflow artifacts; binary sizes are measurements, not fixed cross-platform thresholds. Normal Go tests use local fixtures and dependency caches; source regeneration and collection verification require network access.
+GitHub Actions runs the Go suite, vet, race checks, pinned regeneration and executable payload checks on Linux and macOS. Linux also verifies the additional collections and repeats the complete collection audit. Measured reports are uploaded as workflow artifacts; binary sizes are measurements, not fixed cross-platform thresholds. Normal Go tests use local fixtures and dependency caches; source regeneration and collection verification require network access.
 
 ## Verified upstream references
 

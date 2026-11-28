@@ -7,6 +7,42 @@
   "limitations": "Selected samples do not establish whole-collection coverage. Parser checks and compiled tests do not prove pixel-identical native rendering.",
   "collections": [
     {
+      "prefix": "bi",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 2090,
+      "canonical_entries_in_source": 2084,
+      "aliases_in_source": 6,
+      "source_sha256": "c8500368e5848ec5958d15e38fd33f61a9d3c7a00dbc516b78a0703c629e35d7",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/twbs/icons/blob/main/LICENSE.md"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/twbs/icons/8ead55224786ab489ad7e5db78b3ab23b2045934/LICENSE",
+      "license_sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
+      "prefix": "heroicons",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 1297,
+      "canonical_entries_in_source": 1288,
+      "aliases_in_source": 9,
+      "source_sha256": "fca0072086b18fbdf36fb61eeb6c58eacaa37209268cc7754c0c01762df721e7",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/tailwindlabs/heroicons/blob/master/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/tailwindlabs/heroicons/616b7a4dbbf3d011760af8066262cd5c6b3868f3/LICENSE",
+      "license_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
       "prefix": "tabler",
       "scope": "complete collection including aliases",
       "requested_icons": [],

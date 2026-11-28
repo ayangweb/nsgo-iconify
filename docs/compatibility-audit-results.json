@@ -1,0 +1,2487 @@
+{
+  "source_commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
+  "nsgo_module": "github.com/nsgo-dev/nsgo@v0.3.4",
+  "go_version": "go1.27.4",
+  "limitations": "Source checks and NSGo ParseSVG only; no native visual equivalence or legal suitability assessment. A missing license snapshot is reported without acquisition. Compatible subsets still require generation and compilation checks.",
+  "collections": [
+    {
+      "prefix": "bi",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/bi.json",
+      "source_sha256": "c8500368e5848ec5958d15e38fd33f61a9d3c7a00dbc516b78a0703c629e35d7",
+      "author": {
+        "name": "The Bootstrap Authors",
+        "url": "https://github.com/twbs/icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/twbs/icons/blob/main/LICENSE.md"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 2084,
+      "aliases_in_source": 6,
+      "checked_icons": 2090,
+      "compatible_icons": 2090,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "flag",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/flag.json",
+      "source_sha256": "ed883cf5dade49e40ad0329d03189e66b40c7172a040b3e2202f094b024ed211",
+      "author": {
+        "name": "Panayiotis Lipiridis",
+        "url": "https://github.com/lipis/flag-icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/lipis/flag-icons/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 542,
+      "aliases_in_source": 6,
+      "checked_icons": 548,
+      "compatible_icons": 532,
+      "incompatible_icons": [
+        {
+          "name": "bm-1x1",
+          "reason": "\"bm-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bm-4x3",
+          "reason": "\"bm-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "eac-1x1",
+          "reason": "\"eac-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "eac-4x3",
+          "reason": "\"eac-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fj-1x1",
+          "reason": "\"fj-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fj-4x3",
+          "reason": "\"fj-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "je-1x1",
+          "reason": "\"je-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "je-4x3",
+          "reason": "\"je-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ke-1x1",
+          "reason": "\"ke-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ke-4x3",
+          "reason": "\"ke-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "sv-1x1",
+          "reason": "\"sv-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "sv-4x3",
+          "reason": "\"sv-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "uy-1x1",
+          "reason": "\"uy-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "uy-4x3",
+          "reason": "\"uy-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vi-1x1",
+          "reason": "\"vi-1x1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vi-4x3",
+          "reason": "\"vi-4x3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        }
+      ]
+    },
+    {
+      "prefix": "heroicons",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/heroicons.json",
+      "source_sha256": "fca0072086b18fbdf36fb61eeb6c58eacaa37209268cc7754c0c01762df721e7",
+      "author": {
+        "name": "Refactoring UI Inc",
+        "url": "https://github.com/tailwindlabs/heroicons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/tailwindlabs/heroicons/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 1288,
+      "aliases_in_source": 9,
+      "checked_icons": 1297,
+      "compatible_icons": 1297,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "logos",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/logos.json",
+      "source_sha256": "7cecfa515e3e938310da123db570a2fce569db22e33ba8d8e074643210e809ca",
+      "author": {
+        "name": "Gil Barbara",
+        "url": "https://github.com/gilbarbara/logos"
+      },
+      "license": {
+        "title": "CC0",
+        "spdx": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/gilbarbara/logos/master/LICENSE.txt"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 2332,
+      "aliases_in_source": 9,
+      "checked_icons": 2341,
+      "compatible_icons": 2254,
+      "incompatible_icons": [
+        {
+          "name": "aider",
+          "reason": "\"aider\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "antigravity",
+          "reason": "\"antigravity\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "apache-camel",
+          "reason": "\"apache-camel\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "apache-sedona",
+          "reason": "\"apache-sedona\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "bosun",
+          "reason": "\"bosun\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "brackets",
+          "reason": "\"brackets\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "buddy",
+          "reason": "\"buddy\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "chrome-web-store",
+          "reason": "\"chrome-web-store\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "compass",
+          "reason": "\"compass\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "crossplane",
+          "reason": "\"crossplane\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "crossplane-icon",
+          "reason": "\"crossplane-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "designernews",
+          "reason": "\"designernews\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "dialogflow",
+          "reason": "\"dialogflow\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "discover",
+          "reason": "\"discover\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "ember-tomster",
+          "reason": "\"ember-tomster\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "epsagon",
+          "reason": "\"epsagon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "epsagon-icon",
+          "reason": "\"epsagon-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "eventsentry",
+          "reason": "\"eventsentry\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "gitup",
+          "reason": "\"gitup\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-360suite",
+          "reason": "\"google-360suite\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-calendar",
+          "reason": "\"google-calendar\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-cloud-functions",
+          "reason": "\"google-cloud-functions\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "google-developers-icon",
+          "reason": "\"google-developers-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-drive",
+          "reason": "\"google-drive\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "google-gemini-icon",
+          "reason": "\"google-gemini-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-inbox",
+          "reason": "\"google-inbox\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-keep",
+          "reason": "\"google-keep\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-meet",
+          "reason": "\"google-meet\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "google-plus",
+          "reason": "\"google-plus\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "grape",
+          "reason": "\"grape\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "grove",
+          "reason": "\"grove\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "imagemin",
+          "reason": "\"imagemin\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "kimi-icon",
+          "reason": "\"kimi-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "lateral",
+          "reason": "\"lateral\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "lateral-icon",
+          "reason": "\"lateral-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "less",
+          "reason": "\"less\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "lighthouse",
+          "reason": "\"lighthouse\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "linux-tux",
+          "reason": "\"linux-tux\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "lovable",
+          "reason": "\"lovable\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "lovable-icon",
+          "reason": "\"lovable-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "matomo",
+          "reason": "\"matomo\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "matomo-icon",
+          "reason": "\"matomo-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "meta-ai",
+          "reason": "\"meta-ai\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "microsoft-power-bi",
+          "reason": "\"microsoft-power-bi\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "moon",
+          "reason": "\"moon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "nextjs-icon",
+          "reason": "\"nextjs-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "nodejs",
+          "reason": "\"nodejs\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "nodejs-icon-alt",
+          "reason": "\"nodejs-icon-alt\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "origami",
+          "reason": "\"origami\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "oxc",
+          "reason": "\"oxc\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVG49sixe3w)\""
+        },
+        {
+          "name": "oxc-dark",
+          "reason": "\"oxc-dark\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVG49sixe3w)\""
+        },
+        {
+          "name": "oxc-icon",
+          "reason": "\"oxc-icon\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVG49sixe3w)\""
+        },
+        {
+          "name": "oxc-icon-dark",
+          "reason": "\"oxc-icon-dark\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVG49sixe3w)\""
+        },
+        {
+          "name": "puppy-linux",
+          "reason": "\"puppy-linux\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "pushbullet",
+          "reason": "\"pushbullet\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "react-styleguidist",
+          "reason": "\"react-styleguidist\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "realm",
+          "reason": "\"realm\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rolldown",
+          "reason": "\"rolldown\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rolldown-dark",
+          "reason": "\"rolldown-dark\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rolldown-icon",
+          "reason": "\"rolldown-icon\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVGboDTmdAz)\""
+        },
+        {
+          "name": "rolldown-icon-dark",
+          "reason": "\"rolldown-icon-dark\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVGboDTmdAz)\""
+        },
+        {
+          "name": "safari",
+          "reason": "\"safari\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "skype",
+          "reason": "\"skype\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "stacksmith",
+          "reason": "\"stacksmith\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "storybook",
+          "reason": "\"storybook\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "storybook-icon",
+          "reason": "\"storybook-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "styleguidst",
+          "reason": "\"styleguidst\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "sugarss",
+          "reason": "\"sugarss\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "titon",
+          "reason": "\"titon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "tsnode",
+          "reason": "\"tsnode\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "tux",
+          "reason": "\"tux\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "unitjs",
+          "reason": "\"unitjs\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "visual-studio-code",
+          "reason": "\"visual-studio-code\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "vite",
+          "reason": "\"vite\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVGWjqK4PPp)\""
+        },
+        {
+          "name": "vite-dark",
+          "reason": "\"vite-dark\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVGWjqK4PPp)\""
+        },
+        {
+          "name": "vite-icon",
+          "reason": "\"vite-icon\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVGWjqK4PPp)\""
+        },
+        {
+          "name": "vite-icon-dark",
+          "reason": "\"vite-icon-dark\" SVG is incompatible with NSGo: NSGo does not implement SVG mask=\"url(#SVGWjqK4PPp)\""
+        },
+        {
+          "name": "viteplus",
+          "reason": "\"viteplus\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "viteplus-dark",
+          "reason": "\"viteplus-dark\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "viteplus-icon",
+          "reason": "\"viteplus-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "viteplus-icon-dark",
+          "reason": "\"viteplus-icon-dark\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "vlang",
+          "reason": "\"vlang\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+        },
+        {
+          "name": "volar",
+          "reason": "\"volar\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "waffle-icon",
+          "reason": "\"waffle-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cpattern\u003e"
+        },
+        {
+          "name": "watchman",
+          "reason": "\"watchman\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "webix",
+          "reason": "\"webix\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "webix-icon",
+          "reason": "\"webix-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        }
+      ]
+    },
+    {
+      "prefix": "noto",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/noto.json",
+      "source_sha256": "63be972f232f474f978d779abf94fd8eef6cb70816206f891aa0f4e69f0f917a",
+      "author": {
+        "name": "Google Inc",
+        "url": "https://github.com/googlefonts/noto-emoji"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/googlefonts/noto-emoji/blob/main/svg/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 3819,
+      "aliases_in_source": 304,
+      "checked_icons": 4123,
+      "compatible_icons": 3660,
+      "incompatible_icons": [
+        {
+          "name": "admission-tickets",
+          "reason": "\"admission-tickets\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "aerial-tramway",
+          "reason": "\"aerial-tramway\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "alarm-clock",
+          "reason": "\"alarm-clock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "backpack",
+          "reason": "\"backpack\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "balloon",
+          "reason": "\"balloon\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "banjo",
+          "reason": "\"banjo\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bar-chart",
+          "reason": "\"bar-chart\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "basket",
+          "reason": "\"basket\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bikini",
+          "reason": "\"bikini\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "billed-cap",
+          "reason": "\"billed-cap\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "blue-book",
+          "reason": "\"blue-book\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bookmark-tabs",
+          "reason": "\"bookmark-tabs\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "books",
+          "reason": "\"books\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "breast-feeding-tone1",
+          "reason": "\"breast-feeding-tone1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "breast-feeding-tone2",
+          "reason": "\"breast-feeding-tone2\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "breast-feeding-tone3",
+          "reason": "\"breast-feeding-tone3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "breast-feeding-tone4",
+          "reason": "\"breast-feeding-tone4\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "breast-feeding-tone5",
+          "reason": "\"breast-feeding-tone5\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bridge-at-night",
+          "reason": "\"bridge-at-night\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "broken-chain",
+          "reason": "\"broken-chain\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bullet-train",
+          "reason": "\"bullet-train\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bus-stop",
+          "reason": "\"bus-stop\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "calendar",
+          "reason": "\"calendar\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "canoe",
+          "reason": "\"canoe\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "card-file-box",
+          "reason": "\"card-file-box\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "card-index",
+          "reason": "\"card-index\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cat-face",
+          "reason": "\"cat-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cat-face-with-tears-of-joy",
+          "reason": "\"cat-face-with-tears-of-joy\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cat-face-with-wry-smile",
+          "reason": "\"cat-face-with-wry-smile\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cat-with-tears-of-joy",
+          "reason": "\"cat-with-tears-of-joy\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cat-with-wry-smile",
+          "reason": "\"cat-with-wry-smile\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chart-decreasing",
+          "reason": "\"chart-decreasing\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chart-increasing",
+          "reason": "\"chart-increasing\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "clamp",
+          "reason": "\"clamp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "clapper-board",
+          "reason": "\"clapper-board\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "clipboard",
+          "reason": "\"clipboard\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "closed-book",
+          "reason": "\"closed-book\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "clown-face",
+          "reason": "\"clown-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "collision",
+          "reason": "\"collision\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "compass",
+          "reason": "\"compass\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "crazy-face",
+          "reason": "\"crazy-face\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "credit-card",
+          "reason": "\"credit-card\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "crown",
+          "reason": "\"crown\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "crutch",
+          "reason": "\"crutch\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "crying-cat",
+          "reason": "\"crying-cat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "crying-cat-face",
+          "reason": "\"crying-cat-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-man",
+          "reason": "\"deaf-man\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-man-dark-skin-tone",
+          "reason": "\"deaf-man-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-man-light-skin-tone",
+          "reason": "\"deaf-man-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-man-medium-dark-skin-tone",
+          "reason": "\"deaf-man-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-man-medium-light-skin-tone",
+          "reason": "\"deaf-man-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-man-medium-skin-tone",
+          "reason": "\"deaf-man-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-person",
+          "reason": "\"deaf-person\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-person-dark-skin-tone",
+          "reason": "\"deaf-person-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-person-light-skin-tone",
+          "reason": "\"deaf-person-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-person-medium-dark-skin-tone",
+          "reason": "\"deaf-person-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-person-medium-light-skin-tone",
+          "reason": "\"deaf-person-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-person-medium-skin-tone",
+          "reason": "\"deaf-person-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-woman",
+          "reason": "\"deaf-woman\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-woman-dark-skin-tone",
+          "reason": "\"deaf-woman-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-woman-light-skin-tone",
+          "reason": "\"deaf-woman-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-woman-medium-dark-skin-tone",
+          "reason": "\"deaf-woman-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-woman-medium-light-skin-tone",
+          "reason": "\"deaf-woman-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "deaf-woman-medium-skin-tone",
+          "reason": "\"deaf-woman-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "desktop-computer",
+          "reason": "\"desktop-computer\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "detective",
+          "reason": "\"detective\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "detective-dark-skin-tone",
+          "reason": "\"detective-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "detective-light-skin-tone",
+          "reason": "\"detective-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "detective-medium-dark-skin-tone",
+          "reason": "\"detective-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "detective-medium-light-skin-tone",
+          "reason": "\"detective-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "detective-medium-skin-tone",
+          "reason": "\"detective-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "disappointed-but-relieved-face",
+          "reason": "\"disappointed-but-relieved-face\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "downcast-face-with-sweat",
+          "reason": "\"downcast-face-with-sweat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drum",
+          "reason": "\"drum\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "e-mail",
+          "reason": "\"e-mail\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ear-with-hearing-aid",
+          "reason": "\"ear-with-hearing-aid\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ear-with-hearing-aid-dark-skin-tone",
+          "reason": "\"ear-with-hearing-aid-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ear-with-hearing-aid-light-skin-tone",
+          "reason": "\"ear-with-hearing-aid-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ear-with-hearing-aid-medium-dark-skin-tone",
+          "reason": "\"ear-with-hearing-aid-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ear-with-hearing-aid-medium-light-skin-tone",
+          "reason": "\"ear-with-hearing-aid-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ear-with-hearing-aid-medium-skin-tone",
+          "reason": "\"ear-with-hearing-aid-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "eight-oclock",
+          "reason": "\"eight-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "eight-thirty",
+          "reason": "\"eight-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "eleven-oclock",
+          "reason": "\"eleven-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "eleven-thirty",
+          "reason": "\"eleven-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "envelope",
+          "reason": "\"envelope\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "envelope-with-arrow",
+          "reason": "\"envelope-with-arrow\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "face-savouring-delicious-food",
+          "reason": "\"face-savouring-delicious-food\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "face-with-cold-sweat",
+          "reason": "\"face-with-cold-sweat\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "face-with-open-mouth-and-cold-sweat",
+          "reason": "\"face-with-open-mouth-and-cold-sweat\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "face-with-stuck-out-tongue",
+          "reason": "\"face-with-stuck-out-tongue\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "face-with-stuck-out-tongue-and-closed-eyes",
+          "reason": "\"face-with-stuck-out-tongue-and-closed-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "face-with-stuck-out-tongue-and-winking-eye",
+          "reason": "\"face-with-stuck-out-tongue-and-winking-eye\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "face-with-symbols-over-mouth",
+          "reason": "\"face-with-symbols-over-mouth\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "fairy",
+          "reason": "\"fairy\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fairy-dark-skin-tone",
+          "reason": "\"fairy-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fairy-light-skin-tone",
+          "reason": "\"fairy-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fairy-medium-dark-skin-tone",
+          "reason": "\"fairy-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fairy-medium-light-skin-tone",
+          "reason": "\"fairy-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fairy-medium-skin-tone",
+          "reason": "\"fairy-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "farmer",
+          "reason": "\"farmer\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "farmer-dark-skin-tone",
+          "reason": "\"farmer-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "farmer-light-skin-tone",
+          "reason": "\"farmer-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "farmer-medium-dark-skin-tone",
+          "reason": "\"farmer-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "farmer-medium-light-skin-tone",
+          "reason": "\"farmer-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "farmer-medium-skin-tone",
+          "reason": "\"farmer-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fax-machine",
+          "reason": "\"fax-machine\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ferry",
+          "reason": "\"ferry\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fight-cloud",
+          "reason": "\"fight-cloud\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "file-cabinet",
+          "reason": "\"file-cabinet\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "file-folder",
+          "reason": "\"file-folder\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "film-frames",
+          "reason": "\"film-frames\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fire-extinguisher",
+          "reason": "\"fire-extinguisher\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "five-oclock",
+          "reason": "\"five-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "five-thirty",
+          "reason": "\"five-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "flying-saucer",
+          "reason": "\"flying-saucer\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "four-oclock",
+          "reason": "\"four-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "four-thirty",
+          "reason": "\"four-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fuel-pump",
+          "reason": "\"fuel-pump\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "goggles",
+          "reason": "\"goggles\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "green-book",
+          "reason": "\"green-book\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "grinning-cat",
+          "reason": "\"grinning-cat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "grinning-cat-face",
+          "reason": "\"grinning-cat-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "grinning-cat-face-with-smiling-eyes",
+          "reason": "\"grinning-cat-face-with-smiling-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "grinning-cat-with-smiling-eyes",
+          "reason": "\"grinning-cat-with-smiling-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "guitar",
+          "reason": "\"guitar\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "headphone",
+          "reason": "\"headphone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "health-worker",
+          "reason": "\"health-worker\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "health-worker-dark-skin-tone",
+          "reason": "\"health-worker-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "health-worker-light-skin-tone",
+          "reason": "\"health-worker-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "health-worker-medium-dark-skin-tone",
+          "reason": "\"health-worker-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "health-worker-medium-light-skin-tone",
+          "reason": "\"health-worker-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "health-worker-medium-skin-tone",
+          "reason": "\"health-worker-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "high-speed-train-with-bullet-nose",
+          "reason": "\"high-speed-train-with-bullet-nose\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "hiking-boot",
+          "reason": "\"hiking-boot\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "hundred-points",
+          "reason": "\"hundred-points\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "hyacinth",
+          "reason": "\"hyacinth\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "incoming-envelope",
+          "reason": "\"incoming-envelope\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "kimono",
+          "reason": "\"kimono\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "kissing-cat",
+          "reason": "\"kissing-cat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "kissing-cat-face",
+          "reason": "\"kissing-cat-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "kissing-cat-face-with-closed-eyes",
+          "reason": "\"kissing-cat-face-with-closed-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "left-speech-bubble",
+          "reason": "\"left-speech-bubble\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "level-slider",
+          "reason": "\"level-slider\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "light-bulb",
+          "reason": "\"light-bulb\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "light-rail",
+          "reason": "\"light-rail\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "locked",
+          "reason": "\"locked\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "locked-with-key",
+          "reason": "\"locked-with-key\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "locked-with-pen",
+          "reason": "\"locked-with-pen\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "locomotive",
+          "reason": "\"locomotive\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "long-drum",
+          "reason": "\"long-drum\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "love-letter",
+          "reason": "\"love-letter\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "luggage",
+          "reason": "\"luggage\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-bowing",
+          "reason": "\"man-bowing\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-bowing-dark-skin-tone",
+          "reason": "\"man-bowing-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-bowing-light-skin-tone",
+          "reason": "\"man-bowing-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-bowing-medium-dark-skin-tone",
+          "reason": "\"man-bowing-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-bowing-medium-light-skin-tone",
+          "reason": "\"man-bowing-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-bowing-medium-skin-tone",
+          "reason": "\"man-bowing-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-climbing-tone1",
+          "reason": "\"man-climbing-tone1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-climbing-tone2",
+          "reason": "\"man-climbing-tone2\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-climbing-tone3",
+          "reason": "\"man-climbing-tone3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-climbing-tone4",
+          "reason": "\"man-climbing-tone4\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-climbing-tone5",
+          "reason": "\"man-climbing-tone5\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-detective",
+          "reason": "\"man-detective\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-detective-dark-skin-tone",
+          "reason": "\"man-detective-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-detective-light-skin-tone",
+          "reason": "\"man-detective-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-detective-medium-dark-skin-tone",
+          "reason": "\"man-detective-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-detective-medium-light-skin-tone",
+          "reason": "\"man-detective-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-detective-medium-skin-tone",
+          "reason": "\"man-detective-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy",
+          "reason": "\"man-fairy\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-dark-skin-tone",
+          "reason": "\"man-fairy-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-light-skin-tone",
+          "reason": "\"man-fairy-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-medium-dark-skin-tone",
+          "reason": "\"man-fairy-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-medium-light-skin-tone",
+          "reason": "\"man-fairy-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-medium-skin-tone",
+          "reason": "\"man-fairy-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-tone1",
+          "reason": "\"man-fairy-tone1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-tone2",
+          "reason": "\"man-fairy-tone2\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-tone3",
+          "reason": "\"man-fairy-tone3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-tone4",
+          "reason": "\"man-fairy-tone4\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-fairy-tone5",
+          "reason": "\"man-fairy-tone5\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-farmer",
+          "reason": "\"man-farmer\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-farmer-dark-skin-tone",
+          "reason": "\"man-farmer-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-farmer-light-skin-tone",
+          "reason": "\"man-farmer-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-farmer-medium-dark-skin-tone",
+          "reason": "\"man-farmer-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-farmer-medium-light-skin-tone",
+          "reason": "\"man-farmer-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-farmer-medium-skin-tone",
+          "reason": "\"man-farmer-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-health-worker",
+          "reason": "\"man-health-worker\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-health-worker-dark-skin-tone",
+          "reason": "\"man-health-worker-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-health-worker-light-skin-tone",
+          "reason": "\"man-health-worker-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-health-worker-medium-dark-skin-tone",
+          "reason": "\"man-health-worker-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-health-worker-medium-light-skin-tone",
+          "reason": "\"man-health-worker-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-health-worker-medium-skin-tone",
+          "reason": "\"man-health-worker-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair",
+          "reason": "\"man-in-manual-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-dark-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-facing-right",
+          "reason": "\"man-in-manual-wheelchair-facing-right\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-facing-right-dark-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-facing-right-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-facing-right-light-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-facing-right-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-facing-right-medium-dark-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-facing-right-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-facing-right-medium-light-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-facing-right-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-facing-right-medium-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-facing-right-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-light-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-medium-dark-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-medium-light-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-manual-wheelchair-medium-skin-tone",
+          "reason": "\"man-in-manual-wheelchair-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair",
+          "reason": "\"man-in-motorized-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-dark-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-facing-right",
+          "reason": "\"man-in-motorized-wheelchair-facing-right\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-facing-right-dark-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-facing-right-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-facing-right-light-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-facing-right-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-facing-right-medium-dark-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-facing-right-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-facing-right-medium-light-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-facing-right-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-facing-right-medium-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-facing-right-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-light-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-medium-dark-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-medium-light-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-in-motorized-wheelchair-medium-skin-tone",
+          "reason": "\"man-in-motorized-wheelchair-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-supervillain",
+          "reason": "\"man-supervillain\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-supervillain-dark-skin-tone",
+          "reason": "\"man-supervillain-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-supervillain-light-skin-tone",
+          "reason": "\"man-supervillain-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-supervillain-medium-dark-skin-tone",
+          "reason": "\"man-supervillain-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-supervillain-medium-light-skin-tone",
+          "reason": "\"man-supervillain-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-supervillain-medium-skin-tone",
+          "reason": "\"man-supervillain-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-teacher",
+          "reason": "\"man-teacher\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-teacher-dark-skin-tone",
+          "reason": "\"man-teacher-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-teacher-light-skin-tone",
+          "reason": "\"man-teacher-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-teacher-medium-dark-skin-tone",
+          "reason": "\"man-teacher-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-teacher-medium-light-skin-tone",
+          "reason": "\"man-teacher-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-teacher-medium-skin-tone",
+          "reason": "\"man-teacher-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mans-shoe",
+          "reason": "\"mans-shoe\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mantelpiece-clock",
+          "reason": "\"mantelpiece-clock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "manual-wheelchair",
+          "reason": "\"manual-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "memo",
+          "reason": "\"memo\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mermaid-tone1",
+          "reason": "\"mermaid-tone1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mermaid-tone2",
+          "reason": "\"mermaid-tone2\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mermaid-tone3",
+          "reason": "\"mermaid-tone3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mermaid-tone4",
+          "reason": "\"mermaid-tone4\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mermaid-tone5",
+          "reason": "\"mermaid-tone5\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "metro",
+          "reason": "\"metro\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "military-helmet",
+          "reason": "\"military-helmet\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mobile-phone-off",
+          "reason": "\"mobile-phone-off\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "money-bag",
+          "reason": "\"money-bag\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "moon-viewing-ceremony",
+          "reason": "\"moon-viewing-ceremony\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "motor-boat",
+          "reason": "\"motor-boat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "motorized-wheelchair",
+          "reason": "\"motorized-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mountain-cableway",
+          "reason": "\"mountain-cableway\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "newspaper",
+          "reason": "\"newspaper\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "nine-oclock",
+          "reason": "\"nine-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "nine-thirty",
+          "reason": "\"nine-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "notebook",
+          "reason": "\"notebook\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "notebook-with-decorative-cover",
+          "reason": "\"notebook-with-decorative-cover\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "oil-drum",
+          "reason": "\"oil-drum\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "om",
+          "reason": "\"om\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "oncoming-bus",
+          "reason": "\"oncoming-bus\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "one-oclock",
+          "reason": "\"one-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "one-thirty",
+          "reason": "\"one-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "open-book",
+          "reason": "\"open-book\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "open-file-folder",
+          "reason": "\"open-file-folder\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "open-mailbox-with-raised-flag",
+          "reason": "\"open-mailbox-with-raised-flag\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "orange-book",
+          "reason": "\"orange-book\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "page-facing-up",
+          "reason": "\"page-facing-up\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "page-with-curl",
+          "reason": "\"page-with-curl\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "passenger-ship",
+          "reason": "\"passenger-ship\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-bowing",
+          "reason": "\"person-bowing\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-bowing-dark-skin-tone",
+          "reason": "\"person-bowing-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-bowing-light-skin-tone",
+          "reason": "\"person-bowing-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-bowing-medium-dark-skin-tone",
+          "reason": "\"person-bowing-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-bowing-medium-light-skin-tone",
+          "reason": "\"person-bowing-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-bowing-medium-skin-tone",
+          "reason": "\"person-bowing-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair",
+          "reason": "\"person-in-manual-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-dark-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-facing-right",
+          "reason": "\"person-in-manual-wheelchair-facing-right\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-facing-right-dark-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-facing-right-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-facing-right-light-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-facing-right-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-facing-right-medium-dark-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-facing-right-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-facing-right-medium-light-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-facing-right-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-facing-right-medium-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-facing-right-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-light-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-medium-dark-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-medium-light-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-manual-wheelchair-medium-skin-tone",
+          "reason": "\"person-in-manual-wheelchair-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair",
+          "reason": "\"person-in-motorized-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-dark-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-facing-right",
+          "reason": "\"person-in-motorized-wheelchair-facing-right\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-facing-right-dark-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-facing-right-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-facing-right-light-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-facing-right-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-facing-right-medium-dark-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-facing-right-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-facing-right-medium-light-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-facing-right-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-facing-right-medium-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-facing-right-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-light-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-medium-dark-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-medium-light-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-in-motorized-wheelchair-medium-skin-tone",
+          "reason": "\"person-in-motorized-wheelchair-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "petri-dish",
+          "reason": "\"petri-dish\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "polar-bear",
+          "reason": "\"polar-bear\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "postal-horn",
+          "reason": "\"postal-horn\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "postbox",
+          "reason": "\"postbox\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "pouting-cat",
+          "reason": "\"pouting-cat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "pouting-cat-face",
+          "reason": "\"pouting-cat-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "prayer-beads",
+          "reason": "\"prayer-beads\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio",
+          "reason": "\"radio\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "receipt",
+          "reason": "\"receipt\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "red-paper-lantern",
+          "reason": "\"red-paper-lantern\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "robot",
+          "reason": "\"robot\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "robot-face",
+          "reason": "\"robot-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "roller-skate",
+          "reason": "\"roller-skate\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "running-shoe",
+          "reason": "\"running-shoe\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "sailboat",
+          "reason": "\"sailboat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "satellite",
+          "reason": "\"satellite\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "satellite-antenna",
+          "reason": "\"satellite-antenna\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "school-backpack",
+          "reason": "\"school-backpack\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "screwdriver",
+          "reason": "\"screwdriver\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "scroll",
+          "reason": "\"scroll\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "seven-oclock",
+          "reason": "\"seven-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "seven-thirty",
+          "reason": "\"seven-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "shopping-bags",
+          "reason": "\"shopping-bags\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "shopping-cart",
+          "reason": "\"shopping-cart\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "shorts",
+          "reason": "\"shorts\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "six-oclock",
+          "reason": "\"six-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "six-thirty",
+          "reason": "\"six-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "skateboard",
+          "reason": "\"skateboard\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "skier",
+          "reason": "\"skier\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "smiling-cat-face-with-heart-eyes",
+          "reason": "\"smiling-cat-face-with-heart-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "smiling-cat-face-with-open-mouth",
+          "reason": "\"smiling-cat-face-with-open-mouth\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "smiling-cat-with-heart-eyes",
+          "reason": "\"smiling-cat-with-heart-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "smiling-face-with-open-mouth",
+          "reason": "\"smiling-face-with-open-mouth\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "smiling-face-with-open-mouth-and-closed-eyes",
+          "reason": "\"smiling-face-with-open-mouth-and-closed-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "smiling-face-with-open-mouth-and-cold-sweat",
+          "reason": "\"smiling-face-with-open-mouth-and-cold-sweat\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "smiling-face-with-open-mouth-and-smiling-eyes",
+          "reason": "\"smiling-face-with-open-mouth-and-smiling-eyes\" SVG is incompatible with NSGo: NSGo does not implement SVG symbol viewBox"
+        },
+        {
+          "name": "sparkles",
+          "reason": "\"sparkles\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "speaker-high-volume",
+          "reason": "\"speaker-high-volume\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "speaker-medium-volume",
+          "reason": "\"speaker-medium-volume\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "speech-balloon",
+          "reason": "\"speech-balloon\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "spiral-calendar",
+          "reason": "\"spiral-calendar\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "spiral-notepad",
+          "reason": "\"spiral-notepad\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "station",
+          "reason": "\"station\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "stethoscope",
+          "reason": "\"stethoscope\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "supervillain",
+          "reason": "\"supervillain\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "supervillain-dark-skin-tone",
+          "reason": "\"supervillain-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "supervillain-light-skin-tone",
+          "reason": "\"supervillain-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "supervillain-medium-dark-skin-tone",
+          "reason": "\"supervillain-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "supervillain-medium-light-skin-tone",
+          "reason": "\"supervillain-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "supervillain-medium-skin-tone",
+          "reason": "\"supervillain-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "suspension-railway",
+          "reason": "\"suspension-railway\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "teacher",
+          "reason": "\"teacher\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "teacher-dark-skin-tone",
+          "reason": "\"teacher-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "teacher-light-skin-tone",
+          "reason": "\"teacher-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "teacher-medium-dark-skin-tone",
+          "reason": "\"teacher-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "teacher-medium-light-skin-tone",
+          "reason": "\"teacher-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "teacher-medium-skin-tone",
+          "reason": "\"teacher-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "teddy-bear",
+          "reason": "\"teddy-bear\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "telescope",
+          "reason": "\"telescope\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "television",
+          "reason": "\"television\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ten-oclock",
+          "reason": "\"ten-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ten-thirty",
+          "reason": "\"ten-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "test-tube",
+          "reason": "\"test-tube\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "thought-balloon",
+          "reason": "\"thought-balloon\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "three-oclock",
+          "reason": "\"three-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "three-thirty",
+          "reason": "\"three-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ticket",
+          "reason": "\"ticket\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "timer-clock",
+          "reason": "\"timer-clock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "toilet",
+          "reason": "\"toilet\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "toolbox",
+          "reason": "\"toolbox\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "tram",
+          "reason": "\"tram\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "tram-car",
+          "reason": "\"tram-car\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "treasure-chest",
+          "reason": "\"treasure-chest\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "trident-emblem",
+          "reason": "\"trident-emblem\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "trolleybus",
+          "reason": "\"trolleybus\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "trumpet",
+          "reason": "\"trumpet\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "twelve-oclock",
+          "reason": "\"twelve-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "twelve-thirty",
+          "reason": "\"twelve-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "two-oclock",
+          "reason": "\"two-oclock\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "two-thirty",
+          "reason": "\"two-thirty\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "unlocked",
+          "reason": "\"unlocked\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vampire",
+          "reason": "\"vampire\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vampire-dark-skin-tone",
+          "reason": "\"vampire-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vampire-light-skin-tone",
+          "reason": "\"vampire-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vampire-medium-dark-skin-tone",
+          "reason": "\"vampire-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vampire-medium-light-skin-tone",
+          "reason": "\"vampire-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "vampire-medium-skin-tone",
+          "reason": "\"vampire-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "video-camera",
+          "reason": "\"video-camera\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "videocassette",
+          "reason": "\"videocassette\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "violin",
+          "reason": "\"violin\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "watch",
+          "reason": "\"watch\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "weary-cat",
+          "reason": "\"weary-cat\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "weary-cat-face",
+          "reason": "\"weary-cat-face\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-bowing",
+          "reason": "\"woman-bowing\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-bowing-dark-skin-tone",
+          "reason": "\"woman-bowing-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-bowing-light-skin-tone",
+          "reason": "\"woman-bowing-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-bowing-medium-dark-skin-tone",
+          "reason": "\"woman-bowing-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-bowing-medium-light-skin-tone",
+          "reason": "\"woman-bowing-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-bowing-medium-skin-tone",
+          "reason": "\"woman-bowing-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-climbing-tone1",
+          "reason": "\"woman-climbing-tone1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-climbing-tone2",
+          "reason": "\"woman-climbing-tone2\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-climbing-tone3",
+          "reason": "\"woman-climbing-tone3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-climbing-tone4",
+          "reason": "\"woman-climbing-tone4\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-climbing-tone5",
+          "reason": "\"woman-climbing-tone5\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-detective",
+          "reason": "\"woman-detective\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-detective-dark-skin-tone",
+          "reason": "\"woman-detective-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-detective-light-skin-tone",
+          "reason": "\"woman-detective-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-detective-medium-dark-skin-tone",
+          "reason": "\"woman-detective-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-detective-medium-light-skin-tone",
+          "reason": "\"woman-detective-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-detective-medium-skin-tone",
+          "reason": "\"woman-detective-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy",
+          "reason": "\"woman-fairy\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-dark-skin-tone",
+          "reason": "\"woman-fairy-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-light-skin-tone",
+          "reason": "\"woman-fairy-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-medium-dark-skin-tone",
+          "reason": "\"woman-fairy-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-medium-light-skin-tone",
+          "reason": "\"woman-fairy-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-medium-skin-tone",
+          "reason": "\"woman-fairy-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-tone1",
+          "reason": "\"woman-fairy-tone1\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-tone2",
+          "reason": "\"woman-fairy-tone2\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-tone3",
+          "reason": "\"woman-fairy-tone3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-tone4",
+          "reason": "\"woman-fairy-tone4\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-fairy-tone5",
+          "reason": "\"woman-fairy-tone5\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-farmer",
+          "reason": "\"woman-farmer\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-farmer-dark-skin-tone",
+          "reason": "\"woman-farmer-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-farmer-light-skin-tone",
+          "reason": "\"woman-farmer-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-farmer-medium-dark-skin-tone",
+          "reason": "\"woman-farmer-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-farmer-medium-light-skin-tone",
+          "reason": "\"woman-farmer-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-farmer-medium-skin-tone",
+          "reason": "\"woman-farmer-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-health-worker",
+          "reason": "\"woman-health-worker\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-health-worker-dark-skin-tone",
+          "reason": "\"woman-health-worker-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-health-worker-light-skin-tone",
+          "reason": "\"woman-health-worker-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-health-worker-medium-dark-skin-tone",
+          "reason": "\"woman-health-worker-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-health-worker-medium-light-skin-tone",
+          "reason": "\"woman-health-worker-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-health-worker-medium-skin-tone",
+          "reason": "\"woman-health-worker-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair",
+          "reason": "\"woman-in-manual-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-dark-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-facing-right",
+          "reason": "\"woman-in-manual-wheelchair-facing-right\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-facing-right-dark-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-facing-right-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-facing-right-light-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-facing-right-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-facing-right-medium-dark-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-facing-right-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-facing-right-medium-light-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-facing-right-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-facing-right-medium-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-facing-right-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-light-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-medium-dark-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-medium-light-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-manual-wheelchair-medium-skin-tone",
+          "reason": "\"woman-in-manual-wheelchair-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair",
+          "reason": "\"woman-in-motorized-wheelchair\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-dark-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-facing-right",
+          "reason": "\"woman-in-motorized-wheelchair-facing-right\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-facing-right-dark-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-facing-right-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-facing-right-light-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-facing-right-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-facing-right-medium-dark-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-facing-right-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-facing-right-medium-light-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-facing-right-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-facing-right-medium-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-facing-right-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-light-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-medium-dark-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-medium-light-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-in-motorized-wheelchair-medium-skin-tone",
+          "reason": "\"woman-in-motorized-wheelchair-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-mage-tone3",
+          "reason": "\"woman-mage-tone3\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-supervillain",
+          "reason": "\"woman-supervillain\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-supervillain-dark-skin-tone",
+          "reason": "\"woman-supervillain-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-supervillain-light-skin-tone",
+          "reason": "\"woman-supervillain-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-supervillain-medium-dark-skin-tone",
+          "reason": "\"woman-supervillain-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-supervillain-medium-light-skin-tone",
+          "reason": "\"woman-supervillain-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-supervillain-medium-skin-tone",
+          "reason": "\"woman-supervillain-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-teacher",
+          "reason": "\"woman-teacher\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-teacher-dark-skin-tone",
+          "reason": "\"woman-teacher-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-teacher-light-skin-tone",
+          "reason": "\"woman-teacher-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-teacher-medium-dark-skin-tone",
+          "reason": "\"woman-teacher-medium-dark-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-teacher-medium-light-skin-tone",
+          "reason": "\"woman-teacher-medium-light-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-teacher-medium-skin-tone",
+          "reason": "\"woman-teacher-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        }
+      ]
+    },
+    {
+      "prefix": "solar",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/solar.json",
+      "source_sha256": "8a5c2c7c8f4f7b98e08a527839f13c920d3315dfac41366369658d1252c67e7d",
+      "author": {
+        "name": "480 Design",
+        "url": "https://www.figma.com/community/file/1166831539721848736"
+      },
+      "license": {
+        "title": "CC BY 4.0",
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/solar.json: no such file or directory",
+      "canonical_entries_in_source": 9729,
+      "aliases_in_source": 273,
+      "checked_icons": 10002,
+      "compatible_icons": 9981,
+      "incompatible_icons": [
+        {
+          "name": "accumulator-bold",
+          "reason": "\"accumulator-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "magnifer-bug-line-duotone",
+          "reason": "\"magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "magnifer-line-duotone",
+          "reason": "\"magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "magnifer-zoom-in-line-duotone",
+          "reason": "\"magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "magnifer-zoom-out-line-duotone",
+          "reason": "\"magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "minimalistic-magnifer-bug-line-duotone",
+          "reason": "\"minimalistic-magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "minimalistic-magnifer-line-duotone",
+          "reason": "\"minimalistic-magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "minimalistic-magnifer-zoom-in-bold",
+          "reason": "\"minimalistic-magnifer-zoom-in-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "minimalistic-magnifer-zoom-in-line-duotone",
+          "reason": "\"minimalistic-magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "minimalistic-magnifer-zoom-out-bold",
+          "reason": "\"minimalistic-magnifer-zoom-out-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "minimalistic-magnifer-zoom-out-line-duotone",
+          "reason": "\"minimalistic-magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "pallete-2-linear",
+          "reason": "\"pallete-2-linear\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "qr-code-broken",
+          "reason": "\"qr-code-broken\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "qr-code-line-duotone",
+          "reason": "\"qr-code-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "qr-code-linear",
+          "reason": "\"qr-code-linear\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rounded-magnifer-bug-line-duotone",
+          "reason": "\"rounded-magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rounded-magnifer-line-duotone",
+          "reason": "\"rounded-magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rounded-magnifer-zoom-in-bold",
+          "reason": "\"rounded-magnifer-zoom-in-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rounded-magnifer-zoom-in-line-duotone",
+          "reason": "\"rounded-magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rounded-magnifer-zoom-out-bold",
+          "reason": "\"rounded-magnifer-zoom-out-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "rounded-magnifer-zoom-out-line-duotone",
+          "reason": "\"rounded-magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        }
+      ]
+    }
+  ]
+}
