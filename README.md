@@ -382,6 +382,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | CodeX Icons | `codex` | 212 | 213 | 1 | MIT |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |
+| Lineicons | `lineicons` | 961 | 962 | 1 | MIT |
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
 | Streamline | `streamline` | 4,001 | 4,002 | 1 | CC-BY-4.0 |
 | Streamline color | `streamline-color` | 1,999 | 2,000 | 1 | CC-BY-4.0 |
