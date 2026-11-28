@@ -389,6 +389,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Devicon Plain | `devicon-plain` | 874 | 876 | 2 | MIT |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
 | EOS Icons | `eos-icons` | 243 | 253 | 10 | MIT |
+| Flag Icons | `flag` | 532 | 548 | 16 | MIT |
 | Flat UI Icons | `flat-ui` | 88 | 100 | 12 | MIT |
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
 | Fluent UI System Color Icons | `fluent-color` | 880 | 890 | 10 | MIT |
