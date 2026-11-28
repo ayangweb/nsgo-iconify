@@ -416,6 +416,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Mage Icons | `mage` | 883 | 1,042 | 159 | Apache-2.0 |
 | Material Icon Theme | `material-icon-theme` | 1,167 | 1,182 | 15 | MIT |
 | MingCute Icon | `mingcute` | 4,572 | 4,574 | 2 | Apache-2.0 |
+| Noto Emoji (v1) | `noto-v1` | 2,106 | 2,319 | 213 | Apache-2.0 |
 | Qlementine Icons | `qlementine-icons` | 909 | 910 | 1 | MIT |
 | Quill Icons | `quill` | 137 | 146 | 9 | MIT |
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
