@@ -101,25 +101,32 @@ The [additional collection verification report](docs/collection-compatibility-re
 
 These 43,562 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
-The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 43,186 canonical entries and aliases in thirteen collections through the source checks and NSGo parser:
+The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 48,496 canonical entries and aliases in twenty collections through the source checks and NSGo parser:
 
 | Collection | Entries checked | Compatible | Rejected |
 | --- | ---: | ---: | ---: |
 | Ant Design Icons | 1,888 | 1,888 | 0 |
+| Akar Icons | 464 | 454 | 10 |
 | Bootstrap Icons | 2,090 | 2,090 | 0 |
+| Charm Icons | 263 | 263 | 0 |
+| css.gg | 705 | 705 | 0 |
 | Feather | 286 | 286 | 0 |
 | Heroicons | 1,297 | 1,297 | 0 |
+| Iconoir | 2,020 | 1,980 | 40 |
 | IonIcons | 2,607 | 2,390 | 217 |
 | Logos | 2,341 | 2,254 | 87 |
 | MingCute | 4,574 | 4,572 | 2 |
 | Noto | 4,123 | 3,660 | 463 |
 | Octicons | 988 | 988 | 0 |
 | Phosphor | 9,198 | 9,198 | 0 |
+| Prime Icons | 313 | 313 | 0 |
+| Radix Icons | 345 | 339 | 6 |
 | Remix Icon | 3,244 | 3,244 | 0 |
 | Flag | 548 | 532 | 16 |
 | Solar | 10,002 | 9,981 | 21 |
+| Teenyicons | 1,200 | 1,198 | 2 |
 
-The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. IonIcons and MingCute require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. Charm and Prime Icons also pass completely and have locked MIT notices, ready for pack generation and compilation checks. css.gg passes parsing but is withheld because its current upstream license conflicts with the catalog MIT label. Akar Icons, Iconoir, IonIcons, MingCute, Radix Icons and Teenyicons require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
 
 ## Generate a collection
 
@@ -199,6 +206,8 @@ On first generation of a collection, the tool obtains its upstream license text 
 
 Some upstream license files contain only short Apache notices. For Apache-2.0 collections the tool also locks the [complete Apache terms](https://www.apache.org/licenses/LICENSE-2.0.txt) as `<prefix>.terms.txt` and distributes them in `LICENSE-TERMS`, alongside the original upstream notices. Catalog URLs can become stale: the checked Tabler and Logos snapshots use their verified `main` branch paths, Noto uses its moved `2D/svg/LICENSE`, and Bootstrap Icons uses `LICENSE` rather than the catalog's `LICENSE.md`. The snapshot metadata retains both the catalog URL and the actual pinned text URL.
 
+Catalog license labels also need review against the actual terms. css.gg is labeled MIT at the pinned catalog revision, but its [current upstream license](https://github.com/astrit/css.gg/blob/ad0428df5491082b29a81d64dbdc59b9602cc059/LICENSE.md) states that versions from 2.1.2 restrict commercial use and derivative works; the catalog reports 2.1.4. No css.gg license lock or generated pack is included. Resolve the terms for the exact source data before generating or redistributing it; parsing compatibility does not resolve that conflict.
+
 `update -all` refreshes and generates every collection in the catalog. That may create hundreds of thousands of files and consume substantial disk space. Iconify collections do not all share a license: generated packs record their own SPDX license, author, source URL and upstream commit. Review the pack's `ATTRIBUTION.md` and upstream terms before distributing or using it commercially; the library's Apache-2.0 license does not relicense icon data. This includes collections with non-commercial, share-alike or copyleft terms.
 
 Generation checks for known SVG features that NSGo silently ignores, then validates the document with the actual `core.ParseSVG`. Unsupported elements (including filters, masks, patterns, images and animation), unsupported paint/CSS features, external drawing references and nested SVG viewports fail with the icon name before any pack files are written. This conservative check protects source fidelity; it cannot prove identical pixels across native backends. To use a compatible subset of a collection, pass `-icons` explicitly. See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/v0.3.4/docs/architecture/icons.md#svg-documents).
@@ -230,7 +239,7 @@ python3 scripts/verify-collections.py
 # After pushing a revision, verify public installation (requires network):
 python3 scripts/verify-installation.py --revision HEAD
 # Records whole-collection findings, including unsupported icons:
-go run ./cmd/iconiforge audit -set bi,feather,flag,heroicons,ion,logos,mingcute,noto,octicon,ph,ri,solar > docs/compatibility-audit-results.json
+go run ./cmd/iconiforge audit -set akar-icons,ant-design,bi,charm,feather,flag,gg,heroicons,iconoir,ion,logos,mingcute,noto,octicon,ph,prime,radix-icons,ri,solar,teenyicons > docs/compatibility-audit-results.json
 ```
 
 The generator validates all selected SVGs before writing a pack. `icons/lucide/upstream.json` records the exact source commit, the SHA-256 of the **raw downloaded JSON bytes**, and the license snapshot URL and digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license. Lucide's bundled `LICENSE` preserves both its ISC terms and the inherited Feather MIT notices.

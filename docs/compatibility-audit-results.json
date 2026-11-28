@@ -5,6 +5,69 @@
   "limitations": "Source checks and NSGo ParseSVG only; no native visual equivalence or legal suitability assessment. A missing license snapshot is reported without acquisition. Compatible subsets still require generation and compilation checks.",
   "collections": [
     {
+      "prefix": "akar-icons",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/akar-icons.json",
+      "source_sha256": "50c94a3ea946ff6a03a1a3dfd48ec79a169175537315e97ac020af93ef757699",
+      "author": {
+        "name": "Arturo Wibawa",
+        "url": "https://github.com/artcoholic/akar-icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/artcoholic/akar-icons/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/akar-icons.json: no such file or directory",
+      "canonical_entries_in_source": 458,
+      "aliases_in_source": 6,
+      "checked_icons": 464,
+      "compatible_icons": 454,
+      "incompatible_icons": [
+        {
+          "name": "align-bottom",
+          "reason": "\"align-bottom\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "align-horizontal-center",
+          "reason": "\"align-horizontal-center\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "align-left",
+          "reason": "\"align-left\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "align-right",
+          "reason": "\"align-right\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "align-top",
+          "reason": "\"align-top\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "align-vertical-center",
+          "reason": "\"align-vertical-center\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ascending",
+          "reason": "\"ascending\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "descending",
+          "reason": "\"descending\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "statistic-down",
+          "reason": "\"statistic-down\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "statistic-up",
+          "reason": "\"statistic-up\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        }
+      ]
+    },
+    {
       "prefix": "ant-design",
       "scope": "complete collection including aliases",
       "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/ant-design.json",
@@ -44,6 +107,27 @@
       "aliases_in_source": 6,
       "checked_icons": 2090,
       "compatible_icons": 2090,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "charm",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/charm.json",
+      "source_sha256": "b9af122167f6189e05e6bc1f06e7da8b191ffeadd49d8b85fc28363811e3960a",
+      "author": {
+        "name": "Jay Newey",
+        "url": "https://github.com/jaynewey/charm-icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/jaynewey/charm-icons/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 262,
+      "aliases_in_source": 1,
+      "checked_icons": 263,
+      "compatible_icons": 263,
       "incompatible_icons": []
     },
     {
@@ -154,6 +238,28 @@
       ]
     },
     {
+      "prefix": "gg",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/gg.json",
+      "source_sha256": "467f27db1346170eec2ffe231e5b4fb90b3bca31dc0248eb449c0a9934883598",
+      "author": {
+        "name": "Astrit",
+        "url": "https://github.com/astrit/css.gg"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/astrit/css.gg/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/gg.json: no such file or directory",
+      "canonical_entries_in_source": 704,
+      "aliases_in_source": 1,
+      "checked_icons": 705,
+      "compatible_icons": 705,
+      "incompatible_icons": []
+    },
+    {
       "prefix": "heroicons",
       "scope": "complete collection including aliases",
       "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/heroicons.json",
@@ -173,6 +279,189 @@
       "checked_icons": 1297,
       "compatible_icons": 1297,
       "incompatible_icons": []
+    },
+    {
+      "prefix": "iconoir",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/iconoir.json",
+      "source_sha256": "5e304cea2aa2ef86e3b126422b17c3475e7a6e776799df240d1993804d9546dd",
+      "author": {
+        "name": "Luca Burgio",
+        "url": "https://github.com/iconoir-icons/iconoir"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/iconoir.json: no such file or directory",
+      "canonical_entries_in_source": 1682,
+      "aliases_in_source": 338,
+      "checked_icons": 2020,
+      "compatible_icons": 1980,
+      "incompatible_icons": [
+        {
+          "name": "add-frame",
+          "reason": "\"add-frame\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "airplane-helix",
+          "reason": "\"airplane-helix\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "airplane-helix-45deg",
+          "reason": "\"airplane-helix-45deg\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "delivery-truck",
+          "reason": "\"delivery-truck\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "dew-point",
+          "reason": "\"dew-point\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone",
+          "reason": "\"drone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-charge-full",
+          "reason": "\"drone-charge-full\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-charge-half",
+          "reason": "\"drone-charge-half\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-charge-low",
+          "reason": "\"drone-charge-low\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-check",
+          "reason": "\"drone-check\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-error",
+          "reason": "\"drone-error\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-landing",
+          "reason": "\"drone-landing\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-refresh",
+          "reason": "\"drone-refresh\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-take-off",
+          "reason": "\"drone-take-off\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "drone-xmark",
+          "reason": "\"drone-xmark\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fill-color",
+          "reason": "\"fill-color\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fill-color-solid",
+          "reason": "\"fill-color-solid\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "flower",
+          "reason": "\"flower\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "frame",
+          "reason": "\"frame\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "frame-minus-in",
+          "reason": "\"frame-minus-in\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "frame-plus-in",
+          "reason": "\"frame-plus-in\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "frame-select",
+          "reason": "\"frame-select\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "frame-simple",
+          "reason": "\"frame-simple\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "gas-tank",
+          "reason": "\"gas-tank\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "gas-tank-drop",
+          "reason": "\"gas-tank-drop\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "gas-tank-droplet",
+          "reason": "\"gas-tank-droplet\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "green-truck",
+          "reason": "\"green-truck\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "hot-air-balloon",
+          "reason": "\"hot-air-balloon\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "input-output",
+          "reason": "\"input-output\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "remove-frame",
+          "reason": "\"remove-frame\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "scale-frame-reduce",
+          "reason": "\"scale-frame-reduce\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "shop",
+          "reason": "\"shop\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "shop-alt",
+          "reason": "\"shop-alt\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "shop-four-tiles",
+          "reason": "\"shop-four-tiles\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "small-shop-alt",
+          "reason": "\"small-shop-alt\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "style-border",
+          "reason": "\"style-border\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "style-border-solid",
+          "reason": "\"style-border-solid\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "truck",
+          "reason": "\"truck\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "truck-green",
+          "reason": "\"truck-green\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "truck-length",
+          "reason": "\"truck-length\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        }
+      ]
     },
     {
       "prefix": "ion",
@@ -3383,6 +3672,74 @@
       "incompatible_icons": []
     },
     {
+      "prefix": "prime",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/prime.json",
+      "source_sha256": "4791cd6915a4d00375001b256cdc185900c182721d8d8f675bbd4a3c20d100f6",
+      "author": {
+        "name": "PrimeTek",
+        "url": "https://github.com/primefaces/primeicons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/primefaces/primeicons/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 313,
+      "aliases_in_source": 0,
+      "checked_icons": 313,
+      "compatible_icons": 313,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "radix-icons",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/radix-icons.json",
+      "source_sha256": "a28de18affef450c8940565102f29e55bdbdafb71ac763133f43508c3ce26543",
+      "author": {
+        "name": "WorkOS",
+        "url": "https://github.com/radix-ui/icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/radix-ui/icons/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/radix-icons.json: no such file or directory",
+      "canonical_entries_in_source": 342,
+      "aliases_in_source": 3,
+      "checked_icons": 345,
+      "compatible_icons": 339,
+      "incompatible_icons": [
+        {
+          "name": "panel-bottom",
+          "reason": "\"panel-bottom\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "panel-bottom-minimized",
+          "reason": "\"panel-bottom-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "panel-left",
+          "reason": "\"panel-left\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "panel-left-minimized",
+          "reason": "\"panel-left-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "panel-right",
+          "reason": "\"panel-right\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        },
+        {
+          "name": "panel-right-minimized",
+          "reason": "\"panel-right-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        }
+      ]
+    },
+    {
       "prefix": "ri",
       "scope": "complete collection including aliases",
       "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/ri.json",
@@ -3507,6 +3864,37 @@
         {
           "name": "rounded-magnifer-zoom-out-line-duotone",
           "reason": "\"rounded-magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        }
+      ]
+    },
+    {
+      "prefix": "teenyicons",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/teenyicons.json",
+      "source_sha256": "0958eedb7d44a3984005ef1b026b12d6d15fe61e299ba48962e45568f769ec1d",
+      "author": {
+        "name": "smhmd",
+        "url": "https://github.com/teenyicons/teenyicons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/teenyicons/teenyicons/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/teenyicons.json: no such file or directory",
+      "canonical_entries_in_source": 1200,
+      "aliases_in_source": 0,
+      "checked_icons": 1200,
+      "compatible_icons": 1198,
+      "incompatible_icons": [
+        {
+          "name": "paws-outline",
+          "reason": "\"paws-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "pool-outline",
+          "reason": "\"pool-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
         }
       ]
     }
