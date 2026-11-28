@@ -65,7 +65,8 @@
 - [ ] 在真实 NSGo 运行环境中补做代表性图标的视觉检查，覆盖单色、`currentColor`、多色、渐变、裁剪路径、透明度、非正方形比例和别名变换等类型。
 - [ ] 评估并记录不同目标平台原生后端的显示差异。当前解析器检查和 Go 编译测试不证明像素级视觉一致性。
 - [ ] 随 NSGo 版本更新重新核对 SVG 支持文档和解析器实现；升级 `go.mod` 中的 NSGo 依赖后，重新运行兼容性审计及代表性视觉验证。
-- [ ] 用 `scripts/verify-installation.py` 对当前提交重跑公开安装验证，并更新 [`docs/installation-results.json`](docs/installation-results.json)。上一次记录只覆盖 19 个包，182 个包的公开 `go get` 需要单独确认。
+- [ ] 公开 `go get` 目前不可用，需结构性方案才能恢复。实测 `scripts/verify-installation.py --revision HEAD` 在 182 包下对每个包都报 `downloaded zip file too large`：Go 直连模式要先取整个仓库归档再切出子目录模块，而 `git archive` 在 HEAD 为 590,082,669 字节，超过 `codehost.MaxZipFile` 的 500 MiB。可选方向：(a) 把 182 个包发布到 module proxy，让每个子目录模块走各自的小 zip；(b) 拆分为多个仓库；(c) 让生成器不再在包内重复存放 `svg/` 资源（该部分约 1.6 GiB，占仓库一半，删除后归档可回到 500 MiB 以内，但会失去“仓库内直接导入 SVG 做 TSX”的能力）。三者都改变分发或 API 形态，需先确定方向再实施。
+- [ ] [`docs/installation-results.json`](docs/installation-results.json) 仍只记录旧的 19 包提交；在公开安装恢复前不要更新成 182 包成功记录。
 - [ ] 发布前确认版本标签；当前仍使用 Go pseudo-version，尚未创建或验证正式版本标签。
 - [ ] 若要声称特定工具链下的二进制大小，使用该工具链重跑实验并更新报告。当前 Tree Shaking 报告记录 Go 1.27.4，而模块的 `go.mod` 声明 Go 1.27.3。
 

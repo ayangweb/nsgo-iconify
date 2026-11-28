@@ -42,7 +42,7 @@ Some names share SVG data. Section alignment explains equal file sizes for small
 
 ## Included collections
 
-These complete packs are checked in and can be installed directly with `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest`. No generation step is required to use them. Counts include canonical entries and aliases, including hidden upstream entries.
+These complete packs are checked in and need no generation step. Because the repository now holds 182 packs, its Git archive is about 590 MiB and exceeds the 500 MiB limit Go applies when it fetches a repository directly, so `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest` currently fails with `downloaded zip file too large`. Clone the repository and point a `replace` directive at `icons/<prefix>` until the packs are served from a module proxy or split across repositories. Counts include canonical entries and aliases, including hidden upstream entries.
 
 | Collection | Import path suffix | Accessors | Icon-data license |
 | --- | --- | ---: | --- |
@@ -229,7 +229,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 406,261 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 182 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 406,261 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` and one accessor call per package for the earlier 19-pack revision. Rerunning it for all 182 packs reproduces the archive-size failure described above rather than a per-pack problem: `git archive` at HEAD is 590,082,669 bytes against Go's 500 MiB `MaxZipFile`, and every subdirectory module in direct mode needs that whole archive before it can be sliced. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
