@@ -1,13 +1,19 @@
 {
-  "revision": "9c33369b479b8d5983db34afb7e7343a23f9e226",
+  "revision": "b5f45504e47d018cd516023b2f327989dbfd93c1",
   "module": "github.com/ayangweb/nsgo-iconify",
-  "version": "v0.0.0-20261128050901-9c33369b479b",
+  "version": "v0.0.0-20261128052916-b5f45504e47d",
   "go_version": "go version go1.27.4 darwin/arm64",
   "goos": "darwin",
   "goarch": "arm64",
   "method": "go get all bundled package paths at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
   "limitations": "Tests the recorded revision and selected accessors only; does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
   "collections": [
+    {
+      "prefix": "ant-design",
+      "icon": "account-book",
+      "accessor": "AccountBook",
+      "svg_size": "1024x1024"
+    },
     {
       "prefix": "bi",
       "icon": "0-circle",
