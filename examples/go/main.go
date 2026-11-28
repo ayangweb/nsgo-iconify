@@ -7,6 +7,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/andrsrxn"
 	"github.com/ayangweb/nsgo-iconify/icons/ant-design"
 	"github.com/ayangweb/nsgo-iconify/icons/at-icons"
+	"github.com/ayangweb/nsgo-iconify/icons/basil"
 	"github.com/ayangweb/nsgo-iconify/icons/bi"
 	"github.com/ayangweb/nsgo-iconify/icons/boxicons"
 	"github.com/ayangweb/nsgo-iconify/icons/brandico"
@@ -224,6 +225,7 @@ var showcases = []showcase{
 	{"Academicons", "academicons", "google-scholar", academicons.GoogleScholar()},
 	{"andrsrxn/icons", "andrsrxn", "search", andrsrxn.Search()},
 	{"Ant Design Icons", "ant-design", "search", antdesign.Search()},
+	{"Basil", "basil", "add-outline", basil.AddOutline()},
 	{"Bootstrap Icons", "bi", "search", bi.Search()},
 	{"Boxicons", "boxicons", "search", boxicons.Search()},
 	{"Boxicons Brands", "bxl", "github", bxl.Github()},

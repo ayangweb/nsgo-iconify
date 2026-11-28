@@ -379,6 +379,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 <!-- subset-packs:start -->
 | Collection | Prefix | Packed | Source entries | Not renderable | License |
 | --- | --- | ---: | ---: | ---: | --- |
+| Basil | `basil` | 495 | 497 | 2 | CC-BY-4.0 |
 | CodeX Icons | `codex` | 212 | 213 | 1 | MIT |
 | Devicon Plain | `devicon-plain` | 874 | 876 | 2 | MIT |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
