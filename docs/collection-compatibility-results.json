@@ -97,6 +97,24 @@
       "license_terms_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     {
+      "prefix": "octicon",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 988,
+      "canonical_entries_in_source": 965,
+      "aliases_in_source": 23,
+      "source_sha256": "9755547ef963b7840a2d832baaf779769e06e7b5a5da0c5494db2d911b2ad394",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/primer/octicons/blob/main/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/primer/octicons/35b70b19ae02abf88ae6d91af1e523ac44b9d9eb/LICENSE",
+      "license_sha256": "da259c8bd0de62713ccdcf88910aebca810644f98c2c912bad814fc79ea778df",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
       "prefix": "simple-icons",
       "scope": "complete collection including aliases",
       "requested_icons": [],
