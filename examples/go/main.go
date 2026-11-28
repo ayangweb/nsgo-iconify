@@ -28,6 +28,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/coolicons"
 	"github.com/ayangweb/nsgo-iconify/icons/covid"
 	"github.com/ayangweb/nsgo-iconify/icons/cryptocurrency"
+	"github.com/ayangweb/nsgo-iconify/icons/cryptocurrency-color"
 	"github.com/ayangweb/nsgo-iconify/icons/cuida"
 	"github.com/ayangweb/nsgo-iconify/icons/devicon-plain"
 	"github.com/ayangweb/nsgo-iconify/icons/dinkie-icons"
@@ -248,6 +249,7 @@ var showcases = []showcase{
 	{"CoreUI Brands", "cib", "github", cib.Github()},
 	{"CoreUI Free", "cil", "search", cil.Search()},
 	{"Covid Icons", "covid", "covid-19-virus-pandemic-1", covid.Covid_19VirusPandemic_1()},
+	{"Cryptocurrency Color Icons", "cryptocurrency-color", "0xbtc", cryptocurrencycolor.Icon__0xbtc()},
 	{"Cryptocurrency Icons", "cryptocurrency", "btc", cryptocurrency.Btc()},
 	{"Cuida Icons", "cuida", "search-outline", cuida.SearchOutline()},
 	{"Devicon Plain", "devicon-plain", "3dsmax", deviconplain.Icon__3dsmax()},

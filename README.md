@@ -382,6 +382,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Basil | `basil` | 495 | 497 | 2 | CC-BY-4.0 |
 | Bitcoin Icons | `bitcoin-icons` | 328 | 330 | 2 | MIT |
 | CodeX Icons | `codex` | 212 | 213 | 1 | MIT |
+| Cryptocurrency Color Icons | `cryptocurrency-color` | 480 | 483 | 3 | CC0-1.0 |
 | Devicon Plain | `devicon-plain` | 874 | 876 | 2 | MIT |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
