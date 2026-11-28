@@ -206,6 +206,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-suite"
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-utsav"
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-valentine"
+	"github.com/ayangweb/nsgo-iconify/icons/xero-emoji"
 	"github.com/ayangweb/nsgo-iconify/icons/zmdi"
 	"github.com/ayangweb/nsgo-iconify/icons/zondicons"
 
@@ -430,6 +431,7 @@ var showcases = []showcase{
 	{"with icons Suite", "withicons-suite", "search", withiconssuite.Search()},
 	{"with icons Utsav", "withicons-utsav", "search", withiconsutsav.Search()},
 	{"with icons Valentine", "withicons-valentine", "search", withiconsvalentine.Search()},
+	{"Xero Emoji", "xero-emoji", "house", xeroemoji.House()},
 	{"Zondicons", "zondicons", "search", zondicons.Search()},
 }
 

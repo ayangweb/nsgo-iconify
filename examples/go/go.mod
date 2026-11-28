@@ -206,6 +206,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/withicons-suite v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/withicons-utsav v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/withicons-valentine v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/xero-emoji v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/zmdi v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/zondicons v0.0.0
 	github.com/nsgo-dev/nsgo v0.3.4
@@ -436,6 +437,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/withicons-suite => ../../icons/withicons-suite
 	github.com/ayangweb/nsgo-iconify/icons/withicons-utsav => ../../icons/withicons-utsav
 	github.com/ayangweb/nsgo-iconify/icons/withicons-valentine => ../../icons/withicons-valentine
+	github.com/ayangweb/nsgo-iconify/icons/xero-emoji => ../../icons/xero-emoji
 	github.com/ayangweb/nsgo-iconify/icons/zmdi => ../../icons/zmdi
 	github.com/ayangweb/nsgo-iconify/icons/zondicons => ../../icons/zondicons
 )

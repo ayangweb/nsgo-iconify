@@ -402,6 +402,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Unicons | `uil` | 1,243 | 1,244 | 1 | Apache-2.0 |
 | Unicons Thin Line | `uit` | 215 | 216 | 1 | Apache-2.0 |
 | with icons Chrome | `withicons-chrome` | 997 | 1,000 | 3 | MIT |
+| Xero Emoji | `xero-emoji` | 3,954 | 3,958 | 4 | CC-BY-4.0 |
 <!-- subset-packs:end -->
 
 ## Generate a collection
