@@ -204,6 +204,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/vaadin v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/vadivam v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/vs v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/vscode-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/websymbol v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/whh v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/wi v0.0.0
@@ -463,6 +464,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/vaadin => ../../icons/vaadin
 	github.com/ayangweb/nsgo-iconify/icons/vadivam => ../../icons/vadivam
 	github.com/ayangweb/nsgo-iconify/icons/vs => ../../icons/vs
+	github.com/ayangweb/nsgo-iconify/icons/vscode-icons => ../../icons/vscode-icons
 	github.com/ayangweb/nsgo-iconify/icons/websymbol => ../../icons/websymbol
 	github.com/ayangweb/nsgo-iconify/icons/whh => ../../icons/whh
 	github.com/ayangweb/nsgo-iconify/icons/wi => ../../icons/wi

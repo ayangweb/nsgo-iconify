@@ -204,6 +204,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/vaadin"
 	"github.com/ayangweb/nsgo-iconify/icons/vadivam"
 	"github.com/ayangweb/nsgo-iconify/icons/vs"
+	"github.com/ayangweb/nsgo-iconify/icons/vscode-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/websymbol"
 	"github.com/ayangweb/nsgo-iconify/icons/whh"
 	"github.com/ayangweb/nsgo-iconify/icons/wi"
@@ -455,6 +456,7 @@ var showcases = []showcase{
 	{"Vaadin Icons", "vaadin", "search", vaadin.Search()},
 	{"Vadivam", "vadivam", "search", vadivam.Search()},
 	{"Vesper Icons", "vs", "globe", vs.Globe()},
+	{"VSCode Icons", "vscode-icons", "default-file", vscodeicons.DefaultFile()},
 	{"Weather Icons", "wi", "day-sunny", wi.DaySunny()},
 	{"Web Symbols Liga", "websymbol", "search", websymbol.Search()},
 	{"Web3 Icons", "token", "0x0", token.Icon__0x0()},
