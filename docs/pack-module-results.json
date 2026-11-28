@@ -108,6 +108,7 @@
     "iconito",
     "iconmind",
     "iconoir",
+    "iconoven",
     "icons8",
     "ion",
     "iwwa",
@@ -787,6 +788,11 @@
     },
     {
       "prefix": "iconoir",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "iconoven",
       "test": "ok",
       "vet": "ok"
     },

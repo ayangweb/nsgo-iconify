@@ -109,6 +109,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/iconito"
 	"github.com/ayangweb/nsgo-iconify/icons/iconmind"
 	"github.com/ayangweb/nsgo-iconify/icons/iconoir"
+	"github.com/ayangweb/nsgo-iconify/icons/iconoven"
 	"github.com/ayangweb/nsgo-iconify/icons/icons8"
 	"github.com/ayangweb/nsgo-iconify/icons/ion"
 	"github.com/ayangweb/nsgo-iconify/icons/iwwa"
@@ -385,6 +386,7 @@ var showcases = []showcase{
 	{"Iconito Food", "iconito", "apple", iconito.Apple()},
 	{"IconMind", "iconmind", "search-duotone-bold", iconmind.SearchDuotoneBold()},
 	{"Iconoir", "iconoir", "search", iconoir.Search()},
+	{"IconOven", "iconoven", "bell", iconoven.Bell()},
 	{"IconPark", "icon-park", "search", iconpark.Search()},
 	{"IconPark Outline", "icon-park-outline", "search", iconparkoutline.Search()},
 	{"IconPark Solid", "icon-park-solid", "apple", iconparksolid.Apple()},

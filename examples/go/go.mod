@@ -109,6 +109,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/iconito v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/iconmind v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/iconoir v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/iconoven v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/icons8 v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ion v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/iwwa v0.0.0
@@ -386,6 +387,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/iconito => ../../icons/iconito
 	github.com/ayangweb/nsgo-iconify/icons/iconmind => ../../icons/iconmind
 	github.com/ayangweb/nsgo-iconify/icons/iconoir => ../../icons/iconoir
+	github.com/ayangweb/nsgo-iconify/icons/iconoven => ../../icons/iconoven
 	github.com/ayangweb/nsgo-iconify/icons/icons8 => ../../icons/icons8
 	github.com/ayangweb/nsgo-iconify/icons/ion => ../../icons/ion
 	github.com/ayangweb/nsgo-iconify/icons/iwwa => ../../icons/iwwa
