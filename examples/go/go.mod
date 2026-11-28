@@ -21,6 +21,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/cil v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/circum v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/clarity v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/codex v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/codicon v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/coolicons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/covid v0.0.0
@@ -229,6 +230,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/cil => ../../icons/cil
 	github.com/ayangweb/nsgo-iconify/icons/circum => ../../icons/circum
 	github.com/ayangweb/nsgo-iconify/icons/clarity => ../../icons/clarity
+	github.com/ayangweb/nsgo-iconify/icons/codex => ../../icons/codex
 	github.com/ayangweb/nsgo-iconify/icons/codicon => ../../icons/codicon
 	github.com/ayangweb/nsgo-iconify/icons/coolicons => ../../icons/coolicons
 	github.com/ayangweb/nsgo-iconify/icons/covid => ../../icons/covid

@@ -379,6 +379,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 <!-- subset-packs:start -->
 | Collection | Prefix | Packed | Source entries | Not renderable | License |
 | --- | --- | ---: | ---: | ---: | --- |
+| CodeX Icons | `codex` | 212 | 213 | 1 | MIT |
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
 <!-- subset-packs:end -->
 

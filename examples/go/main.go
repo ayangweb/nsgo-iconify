@@ -21,6 +21,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/cil"
 	"github.com/ayangweb/nsgo-iconify/icons/circum"
 	"github.com/ayangweb/nsgo-iconify/icons/clarity"
+	"github.com/ayangweb/nsgo-iconify/icons/codex"
 	"github.com/ayangweb/nsgo-iconify/icons/codicon"
 	"github.com/ayangweb/nsgo-iconify/icons/coolicons"
 	"github.com/ayangweb/nsgo-iconify/icons/covid"
@@ -219,6 +220,7 @@ var showcases = []showcase{
 	{"Charm Icons", "charm", "search", charm.Search()},
 	{"Circum Icons", "circum", "search", circum.Search()},
 	{"Clarity", "clarity", "search-line", clarity.SearchLine()},
+	{"CodeX Icons", "codex", "search", codex.Search()},
 	{"Codicons", "codicon", "search", codicon.Search()},
 	{"coolicons", "coolicons", "search", coolicons.Search()},
 	{"coolicons v4", "ci", "search", ci.Search()},
