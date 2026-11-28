@@ -389,6 +389,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
 | Fluent Emoji Flat | `fluent-emoji-flat` | 3,174 | 3,181 | 7 | MIT |
+| Fluent Emoji High Contrast | `fluent-emoji-high-contrast` | 1,586 | 1,596 | 10 | MIT |
 | Firefox OS Emoji | `fxemoji` | 1,030 | 1,034 | 4 | Apache-2.0 |
 | Google Cloud Icons | `gcp` | 207 | 214 | 7 | Apache-2.0 |
 | Glyphs Poly | `glyphs-poly` | 862 | 863 | 1 | MIT |
