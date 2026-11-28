@@ -134,6 +134,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/stash"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-block"
+	"github.com/ayangweb/nsgo-iconify/icons/streamline-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-emojis"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-flex"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-flex-color"
@@ -357,6 +358,7 @@ var showcases = []showcase{
 	{"Stash Icons", "stash", "search", stash.Search()},
 	{"Streamline", "streamline", "magnifying-glass", streamline.MagnifyingGlass()},
 	{"Streamline Block", "streamline-block", "arrowheads-down", streamlineblock.ArrowheadsDown()},
+	{"Streamline color", "streamline-color", "magnifying-glass", streamlinecolor.MagnifyingGlass()},
 	{"Streamline Emojis", "streamline-emojis", "grinning-face", streamlineemojis.GrinningFace()},
 	{"Subway Icon Set", "subway", "search", subway.Search()},
 	{"System UIcons", "system-uicons", "search", systemuicons.Search()},

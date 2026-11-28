@@ -134,6 +134,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/stash v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-block v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/streamline-color v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-emojis v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-flex v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-flex-color v0.0.0
@@ -352,6 +353,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/stash => ../../icons/stash
 	github.com/ayangweb/nsgo-iconify/icons/streamline => ../../icons/streamline
 	github.com/ayangweb/nsgo-iconify/icons/streamline-block => ../../icons/streamline-block
+	github.com/ayangweb/nsgo-iconify/icons/streamline-color => ../../icons/streamline-color
 	github.com/ayangweb/nsgo-iconify/icons/streamline-emojis => ../../icons/streamline-emojis
 	github.com/ayangweb/nsgo-iconify/icons/streamline-flex => ../../icons/streamline-flex
 	github.com/ayangweb/nsgo-iconify/icons/streamline-flex-color => ../../icons/streamline-flex-color
