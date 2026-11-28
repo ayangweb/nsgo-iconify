@@ -111,6 +111,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/k8s"
 	"github.com/ayangweb/nsgo-iconify/icons/keyline-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/la"
+	"github.com/ayangweb/nsgo-iconify/icons/lets-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/lineicons"
 	"github.com/ayangweb/nsgo-iconify/icons/logos"
 	"github.com/ayangweb/nsgo-iconify/icons/ls"
@@ -369,6 +370,7 @@ var showcases = []showcase{
 	{"Kameleon color icons", "streamline-kameleon-color", "aid-kit", streamlinekameleoncolor.AidKit()},
 	{"Keyline Icons", "keyline-icons", "search", keylineicons.Search()},
 	{"Kubernetes Icons", "k8s", "api-server", k8s.ApiServer()},
+	{"Lets Icons", "lets-icons", "search", letsicons.Search()},
 	{"Ligature Symbols", "ls", "search", ls.Search()},
 	{"Line Awesome", "la", "search", la.Search()},
 	{"Lineicons", "lineicons", "search", lineicons.Search()},

@@ -408,6 +408,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Iconoir | `iconoir` | 1,980 | 2,020 | 40 | MIT |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |
 | Kubernetes Icons | `k8s` | 24 | 38 | 14 | Apache-2.0 |
+| Lets Icons | `lets-icons` | 1,404 | 1,544 | 140 | CC-BY-4.0 |
 | Lineicons | `lineicons` | 961 | 962 | 1 | MIT |
 | SVG Logos | `logos` | 2,254 | 2,341 | 87 | CC0-1.0 |
 | Lsicon | `lsicon` | 714 | 716 | 2 | MIT |
