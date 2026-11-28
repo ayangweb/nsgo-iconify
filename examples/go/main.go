@@ -66,6 +66,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/fontelico"
 	"github.com/ayangweb/nsgo-iconify/icons/fontisto"
 	"github.com/ayangweb/nsgo-iconify/icons/formkit"
+	"github.com/ayangweb/nsgo-iconify/icons/fxemoji"
 	"github.com/ayangweb/nsgo-iconify/icons/game-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/garden"
 	"github.com/ayangweb/nsgo-iconify/icons/geo"
@@ -271,6 +272,7 @@ var showcases = []showcase{
 	{"Feather Icon", "fe", "search", fe.Search()},
 	{"Feather Icons", "feather", "search", feather.Search()},
 	{"File Icons", "file-icons", "image", fileicons.Image()},
+	{"Firefox OS Emoji", "fxemoji", "star", fxemoji.Star()},
 	{"Flex color icons", "streamline-flex-color", "magnifying-glass", streamlineflexcolor.MagnifyingGlass()},
 	{"Flex free icons", "streamline-flex", "magnifying-glass", streamlineflex.MagnifyingGlass()},
 	{"Flowbite Icons", "flowbite", "add-column-after-outline", flowbite.AddColumnAfterOutline()},

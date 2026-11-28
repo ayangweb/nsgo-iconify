@@ -66,6 +66,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/fontelico v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fontisto v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/formkit v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/fxemoji v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/game-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/garden v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/geo v0.0.0
@@ -297,6 +298,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/fontelico => ../../icons/fontelico
 	github.com/ayangweb/nsgo-iconify/icons/fontisto => ../../icons/fontisto
 	github.com/ayangweb/nsgo-iconify/icons/formkit => ../../icons/formkit
+	github.com/ayangweb/nsgo-iconify/icons/fxemoji => ../../icons/fxemoji
 	github.com/ayangweb/nsgo-iconify/icons/game-icons => ../../icons/game-icons
 	github.com/ayangweb/nsgo-iconify/icons/garden => ../../icons/garden
 	github.com/ayangweb/nsgo-iconify/icons/geo => ../../icons/geo
