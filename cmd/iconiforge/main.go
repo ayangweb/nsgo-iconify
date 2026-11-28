@@ -773,7 +773,7 @@ func getData(ctx context.Context, url string) ([]byte, error) {
 		return nil, err
 	}
 	request.Header.Set("User-Agent", "nsgo-iconify-iconiforge/0.1")
-	client := &http.Client{Timeout: 45 * time.Second}
+	client := &http.Client{Timeout: 2 * time.Minute}
 	response, err := client.Do(request)
 	if err != nil {
 		return nil, err
@@ -782,13 +782,27 @@ func getData(ctx context.Context, url string) ([]byte, error) {
 	if response.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("GET %s: %s", url, response.Status)
 	}
-	const maxSize = 64 << 20
-	data, err := io.ReadAll(io.LimitReader(response.Body, maxSize+1))
+	data, err := readLimited(response.Body, maxSourceSize)
+	if err != nil {
+		return nil, fmt.Errorf("GET %s: %w", url, err)
+	}
+	return data, nil
+}
+
+// maxSourceSize bounds one downloaded source response. Iconify's largest
+// official collections are already close to 100 MB (Fluent Emoji), so the
+// limit allows growth while still rejecting runaway responses.
+const maxSourceSize = 256 << 20
+
+// readLimited reads at most limit bytes and reports an oversize response
+// instead of silently truncating it.
+func readLimited(body io.Reader, limit int64) ([]byte, error) {
+	data, err := io.ReadAll(io.LimitReader(body, limit+1))
 	if err != nil {
 		return nil, err
 	}
-	if len(data) > maxSize {
-		return nil, fmt.Errorf("GET %s: response exceeds %d bytes", url, maxSize)
+	if int64(len(data)) > limit {
+		return nil, fmt.Errorf("response exceeds %d bytes", limit)
 	}
 	return data, nil
 }

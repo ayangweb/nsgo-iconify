@@ -141,3 +141,19 @@ func TestTransformMatchesIconifyOffsetFrames(t *testing.T) {
 		})
 	}
 }
+
+func TestReadLimitedRejectsOversizedResponse(t *testing.T) {
+	data, err := readLimited(strings.NewReader("12345"), 5)
+	if err != nil {
+		t.Fatalf("exact limit rejected: %v", err)
+	}
+	if string(data) != "12345" {
+		t.Fatalf("data = %q", data)
+	}
+	if _, err := readLimited(strings.NewReader("123456"), 5); err == nil {
+		t.Fatal("oversized response accepted")
+	}
+	if _, err := readLimited(strings.NewReader("123456"), 100); err != nil {
+		t.Fatalf("small response rejected: %v", err)
+	}
+}
