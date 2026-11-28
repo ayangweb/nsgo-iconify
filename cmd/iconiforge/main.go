@@ -453,6 +453,9 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 		}
 		item = transformIcon(item, item.HFlip, item.VFlip, item.Rotate)
 		svg := makeSVG(item)
+		if err := validateSVG(svg); err != nil {
+			return fmt.Errorf("%q SVG is incompatible with NSGo: %w", name, err)
+		}
 		if _, err := core.ParseSVG([]byte(svg)); err != nil {
 			return fmt.Errorf("%q SVG is incompatible with NSGo core.ParseSVG: %w", name, err)
 		}

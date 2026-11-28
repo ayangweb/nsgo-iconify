@@ -66,7 +66,7 @@ The optional `-out` and `-data` flags let you direct generation to another tree.
 
 `update -all` refreshes and generates every collection in the catalog. That may create hundreds of thousands of files and consume substantial disk space. Iconify collections do not all share a license: generated packs record their own SPDX license, author, source URL and upstream commit. Review the pack's `ATTRIBUTION.md` and upstream terms before distributing or using it commercially; the library's Apache-2.0 license does not relicense icon data. This includes collections with non-commercial, share-alike or copyleft terms.
 
-If an icon cannot be parsed by NSGo's actual `core.ParseSVG`, generation fails with the icon name and parser error instead of silently simplifying the SVG. NSGo's parser supports common static vector artwork, paths, transforms, inherited colors, gradients and several clipping features; it does not implement every SVG feature (for example filters, masks, patterns or animation). See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/main/docs/architecture/icons.md#svg-documents).
+Generation checks for known SVG features that NSGo silently ignores, then validates the document with the actual `core.ParseSVG`. Unsupported elements (including filters, masks, patterns, images and animation), unsupported paint/CSS features, external drawing references and nested SVG viewports fail with the icon name before any pack files are written. This conservative check protects source fidelity; it cannot prove identical pixels across native backends. To use a compatible subset of a collection, pass `-icons` explicitly. See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/v0.3.4/docs/architecture/icons.md#svg-documents).
 
 ## TSX use
 

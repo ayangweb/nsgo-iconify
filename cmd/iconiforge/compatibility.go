@@ -1,0 +1,145 @@
+package main
+
+import (
+	"encoding/xml"
+	"fmt"
+	"io"
+	"regexp"
+	"strings"
+)
+
+// core.ParseSVG deliberately ignores unknown SVG elements and some paint data.
+// Check the documented v0.3.4 gaps before parsing so those gaps cannot silently
+// turn into incomplete generated icons. This is a conservative source check,
+// not a claim of pixel equivalence on every NSGo backend.
+func validateSVG(source string) error {
+	decoder := xml.NewDecoder(strings.NewReader(source))
+	var stack []string
+	var css strings.Builder
+	metadataDepth := 0
+	for {
+		token, err := decoder.Token()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		switch token := token.(type) {
+		case xml.StartElement:
+			name := token.Name.Local
+			stack = append(stack, name)
+			if metadataDepth > 0 || name == "metadata" || name == "title" || name == "desc" {
+				metadataDepth++
+				continue
+			}
+			if token.Name.Space != "" && token.Name.Space != "http://www.w3.org/2000/svg" {
+				return fmt.Errorf("unsupported SVG namespace %q on <%s>", token.Name.Space, name)
+			}
+			switch name {
+			case "svg":
+				if len(stack) > 1 {
+					return fmt.Errorf("NSGo does not implement nested SVG viewports")
+				}
+			case "g", "a", "switch", "use", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "tspan", "defs", "symbol", "linearGradient", "radialGradient", "stop", "clipPath", "marker", "style":
+			default:
+				return fmt.Errorf("NSGo does not render SVG <%s>", name)
+			}
+			for _, attr := range token.Attr {
+				if attr.Name.Local == "style" {
+					if err := validateDeclarations(attr.Value, name); err != nil {
+						return err
+					}
+				} else if err := validateProperty(attr.Name.Local, attr.Value, name); err != nil {
+					return err
+				}
+			}
+		case xml.CharData:
+			if metadataDepth == 0 && len(stack) > 0 && stack[len(stack)-1] == "style" {
+				css.Write(token)
+			}
+		case xml.EndElement:
+			if metadataDepth > 0 {
+				metadataDepth--
+			} else if token.Name.Local == "style" {
+				if err := validateStylesheet(css.String()); err != nil {
+					return err
+				}
+				css.Reset()
+			}
+			stack = stack[:len(stack)-1]
+		}
+	}
+}
+
+func validateProperty(name, value, element string) error {
+	value = strings.TrimSpace(value)
+	lower := strings.ToLower(value)
+	switch name {
+	case "mask", "filter", "mix-blend-mode", "isolation":
+		if lower == "none" || lower == "normal" || lower == "auto" {
+			return nil
+		}
+		return fmt.Errorf("NSGo does not implement SVG %s=%q", name, value)
+	case "stroke-miterlimit", "paint-order", "vector-effect", "stroke-alignment", "textLength", "lengthAdjust", "writing-mode", "unicode-bidi":
+		return fmt.Errorf("NSGo does not implement SVG %s", name)
+	case "clipPathUnits":
+		if value == "objectBoundingBox" {
+			return fmt.Errorf("NSGo does not implement objectBoundingBox clip paths")
+		}
+	case "fill", "stroke", "color", "stop-color":
+		if strings.Contains(lower, "var(") {
+			return fmt.Errorf("NSGo does not implement CSS variable paint %q", value)
+		}
+		if name == "stop-color" && lower == "currentcolor" {
+			return fmt.Errorf("NSGo does not inherit currentColor in gradient stops")
+		}
+	case "href":
+		if (element == "use" || element == "linearGradient" || element == "radialGradient") && value != "" && !strings.HasPrefix(value, "#") {
+			return fmt.Errorf("external SVG reference %q is not supported", value)
+		}
+	}
+	return nil
+}
+
+func validateDeclarations(source, element string) error {
+	for _, declaration := range strings.Split(source, ";") {
+		name, value, ok := strings.Cut(declaration, ":")
+		if !ok {
+			continue
+		}
+		if strings.Contains(strings.ToLower(value), "!important") {
+			return fmt.Errorf("NSGo does not implement !important in SVG CSS")
+		}
+		if err := validateProperty(strings.TrimSpace(name), value, element); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+var cssComments = regexp.MustCompile(`(?s)/\*.*?\*/`)
+
+func validateStylesheet(source string) error {
+	source = cssComments.ReplaceAllString(source, "")
+	for strings.TrimSpace(source) != "" {
+		selectors, rest, ok := strings.Cut(source, "{")
+		if !ok || strings.Contains(selectors, "@") {
+			return fmt.Errorf("unsupported SVG CSS rule %q", strings.TrimSpace(selectors))
+		}
+		declarations, next, ok := strings.Cut(rest, "}")
+		if !ok || strings.Contains(declarations, "{") {
+			return fmt.Errorf("unsupported nested SVG CSS rule")
+		}
+		for _, selector := range strings.Split(selectors, ",") {
+			if selector = strings.TrimSpace(selector); selector == "" || strings.ContainsAny(selector, " \t\n\r>+~:[()") {
+				return fmt.Errorf("NSGo does not implement SVG CSS selector %q", selector)
+			}
+		}
+		if err := validateDeclarations(declarations, "style"); err != nil {
+			return err
+		}
+		source = next
+	}
+	return nil
+}
