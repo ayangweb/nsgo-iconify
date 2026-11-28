@@ -128,6 +128,7 @@ type provenance struct {
 	AliasCount         int      `json:"alias_count"`
 	HiddenCount        int      `json:"hidden_icon_count"`
 	GeneratedCount     int      `json:"generated_icon_count"`
+	GenerationScope    string   `json:"generation_scope,omitempty"`
 	GeneratedFiles     []string `json:"generated_files"`
 	Author             author   `json:"author"`
 	License            license  `json:"license"`
@@ -777,10 +778,17 @@ func %s() *core.SVG { return cache%s.get(%s) }
 			hiddenCount++
 		}
 	}
+	// A pack may deliberately carry a named subset: the recorded scope keeps
+	// that visible instead of letting generated_icon_count imply a complete
+	// collection without checking the source counts.
+	scope := ""
+	if len(outputs) != len(set.Icons)+len(set.Aliases) {
+		scope = "subset"
+	}
 	meta := provenance{
 		Repository: repository, SourceURL: url, Commit: commit, SourceSHA256: hex.EncodeToString(setDigest[:]),
 		Prefix: prefix, Name: info.Name, Version: info.Version, CanonicalCount: len(set.Icons), AliasCount: len(set.Aliases),
-		HiddenCount: hiddenCount, GeneratedCount: len(outputs), GeneratedFiles: generatedFiles,
+		HiddenCount: hiddenCount, GeneratedCount: len(outputs), GenerationScope: scope, GeneratedFiles: generatedFiles,
 		Author: info.Author, License: info.License, Height: info.Height,
 		LicenseURL: licenseText.SourceURL, LicenseSHA256: licenseText.SHA256,
 		LicenseTermsURL: licenseText.TermsURL, LicenseTermsSHA256: licenseText.TermsSHA256,
@@ -810,6 +818,9 @@ func %s() *core.SVG { return cache%s.get(%s) }
 	}
 	attr := fmt.Sprintf("# %s\n\n- Iconify prefix: `%s`\n- Author: [%s](%s)\n- License: **%s** ([source license](%s))\n- Iconify source: [%s](%s)\n- Pinned icon-sets commit: `%s`\n\nThe SVG data in this package is redistributed under the license above. Check the upstream license and attribution requirements before redistribution or commercial use. The library's own Go code license does not relicense icon data.\n", info.Name, prefix, info.Author.Name, info.Author.URL, info.License.SPDX, info.License.URL, prefix, url, commit)
 	attr += fmt.Sprintf("\nThe complete upstream license and copyright notices are in [LICENSE](LICENSE).\n\n- License snapshot source: [%s](%s)\n- License SHA-256: `%s`\n", licenseText.SourceURL, licenseText.SourceURL, licenseText.SHA256)
+	if total := len(set.Icons) + len(set.Aliases); total != len(outputs) {
+		attr += fmt.Sprintf("\nThis package is a subset: %d of the collection's %d canonical entries and aliases are included. The remaining %d entries are not generated because NSGo's SVG parser does not implement the SVG features they use; the complete rejected-name and reason list is recorded in `docs/compatibility-audit-results.json` at this pinned source commit. The subset is labelled as a subset here and in `upstream.json` so it is never presented as the complete collection.\n", len(outputs), total, total-len(outputs))
+	}
 	if len(licenseText.Terms) > 0 {
 		attr += fmt.Sprintf("\nFull Apache 2.0 terms are included in [LICENSE-TERMS](LICENSE-TERMS).\n\n- Terms source: [%s](%s)\n- Terms SHA-256: `%s`\n", licenseText.TermsURL, licenseText.TermsURL, licenseText.TermsSHA256)
 	}

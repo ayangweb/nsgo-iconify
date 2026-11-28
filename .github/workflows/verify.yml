@@ -37,10 +37,7 @@ jobs:
       - name: Verify all bundled generated packs
         run: |
           go build -o "$RUNNER_TEMP/iconiforge" ./cmd/iconiforge
-          for manifest in icons/*/upstream.json; do
-            prefix="$(basename "$(dirname "$manifest")")"
-            "$RUNNER_TEMP/iconiforge" generate -set "$prefix" -check
-          done
+          ICONIFORGE="$RUNNER_TEMP/iconiforge" python3 scripts/verify-generation.py
       - name: Verify linked SVG payloads
         run: python3 scripts/verify-treeshaking.py
       - name: Verify additional collections in an independent module

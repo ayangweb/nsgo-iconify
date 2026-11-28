@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
@@ -243,6 +244,40 @@ func TestInvalidUpdateArgumentsDoNotFetchOrWrite(t *testing.T) {
 	}
 	if err := catalog([]string{"-commit", "master", "-data", t.TempDir()}); err == nil || strings.Contains(err.Error(), "unexpected request") {
 		t.Fatalf("catalog must require an immutable commit before fetching: %v", err)
+	}
+}
+
+func TestGenerationRecordsSubsetScope(t *testing.T) {
+	commit, info, lic := fixtureSet(t, fixtureSource)
+	dir := t.TempDir()
+	ctx := context.Background()
+	names := []string{"first", "third"}
+	if err := generateSet(ctx, commit, "fixture", info, names, dir, lic, false, false); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "fixture", "upstream.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var meta provenance
+	if err := json.Unmarshal(data, &meta); err != nil {
+		t.Fatal(err)
+	}
+	if meta.GenerationScope != "subset" || meta.GeneratedCount != len(names) {
+		t.Fatalf("scope = %q, generated = %d; want a 2-icon subset", meta.GenerationScope, meta.GeneratedCount)
+	}
+	if total := meta.CanonicalCount + meta.AliasCount; total != 3 {
+		t.Fatalf("source entries = %d, want 3", total)
+	}
+	attribution, err := os.ReadFile(filepath.Join(dir, "fixture", "ATTRIBUTION.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(attribution), "This package is a subset") {
+		t.Fatal("subset attribution must say the package is a subset")
+	}
+	if err := checkSet(ctx, commit, "fixture", info, names, dir, lic, false, false); err != nil {
+		t.Fatal(err)
 	}
 }
 
