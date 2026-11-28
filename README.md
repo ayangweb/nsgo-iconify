@@ -424,6 +424,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Qlementine Icons | `qlementine-icons` | 909 | 910 | 1 | MIT |
 | Quill Icons | `quill` | 137 | 146 | 9 | MIT |
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
+| Reicon | `reicon` | 6,204 | 6,590 | 386 | MIT |
 | selfh.st/icons | `selfhst` | 7,491 | 7,501 | 10 | CC-BY-4.0 |
 | Skill Icons | `skill-icons` | 385 | 400 | 15 | MIT |
 | Solar | `solar` | 9,981 | 10,002 | 21 | CC-BY-4.0 |

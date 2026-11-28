@@ -163,6 +163,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/qlementine-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/quill v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/radix-icons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/reicon v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ri v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/rivet-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/roentgen v0.0.0
@@ -436,6 +437,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/qlementine-icons => ../../icons/qlementine-icons
 	github.com/ayangweb/nsgo-iconify/icons/quill => ../../icons/quill
 	github.com/ayangweb/nsgo-iconify/icons/radix-icons => ../../icons/radix-icons
+	github.com/ayangweb/nsgo-iconify/icons/reicon => ../../icons/reicon
 	github.com/ayangweb/nsgo-iconify/icons/ri => ../../icons/ri
 	github.com/ayangweb/nsgo-iconify/icons/rivet-icons => ../../icons/rivet-icons
 	github.com/ayangweb/nsgo-iconify/icons/roentgen => ../../icons/roentgen

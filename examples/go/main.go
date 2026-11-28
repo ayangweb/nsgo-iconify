@@ -163,6 +163,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/qlementine-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/quill"
 	"github.com/ayangweb/nsgo-iconify/icons/radix-icons"
+	"github.com/ayangweb/nsgo-iconify/icons/reicon"
 	"github.com/ayangweb/nsgo-iconify/icons/ri"
 	"github.com/ayangweb/nsgo-iconify/icons/rivet-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/roentgen"
@@ -439,6 +440,7 @@ var showcases = []showcase{
 	{"Qlementine Icons", "qlementine-icons", "accessibility-16", qlementineicons.Accessibility_16()},
 	{"Quill Icons", "quill", "search", quill.Search()},
 	{"Radix Icons", "radix-icons", "magnifying-glass", radixicons.MagnifyingGlass()},
+	{"Reicon", "reicon", "search", reicon.Search()},
 	{"Remix Icon", "ri", "search-line", ri.SearchLine()},
 	{"Rivet Icons", "rivet-icons", "magnifying-glass", riveticons.MagnifyingGlass()},
 	{"Röntgen", "roentgen", "globe", roentgen.Globe()},
