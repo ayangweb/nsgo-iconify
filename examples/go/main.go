@@ -155,6 +155,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/uil"
 	"github.com/ayangweb/nsgo-iconify/icons/uim"
 	"github.com/ayangweb/nsgo-iconify/icons/uis"
+	"github.com/ayangweb/nsgo-iconify/icons/uit"
 	"github.com/ayangweb/nsgo-iconify/icons/uiw"
 	"github.com/ayangweb/nsgo-iconify/icons/uix"
 	"github.com/ayangweb/nsgo-iconify/icons/uix-solid"
@@ -366,6 +367,7 @@ var showcases = []showcase{
 	{"Unicons", "uil", "search", uil.Search()},
 	{"Unicons Monochrome", "uim", "star", uim.Star()},
 	{"Unicons Solid", "uis", "star", uis.Star()},
+	{"Unicons Thin Line", "uit", "star", uit.Star()},
 	{"Vaadin Icons", "vaadin", "search", vaadin.Search()},
 	{"Vadivam", "vadivam", "search", vadivam.Search()},
 	{"Vesper Icons", "vs", "globe", vs.Globe()},

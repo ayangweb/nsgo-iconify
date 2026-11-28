@@ -392,6 +392,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Web3 Icons | `token` | 1,879 | 1,880 | 1 | MIT |
 | Twitter Emoji | `twemoji` | 4,727 | 4,728 | 1 | CC-BY-4.0 |
 | Unicons | `uil` | 1,243 | 1,244 | 1 | Apache-2.0 |
+| Unicons Thin Line | `uit` | 215 | 216 | 1 | Apache-2.0 |
 <!-- subset-packs:end -->
 
 ## Generate a collection

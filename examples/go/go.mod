@@ -155,6 +155,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/uil v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uim v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uis v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/uit v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uiw v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uix v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uix-solid v0.0.0
@@ -369,6 +370,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/uil => ../../icons/uil
 	github.com/ayangweb/nsgo-iconify/icons/uim => ../../icons/uim
 	github.com/ayangweb/nsgo-iconify/icons/uis => ../../icons/uis
+	github.com/ayangweb/nsgo-iconify/icons/uit => ../../icons/uit
 	github.com/ayangweb/nsgo-iconify/icons/uiw => ../../icons/uiw
 	github.com/ayangweb/nsgo-iconify/icons/uix => ../../icons/uix
 	github.com/ayangweb/nsgo-iconify/icons/uix-solid => ../../icons/uix-solid
