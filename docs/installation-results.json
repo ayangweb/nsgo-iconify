@@ -1,7 +1,7 @@
 {
-  "revision": "b5f45504e47d018cd516023b2f327989dbfd93c1",
+  "revision": "4efd8187346d31de52a35e3a93658c498b20c7a5",
   "module": "github.com/ayangweb/nsgo-iconify",
-  "version": "v0.0.0-20261128052916-b5f45504e47d",
+  "version": "v0.0.0-20261128054658-4efd8187346d",
   "go_version": "go version go1.27.4 darwin/arm64",
   "goos": "darwin",
   "goarch": "arm64",
@@ -18,6 +18,12 @@
       "prefix": "bi",
       "icon": "0-circle",
       "accessor": "Icon__0Circle",
+      "svg_size": "16x16"
+    },
+    {
+      "prefix": "charm",
+      "icon": "anchor",
+      "accessor": "Anchor",
       "svg_size": "16x16"
     },
     {
@@ -55,6 +61,12 @@
       "icon": "acorn",
       "accessor": "Acorn",
       "svg_size": "256x256"
+    },
+    {
+      "prefix": "prime",
+      "icon": "address-book",
+      "accessor": "AddressBook",
+      "svg_size": "24x24"
     },
     {
       "prefix": "ri",
