@@ -357,11 +357,11 @@ The separate [complete collection audit](docs/compatibility-audit-results.json) 
 | Unicons | `uil` | 1,244 | 1,243 | 1 |
 | Unicons Thin Line | `uit` | 216 | 215 | 1 |
 
-The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile compatible subsets or prove their native rendering. Collections in the table are withheld as complete packs until NSGo supports the rejected SVG features; shipping a partial pack would mean dropping icons, which this project does not do silently. Passing the audit is one precondition only: a pack is published after its license text is also locked and the generated package compiles and passes its tests.
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile compatible subsets or prove their native rendering. Collections in the table are withheld as complete packs until NSGo supports the rejected SVG features; when such a collection's license allows redistribution, the entries NSGo can parse ship as a labelled compatible subset instead, and every rejected name stays recorded in the audit report. Passing the audit is one precondition only: a pack is published after its license text is also locked and the generated package compiles and passes its tests.
 
 ## Collections that are not packaged
 
-Three filters decide whether a collection ships: every entry must pass the parser audit, the upstream icon license must be redistributable, and the license text must be lockable so the pack carries its notices. 182 of the 197 fully compatible collections ship; the remaining exclusions are license decisions, and the 78 partially compatible collections stay out until NSGo supports their rejected SVG features:
+Three filters decide whether a collection ships: every entry must pass the parser audit, the upstream icon license must be redistributable, and the license text must be lockable so the pack carries its notices. 182 of the 197 fully compatible collections ship as complete packs; the remaining exclusions are license decisions. Collections that are only partially compatible never ship as complete packs, but a collection with a redistributable license may ship every entry NSGo can parse as an explicitly labelled [compatible subset pack](#compatible-subset-packs).
 
 | Reason | Collections |
 | --- | --- |
@@ -371,6 +371,16 @@ Three filters decide whether a collection ships: every entry must pass the parse
 | No lockable upstream license text | `marketeq`, `wpf`, `foundation`, `raphael`, `weui`, `il` |
 
 Any of these can still be generated locally with the commands below when you accept its license terms; this repository simply does not redistribute them by default.
+
+## Compatible subset packs
+
+A subset pack contains every entry of a partially compatible collection that NSGo's parser can render. It is generated from the audit's compatible-name list, records `"generation_scope": "subset"` in `upstream.json` together with the source entry counts, and says so in its `ATTRIBUTION.md`; the rejected names and their reasons stay in [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json). A subset is never presented as the complete collection, which is why the complete-pack table above does not change.
+
+<!-- subset-packs:start -->
+| Collection | Prefix | Packed | Source entries | Not renderable | License |
+| --- | --- | ---: | ---: | ---: | --- |
+| Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
+<!-- subset-packs:end -->
 
 ## Generate a collection
 

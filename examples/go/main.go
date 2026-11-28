@@ -118,6 +118,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/pixelarticons"
 	"github.com/ayangweb/nsgo-iconify/icons/prime"
 	"github.com/ayangweb/nsgo-iconify/icons/proicons"
+	"github.com/ayangweb/nsgo-iconify/icons/radix-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/ri"
 	"github.com/ayangweb/nsgo-iconify/icons/rivet-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/roentgen"
@@ -328,6 +329,7 @@ var showcases = []showcase{
 	{"Plump free icons", "streamline-plump", "search-visual", streamlineplump.SearchVisual()},
 	{"Prime Icons", "prime", "search", prime.Search()},
 	{"ProIcons", "proicons", "search", proicons.Search()},
+	{"Radix Icons", "radix-icons", "magnifying-glass", radixicons.MagnifyingGlass()},
 	{"Remix Icon", "ri", "search-line", ri.SearchLine()},
 	{"Rivet Icons", "rivet-icons", "magnifying-glass", riveticons.MagnifyingGlass()},
 	{"Röntgen", "roentgen", "globe", roentgen.Globe()},

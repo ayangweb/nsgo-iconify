@@ -118,6 +118,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/pixelarticons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/prime v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/proicons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/radix-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ri v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/rivet-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/roentgen v0.0.0
@@ -325,6 +326,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/pixelarticons => ../../icons/pixelarticons
 	github.com/ayangweb/nsgo-iconify/icons/prime => ../../icons/prime
 	github.com/ayangweb/nsgo-iconify/icons/proicons => ../../icons/proicons
+	github.com/ayangweb/nsgo-iconify/icons/radix-icons => ../../icons/radix-icons
 	github.com/ayangweb/nsgo-iconify/icons/ri => ../../icons/ri
 	github.com/ayangweb/nsgo-iconify/icons/rivet-icons => ../../icons/rivet-icons
 	github.com/ayangweb/nsgo-iconify/icons/roentgen => ../../icons/roentgen
