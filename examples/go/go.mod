@@ -150,6 +150,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/oui v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/pajamas v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/pepicons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/pepicons-pop v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/pepicons-print v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ph v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/picon v0.0.0
@@ -421,6 +422,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/oui => ../../icons/oui
 	github.com/ayangweb/nsgo-iconify/icons/pajamas => ../../icons/pajamas
 	github.com/ayangweb/nsgo-iconify/icons/pepicons => ../../icons/pepicons
+	github.com/ayangweb/nsgo-iconify/icons/pepicons-pop => ../../icons/pepicons-pop
 	github.com/ayangweb/nsgo-iconify/icons/pepicons-print => ../../icons/pepicons-print
 	github.com/ayangweb/nsgo-iconify/icons/ph => ../../icons/ph
 	github.com/ayangweb/nsgo-iconify/icons/picon => ../../icons/picon
