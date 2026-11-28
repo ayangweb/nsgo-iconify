@@ -84,7 +84,38 @@ go run ./cmd/iconiforge licenses -set lucide
 
 # Verify a complete generated pack without changing files
 go run ./cmd/iconiforge generate -set lucide -check
+
+# Inspect entire collections without generating files or fetching licenses
+go run ./cmd/iconiforge audit -set logos,noto,flag
+
+# Also list every compatible name, for selecting a subset
+go run ./cmd/iconiforge audit -set logos -list-compatible > logos-audit.json
 ```
+
+`audit` emits JSON with the pinned source digest, actual NSGo dependency version, author/license metadata, existing license snapshot verification, compatible counts and every incompatible icon's reason. It shares alias resolution, SVG validation and `core.ParseSVG` with generation, and continues after individual icon failures. It changes no input or pack files and does not acquire missing license snapshots. A completed report exits successfully even when it contains incompatible icons; invalid arguments, source downloads and malformed source JSON fail the command. Check `incompatible_icons` before requesting a complete pack. Parser compatibility does not establish native visual equivalence or license suitability.
+
+To generate the reported compatible subset, use Python to invoke the generator from a saved report:
+
+```sh
+python3 - <<'PY'
+import json
+import subprocess
+
+with open("logos-audit.json") as source:
+    report = json.load(source)
+with open("data/source.json") as source:
+    if json.load(source)["commit"] != report["source_commit"]:
+        raise SystemExit("Source pin changed; rerun the audit first")
+row = report["collections"][0]
+names = row.get("compatible_names", [])
+if not names:
+    raise SystemExit("No compatible names listed; audit with -list-compatible first")
+subprocess.run(["go", "run", "./cmd/iconiforge", "generate", "-set", row["prefix"],
+                "-icons", ",".join(names)], check=True)
+PY
+```
+
+Review the collection's terms and lock its license before distributing the generated pack. The saved report describes its recorded source pin; rerun the audit after changing `data/source.json`. `audit -all` inspects the complete catalog without emitting icon source files, but downloads every collection and may take substantial time.
 
 The output is `icons/<prefix>` by default. A prefix gives the Go import namespace, so same-named icons in different sets do not collide:
 

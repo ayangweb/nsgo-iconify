@@ -143,6 +143,8 @@ func main() {
 		err = catalog(os.Args[2:])
 	case "licenses":
 		err = licenses(os.Args[2:])
+	case "audit":
+		err = audit(os.Args[2:], os.Stdout)
 	case "generate":
 		err = generate(os.Args[2:], false)
 	case "update":
@@ -160,6 +162,7 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `Usage:
   iconiforge catalog [-data data] [-commit SHA]
   iconiforge licenses -set PREFIX[,PREFIX...] [-data data] [-url URL]
+  iconiforge audit (-set PREFIX[,PREFIX...] | -all) [-icons name[,name...]] [-data data] [-list-compatible]
   iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data] [-check]
   iconiforge update -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data]
   iconiforge update -all [-out icons] [-data data]
@@ -450,23 +453,54 @@ func loadCatalog(dataDir string) (string, map[string]collection, error) {
 }
 
 func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot) error {
-	url := rawBase + "/" + commit + "/json/" + prefix + ".json"
-	source, err := getData(ctx, url)
+	set, source, url, err := fetchSet(ctx, commit, prefix)
 	if err != nil {
 		return err
 	}
+	resolve := newResolver(set)
+	names = selectedNames(set, names)
+	seen := map[string]bool{}
+	identifiers := map[string]string{}
+	outputs := make([]generatedIcon, 0, len(names))
+	for _, name := range names {
+		if seen[name] {
+			return fmt.Errorf("duplicate icon name %q", name)
+		}
+		seen[name] = true
+		icon, err := renderIcon(name, resolve)
+		if err != nil {
+			return err
+		}
+		if previous := identifiers[icon.symbol]; previous != "" {
+			return fmt.Errorf("Go name collision: %q and %q both become %s", previous, name, icon.symbol)
+		}
+		identifiers[icon.symbol] = name
+		outputs = append(outputs, icon)
+	}
+
+	return writeSet(commit, prefix, info, set, source, outputs, outDir, url, licenseText)
+}
+
+func fetchSet(ctx context.Context, commit, prefix string) (iconSet, []byte, string, error) {
+	url := rawBase + "/" + commit + "/json/" + prefix + ".json"
+	source, err := getData(ctx, url)
+	if err != nil {
+		return iconSet{}, nil, url, err
+	}
 	var set iconSet
 	if err := json.Unmarshal(source, &set); err != nil {
-		return err
+		return set, nil, url, err
 	}
 	if set.Prefix != prefix {
-		return fmt.Errorf("source prefix %q does not match requested prefix", set.Prefix)
+		return set, nil, url, fmt.Errorf("source prefix %q does not match requested prefix", set.Prefix)
 	}
 	if len(set.Icons) == 0 {
-		return errors.New("source set has no icons")
+		return set, nil, url, errors.New("source set has no icons")
 	}
-	resolve := newResolver(set)
+	return set, source, url, nil
+}
 
+func selectedNames(set iconSet, names []string) []string {
 	if len(names) == 0 {
 		for name := range set.Icons {
 			names = append(names, name)
@@ -478,41 +512,27 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 		names = append([]string(nil), names...)
 	}
 	sort.Strings(names)
-	seen := map[string]bool{}
-	identifiers := map[string]string{}
-	outputs := make([]generatedIcon, 0, len(names))
-	for _, name := range names {
-		if seen[name] {
-			return fmt.Errorf("duplicate icon name %q", name)
-		}
-		seen[name] = true
-		if !validIconName(name) {
-			return fmt.Errorf("invalid Iconify icon name %q", name)
-		}
-		symbol, err := identifier(name)
-		if err != nil {
-			return err
-		}
-		if previous := identifiers[symbol]; previous != "" {
-			return fmt.Errorf("Go name collision: %q and %q both become %s", previous, name, symbol)
-		}
-		identifiers[symbol] = name
-		item, err := resolve(name)
-		if err != nil {
-			return err
-		}
-		item = transformIcon(item, item.HFlip, item.VFlip, item.Rotate)
-		svg := makeSVG(item)
-		if err := validateSVG(svg); err != nil {
-			return fmt.Errorf("%q SVG is incompatible with NSGo: %w", name, err)
-		}
-		if _, err := core.ParseSVG([]byte(svg)); err != nil {
-			return fmt.Errorf("%q SVG is incompatible with NSGo core.ParseSVG: %w", name, err)
-		}
-		outputs = append(outputs, generatedIcon{name, symbol, svg, item.Hidden})
-	}
+	return names
+}
 
-	return writeSet(commit, prefix, info, set, source, outputs, outDir, url, licenseText)
+func renderIcon(name string, resolve func(string) (resolvedIcon, error)) (generatedIcon, error) {
+	symbol, err := identifier(name)
+	if err != nil {
+		return generatedIcon{}, err
+	}
+	item, err := resolve(name)
+	if err != nil {
+		return generatedIcon{}, err
+	}
+	item = transformIcon(item, item.HFlip, item.VFlip, item.Rotate)
+	svg := makeSVG(item)
+	if err := validateSVG(svg); err != nil {
+		return generatedIcon{}, fmt.Errorf("%q SVG is incompatible with NSGo: %w", name, err)
+	}
+	if _, err := core.ParseSVG([]byte(svg)); err != nil {
+		return generatedIcon{}, fmt.Errorf("%q SVG is incompatible with NSGo core.ParseSVG: %w", name, err)
+	}
+	return generatedIcon{name, symbol, svg, item.Hidden}, nil
 }
 
 // Resolve properties before rendering: Iconify XORs flips and adds rotations
@@ -530,6 +550,13 @@ func newResolver(set iconSet) func(string) (resolvedIcon, error) {
 			return resolvedIcon{}, fmt.Errorf("alias cycle at %q", iconName)
 		}
 		state[iconName] = 1
+		defer func() {
+			// A read-only audit continues after failures. Do not leave a missing
+			// parent or failed chain marked as active for the next icon.
+			if state[iconName] != 2 {
+				delete(state, iconName)
+			}
+		}()
 		if icon, ok := set.Icons[iconName]; ok {
 			item := mergeProperties(resolvedIcon{Body: icon.Body, Width: 16, Height: 16}, set.iconProperties)
 			item = mergeProperties(item, icon.iconProperties)
