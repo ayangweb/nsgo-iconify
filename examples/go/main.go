@@ -153,6 +153,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-flex-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-freehand"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-freehand-color"
+	"github.com/ayangweb/nsgo-iconify/icons/streamline-kameleon-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-logos"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-memes"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-pixel"
@@ -326,6 +327,7 @@ var showcases = []showcase{
 	{"Icons8 Windows 10 Icons", "icons8", "search", icons8.Search()},
 	{"Innowatio Font", "iwwa", "search", iwwa.Search()},
 	{"Jam Icons", "jam", "search", jam.Search()},
+	{"Kameleon color icons", "streamline-kameleon-color", "aid-kit", streamlinekameleoncolor.AidKit()},
 	{"Keyline Icons", "keyline-icons", "search", keylineicons.Search()},
 	{"Ligature Symbols", "ls", "search", ls.Search()},
 	{"Line Awesome", "la", "search", la.Search()},

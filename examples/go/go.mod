@@ -153,6 +153,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/streamline-flex-color v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-freehand v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-freehand-color v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/streamline-kameleon-color v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-logos v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-memes v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-pixel v0.0.0
@@ -389,6 +390,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/streamline-flex-color => ../../icons/streamline-flex-color
 	github.com/ayangweb/nsgo-iconify/icons/streamline-freehand => ../../icons/streamline-freehand
 	github.com/ayangweb/nsgo-iconify/icons/streamline-freehand-color => ../../icons/streamline-freehand-color
+	github.com/ayangweb/nsgo-iconify/icons/streamline-kameleon-color => ../../icons/streamline-kameleon-color
 	github.com/ayangweb/nsgo-iconify/icons/streamline-logos => ../../icons/streamline-logos
 	github.com/ayangweb/nsgo-iconify/icons/streamline-memes => ../../icons/streamline-memes
 	github.com/ayangweb/nsgo-iconify/icons/streamline-pixel => ../../icons/streamline-pixel
