@@ -91,18 +91,24 @@ The [additional collection verification report](docs/collection-compatibility-re
 
 These 27,958 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
-The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 20,401 canonical entries and aliases in six collections through the source checks and NSGo parser:
+The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 41,298 canonical entries and aliases in twelve collections through the source checks and NSGo parser:
 
 | Collection | Entries checked | Compatible | Rejected |
 | --- | ---: | ---: | ---: |
 | Bootstrap Icons | 2,090 | 2,090 | 0 |
+| Feather | 286 | 286 | 0 |
 | Heroicons | 1,297 | 1,297 | 0 |
+| IonIcons | 2,607 | 2,390 | 217 |
 | Logos | 2,341 | 2,254 | 87 |
+| MingCute | 4,574 | 4,572 | 2 |
 | Noto | 4,123 | 3,660 | 463 |
+| Octicons | 988 | 988 | 0 |
+| Phosphor | 9,198 | 9,198 | 0 |
+| Remix Icon | 3,244 | 3,244 | 0 |
 | Flag | 548 | 532 | 16 |
 | Solar | 10,002 | 9,981 | 21 |
 
-The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and have locked license snapshots ready for generation. IonIcons and MingCute require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
 
 ## Generate a collection
 
@@ -211,7 +217,7 @@ python3 scripts/verify-treeshaking.py
 # Downloads pinned collection JSON and tests temporary independent packs:
 python3 scripts/verify-collections.py
 # Records whole-collection findings, including unsupported icons:
-go run ./cmd/iconiforge audit -set bi,flag,heroicons,logos,noto,solar > docs/compatibility-audit-results.json
+go run ./cmd/iconiforge audit -set bi,feather,flag,heroicons,ion,logos,mingcute,noto,octicon,ph,ri,solar > docs/compatibility-audit-results.json
 ```
 
 The generator validates all selected SVGs before writing a pack. `icons/lucide/upstream.json` records the exact source commit, the SHA-256 of the **raw downloaded JSON bytes**, and the license snapshot URL and digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license. Lucide's bundled `LICENSE` preserves both its ISC terms and the inherited Feather MIT notices.

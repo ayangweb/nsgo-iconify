@@ -26,6 +26,27 @@
       "incompatible_icons": []
     },
     {
+      "prefix": "feather",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/feather.json",
+      "source_sha256": "02b55814997df1313c24a89c768f2cc4b60baff17b9d5a4dd9ff8895a9ddd11b",
+      "author": {
+        "name": "Cole Bemis",
+        "url": "https://github.com/feathericons/feather"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/feathericons/feather/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 286,
+      "aliases_in_source": 0,
+      "checked_icons": 286,
+      "compatible_icons": 286,
+      "incompatible_icons": []
+    },
+    {
       "prefix": "flag",
       "scope": "complete collection including aliases",
       "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/flag.json",
@@ -131,6 +152,897 @@
       "checked_icons": 1297,
       "compatible_icons": 1297,
       "incompatible_icons": []
+    },
+    {
+      "prefix": "ion",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/ion.json",
+      "source_sha256": "ad71964f961c2e8b7343e9770ad81690211ba659e11e76dd05c7c224ca97c512",
+      "author": {
+        "name": "Ben Sperry",
+        "url": "https://github.com/ionic-team/ionicons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/ionic-team/ionicons/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/ion.json: no such file or directory",
+      "canonical_entries_in_source": 2361,
+      "aliases_in_source": 246,
+      "checked_icons": 2607,
+      "compatible_icons": 2390,
+      "incompatible_icons": [
+        {
+          "name": "add-circle-outline",
+          "reason": "\"add-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "alarm-outline",
+          "reason": "\"alarm-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "albums-outline",
+          "reason": "\"albums-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "alert-circle-outline",
+          "reason": "\"alert-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "alert-sharp",
+          "reason": "\"alert-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "aperture-outline",
+          "reason": "\"aperture-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "apps-outline",
+          "reason": "\"apps-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-back-circle-outline",
+          "reason": "\"arrow-back-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-back-sharp",
+          "reason": "\"arrow-back-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-down-circle-outline",
+          "reason": "\"arrow-down-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-down-sharp",
+          "reason": "\"arrow-down-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-forward-circle-outline",
+          "reason": "\"arrow-forward-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-forward-sharp",
+          "reason": "\"arrow-forward-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-redo-circle-outline",
+          "reason": "\"arrow-redo-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-undo-circle-outline",
+          "reason": "\"arrow-undo-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-up-circle-outline",
+          "reason": "\"arrow-up-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "arrow-up-sharp",
+          "reason": "\"arrow-up-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "at-circle-outline",
+          "reason": "\"at-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "attach",
+          "reason": "\"attach\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "attach-outline",
+          "reason": "\"attach-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "attach-sharp",
+          "reason": "\"attach-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "balloon-outline",
+          "reason": "\"balloon-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ban",
+          "reason": "\"ban\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ban-outline",
+          "reason": "\"ban-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "battery-dead",
+          "reason": "\"battery-dead\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "battery-dead-outline",
+          "reason": "\"battery-dead-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "battery-dead-sharp",
+          "reason": "\"battery-dead-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "battery-full",
+          "reason": "\"battery-full\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "battery-full-outline",
+          "reason": "\"battery-full-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "battery-half",
+          "reason": "\"battery-half\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "battery-half-outline",
+          "reason": "\"battery-half-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "beer-outline",
+          "reason": "\"beer-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bicycle-outline",
+          "reason": "\"bicycle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "boat-outline",
+          "reason": "\"boat-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "body-outline",
+          "reason": "\"body-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bonfire-outline",
+          "reason": "\"bonfire-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "bowling-ball-outline",
+          "reason": "\"bowling-ball-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "build-outline",
+          "reason": "\"build-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "call-outline",
+          "reason": "\"call-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "camera-outline",
+          "reason": "\"camera-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "caret-back-circle-outline",
+          "reason": "\"caret-back-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "caret-down-circle-outline",
+          "reason": "\"caret-down-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "caret-forward-circle-outline",
+          "reason": "\"caret-forward-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "caret-up-circle-outline",
+          "reason": "\"caret-up-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chatbubble-ellipses-outline",
+          "reason": "\"chatbubble-ellipses-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chatbubble-outline",
+          "reason": "\"chatbubble-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chatbubbles-outline",
+          "reason": "\"chatbubbles-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "checkmark-circle-outline",
+          "reason": "\"checkmark-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "checkmark-done-circle-outline",
+          "reason": "\"checkmark-done-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "checkmark-done-sharp",
+          "reason": "\"checkmark-done-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "checkmark-sharp",
+          "reason": "\"checkmark-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-back-circle-outline",
+          "reason": "\"chevron-back-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-back-sharp",
+          "reason": "\"chevron-back-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-down-circle-outline",
+          "reason": "\"chevron-down-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-down-sharp",
+          "reason": "\"chevron-down-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-forward-circle-outline",
+          "reason": "\"chevron-forward-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-forward-sharp",
+          "reason": "\"chevron-forward-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-up-circle-outline",
+          "reason": "\"chevron-up-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "chevron-up-sharp",
+          "reason": "\"chevron-up-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "close-circle-outline",
+          "reason": "\"close-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cloud-circle-outline",
+          "reason": "\"cloud-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cloud-offline-outline",
+          "reason": "\"cloud-offline-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "code-download-sharp",
+          "reason": "\"code-download-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "code-working",
+          "reason": "\"code-working\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "code-working-sharp",
+          "reason": "\"code-working-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "color-fill-outline",
+          "reason": "\"color-fill-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "color-palette-outline",
+          "reason": "\"color-palette-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "color-wand-outline",
+          "reason": "\"color-wand-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "compass-outline",
+          "reason": "\"compass-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "construct-outline",
+          "reason": "\"construct-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "contract-sharp",
+          "reason": "\"contract-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "cut-outline",
+          "reason": "\"cut-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "disc-outline",
+          "reason": "\"disc-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "document-attach-outline",
+          "reason": "\"document-attach-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "earth-outline",
+          "reason": "\"earth-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "egg-outline",
+          "reason": "\"egg-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ellipsis-horizontal-circle-outline",
+          "reason": "\"ellipsis-horizontal-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ellipsis-horizontal-outline",
+          "reason": "\"ellipsis-horizontal-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ellipsis-vertical-circle-outline",
+          "reason": "\"ellipsis-vertical-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ellipsis-vertical-outline",
+          "reason": "\"ellipsis-vertical-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "expand-sharp",
+          "reason": "\"expand-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "eye-outline",
+          "reason": "\"eye-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fast-food-outline",
+          "reason": "\"fast-food-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "filter-circle-outline",
+          "reason": "\"filter-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "fish-outline",
+          "reason": "\"fish-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "flag-outline",
+          "reason": "\"flag-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "flashlight-outline",
+          "reason": "\"flashlight-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "flask-outline",
+          "reason": "\"flask-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "flower-outline",
+          "reason": "\"flower-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "football-outline",
+          "reason": "\"football-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "footsteps-outline",
+          "reason": "\"footsteps-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "game-controller-outline",
+          "reason": "\"game-controller-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "gift-outline",
+          "reason": "\"gift-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "globe-outline",
+          "reason": "\"globe-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "globe-sharp",
+          "reason": "\"globe-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "golf-outline",
+          "reason": "\"golf-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "happy-outline",
+          "reason": "\"happy-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "headset-outline",
+          "reason": "\"headset-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "heart-circle-outline",
+          "reason": "\"heart-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "heart-dislike-circle-outline",
+          "reason": "\"heart-dislike-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "help",
+          "reason": "\"help\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "help-circle-outline",
+          "reason": "\"help-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "help-outline",
+          "reason": "\"help-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "help-sharp",
+          "reason": "\"help-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "image-outline",
+          "reason": "\"image-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "images-outline",
+          "reason": "\"images-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "infinite",
+          "reason": "\"infinite\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "infinite-outline",
+          "reason": "\"infinite-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "information",
+          "reason": "\"information\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "information-circle-outline",
+          "reason": "\"information-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "information-outline",
+          "reason": "\"information-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "information-sharp",
+          "reason": "\"information-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "invert-mode",
+          "reason": "\"invert-mode\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "invert-mode-outline",
+          "reason": "\"invert-mode-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "keypad-outline",
+          "reason": "\"keypad-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "laptop-outline",
+          "reason": "\"laptop-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "list-circle-outline",
+          "reason": "\"list-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "locate-outline",
+          "reason": "\"locate-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "logo-apple-ar",
+          "reason": "\"logo-apple-ar\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "magnet",
+          "reason": "\"magnet\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "magnet-outline",
+          "reason": "\"magnet-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "magnet-sharp",
+          "reason": "\"magnet-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "man-outline",
+          "reason": "\"man-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "menu",
+          "reason": "\"menu\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "menu-outline",
+          "reason": "\"menu-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mic-circle-outline",
+          "reason": "\"mic-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mic-off",
+          "reason": "\"mic-off\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mic-off-outline",
+          "reason": "\"mic-off-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mic-off-sharp",
+          "reason": "\"mic-off-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "mic-sharp",
+          "reason": "\"mic-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "move-sharp",
+          "reason": "\"move-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "navigate-circle-outline",
+          "reason": "\"navigate-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "notifications-circle-outline",
+          "reason": "\"notifications-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "notifications-off-circle-outline",
+          "reason": "\"notifications-off-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "notifications-off-outline",
+          "reason": "\"notifications-off-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "nuclear-outline",
+          "reason": "\"nuclear-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "nutrition-outline",
+          "reason": "\"nutrition-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "pause-circle-outline",
+          "reason": "\"pause-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "paw-outline",
+          "reason": "\"paw-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "people-outline",
+          "reason": "\"people-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-add-outline",
+          "reason": "\"person-add-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-outline",
+          "reason": "\"person-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "person-remove-outline",
+          "reason": "\"person-remove-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "pie-chart-outline",
+          "reason": "\"pie-chart-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "pizza-outline",
+          "reason": "\"pizza-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "planet-outline",
+          "reason": "\"planet-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-back-circle-outline",
+          "reason": "\"play-back-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-back-outline",
+          "reason": "\"play-back-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-circle-outline",
+          "reason": "\"play-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-forward-circle-outline",
+          "reason": "\"play-forward-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-forward-outline",
+          "reason": "\"play-forward-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-outline",
+          "reason": "\"play-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-skip-back-circle-outline",
+          "reason": "\"play-skip-back-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-skip-back-outline",
+          "reason": "\"play-skip-back-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-skip-forward-circle-outline",
+          "reason": "\"play-skip-forward-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "play-skip-forward-outline",
+          "reason": "\"play-skip-forward-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-button-off",
+          "reason": "\"radio-button-off\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-button-off-outline",
+          "reason": "\"radio-button-off-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-button-off-sharp",
+          "reason": "\"radio-button-off-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-button-on",
+          "reason": "\"radio-button-on\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-button-on-outline",
+          "reason": "\"radio-button-on-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-button-on-sharp",
+          "reason": "\"radio-button-on-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-off",
+          "reason": "\"radio-off\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-off-outline",
+          "reason": "\"radio-off-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-off-sharp",
+          "reason": "\"radio-off-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-on",
+          "reason": "\"radio-on\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-on-outline",
+          "reason": "\"radio-on-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "radio-on-sharp",
+          "reason": "\"radio-on-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "refresh",
+          "reason": "\"refresh\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "refresh-circle-outline",
+          "reason": "\"refresh-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "refresh-outline",
+          "reason": "\"refresh-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "refresh-sharp",
+          "reason": "\"refresh-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "reload",
+          "reason": "\"reload\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "reload-circle-outline",
+          "reason": "\"reload-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "reload-outline",
+          "reason": "\"reload-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "reload-sharp",
+          "reason": "\"reload-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "remove-circle-outline",
+          "reason": "\"remove-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "repeat-sharp",
+          "reason": "\"repeat-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "resize-sharp",
+          "reason": "\"resize-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "return-down-back-sharp",
+          "reason": "\"return-down-back-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "return-down-forward-sharp",
+          "reason": "\"return-down-forward-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "return-up-back-sharp",
+          "reason": "\"return-up-back-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "return-up-forward-sharp",
+          "reason": "\"return-up-forward-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "sad-outline",
+          "reason": "\"sad-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "scan-circle-outline",
+          "reason": "\"scan-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "search-circle-outline",
+          "reason": "\"search-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "search-outline",
+          "reason": "\"search-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "shuffle-sharp",
+          "reason": "\"shuffle-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "skull-outline",
+          "reason": "\"skull-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "speedometer-outline",
+          "reason": "\"speedometer-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "stop-circle-outline",
+          "reason": "\"stop-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "stopwatch-outline",
+          "reason": "\"stopwatch-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "subway-outline",
+          "reason": "\"subway-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "sunny-outline",
+          "reason": "\"sunny-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "swap-horizontal-sharp",
+          "reason": "\"swap-horizontal-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "swap-vertical-sharp",
+          "reason": "\"swap-vertical-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "sync-circle-outline",
+          "reason": "\"sync-circle-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "sync-sharp",
+          "reason": "\"sync-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "thermometer-outline",
+          "reason": "\"thermometer-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "thumbs-down-outline",
+          "reason": "\"thumbs-down-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "thumbs-up-outline",
+          "reason": "\"thumbs-up-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "ticket-outline",
+          "reason": "\"ticket-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "time-outline",
+          "reason": "\"time-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "trash-outline",
+          "reason": "\"trash-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "trending-down-sharp",
+          "reason": "\"trending-down-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "trending-up-sharp",
+          "reason": "\"trending-up-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "tv",
+          "reason": "\"tv\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "tv-outline",
+          "reason": "\"tv-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "videocam-off",
+          "reason": "\"videocam-off\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "videocam-off-outline",
+          "reason": "\"videocam-off-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "videocam-outline",
+          "reason": "\"videocam-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "volume-high-sharp",
+          "reason": "\"volume-high-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "volume-mute",
+          "reason": "\"volume-mute\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "volume-mute-outline",
+          "reason": "\"volume-mute-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "volume-mute-sharp",
+          "reason": "\"volume-mute-sharp\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "water-outline",
+          "reason": "\"water-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "woman-outline",
+          "reason": "\"woman-outline\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        }
+      ]
     },
     {
       "prefix": "logos",
@@ -499,6 +1411,37 @@
         {
           "name": "webix-icon",
           "reason": "\"webix-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+        }
+      ]
+    },
+    {
+      "prefix": "mingcute",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/mingcute.json",
+      "source_sha256": "38203039b754f0b6cb316096350705854ece3ad455effd5c1ea94ff569bf6ed1",
+      "author": {
+        "name": "MingCute Design",
+        "url": "https://github.com/Richard9394/MingCute"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/Richard9394/MingCute/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/mingcute.json: no such file or directory",
+      "canonical_entries_in_source": 4542,
+      "aliases_in_source": 32,
+      "checked_icons": 4574,
+      "compatible_icons": 4572,
+      "incompatible_icons": [
+        {
+          "name": "loading-fill",
+          "reason": "\"loading-fill\" SVG is incompatible with NSGo: NSGo does not inherit currentColor in gradient stops"
+        },
+        {
+          "name": "loading-line",
+          "reason": "\"loading-line\" SVG is incompatible with NSGo: NSGo does not inherit currentColor in gradient stops"
         }
       ]
     },
@@ -2375,6 +3318,69 @@
           "reason": "\"woman-teacher-medium-skin-tone\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
         }
       ]
+    },
+    {
+      "prefix": "octicon",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/octicon.json",
+      "source_sha256": "9755547ef963b7840a2d832baaf779769e06e7b5a5da0c5494db2d911b2ad394",
+      "author": {
+        "name": "GitHub",
+        "url": "https://github.com/primer/octicons/"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/primer/octicons/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 965,
+      "aliases_in_source": 23,
+      "checked_icons": 988,
+      "compatible_icons": 988,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "ph",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/ph.json",
+      "source_sha256": "c530113dab503dae58492e46cad79c7bb3e4d6fbe85b1c181e7c6208cbfa28f8",
+      "author": {
+        "name": "Phosphor Icons",
+        "url": "https://github.com/phosphor-icons/core"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/phosphor-icons/core/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 9161,
+      "aliases_in_source": 37,
+      "checked_icons": 9198,
+      "compatible_icons": 9198,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "ri",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/ri.json",
+      "source_sha256": "15537ee483fc3c5e405bc48d5abae9543db2f8fbc752351542b29c93be5156df",
+      "author": {
+        "name": "Remix Design",
+        "url": "https://github.com/cyberalien/RemixIcon"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/cyberalien/RemixIcon/blob/master/License"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 3229,
+      "aliases_in_source": 15,
+      "checked_icons": 3244,
+      "compatible_icons": 3244,
+      "incompatible_icons": []
     },
     {
       "prefix": "solar",
