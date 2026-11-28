@@ -80,6 +80,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Fontisto | `icons/fontisto` | 615 | MIT |
 | Framework7 Icons | `icons/f7` | 1,253 | MIT |
 | Glyphs | `icons/glyphs` | 3,452 | MIT |
+| Google Material Icons | `icons/ic` | 11,914 | Apache-2.0 |
 | Gravity UI Icons | `icons/gravity-ui` | 816 | MIT |
 | Griddy Icons | `icons/griddy-icons` | 2,010 | MIT |
 | Health Icons | `icons/healthicons` | 3,579 | MIT |
@@ -116,7 +117,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | WebHostingHub Glyphs | `icons/whh` | 2,125 | OFL-1.1 |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 159,461 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 69 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, la, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 171,375 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 70 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Icons, la, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
