@@ -40,6 +40,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/duo-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/ei"
 	"github.com/ayangweb/nsgo-iconify/icons/el"
+	"github.com/ayangweb/nsgo-iconify/icons/emojione"
 	"github.com/ayangweb/nsgo-iconify/icons/emojione-monotone"
 	"github.com/ayangweb/nsgo-iconify/icons/emojione-v1"
 	"github.com/ayangweb/nsgo-iconify/icons/energy-icons"
@@ -285,6 +286,7 @@ var showcases = []showcase{
 	{"Duoicons", "duo-icons", "sun", duoicons.Sun()},
 	{"Element Plus", "ep", "search", ep.Search()},
 	{"Elusive Icons", "el", "search", el.Search()},
+	{"Emoji One (Colored)", "emojione", "house", emojione.House()},
 	{"Emoji One (Monotone)", "emojione-monotone", "grinning-face", emojionemonotone.GrinningFace()},
 	{"Emoji One (v1)", "emojione-v1", "house", emojionev1.House()},
 	{"Energy Icons", "energy-icons", "search-20", energyicons.Search_20()},
