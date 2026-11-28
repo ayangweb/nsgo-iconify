@@ -52,6 +52,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Clarity | `icons/clarity` | 1,105 | MIT |
 | Codicons | `icons/codicon` | 665 | CC-BY-4.0 |
 | Feather | `icons/feather` | 286 | MIT |
+| Font Awesome Solid | `icons/fa7-solid` | 2,000 | CC-BY-4.0 |
 | Heroicons | `icons/heroicons` | 1,297 | MIT |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
@@ -62,7 +63,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
 | Tabler | `icons/tabler` | 6,806 | MIT |
 
-The bundled packs contain 48,358 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` at the tested commit and execution of one accessor from each pack bundled at that revision in an independent consumer module; newly added packs require a post-push rerun. `icons/simple-icons` declares the Go package name `simpleicons`, `icons/ant-design` declares `antdesign`, and the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 50,358 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` at the tested commit and execution of one accessor from each pack bundled at that revision in an independent consumer module; newly added packs require a post-push rerun. `icons/simple-icons` declares the Go package name `simpleicons`, `icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, and the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
