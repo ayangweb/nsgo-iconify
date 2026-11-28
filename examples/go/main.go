@@ -175,6 +175,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/streamline"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-block"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-color"
+	"github.com/ayangweb/nsgo-iconify/icons/streamline-cyber-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-emojis"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-flex"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-flex-color"
@@ -298,6 +299,7 @@ var showcases = []showcase{
 	{"Cryptocurrency Color Icons", "cryptocurrency-color", "0xbtc", cryptocurrencycolor.Icon__0xbtc()},
 	{"Cryptocurrency Icons", "cryptocurrency", "btc", cryptocurrency.Btc()},
 	{"Cuida Icons", "cuida", "search-outline", cuida.SearchOutline()},
+	{"Cyber color icons", "streamline-cyber-color", "3d-sync", streamlinecybercolor.Icon__3dSync()},
 	{"Devicon", "devicon", "github", devicon.Github()},
 	{"Devicon Plain", "devicon-plain", "3dsmax", deviconplain.Icon__3dsmax()},
 	{"Dinkie Icons", "dinkie-icons", "gear", dinkieicons.Gear()},

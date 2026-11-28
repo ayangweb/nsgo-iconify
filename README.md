@@ -427,6 +427,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Solar | `solar` | 9,981 | 10,002 | 21 | CC-BY-4.0 |
 | Streamline | `streamline` | 4,001 | 4,002 | 1 | CC-BY-4.0 |
 | Streamline color | `streamline-color` | 1,999 | 2,000 | 1 | CC-BY-4.0 |
+| Cyber color icons | `streamline-cyber-color` | 272 | 500 | 228 | CC-BY-4.0 |
 | Kameleon color icons | `streamline-kameleon-color` | 593 | 600 | 7 | CC-BY-4.0 |
 | Stickies color icons | `streamline-stickies-color` | 1 | 200 | 199 | CC-BY-4.0 |
 | Ultimate free icons | `streamline-ultimate` | 1,945 | 1,999 | 54 | CC-BY-4.0 |
