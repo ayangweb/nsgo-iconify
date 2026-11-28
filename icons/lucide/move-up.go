@@ -2,14 +2,11 @@
 // Iconify icon: lucide:move-up
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheMoveUp lazy.Cache
+var cacheMoveUp iconCache
 
 // MoveUp returns the move-up icon from the Lucide collection.
 func MoveUp() *core.SVG {
-	return cacheMoveUp.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m8 6l4-4l4 4m-4-4v20\"/></svg>")
+	return cacheMoveUp.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m8 6l4-4l4 4m-4-4v20\"/></svg>")
 }

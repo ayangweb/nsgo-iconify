@@ -2,14 +2,11 @@
 // Iconify icon: lucide:variable
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheVariable lazy.Cache
+var cacheVariable iconCache
 
 // Variable returns the variable icon from the Lucide collection.
 func Variable() *core.SVG {
-	return cacheVariable.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 21s-4-3-4-9s4-9 4-9m8 0s4 3 4 9s-4 9-4 9M15 9l-6 6m0-6l6 6\"/></svg>")
+	return cacheVariable.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 21s-4-3-4-9s4-9 4-9m8 0s4 3 4 9s-4 9-4 9M15 9l-6 6m0-6l6 6\"/></svg>")
 }

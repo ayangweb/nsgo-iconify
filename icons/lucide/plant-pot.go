@@ -2,14 +2,11 @@
 // Iconify icon: lucide:plant-pot
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cachePlantPot lazy.Cache
+var cachePlantPot iconCache
 
 // PlantPot returns the plant-pot icon from the Lucide collection.
 func PlantPot() *core.SVG {
-	return cachePlantPot.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14 8.536V6a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V4a4 4 0 0 1-4 4a4 4 0 0 0-4 4a5 5 0 0 1-8-4a5 5 0 0 1 8 4c0 2 1 3 1 5m5 0l-1.085 3.58A2 2 0 0 1 15 22H9.002a2 2 0 0 1-1.913-1.418L6 17m-1 0h14\"/></svg>")
+	return cachePlantPot.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14 8.536V6a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V4a4 4 0 0 1-4 4a4 4 0 0 0-4 4a5 5 0 0 1-8-4a5 5 0 0 1 8 4c0 2 1 3 1 5m5 0l-1.085 3.58A2 2 0 0 1 15 22H9.002a2 2 0 0 1-1.913-1.418L6 17m-1 0h14\"/></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:emirati-dirham
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheEmiratiDirham lazy.Cache
+var cacheEmiratiDirham iconCache
 
 // EmiratiDirham returns the emirati-dirham icon from the Lucide collection.
 func EmiratiDirham() *core.SVG {
-	return cacheEmiratiDirham.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 4a8 8 0 0 1 0 16H6.406A.4.4 0 0 1 6 19.594V4.406A.4.4 0 0 1 6.406 4zm-7 6h17M4 14h17\"/></svg>")
+	return cacheEmiratiDirham.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 4a8 8 0 0 1 0 16H6.406A.4.4 0 0 1 6 19.594V4.406A.4.4 0 0 1 6.406 4zm-7 6h17M4 14h17\"/></svg>")
 }

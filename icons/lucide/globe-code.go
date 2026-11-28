@@ -2,14 +2,11 @@
 // Iconify icon: lucide:globe-code
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheGlobeCode lazy.Cache
+var cacheGlobeCode iconCache
 
 // GlobeCode returns the globe-code icon from the Lucide collection.
 func GlobeCode() *core.SVG {
-	return cacheGlobeCode.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15.5 10L13 7.5L15.5 5\"/><path d=\"M15.861 14A14.5 14.5 0 0 1 12 22a14.48 14.48 0 0 1 0-20a10 10 0 1 0 9.888 11.5M19.5 5L22 7.5L19.5 10M2 12h8.5\"/></g></svg>")
+	return cacheGlobeCode.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15.5 10L13 7.5L15.5 5\"/><path d=\"M15.861 14A14.5 14.5 0 0 1 12 22a14.48 14.48 0 0 1 0-20a10 10 0 1 0 9.888 11.5M19.5 5L22 7.5L19.5 10M2 12h8.5\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:jersey-pound
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheJerseyPound lazy.Cache
+var cacheJerseyPound iconCache
 
 // JerseyPound returns the jersey-pound icon from the Lucide collection.
 func JerseyPound() *core.SVG {
-	return cacheJerseyPound.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 12v8M6 4l6 8l6-8M8 13h8m-8 4h8\"/></svg>")
+	return cacheJerseyPound.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 12v8M6 4l6 8l6-8M8 13h8m-8 4h8\"/></svg>")
 }

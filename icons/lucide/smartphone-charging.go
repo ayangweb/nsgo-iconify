@@ -2,14 +2,11 @@
 // Iconify icon: lucide:smartphone-charging
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSmartphoneCharging lazy.Cache
+var cacheSmartphoneCharging iconCache
 
 // SmartphoneCharging returns the smartphone-charging icon from the Lucide collection.
 func SmartphoneCharging() *core.SVG {
-	return cacheSmartphoneCharging.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12.667 8L10 12h4l-2.667 4\"/><rect width=\"12\" height=\"20\" x=\"6\" y=\"2\" rx=\"2\" ry=\"2\"/></g></svg>")
+	return cacheSmartphoneCharging.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12.667 8L10 12h4l-2.667 4\"/><rect width=\"12\" height=\"20\" x=\"6\" y=\"2\" rx=\"2\" ry=\"2\"/></g></svg>")
 }

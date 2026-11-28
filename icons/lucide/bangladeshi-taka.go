@@ -2,14 +2,11 @@
 // Iconify icon: lucide:bangladeshi-taka
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheBangladeshiTaka lazy.Cache
+var cacheBangladeshiTaka iconCache
 
 // BangladeshiTaka returns the bangladeshi-taka icon from the Lucide collection.
 func BangladeshiTaka() *core.SVG {
-	return cacheBangladeshiTaka.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 5a2 2 0 0 1 4 0v12a4 4 0 0 0 8 0a2 2 0 0 0-4 0M6 9h12\"/></svg>")
+	return cacheBangladeshiTaka.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 5a2 2 0 0 1 4 0v12a4 4 0 0 0 8 0a2 2 0 0 0-4 0M6 9h12\"/></svg>")
 }

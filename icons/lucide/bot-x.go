@@ -2,14 +2,11 @@
 // Iconify icon: lucide:bot-x
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheBotX lazy.Cache
+var cacheBotX iconCache
 
 // BotX returns the bot-x icon from the Lucide collection.
 func BotX() *core.SVG {
-	return cacheBotX.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 8V4H8m7 9v1.5m3 2.5l4 4M2 14h2m16-.5V10a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8m8-3l-4 4m-9-8v2\"/></svg>")
+	return cacheBotX.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 8V4H8m7 9v1.5m3 2.5l4 4M2 14h2m16-.5V10a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8m8-3l-4 4m-9-8v2\"/></svg>")
 }

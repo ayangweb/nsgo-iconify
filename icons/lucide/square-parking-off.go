@@ -2,14 +2,11 @@
 // Iconify icon: lucide:square-parking-off
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSquareParkingOff lazy.Cache
+var cacheSquareParkingOff iconCache
 
 // SquareParkingOff returns the square-parking-off icon from the Lucide collection.
 func SquareParkingOff() *core.SVG {
-	return cacheSquareParkingOff.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 12h1a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V9m6.343 12H5a2 2 0 0 1-2-2V8.657M22 22L2 2\"/><path d=\"M3.586 3.586A2 2 0 0 1 5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-.586 1.414M9 14.657V16\"/></g></svg>")
+	return cacheSquareParkingOff.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 12h1a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V9m6.343 12H5a2 2 0 0 1-2-2V8.657M22 22L2 2\"/><path d=\"M3.586 3.586A2 2 0 0 1 5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-.586 1.414M9 14.657V16\"/></g></svg>")
 }

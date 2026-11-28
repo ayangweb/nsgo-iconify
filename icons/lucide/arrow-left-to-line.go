@@ -2,14 +2,11 @@
 // Iconify icon: lucide:arrow-left-to-line
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheArrowLeftToLine lazy.Cache
+var cacheArrowLeftToLine iconCache
 
 // ArrowLeftToLine returns the arrow-left-to-line icon from the Lucide collection.
 func ArrowLeftToLine() *core.SVG {
-	return cacheArrowLeftToLine.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 19V5m10 1l-6 6l6 6m-6-6h14\"/></svg>")
+	return cacheArrowLeftToLine.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 19V5m10 1l-6 6l6 6m-6-6h14\"/></svg>")
 }

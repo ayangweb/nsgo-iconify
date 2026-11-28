@@ -2,14 +2,11 @@
 // Iconify icon: lucide:reply-all
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheReplyAll lazy.Cache
+var cacheReplyAll iconCache
 
 // ReplyAll returns the reply-all icon from the Lucide collection.
 func ReplyAll() *core.SVG {
-	return cacheReplyAll.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m12 17l-5-5l5-5\"/><path d=\"M22 18v-2a4 4 0 0 0-4-4H7m0 5l-5-5l5-5\"/></g></svg>")
+	return cacheReplyAll.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m12 17l-5-5l5-5\"/><path d=\"M22 18v-2a4 4 0 0 0-4-4H7m0 5l-5-5l5-5\"/></g></svg>")
 }

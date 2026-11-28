@@ -2,14 +2,11 @@
 // Iconify icon: lucide:list-sort-descending
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheListSortDescending lazy.Cache
+var cacheListSortDescending iconCache
 
 // ListSortDescending returns the list-sort-descending icon from the Lucide collection.
 func ListSortDescending() *core.SVG {
-	return cacheListSortDescending.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 12H3m0-7h18M9 19H3\"/></svg>")
+	return cacheListSortDescending.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 12H3m0-7h18M9 19H3\"/></svg>")
 }

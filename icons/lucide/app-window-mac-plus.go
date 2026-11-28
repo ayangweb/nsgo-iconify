@@ -2,14 +2,11 @@
 // Iconify icon: lucide:app-window-mac-plus
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheAppWindowMacPlus lazy.Cache
+var cacheAppWindowMacPlus iconCache
 
 // AppWindowMacPlus returns the app-window-mac-plus icon from the Lucide collection.
 func AppWindowMacPlus() *core.SVG {
-	return cacheAppWindowMacPlus.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 8h.01M16 17h6m-3-3v6m3-9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9M6 8h.01\"/></svg>")
+	return cacheAppWindowMacPlus.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 8h.01M16 17h6m-3-3v6m3-9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9M6 8h.01\"/></svg>")
 }

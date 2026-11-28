@@ -2,14 +2,11 @@
 // Iconify icon: lucide:circle-arrow-up-left-exit
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCircleArrowUpLeftExit lazy.Cache
+var cacheCircleArrowUpLeftExit iconCache
 
 // CircleArrowUpLeftExit returns the circle-arrow-up-left-exit icon from the Lucide collection.
 func CircleArrowUpLeftExit() *core.SVG {
-	return cacheCircleArrowUpLeftExit.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2 8V2h6M2 2l10 10m0-10A10 10 0 1 1 2 12\"/></svg>")
+	return cacheCircleArrowUpLeftExit.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2 8V2h6M2 2l10 10m0-10A10 10 0 1 1 2 12\"/></svg>")
 }

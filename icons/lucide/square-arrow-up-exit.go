@@ -2,14 +2,11 @@
 // Iconify icon: lucide:square-arrow-up-exit
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSquareArrowUpExit lazy.Cache
+var cacheSquareArrowUpExit iconCache
 
 // SquareArrowUpExit returns the square-arrow-up-exit icon from the Lucide collection.
 func SquareArrowUpExit() *core.SVG {
-	return cacheSquareArrowUpExit.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 13V3m4 4l-4-4l-4 4\"/><path d=\"M6.33 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1.33\"/></g></svg>")
+	return cacheSquareArrowUpExit.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 13V3m4 4l-4-4l-4 4\"/><path d=\"M6.33 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1.33\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:spell-check
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSpellCheck lazy.Cache
+var cacheSpellCheck iconCache
 
 // SpellCheck returns the spell-check icon from the Lucide collection.
 func SpellCheck() *core.SVG {
-	return cacheSpellCheck.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m20 15l-5.5 5.5L12 18m-8-2l6-12l5.115 10.23M6 12h8\"/></svg>")
+	return cacheSpellCheck.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m20 15l-5.5 5.5L12 18m-8-2l6-12l5.115 10.23M6 12h8\"/></svg>")
 }

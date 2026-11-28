@@ -2,14 +2,11 @@
 // Iconify icon: lucide:paint-gun
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cachePaintGun lazy.Cache
+var cachePaintGun iconCache
 
 // PaintGun returns the paint-gun icon from the Lucide collection.
 func PaintGun() *core.SVG {
-	return cachePaintGun.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M11 10v-.172a2 2 0 0 1 .586-1.414l.828-.828A2 2 0 0 0 13 6.172V3a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3.172a2 2 0 0 0 .586 1.414l.828.828A2 2 0 0 1 7 9.828V10m5 4l-.81 3.242a1 1 0 0 1-.97.758H7m6-6h1m4.01-2h.01m-.01 4h.01m3.99-2h.01m-.01 4h.01m-.01-8h.01\"/><path d=\"m4 14l-1.845 7.379A.5.5 0 0 0 2.64 22h2.58a1 1 0 0 0 .97-.758L8 14\"/><rect width=\"11\" height=\"4\" x=\"2\" y=\"10\" rx=\"1\"/></g></svg>")
+	return cachePaintGun.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M11 10v-.172a2 2 0 0 1 .586-1.414l.828-.828A2 2 0 0 0 13 6.172V3a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3.172a2 2 0 0 0 .586 1.414l.828.828A2 2 0 0 1 7 9.828V10m5 4l-.81 3.242a1 1 0 0 1-.97.758H7m6-6h1m4.01-2h.01m-.01 4h.01m3.99-2h.01m-.01 4h.01m-.01-8h.01\"/><path d=\"m4 14l-1.845 7.379A.5.5 0 0 0 2.64 22h2.58a1 1 0 0 0 .97-.758L8 14\"/><rect width=\"11\" height=\"4\" x=\"2\" y=\"10\" rx=\"1\"/></g></svg>")
 }

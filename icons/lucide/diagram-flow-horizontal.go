@@ -2,14 +2,11 @@
 // Iconify icon: lucide:diagram-flow-horizontal
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheDiagramFlowHorizontal lazy.Cache
+var cacheDiagramFlowHorizontal iconCache
 
 // DiagramFlowHorizontal returns the diagram-flow-horizontal icon from the Lucide collection.
 func DiagramFlowHorizontal() *core.SVG {
-	return cacheDiagramFlowHorizontal.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M8 12h.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 0 3.5 3.5h.5m-7.5-7A3.5 3.5 0 0 0 12 8.5A3.5 3.5 0 0 1 15.5 5h.5\"/><rect width=\"6\" height=\"6\" x=\"16\" y=\"16\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"16\" y=\"2\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"2\" y=\"9\" rx=\"1\"/></g></svg>")
+	return cacheDiagramFlowHorizontal.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M8 12h.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 0 3.5 3.5h.5m-7.5-7A3.5 3.5 0 0 0 12 8.5A3.5 3.5 0 0 1 15.5 5h.5\"/><rect width=\"6\" height=\"6\" x=\"16\" y=\"16\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"16\" y=\"2\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"2\" y=\"9\" rx=\"1\"/></g></svg>")
 }

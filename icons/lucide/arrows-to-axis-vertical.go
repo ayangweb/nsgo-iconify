@@ -2,14 +2,11 @@
 // Iconify icon: lucide:arrows-to-axis-vertical
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheArrowsToAxisVertical lazy.Cache
+var cacheArrowsToAxisVertical iconCache
 
 // ArrowsToAxisVertical returns the arrows-to-axis-vertical icon from the Lucide collection.
 func ArrowsToAxisVertical() *core.SVG {
-	return cacheArrowsToAxisVertical.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 22V2m4 10h6m-3 3l-3-3l3-3M2 12h6m-3 3l3-3l-3-3\"/></svg>")
+	return cacheArrowsToAxisVertical.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 22V2m4 10h6m-3 3l-3-3l3-3M2 12h6m-3 3l3-3l-3-3\"/></svg>")
 }

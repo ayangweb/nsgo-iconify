@@ -2,14 +2,11 @@
 // Iconify icon: lucide:swiss-franc
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSwissFranc lazy.Cache
+var cacheSwissFranc iconCache
 
 // SwissFranc returns the swiss-franc icon from the Lucide collection.
 func SwissFranc() *core.SVG {
-	return cacheSwissFranc.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 10h7m-7 10V5a1 1 0 0 1 1-1h7M6 16h9\"/></svg>")
+	return cacheSwissFranc.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 10h7m-7 10V5a1 1 0 0 1 1-1h7M6 16h9\"/></svg>")
 }

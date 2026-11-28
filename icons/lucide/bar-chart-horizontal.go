@@ -2,14 +2,11 @@
 // Iconify icon: lucide:bar-chart-horizontal
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheBarChartHorizontal lazy.Cache
+var cacheBarChartHorizontal iconCache
 
 // BarChartHorizontal returns the bar-chart-horizontal icon from the Lucide collection.
 func BarChartHorizontal() *core.SVG {
-	return cacheBarChartHorizontal.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 3v18h18M7 16h8m-8-5h12M7 6h3\"/></svg>")
+	return cacheBarChartHorizontal.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 3v18h18M7 16h8m-8-5h12M7 6h3\"/></svg>")
 }

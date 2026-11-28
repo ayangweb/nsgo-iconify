@@ -2,14 +2,11 @@
 // Iconify icon: lucide:virus
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheVirus lazy.Cache
+var cacheVirus iconCache
 
 // Virus returns the virus icon from the Lucide collection.
 func Virus() *core.SVG {
-	return cacheVirus.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 14.991h.01M12 22v-3m0-17v3m1 17h-2m2-20h-2m2.99 8H14m2.5 9.794l-1-1.733m1-13.856l-1 1.732M19.794 16.5l-1.732-1m1.732-8l-1.732 1M2 12h3m-3 1v-2m20 1h-3m3 1v-2M4.206 16.5l1.732-1m-1.732-8l1.732 1M7.5 19.794l1-1.733m-1-13.856l1 1.732M9 12h.01\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/></g></svg>")
+	return cacheVirus.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 14.991h.01M12 22v-3m0-17v3m1 17h-2m2-20h-2m2.99 8H14m2.5 9.794l-1-1.733m1-13.856l-1 1.732M19.794 16.5l-1.732-1m1.732-8l-1.732 1M2 12h3m-3 1v-2m20 1h-3m3 1v-2M4.206 16.5l1.732-1m-1.732-8l1.732 1M7.5 19.794l1-1.733m-1-13.856l1 1.732M9 12h.01\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/></g></svg>")
 }

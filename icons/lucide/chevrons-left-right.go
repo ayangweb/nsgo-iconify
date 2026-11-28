@@ -2,14 +2,11 @@
 // Iconify icon: lucide:chevrons-left-right
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheChevronsLeftRight lazy.Cache
+var cacheChevronsLeftRight iconCache
 
 // ChevronsLeftRight returns the chevrons-left-right icon from the Lucide collection.
 func ChevronsLeftRight() *core.SVG {
-	return cacheChevronsLeftRight.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m9 7l-5 5l5 5m6-10l5 5l-5 5\"/></svg>")
+	return cacheChevronsLeftRight.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m9 7l-5 5l5 5m6-10l5 5l-5 5\"/></svg>")
 }

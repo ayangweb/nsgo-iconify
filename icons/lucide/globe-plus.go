@@ -2,14 +2,11 @@
 // Iconify icon: lucide:globe-plus
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheGlobePlus lazy.Cache
+var cacheGlobePlus iconCache
 
 // GlobePlus returns the globe-plus icon from the Lucide collection.
 func GlobePlus() *core.SVG {
-	return cacheGlobePlus.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15.929 10.563A14.5 14.5 0 0 1 12 22a1 1 0 0 1 0-20a15 15 0 0 1 .68.768M19 2v6\"/><path d=\"M21.92 10.734A10 10 0 0 1 12 22a14.5 14.5 0 0 1 0-20a10 10 0 0 1 1.266.08M22 12H2m20-7h-6\"/></g></svg>")
+	return cacheGlobePlus.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15.929 10.563A14.5 14.5 0 0 1 12 22a1 1 0 0 1 0-20a15 15 0 0 1 .68.768M19 2v6\"/><path d=\"M21.92 10.734A10 10 0 0 1 12 22a14.5 14.5 0 0 1 0-20a10 10 0 0 1 1.266.08M22 12H2m20-7h-6\"/></g></svg>")
 }

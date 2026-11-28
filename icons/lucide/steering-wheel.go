@@ -2,14 +2,11 @@
 // Iconify icon: lucide:steering-wheel
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSteeringWheel lazy.Cache
+var cacheSteeringWheel iconCache
 
 // SteeringWheel returns the steering-wheel icon from the Lucide collection.
 func SteeringWheel() *core.SVG {
-	return cacheSteeringWheel.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10.07 11.483L2.341 9.412M12 22v-8m1.933-2.517l7.728-2.071\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></g></svg>")
+	return cacheSteeringWheel.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10.07 11.483L2.341 9.412M12 22v-8m1.933-2.517l7.728-2.071\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></g></svg>")
 }

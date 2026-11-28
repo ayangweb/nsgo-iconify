@@ -2,14 +2,11 @@
 // Iconify icon: lucide:arrows-from-axis-horizontal
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheArrowsFromAxisHorizontal lazy.Cache
+var cacheArrowsFromAxisHorizontal iconCache
 
 // ArrowsFromAxisHorizontal returns the arrows-from-axis-horizontal icon from the Lucide collection.
 func ArrowsFromAxisHorizontal() *core.SVG {
-	return cacheArrowsFromAxisHorizontal.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 16v6m0-20v6m3 11l-3 3l-3-3m6-14l-3-3l-3 3m13 7H2\"/></svg>")
+	return cacheArrowsFromAxisHorizontal.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 16v6m0-20v6m3 11l-3 3l-3-3m6-14l-3-3l-3 3m13 7H2\"/></svg>")
 }

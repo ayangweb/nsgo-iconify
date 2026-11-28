@@ -2,14 +2,11 @@
 // Iconify icon: lucide:circle-letter-f
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCircleLetterF lazy.Cache
+var cacheCircleLetterF iconCache
 
 // CircleLetterF returns the circle-letter-f icon from the Lucide collection.
 func CircleLetterF() *core.SVG {
-	return cacheCircleLetterF.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M9 16V8.5a.5.5 0 0 1 .5-.5H15m-6 4h4\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
+	return cacheCircleLetterF.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M9 16V8.5a.5.5 0 0 1 .5-.5H15m-6 4h4\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
 }

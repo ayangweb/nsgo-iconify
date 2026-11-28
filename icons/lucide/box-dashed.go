@@ -2,14 +2,11 @@
 // Iconify icon: lucide:box-dashed
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheBoxDashed lazy.Cache
+var cacheBoxDashed iconCache
 
 // BoxDashed returns the box-dashed icon from the Lucide collection.
 func BoxDashed() *core.SVG {
-	return cacheBoxDashed.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 12v3m0 7v-3m6.268-.268l1.732-1a2 2 0 0 0 1-1.733V14m-.3-7L18 8.552M21 10V8a2 2 0 0 0-1-1.73l-1.732-1M3 10V8a2 2 0 0 1 1-1.73l1.732-1M3.3 7L6 8.552m-.268 10.18l-1.732-1A2 2 0 0 1 3 16v-2m6.268 6.732l1.732 1a2 2 0 0 0 2-.002l1.732-.998M9.268 3.27l1.732-1a2 2 0 0 1 2 0l1.732 1m-5.264 7.27l2.533 1.462l2.533-1.463\"/></svg>")
+	return cacheBoxDashed.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 12v3m0 7v-3m6.268-.268l1.732-1a2 2 0 0 0 1-1.733V14m-.3-7L18 8.552M21 10V8a2 2 0 0 0-1-1.73l-1.732-1M3 10V8a2 2 0 0 1 1-1.73l1.732-1M3.3 7L6 8.552m-.268 10.18l-1.732-1A2 2 0 0 1 3 16v-2m6.268 6.732l1.732 1a2 2 0 0 0 2-.002l1.732-.998M9.268 3.27l1.732-1a2 2 0 0 1 2 0l1.732 1m-5.264 7.27l2.533 1.462l2.533-1.463\"/></svg>")
 }

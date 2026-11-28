@@ -2,14 +2,11 @@
 // Iconify icon: lucide:usb-c-port
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheUsbCPort lazy.Cache
+var cacheUsbCPort iconCache
 
 // UsbCPort returns the usb-c-port icon from the Lucide collection.
 func UsbCPort() *core.SVG {
-	return cacheUsbCPort.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M6 12h12\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"8\" rx=\"4\"/></g></svg>")
+	return cacheUsbCPort.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M6 12h12\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"8\" rx=\"4\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:nepali-rupee
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheNepaliRupee lazy.Cache
+var cacheNepaliRupee iconCache
 
 // NepaliRupee returns the nepali-rupee icon from the Lucide collection.
 func NepaliRupee() *core.SVG {
-	return cacheNepaliRupee.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m14 20l-8-8h4c5.333 0 5.333-8 0-8\"/><path d=\"M14 8c4.078 0 5.038 4.678 2.88 6.88M6 4h12\"/></g></svg>")
+	return cacheNepaliRupee.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m14 20l-8-8h4c5.333 0 5.333-8 0-8\"/><path d=\"M14 8c4.078 0 5.038 4.678 2.88 6.88M6 4h12\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:trailer
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheTrailer lazy.Cache
+var cacheTrailer iconCache
 
 // Trailer returns the trailer icon from the Lucide collection.
 func Trailer() *core.SVG {
-	return cacheTrailer.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 11.341V10m4 3v-3m4 7V8a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2\"/><path d=\"M22 15v1a1 1 0 0 1-1 1H10m-4-5.659V10\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/></g></svg>")
+	return cacheTrailer.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 11.341V10m4 3v-3m4 7V8a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2\"/><path d=\"M22 15v1a1 1 0 0 1-1 1H10m-4-5.659V10\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/></g></svg>")
 }

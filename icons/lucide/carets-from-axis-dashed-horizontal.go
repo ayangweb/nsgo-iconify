@@ -2,14 +2,11 @@
 // Iconify icon: lucide:carets-from-axis-dashed-horizontal
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCaretsFromAxisDashedHorizontal lazy.Cache
+var cacheCaretsFromAxisDashedHorizontal iconCache
 
 // CaretsFromAxisDashedHorizontal returns the carets-from-axis-dashed-horizontal icon from the Lucide collection.
 func CaretsFromAxisDashedHorizontal() *core.SVG {
-	return cacheCaretsFromAxisDashedHorizontal.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 12H8m8 0h-2m8 0h-2M4 12H2m5.298 5.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001zm0-11.424A1 1 0 0 0 8 8h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z\"/></svg>")
+	return cacheCaretsFromAxisDashedHorizontal.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 12H8m8 0h-2m8 0h-2M4 12H2m5.298 5.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001zm0-11.424A1 1 0 0 0 8 8h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z\"/></svg>")
 }

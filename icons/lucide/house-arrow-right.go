@@ -2,14 +2,11 @@
 // Iconify icon: lucide:house-arrow-right
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheHouseArrowRight lazy.Cache
+var cacheHouseArrowRight iconCache
 
 // HouseArrowRight returns the house-arrow-right icon from the Lucide collection.
 func HouseArrowRight() *core.SVG {
-	return cacheHouseArrowRight.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12.353 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v2.344\"/><path d=\"M14.87 12.508A1 1 0 0 0 14 12h-4a1 1 0 0 0-1 1v8m8.999 0l3-3h-6m6 0l-3-3\"/></g></svg>")
+	return cacheHouseArrowRight.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12.353 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v2.344\"/><path d=\"M14.87 12.508A1 1 0 0 0 14 12h-4a1 1 0 0 0-1 1v8m8.999 0l3-3h-6m6 0l-3-3\"/></g></svg>")
 }

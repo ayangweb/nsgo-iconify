@@ -2,14 +2,11 @@
 // Iconify icon: lucide:rotate-cw-clock
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheRotateCwClock lazy.Cache
+var cacheRotateCwClock iconCache
 
 // RotateCwClock returns the rotate-cw-clock icon from the Lucide collection.
 func RotateCwClock() *core.SVG {
-	return cacheRotateCwClock.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 7v5l4 2m0-6h5V3\"/><path d=\"m21 8l-2.3-2.3A9.7 9.7 0 0 0 12 3a9 9 0 1 0 9 9\"/></g></svg>")
+	return cacheRotateCwClock.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 7v5l4 2m0-6h5V3\"/><path d=\"m21 8l-2.3-2.3A9.7 9.7 0 0 0 12 3a9 9 0 1 0 9 9\"/></g></svg>")
 }

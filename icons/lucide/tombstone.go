@@ -2,14 +2,11 @@
 // Iconify icon: lucide:tombstone
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheTombstone lazy.Cache
+var cacheTombstone iconCache
 
 // Tombstone returns the tombstone icon from the Lucide collection.
 func Tombstone() *core.SVG {
-	return cacheTombstone.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 10h2m6 11V10a7 7 0 0 0-14 0v11m-3 0h20M9 14h6\"/></svg>")
+	return cacheTombstone.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 10h2m6 11V10a7 7 0 0 0-14 0v11m-3 0h20M9 14h6\"/></svg>")
 }

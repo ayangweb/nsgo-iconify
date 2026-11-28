@@ -2,14 +2,11 @@
 // Iconify icon: lucide:birdhouse
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheBirdhouse lazy.Cache
+var cacheBirdhouse iconCache
 
 // Birdhouse returns the birdhouse icon from the Lucide collection.
 func Birdhouse() *core.SVG {
-	return cacheBirdhouse.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 18v4m5-4l1.956-11.468M3 8l7.82-5.615a2 2 0 0 1 2.36 0L21 8M4 18h16M7 18L5.044 6.532\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/></g></svg>")
+	return cacheBirdhouse.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 18v4m5-4l1.956-11.468M3 8l7.82-5.615a2 2 0 0 1 2.36 0L21 8M4 18h16M7 18L5.044 6.532\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:zodiac-ophiuchus
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheZodiacOphiuchus lazy.Cache
+var cacheZodiacOphiuchus iconCache
 
 // ZodiacOphiuchus returns the zodiac-ophiuchus icon from the Lucide collection.
 func ZodiacOphiuchus() *core.SVG {
-	return cacheZodiacOphiuchus.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M3 10a6.06 6.06 0 0 1 9 0a6.06 6.06 0 0 0 9 0\"/><path d=\"M6 3v12a6 6 0 0 0 12 0V3\"/></g></svg>")
+	return cacheZodiacOphiuchus.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M3 10a6.06 6.06 0 0 1 9 0a6.06 6.06 0 0 0 9 0\"/><path d=\"M6 3v12a6 6 0 0 0 12 0V3\"/></g></svg>")
 }

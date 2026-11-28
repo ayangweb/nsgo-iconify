@@ -2,14 +2,11 @@
 // Iconify icon: lucide:tool-case
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheToolCase lazy.Cache
+var cacheToolCase iconCache
 
 // ToolCase returns the tool-case icon from the Lucide collection.
 func ToolCase() *core.SVG {
-	return cacheToolCase.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 15h4m.5-10.942l.571-1.429a1 1 0 0 1 1.3-.558l5 2a1 1 0 0 1 .549.534a.88.88 0 0 1 .01.765l-2.332 5.83\"/><path d=\"M15.634 11a2 2 0 0 0-.186-.34l-1.17-1.757l1.31-1.656a2 2 0 0 0-2.109-3.165l-2.032.57l-1.17-1.758a2 2 0 0 0-3.664 1.028l-.086 2.11l-2.032.568a2 2 0 0 0-.155 3.8l1.617.6M4 12.006A1 1 0 0 1 4.994 11H19a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/></g></svg>")
+	return cacheToolCase.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 15h4m.5-10.942l.571-1.429a1 1 0 0 1 1.3-.558l5 2a1 1 0 0 1 .549.534a.88.88 0 0 1 .01.765l-2.332 5.83\"/><path d=\"M15.634 11a2 2 0 0 0-.186-.34l-1.17-1.757l1.31-1.656a2 2 0 0 0-2.109-3.165l-2.032.57l-1.17-1.758a2 2 0 0 0-3.664 1.028l-.086 2.11l-2.032.568a2 2 0 0 0-.155 3.8l1.617.6M4 12.006A1 1 0 0 1 4.994 11H19a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/></g></svg>")
 }

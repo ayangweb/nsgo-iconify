@@ -2,14 +2,11 @@
 // Iconify icon: lucide:line-style
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLineStyle lazy.Cache
+var cacheLineStyle iconCache
 
 // LineStyle returns the line-style icon from the Lucide collection.
 func LineStyle() *core.SVG {
-	return cacheLineStyle.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 5h2m2 7h6m-2-7h2M3 12h6m-6 7h18M3 5h2\"/></svg>")
+	return cacheLineStyle.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 5h2m2 7h6m-2-7h2M3 12h6m-6 7h18M3 5h2\"/></svg>")
 }

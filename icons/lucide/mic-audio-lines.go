@@ -2,14 +2,11 @@
 // Iconify icon: lucide:mic-audio-lines
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheMicAudioLines lazy.Cache
+var cacheMicAudioLines iconCache
 
 // MicAudioLines returns the mic-audio-lines icon from the Lucide collection.
 func MicAudioLines() *core.SVG {
-	return cacheMicAudioLines.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 3v2.341M12 17v4m2-16v.341M18 5v13M2 10v3m20-3v3M6 6v11m3 4h6\"/><rect width=\"4\" height=\"8\" x=\"10\" y=\"9\" rx=\"2\"/></g></svg>")
+	return cacheMicAudioLines.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 3v2.341M12 17v4m2-16v.341M18 5v13M2 10v3m20-3v3M6 6v11m3 4h6\"/><rect width=\"4\" height=\"8\" x=\"10\" y=\"9\" rx=\"2\"/></g></svg>")
 }

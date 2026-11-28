@@ -2,14 +2,11 @@
 // Iconify icon: lucide:zodiac-pisces
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheZodiacPisces lazy.Cache
+var cacheZodiacPisces iconCache
 
 // ZodiacPisces returns the zodiac-pisces icon from the Lucide collection.
 func ZodiacPisces() *core.SVG {
-	return cacheZodiacPisces.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 21a15 15 0 0 1 0-18m1 9H4m1-9a15 15 0 0 1 0 18\"/></svg>")
+	return cacheZodiacPisces.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 21a15 15 0 0 1 0-18m1 9H4m1-9a15 15 0 0 1 0 18\"/></svg>")
 }

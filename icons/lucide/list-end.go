@@ -2,14 +2,11 @@
 // Iconify icon: lucide:list-end
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheListEnd lazy.Cache
+var cacheListEnd iconCache
 
 // ListEnd returns the list-end icon from the Lucide collection.
 func ListEnd() *core.SVG {
-	return cacheListEnd.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 5H3m13 7H3m6 7H3m13-3l-3 3l3 3\"/><path d=\"M21 5v12a2 2 0 0 1-2 2h-6\"/></g></svg>")
+	return cacheListEnd.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 5H3m13 7H3m6 7H3m13-3l-3 3l3 3\"/><path d=\"M21 5v12a2 2 0 0 1-2 2h-6\"/></g></svg>")
 }

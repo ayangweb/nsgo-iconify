@@ -2,14 +2,11 @@
 // Iconify icon: lucide:rectangle-horizontal-plus
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheRectangleHorizontalPlus lazy.Cache
+var cacheRectangleHorizontalPlus iconCache
 
 // RectangleHorizontalPlus returns the rectangle-horizontal-plus icon from the Lucide collection.
 func RectangleHorizontalPlus() *core.SVG {
-	return cacheRectangleHorizontalPlus.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 9v6m-3-3h6\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/></g></svg>")
+	return cacheRectangleHorizontalPlus.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 9v6m-3-3h6\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/></g></svg>")
 }

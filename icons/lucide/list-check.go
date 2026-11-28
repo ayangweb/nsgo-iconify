@@ -2,14 +2,11 @@
 // Iconify icon: lucide:list-check
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheListCheck lazy.Cache
+var cacheListCheck iconCache
 
 // ListCheck returns the list-check icon from the Lucide collection.
 func ListCheck() *core.SVG {
-	return cacheListCheck.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16 5H3m13 7H3m8 7H3m12-1l2 2l4-4\"/></svg>")
+	return cacheListCheck.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16 5H3m13 7H3m8 7H3m12-1l2 2l4-4\"/></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:letter-p
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLetterP lazy.Cache
+var cacheLetterP iconCache
 
 // LetterP returns the letter-p icon from the Lucide collection.
 func LetterP() *core.SVG {
-	return cacheLetterP.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 12h8a4 4 0 0 0 0-8H7a1 1 0 0 0-1 1v15\"/></svg>")
+	return cacheLetterP.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 12h8a4 4 0 0 0 0-8H7a1 1 0 0 0-1 1v15\"/></svg>")
 }

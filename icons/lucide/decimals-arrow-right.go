@@ -2,14 +2,11 @@
 // Iconify icon: lucide:decimals-arrow-right
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheDecimalsArrowRight lazy.Cache
+var cacheDecimalsArrowRight iconCache
 
 // DecimalsArrowRight returns the decimals-arrow-right icon from the Lucide collection.
 func DecimalsArrowRight() *core.SVG {
-	return cacheDecimalsArrowRight.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 18h10m-3 3l3-3l-3-3M3 11h.01\"/><rect width=\"5\" height=\"8\" x=\"15\" y=\"3\" rx=\"2.5\"/><rect width=\"5\" height=\"8\" x=\"6\" y=\"3\" rx=\"2.5\"/></g></svg>")
+	return cacheDecimalsArrowRight.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 18h10m-3 3l3-3l-3-3M3 11h.01\"/><rect width=\"5\" height=\"8\" x=\"15\" y=\"3\" rx=\"2.5\"/><rect width=\"5\" height=\"8\" x=\"6\" y=\"3\" rx=\"2.5\"/></g></svg>")
 }

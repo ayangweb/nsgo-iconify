@@ -2,14 +2,11 @@
 // Iconify icon: lucide:mop-sparkles
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheMopSparkles lazy.Cache
+var cacheMopSparkles iconCache
 
 // MopSparkles returns the mop-sparkles icon from the Lucide collection.
 func MopSparkles() *core.SVG {
-	return cacheMopSparkles.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 22a3 3 0 0 1-3-3\"/><path d=\"M10 22c2.761 0 5-1.79 5-4c-4.42 0-4.08-5-8.5-5a4.501 4.501 0 0 0 0 9zm0-19H8m4.5 8.5L22 2m-2 11v4m2-2h-4M4 5v4m2-2H2\"/><path d=\"m6.98 13.02l2.665-2.664a1.21 1.21 0 0 1 1.71 0l2.29 2.288a1.21 1.21 0 0 1 0 1.712l-2.088 2.087M9 2v2\"/></g></svg>")
+	return cacheMopSparkles.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 22a3 3 0 0 1-3-3\"/><path d=\"M10 22c2.761 0 5-1.79 5-4c-4.42 0-4.08-5-8.5-5a4.501 4.501 0 0 0 0 9zm0-19H8m4.5 8.5L22 2m-2 11v4m2-2h-4M4 5v4m2-2H2\"/><path d=\"m6.98 13.02l2.665-2.664a1.21 1.21 0 0 1 1.71 0l2.29 2.288a1.21 1.21 0 0 1 0 1.712l-2.088 2.087M9 2v2\"/></g></svg>")
 }

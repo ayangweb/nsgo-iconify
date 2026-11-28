@@ -2,14 +2,11 @@
 // Iconify icon: lucide:letter-h
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLetterH lazy.Cache
+var cacheLetterH iconCache
 
 // LetterH returns the letter-h icon from the Lucide collection.
 func LetterH() *core.SVG {
-	return cacheLetterH.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 20V4M6 12h12M6 20V4\"/></svg>")
+	return cacheLetterH.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 20V4M6 12h12M6 20V4\"/></svg>")
 }

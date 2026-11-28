@@ -2,14 +2,11 @@
 // Iconify icon: lucide:stroke-line-cap-round
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheStrokeLineCapRound lazy.Cache
+var cacheStrokeLineCapRound iconCache
 
 // StrokeLineCapRound returns the stroke-line-cap-round icon from the Lucide collection.
 func StrokeLineCapRound() *core.SVG {
-	return cacheStrokeLineCapRound.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13.99 12H14M2 12h2M2 4h12a8 8 0 0 1 0 16H2m6-8h2\"/></svg>")
+	return cacheStrokeLineCapRound.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13.99 12H14M2 12h2M2 4h12a8 8 0 0 1 0 16H2m6-8h2\"/></svg>")
 }

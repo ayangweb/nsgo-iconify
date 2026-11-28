@@ -2,14 +2,11 @@
 // Iconify icon: lucide:search-exclamation-point
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSearchExclamationPoint lazy.Cache
+var cacheSearchExclamationPoint iconCache
 
 // SearchExclamationPoint returns the search-exclamation-point icon from the Lucide collection.
 func SearchExclamationPoint() *core.SVG {
-	return cacheSearchExclamationPoint.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21l-4.3-4.3M11 7v4m0 4h.01\"/></g></svg>")
+	return cacheSearchExclamationPoint.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21l-4.3-4.3M11 7v4m0 4h.01\"/></g></svg>")
 }

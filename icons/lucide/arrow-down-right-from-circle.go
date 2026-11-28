@@ -2,14 +2,11 @@
 // Iconify icon: lucide:arrow-down-right-from-circle
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheArrowDownRightFromCircle lazy.Cache
+var cacheArrowDownRightFromCircle iconCache
 
 // ArrowDownRightFromCircle returns the arrow-down-right-from-circle icon from the Lucide collection.
 func ArrowDownRightFromCircle() *core.SVG {
-	return cacheArrowDownRightFromCircle.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 22a10 10 0 1 1 10-10m0 10L12 12m10 4v6h-6\"/></svg>")
+	return cacheArrowDownRightFromCircle.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 22a10 10 0 1 1 10-10m0 10L12 12m10 4v6h-6\"/></svg>")
 }

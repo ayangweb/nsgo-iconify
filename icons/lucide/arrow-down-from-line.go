@@ -2,14 +2,11 @@
 // Iconify icon: lucide:arrow-down-from-line
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheArrowDownFromLine lazy.Cache
+var cacheArrowDownFromLine iconCache
 
 // ArrowDownFromLine returns the arrow-down-from-line icon from the Lucide collection.
 func ArrowDownFromLine() *core.SVG {
-	return cacheArrowDownFromLine.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 3H5m7 18V7m-6 8l6 6l6-6\"/></svg>")
+	return cacheArrowDownFromLine.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 3H5m7 18V7m-6 8l6 6l6-6\"/></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:list-x-corner
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheListXCorner lazy.Cache
+var cacheListXCorner iconCache
 
 // ListXCorner returns the list-x-corner icon from the Lucide collection.
 func ListXCorner() *core.SVG {
-	return cacheListXCorner.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m15 16l5 5m-4-9H3m13-7H3m17 11l-5 5M3 19h8.5\"/></svg>")
+	return cacheListXCorner.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m15 16l5 5m-4-9H3m13-7H3m17 11l-5 5M3 19h8.5\"/></svg>")
 }

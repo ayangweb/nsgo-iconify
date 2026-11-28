@@ -2,14 +2,11 @@
 // Iconify icon: lucide:message-circle-text
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheMessageCircleText lazy.Cache
+var cacheMessageCircleText iconCache
 
 // MessageCircleText returns the message-circle-text icon from the Lucide collection.
 func MessageCircleText() *core.SVG {
-	return cacheMessageCircleText.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3.086 17.509a2 2 0 0 0-.094-1.167a10 10 0 1 1 4.777 4.719a2 2 0 0 0-1.099-.092l-3.413.998a1 1 0 0 1-1.236-1.168zM8 12h9m-9 4h5M8 8h7\"/></svg>")
+	return cacheMessageCircleText.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3.086 17.509a2 2 0 0 0-.094-1.167a10 10 0 1 1 4.777 4.719a2 2 0 0 0-1.099-.092l-3.413.998a1 1 0 0 1-1.236-1.168zM8 12h9m-9 4h5M8 8h7\"/></svg>")
 }

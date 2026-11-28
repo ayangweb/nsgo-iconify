@@ -2,14 +2,11 @@
 // Iconify icon: lucide:stroke-line-join-round
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheStrokeLineJoinRound lazy.Cache
+var cacheStrokeLineJoinRound iconCache
 
 // StrokeLineJoinRound returns the stroke-line-join-round icon from the Lucide collection.
 func StrokeLineJoinRound() *core.SVG {
-	return cacheStrokeLineJoinRound.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 21v-2.002M3 3h8a10 10 0 0 1 10 10v8M5 13H3m6 0h1a1 1 0 0 1 1 1v1\"/></svg>")
+	return cacheStrokeLineJoinRound.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 21v-2.002M3 3h8a10 10 0 0 1 10 10v8M5 13H3m6 0h1a1 1 0 0 1 1 1v1\"/></svg>")
 }

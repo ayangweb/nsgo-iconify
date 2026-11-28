@@ -2,14 +2,11 @@
 // Iconify icon: lucide:square-arrow-down-enter
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSquareArrowDownEnter lazy.Cache
+var cacheSquareArrowDownEnter iconCache
 
 // SquareArrowDownEnter returns the square-arrow-down-enter icon from the Lucide collection.
 func SquareArrowDownEnter() *core.SVG {
-	return cacheSquareArrowDownEnter.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 3v10m4-10h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3\"/><path d=\"m8 9l4 4l4-4\"/></g></svg>")
+	return cacheSquareArrowDownEnter.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 3v10m4-10h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3\"/><path d=\"m8 9l4 4l4-4\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:arrow-up-left-from-circle
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheArrowUpLeftFromCircle lazy.Cache
+var cacheArrowUpLeftFromCircle iconCache
 
 // ArrowUpLeftFromCircle returns the arrow-up-left-from-circle icon from the Lucide collection.
 func ArrowUpLeftFromCircle() *core.SVG {
-	return cacheArrowUpLeftFromCircle.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2 8V2h6M2 2l10 10m0-10A10 10 0 1 1 2 12\"/></svg>")
+	return cacheArrowUpLeftFromCircle.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2 8V2h6M2 2l10 10m0-10A10 10 0 1 1 2 12\"/></svg>")
 }

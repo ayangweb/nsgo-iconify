@@ -2,14 +2,11 @@
 // Iconify icon: lucide:list-clock
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheListClock lazy.Cache
+var cacheListClock iconCache
 
 // ListClock returns the list-clock icon from the Lucide collection.
 func ListClock() *core.SVG {
-	return cacheListClock.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 13v2.2l1.6 1M3 12h3.458M3 19h3.832M3 5h18\"/><circle cx=\"16\" cy=\"15\" r=\"6\"/></g></svg>")
+	return cacheListClock.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 13v2.2l1.6 1M3 12h3.458M3 19h3.832M3 5h18\"/><circle cx=\"16\" cy=\"15\" r=\"6\"/></g></svg>")
 }

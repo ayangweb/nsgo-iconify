@@ -2,14 +2,11 @@
 // Iconify icon: lucide:zodiac-sagittarius
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheZodiacSagittarius lazy.Cache
+var cacheZodiacSagittarius iconCache
 
 // ZodiacSagittarius returns the zodiac-sagittarius icon from the Lucide collection.
 func ZodiacSagittarius() *core.SVG {
-	return cacheZodiacSagittarius.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 3h6v6m0-6L3 21M9 9l6 6\"/></svg>")
+	return cacheZodiacSagittarius.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 3h6v6m0-6L3 21M9 9l6 6\"/></svg>")
 }

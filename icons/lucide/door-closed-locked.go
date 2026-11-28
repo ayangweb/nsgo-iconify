@@ -2,14 +2,11 @@
 // Iconify icon: lucide:door-closed-locked
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheDoorClosedLocked lazy.Cache
+var cacheDoorClosedLocked iconCache
 
 // DoorClosedLocked returns the door-closed-locked icon from the Lucide collection.
 func DoorClosedLocked() *core.SVG {
-	return cacheDoorClosedLocked.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M19 8V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m-3 0h8m10-5v-2a2 2 0 0 0-4 0v2m-7-4h.01\"/><rect width=\"8\" height=\"5\" x=\"14\" y=\"16\" rx=\"1\"/></g></svg>")
+	return cacheDoorClosedLocked.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M19 8V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m-3 0h8m10-5v-2a2 2 0 0 0-4 0v2m-7-4h.01\"/><rect width=\"8\" height=\"5\" x=\"14\" y=\"16\" rx=\"1\"/></g></svg>")
 }

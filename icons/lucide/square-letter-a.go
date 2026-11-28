@@ -2,14 +2,11 @@
 // Iconify icon: lucide:square-letter-a
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSquareLetterA lazy.Cache
+var cacheSquareLetterA iconCache
 
 // SquareLetterA returns the square-letter-a icon from the Lucide collection.
 func SquareLetterA() *core.SVG {
-	return cacheSquareLetterA.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m8 16l3.453-7.648a.6.6 0 0 1 1.094 0L16 16m-1-2H9\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/></g></svg>")
+	return cacheSquareLetterA.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m8 16l3.453-7.648a.6.6 0 0 1 1.094 0L16 16m-1-2H9\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/></g></svg>")
 }

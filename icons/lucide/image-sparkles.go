@@ -2,14 +2,11 @@
 // Iconify icon: lucide:image-sparkles
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheImageSparkles lazy.Cache
+var cacheImageSparkles iconCache
 
 // ImageSparkles returns the image-sparkles icon from the Lucide collection.
 func ImageSparkles() *core.SVG {
-	return cacheImageSparkles.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M13 3h2m-1-1v2m4 2h4m-2-2v4m1 3.873V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m6 21l9.086-9.086a2 2 0 0 1 2.828 0L21 15\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/></g></svg>")
+	return cacheImageSparkles.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M13 3h2m-1-1v2m4 2h4m-2-2v4m1 3.873V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m6 21l9.086-9.086a2 2 0 0 1 2.828 0L21 15\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/></g></svg>")
 }

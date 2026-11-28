@@ -2,14 +2,11 @@
 // Iconify icon: lucide:graph-hub
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheGraphHub lazy.Cache
+var cacheGraphHub iconCache
 
 // GraphHub returns the graph-hub icon from the Lucide collection.
 func GraphHub() *core.SVG {
-	return cacheGraphHub.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"12\" cy=\"7\" r=\"4\"/><circle cx=\"4\" cy=\"19\" r=\"2\"/><circle cx=\"12\" cy=\"19\" r=\"2\"/><circle cx=\"20\" cy=\"19\" r=\"2\"/><path d=\"M8 7a4 4 0 0 0-4 4v6m8-6v6m4-10a4 4 0 0 1 4 4v6\"/></g></svg>")
+	return cacheGraphHub.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"12\" cy=\"7\" r=\"4\"/><circle cx=\"4\" cy=\"19\" r=\"2\"/><circle cx=\"12\" cy=\"19\" r=\"2\"/><circle cx=\"20\" cy=\"19\" r=\"2\"/><path d=\"M8 7a4 4 0 0 0-4 4v6m8-6v6m4-10a4 4 0 0 1 4 4v6\"/></g></svg>")
 }

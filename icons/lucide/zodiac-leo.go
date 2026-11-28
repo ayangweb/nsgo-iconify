@@ -2,14 +2,11 @@
 // Iconify icon: lucide:zodiac-leo
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheZodiacLeo lazy.Cache
+var cacheZodiacLeo iconCache
 
 // ZodiacLeo returns the zodiac-leo icon from the Lucide collection.
 func ZodiacLeo() *core.SVG {
-	return cacheZodiacLeo.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 16c0-4-3-4.5-3-8a5 5 0 0 1 10 0c0 3.466-3 6.196-3 10a3 3 0 0 0 6 0\"/><circle cx=\"7\" cy=\"16\" r=\"3\"/></g></svg>")
+	return cacheZodiacLeo.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 16c0-4-3-4.5-3-8a5 5 0 0 1 10 0c0 3.466-3 6.196-3 10a3 3 0 0 0 6 0\"/><circle cx=\"7\" cy=\"16\" r=\"3\"/></g></svg>")
 }

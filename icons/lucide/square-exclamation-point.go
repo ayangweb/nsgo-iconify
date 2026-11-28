@@ -2,14 +2,11 @@
 // Iconify icon: lucide:square-exclamation-point
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSquareExclamationPoint lazy.Cache
+var cacheSquareExclamationPoint iconCache
 
 // SquareExclamationPoint returns the square-exclamation-point icon from the Lucide collection.
 func SquareExclamationPoint() *core.SVG {
-	return cacheSquareExclamationPoint.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 8v4m0 4h.01\"/></g></svg>")
+	return cacheSquareExclamationPoint.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 8v4m0 4h.01\"/></g></svg>")
 }

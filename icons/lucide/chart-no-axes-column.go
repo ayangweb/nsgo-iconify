@@ -2,14 +2,11 @@
 // Iconify icon: lucide:chart-no-axes-column
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheChartNoAxesColumn lazy.Cache
+var cacheChartNoAxesColumn iconCache
 
 // ChartNoAxesColumn returns the chart-no-axes-column icon from the Lucide collection.
 func ChartNoAxesColumn() *core.SVG {
-	return cacheChartNoAxesColumn.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 21v-6m7 6V3m7 18V9\"/></svg>")
+	return cacheChartNoAxesColumn.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 21v-6m7 6V3m7 18V9\"/></svg>")
 }

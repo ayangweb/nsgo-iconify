@@ -2,14 +2,11 @@
 // Iconify icon: lucide:clock-arrow-right
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheClockArrowRight lazy.Cache
+var cacheClockArrowRight iconCache
 
 // ClockArrowRight returns the clock-arrow-right icon from the Lucide collection.
 func ClockArrowRight() *core.SVG {
-	return cacheClockArrowRight.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 6v6l2 1\"/><path d=\"M13.5 21.885A10 10 0 1 1 22 12m-8 6h8\"/><path d=\"m18 22l4-4l-4-4\"/></g></svg>")
+	return cacheClockArrowRight.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 6v6l2 1\"/><path d=\"M13.5 21.885A10 10 0 1 1 22 12m-8 6h8\"/><path d=\"m18 22l4-4l-4-4\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:face-grinning
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheFaceGrinning lazy.Cache
+var cacheFaceGrinning iconCache
 
 // FaceGrinning returns the face-grinning icon from the Lucide collection.
 func FaceGrinning() *core.SVG {
-	return cacheFaceGrinning.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15 10V9m-7.916 5.302a5.12 5.12 0 0 0 9.833 0a.24.24 0 0 0-.235-.302H7.32a.24.24 0 0 0-.235.302M9 10V9\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
+	return cacheFaceGrinning.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15 10V9m-7.916 5.302a5.12 5.12 0 0 0 9.833 0a.24.24 0 0 0-.235-.302H7.32a.24.24 0 0 0-.235.302M9 10V9\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
 }

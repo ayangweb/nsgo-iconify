@@ -2,14 +2,11 @@
 // Iconify icon: lucide:square-padding-vertical
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSquarePaddingVertical lazy.Cache
+var cacheSquarePaddingVertical iconCache
 
 // SquarePaddingVertical returns the square-padding-vertical icon from the Lucide collection.
 func SquarePaddingVertical() *core.SVG {
-	return cacheSquarePaddingVertical.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M8 17h8M8 7h8\"/></g></svg>")
+	return cacheSquarePaddingVertical.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M8 17h8M8 7h8\"/></g></svg>")
 }

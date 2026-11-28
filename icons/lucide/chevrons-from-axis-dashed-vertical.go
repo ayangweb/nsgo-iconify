@@ -2,14 +2,11 @@
 // Iconify icon: lucide:chevrons-from-axis-dashed-vertical
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheChevronsFromAxisDashedVertical lazy.Cache
+var cacheChevronsFromAxisDashedVertical iconCache
 
 // ChevronsFromAxisDashedVertical returns the chevrons-from-axis-dashed-vertical icon from the Lucide collection.
 func ChevronsFromAxisDashedVertical() *core.SVG {
-	return cacheChevronsFromAxisDashedVertical.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 14v2m0 4v2m0-20v2m0 4v2m5-2l4 4l-4 4M7 8l-4 4l4 4\"/></svg>")
+	return cacheChevronsFromAxisDashedVertical.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 14v2m0 4v2m0-20v2m0 4v2m5-2l4 4l-4 4M7 8l-4 4l4 4\"/></svg>")
 }

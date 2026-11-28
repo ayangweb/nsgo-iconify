@@ -2,14 +2,11 @@
 // Iconify icon: lucide:computer
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheComputer lazy.Cache
+var cacheComputer iconCache
 
 // Computer returns the computer icon from the Lucide collection.
 func Computer() *core.SVG {
-	return cacheComputer.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 18h6M6 18h.01M8 6h1\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"2\" rx=\"2\"/></g></svg>")
+	return cacheComputer.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 18h6M6 18h.01M8 6h1\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"2\" rx=\"2\"/></g></svg>")
 }

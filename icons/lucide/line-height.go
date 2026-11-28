@@ -2,14 +2,11 @@
 // Iconify icon: lucide:line-height
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLineHeight lazy.Cache
+var cacheLineHeight iconCache
 
 // LineHeight returns the line-height icon from the Lucide collection.
 func LineHeight() *core.SVG {
-	return cacheLineHeight.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 14H9m12 7H3M21 3H3m5 13l3.453-7.648a.6.6 0 0 1 1.094.001L16 16\"/></svg>")
+	return cacheLineHeight.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 14H9m12 7H3M21 3H3m5 13l3.453-7.648a.6.6 0 0 1 1.094.001L16 16\"/></svg>")
 }

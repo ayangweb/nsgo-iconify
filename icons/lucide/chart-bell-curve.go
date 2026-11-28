@@ -2,14 +2,11 @@
 // Iconify icon: lucide:chart-bell-curve
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheChartBellCurve lazy.Cache
+var cacheChartBellCurve iconCache
 
 // ChartBellCurve returns the chart-bell-curve icon from the Lucide collection.
 func ChartBellCurve() *core.SVG {
-	return cacheChartBellCurve.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c3.5 0 2.5-10 6-10s2.5 10 6 10\"/></g></svg>")
+	return cacheChartBellCurve.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c3.5 0 2.5-10 6-10s2.5 10 6 10\"/></g></svg>")
 }

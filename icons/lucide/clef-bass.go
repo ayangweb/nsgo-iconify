@@ -2,14 +2,11 @@
 // Iconify icon: lucide:clef-bass
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheClefBass lazy.Cache
+var cacheClefBass iconCache
 
 // ClefBass returns the clef-bass icon from the Lucide collection.
 func ClefBass() *core.SVG {
-	return cacheClefBass.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M19 11h.01M19 6h.01M5 8c0-4 4-4 4-4c6 0 6 6 6 6c0 7-10 11-10 11\"/><circle cx=\"7\" cy=\"8\" r=\"2\"/></g></svg>")
+	return cacheClefBass.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M19 11h.01M19 6h.01M5 8c0-4 4-4 4-4c6 0 6 6 6 6c0 7-10 11-10 11\"/><circle cx=\"7\" cy=\"8\" r=\"2\"/></g></svg>")
 }

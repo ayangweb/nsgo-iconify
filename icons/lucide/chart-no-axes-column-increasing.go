@@ -2,14 +2,11 @@
 // Iconify icon: lucide:chart-no-axes-column-increasing
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheChartNoAxesColumnIncreasing lazy.Cache
+var cacheChartNoAxesColumnIncreasing iconCache
 
 // ChartNoAxesColumnIncreasing returns the chart-no-axes-column-increasing icon from the Lucide collection.
 func ChartNoAxesColumnIncreasing() *core.SVG {
-	return cacheChartNoAxesColumnIncreasing.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 21v-6m7 6V9m7 12V3\"/></svg>")
+	return cacheChartNoAxesColumnIncreasing.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 21v-6m7 6V9m7 12V3\"/></svg>")
 }

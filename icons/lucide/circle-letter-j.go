@@ -2,14 +2,11 @@
 // Iconify icon: lucide:circle-letter-j
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCircleLetterJ lazy.Cache
+var cacheCircleLetterJ iconCache
 
 // CircleLetterJ returns the circle-letter-j icon from the Lucide collection.
 func CircleLetterJ() *core.SVG {
-	return cacheCircleLetterJ.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M14 8v5.5a1 1 0 0 1-5 0V13\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
+	return cacheCircleLetterJ.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M14 8v5.5a1 1 0 0 1-5 0V13\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
 }

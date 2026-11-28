@@ -2,14 +2,11 @@
 // Iconify icon: lucide:x-line-top
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheXLineTop lazy.Cache
+var cacheXLineTop iconCache
 
 // XLineTop returns the x-line-top icon from the Lucide collection.
 func XLineTop() *core.SVG {
-	return cacheXLineTop.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 4H6m12 4L6 20M6 8l12 12\"/></svg>")
+	return cacheXLineTop.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 4H6m12 4L6 20M6 8l12 12\"/></svg>")
 }

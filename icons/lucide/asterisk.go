@@ -2,14 +2,11 @@
 // Iconify icon: lucide:asterisk
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheAsterisk lazy.Cache
+var cacheAsterisk iconCache
 
 // Asterisk returns the asterisk icon from the Lucide collection.
 func Asterisk() *core.SVG {
-	return cacheAsterisk.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5v14m6.065-10.504l-12.125 7m0-6.992l12.125 7\"/></svg>")
+	return cacheAsterisk.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5v14m6.065-10.504l-12.125 7m0-6.992l12.125 7\"/></svg>")
 }

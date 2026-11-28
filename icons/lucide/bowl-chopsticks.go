@@ -2,14 +2,11 @@
 // Iconify icon: lucide:bowl-chopsticks
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheBowlChopsticks lazy.Cache
+var cacheBowlChopsticks iconCache
 
 // BowlChopsticks returns the bowl-chopsticks icon from the Lucide collection.
 func BowlChopsticks() *core.SVG {
-	return cacheBowlChopsticks.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m14 12l4-9m4 2l-4 7M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12zm1-.05a3.5 3.5 0 1 1 5 0M7 21h10\"/></svg>")
+	return cacheBowlChopsticks.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m14 12l4-9m4 2l-4 7M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12zm1-.05a3.5 3.5 0 1 1 5 0M7 21h10\"/></svg>")
 }

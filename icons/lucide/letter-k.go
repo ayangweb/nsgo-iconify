@@ -2,14 +2,11 @@
 // Iconify icon: lucide:letter-k
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLetterK lazy.Cache
+var cacheLetterK iconCache
 
 // LetterK returns the letter-k icon from the Lucide collection.
 func LetterK() *core.SVG {
-	return cacheLetterK.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 4L6 15m0 5V4m3 8l8 8\"/></svg>")
+	return cacheLetterK.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 4L6 15m0 5V4m3 8l8 8\"/></svg>")
 }

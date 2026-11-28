@@ -2,14 +2,11 @@
 // Iconify icon: lucide:letter-f
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLetterF lazy.Cache
+var cacheLetterF iconCache
 
 // LetterF returns the letter-f icon from the Lucide collection.
 func LetterF() *core.SVG {
-	return cacheLetterF.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 12h8m-8 8V5a1 1 0 0 1 1-1h11\"/></svg>")
+	return cacheLetterF.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 12h8m-8 8V5a1 1 0 0 1 1-1h11\"/></svg>")
 }

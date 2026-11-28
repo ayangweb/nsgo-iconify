@@ -2,14 +2,11 @@
 // Iconify icon: lucide:printer-3d
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cachePrinter_3d lazy.Cache
+var cachePrinter_3d iconCache
 
 // Printer_3d returns the printer-3d icon from the Lucide collection.
 func Printer_3d() *core.SVG {
-	return cachePrinter_3d.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 11v1m2-4h8m-5 12v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3m-4 0h16\"/><path d=\"M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18M4 8h4\"/><path d=\"M8.635 10.093A2 2 0 0 1 8 8.631V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-.293.707l-1 1a1 1 0 0 1-1.414 0z\"/></g></svg>")
+	return cachePrinter_3d.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M10 11v1m2-4h8m-5 12v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3m-4 0h16\"/><path d=\"M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18M4 8h4\"/><path d=\"M8.635 10.093A2 2 0 0 1 8 8.631V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-.293.707l-1 1a1 1 0 0 1-1.414 0z\"/></g></svg>")
 }

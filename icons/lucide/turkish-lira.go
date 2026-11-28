@@ -2,14 +2,11 @@
 // Iconify icon: lucide:turkish-lira
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheTurkishLira lazy.Cache
+var cacheTurkishLira iconCache
 
 // TurkishLira returns the turkish-lira icon from the Lucide collection.
 func TurkishLira() *core.SVG {
-	return cacheTurkishLira.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m14 10l-8 4m8-9L6 9m12 3a8 8 0 0 1-7.003 7.937c-.547.07-.997-.385-.997-.937V4\"/></svg>")
+	return cacheTurkishLira.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m14 10l-8 4m8-9L6 9m12 3a8 8 0 0 1-7.003 7.937c-.547.07-.997-.385-.997-.937V4\"/></svg>")
 }

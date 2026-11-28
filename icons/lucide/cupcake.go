@@ -2,14 +2,11 @@
 // Iconify icon: lucide:cupcake
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCupcake lazy.Cache
+var cacheCupcake iconCache
 
 // Cupcake returns the cupcake icon from the Lucide collection.
 func Cupcake() *core.SVG {
-	return cacheCupcake.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 22v-9m2-9h1a3 3 0 0 1 3 3l-.004.125A4 4 0 0 1 21 11v2m-5.5 9l1.5-9m4 0a1 1 0 0 1 .919 1.394l-2.74 6.394A2 2 0 0 1 17.34 22H6.659a2 2 0 0 1-1.838-1.212l-2.74-6.394A1 1 0 0 1 3 13zM3 13v-2a4 4 0 0 1 3.003-3.875L6 7a3 3 0 0 1 3-3h1M8.5 22L7 13\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/></g></svg>")
+	return cacheCupcake.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 22v-9m2-9h1a3 3 0 0 1 3 3l-.004.125A4 4 0 0 1 21 11v2m-5.5 9l1.5-9m4 0a1 1 0 0 1 .919 1.394l-2.74 6.394A2 2 0 0 1 17.34 22H6.659a2 2 0 0 1-1.838-1.212l-2.74-6.394A1 1 0 0 1 3 13zM3 13v-2a4 4 0 0 1 3.003-3.875L6 7a3 3 0 0 1 3-3h1M8.5 22L7 13\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/></g></svg>")
 }

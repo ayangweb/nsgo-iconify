@@ -2,14 +2,11 @@
 // Iconify icon: lucide:mirror-rectangular
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheMirrorRectangular lazy.Cache
+var cacheMirrorRectangular iconCache
 
 // MirrorRectangular returns the mirror-rectangular icon from the Lucide collection.
 func MirrorRectangular() *core.SVG {
-	return cacheMirrorRectangular.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M11 6L8 9m8-2l-8 8\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/></g></svg>")
+	return cacheMirrorRectangular.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M11 6L8 9m8-2l-8 8\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:square-scissors
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSquareScissors lazy.Cache
+var cacheSquareScissors iconCache
 
 // SquareScissors returns the square-scissors icon from the Lucide collection.
 func SquareScissors() *core.SVG {
-	return cacheSquareScissors.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m17 17l-2.18-2.18m-5.26-.38L17 7M9.56 9.56L12 12\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.5\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/></g></svg>")
+	return cacheSquareScissors.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m17 17l-2.18-2.18m-5.26-.38L17 7M9.56 9.56L12 12\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.5\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:handle-bottom-right
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheHandleBottomRight lazy.Cache
+var cacheHandleBottomRight iconCache
 
 // HandleBottomRight returns the handle-bottom-right icon from the Lucide collection.
 func HandleBottomRight() *core.SVG {
-	return cacheHandleBottomRight.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 8L8 21m13-6l-6 6\"/></svg>")
+	return cacheHandleBottomRight.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 8L8 21m13-6l-6 6\"/></svg>")
 }

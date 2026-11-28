@@ -2,14 +2,11 @@
 // Iconify icon: lucide:face-expressionless
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheFaceExpressionless lazy.Cache
+var cacheFaceExpressionless iconCache
 
 // FaceExpressionless returns the face-expressionless icon from the Lucide collection.
 func FaceExpressionless() *core.SVG {
-	return cacheFaceExpressionless.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M14 10h2m-8 0h2m-2 6h8\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
+	return cacheFaceExpressionless.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M14 10h2m-8 0h2m-2 6h8\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
 }

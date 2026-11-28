@@ -2,14 +2,11 @@
 // Iconify icon: lucide:line-dot-top-vertical
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLineDotTopVertical lazy.Cache
+var cacheLineDotTopVertical iconCache
 
 // LineDotTopVertical returns the line-dot-top-vertical icon from the Lucide collection.
 func LineDotTopVertical() *core.SVG {
-	return cacheLineDotTopVertical.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 9v12\"/><circle cx=\"12\" cy=\"6\" r=\"3\"/></g></svg>")
+	return cacheLineDotTopVertical.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 9v12\"/><circle cx=\"12\" cy=\"6\" r=\"3\"/></g></svg>")
 }

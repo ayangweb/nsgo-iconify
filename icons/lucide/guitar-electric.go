@@ -2,14 +2,11 @@
 // Iconify icon: lucide:guitar-electric
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheGuitarElectric lazy.Cache
+var cacheGuitarElectric iconCache
 
 // GuitarElectric returns the guitar-electric icon from the Lucide collection.
 func GuitarElectric() *core.SVG {
-	return cacheGuitarElectric.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m12.172 11.828l4.242-4.242m0 0A2 2 0 0 0 17 6.172V5a2 2 0 0 1 1.177-1.823L20.59 2.09a1 1 0 0 1 1.32 1.32l-1.088 2.412A2 2 0 0 1 19 7h-1a2 2 0 0 0-1.586.586M6 16l2 2m.23-8.15a3 3 0 0 1 1.28-1.454a1 1 0 0 1 1.496.815a4 4 0 0 0 3.783 3.783a1 1 0 0 1 .815 1.496a3 3 0 0 1-1.454 1.28l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4a6 6 0 0 1-6-6a4 4 0 0 1 4-4a2 2 0 0 0 1.85-1.23z\"/></svg>")
+	return cacheGuitarElectric.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m12.172 11.828l4.242-4.242m0 0A2 2 0 0 0 17 6.172V5a2 2 0 0 1 1.177-1.823L20.59 2.09a1 1 0 0 1 1.32 1.32l-1.088 2.412A2 2 0 0 1 19 7h-1a2 2 0 0 0-1.586.586M6 16l2 2m.23-8.15a3 3 0 0 1 1.28-1.454a1 1 0 0 1 1.496.815a4 4 0 0 0 3.783 3.783a1 1 0 0 1 .815 1.496a3 3 0 0 1-1.454 1.28l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4a6 6 0 0 1-6-6a4 4 0 0 1 4-4a2 2 0 0 0 1.85-1.23z\"/></svg>")
 }

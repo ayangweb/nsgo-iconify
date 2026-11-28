@@ -2,14 +2,11 @@
 // Iconify icon: lucide:chevrons-to-axis-vertical
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheChevronsToAxisVertical lazy.Cache
+var cacheChevronsToAxisVertical iconCache
 
 // ChevronsToAxisVertical returns the chevrons-to-axis-vertical icon from the Lucide collection.
 func ChevronsToAxisVertical() *core.SVG {
-	return cacheChevronsToAxisVertical.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2v20m9-14l-4 4l4 4M3 8l4 4l-4 4\"/></svg>")
+	return cacheChevronsToAxisVertical.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2v20m9-14l-4 4l4 4M3 8l4 4l-4 4\"/></svg>")
 }

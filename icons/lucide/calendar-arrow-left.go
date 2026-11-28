@@ -2,14 +2,11 @@
 // Iconify icon: lucide:calendar-arrow-left
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCalendarArrowLeft lazy.Cache
+var cacheCalendarArrowLeft iconCache
 
 // CalendarArrowLeft returns the calendar-arrow-left icon from the Lucide collection.
 func CalendarArrowLeft() *core.SVG {
-	return cacheCalendarArrowLeft.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 2v3m5 4H3m0 3.34V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7.35M3 18h6\"/><path d=\"m6 21l-3-3l3-3M8 2v3\"/></g></svg>")
+	return cacheCalendarArrowLeft.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 2v3m5 4H3m0 3.34V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7.35M3 18h6\"/><path d=\"m6 21l-3-3l3-3M8 2v3\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:letter-e
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLetterE lazy.Cache
+var cacheLetterE iconCache
 
 // LetterE returns the letter-e icon from the Lucide collection.
 func LetterE() *core.SVG {
-	return cacheLetterE.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11M6 12h8\"/></svg>")
+	return cacheLetterE.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11M6 12h8\"/></svg>")
 }

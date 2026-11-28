@@ -2,14 +2,11 @@
 // Iconify icon: lucide:letters
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLetters lazy.Cache
+var cacheLetters iconCache
 
 // Letters returns the letters icon from the Lucide collection.
 func Letters() *core.SVG {
-	return cacheLetters.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 8H9m12 7.354a4 4 0 1 0 0 5.292M3 18h4a2 2 0 0 1 0 4H3.5a.5.5 0 0 1-.5-.5v-7a.5.5 0 0 1 .5-.5H6a2 2 0 0 1 0 4m2-8l3.453-7.648a.6.6 0 0 1 1.094 0L16 10\"/></svg>")
+	return cacheLetters.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 8H9m12 7.354a4 4 0 1 0 0 5.292M3 18h4a2 2 0 0 1 0 4H3.5a.5.5 0 0 1-.5-.5v-7a.5.5 0 0 1 .5-.5H6a2 2 0 0 1 0 4m2-8l3.453-7.648a.6.6 0 0 1 1.094 0L16 10\"/></svg>")
 }

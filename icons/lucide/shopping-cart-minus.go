@@ -2,14 +2,11 @@
 // Iconify icon: lucide:shopping-cart-minus
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheShoppingCartMinus lazy.Cache
+var cacheShoppingCartMinus iconCache
 
 // ShoppingCartMinus returns the shopping-cart-minus icon from the Lucide collection.
 func ShoppingCartMinus() *core.SVG {
-	return cacheShoppingCartMinus.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 5h6M2.05 2.05l1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18M4.564 5H12\"/><path d=\"M6.25 14h12.712a2 2 0 0 0 1.991-1.57l.514-3.113\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/></g></svg>")
+	return cacheShoppingCartMinus.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 5h6M2.05 2.05l1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18M4.564 5H12\"/><path d=\"M6.25 14h12.712a2 2 0 0 0 1.991-1.57l.514-3.113\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/></g></svg>")
 }

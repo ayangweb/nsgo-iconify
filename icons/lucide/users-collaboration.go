@@ -2,14 +2,11 @@
 // Iconify icon: lucide:users-collaboration
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheUsersCollaboration lazy.Cache
+var cacheUsersCollaboration iconCache
 
 // UsersCollaboration returns the users-collaboration icon from the Lucide collection.
 func UsersCollaboration() *core.SVG {
-	return cacheUsersCollaboration.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12.925 3.047a9 9 0 0 1 7.616 6.11M13 22a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2M3 12a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m-7.111 3.9a9 9 0 0 0 5.247 4.632\"/><circle cx=\"17\" cy=\"14\" r=\"2\"/><circle cx=\"7\" cy=\"4\" r=\"2\"/></g></svg>")
+	return cacheUsersCollaboration.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12.925 3.047a9 9 0 0 1 7.616 6.11M13 22a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2M3 12a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m-7.111 3.9a9 9 0 0 0 5.247 4.632\"/><circle cx=\"17\" cy=\"14\" r=\"2\"/><circle cx=\"7\" cy=\"4\" r=\"2\"/></g></svg>")
 }

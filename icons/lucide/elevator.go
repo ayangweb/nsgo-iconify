@@ -2,14 +2,11 @@
 // Iconify icon: lucide:elevator
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheElevator lazy.Cache
+var cacheElevator iconCache
 
 // Elevator returns the elevator icon from the Lucide collection.
 func Elevator() *core.SVG {
-	return cacheElevator.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m18 10l2-2l2 2m-4 4l2 2l2-2M2 19h14M4 19V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12M9 5v14\"/></svg>")
+	return cacheElevator.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m18 10l2-2l2 2m-4 4l2 2l2-2M2 19h14M4 19V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12M9 5v14\"/></svg>")
 }

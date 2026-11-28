@@ -2,14 +2,11 @@
 // Iconify icon: lucide:route-arrow-right
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheRouteArrowRight lazy.Cache
+var cacheRouteArrowRight iconCache
 
 // RouteArrowRight returns the route-arrow-right icon from the Lucide collection.
 func RouteArrowRight() *core.SVG {
-	return cacheRouteArrowRight.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m18 22l3-3l-3-3\"/><path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H21\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/></g></svg>")
+	return cacheRouteArrowRight.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m18 22l3-3l-3-3\"/><path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H21\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/></g></svg>")
 }

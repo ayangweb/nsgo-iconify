@@ -2,14 +2,11 @@
 // Iconify icon: lucide:grid-3x3-off
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheGrid_3x3Off lazy.Cache
+var cacheGrid_3x3Off iconCache
 
 // Grid_3x3Off returns the grid-3x3-off icon from the Lucide collection.
 func Grid_3x3Off() *core.SVG {
-	return cacheGrid_3x3Off.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15 9.344V3M2 2l20 20m-1.586-1.586A2 2 0 0 1 19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 .586-1.414M20.656 15H21m0-6h-6.344\"/><path d=\"M3 15h12v6\"/><path d=\"M3 9h6v12M8.656 3H19a2 2 0 0 1 2 2v10.343M9 3v.344\"/></g></svg>")
+	return cacheGrid_3x3Off.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15 9.344V3M2 2l20 20m-1.586-1.586A2 2 0 0 1 19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 .586-1.414M20.656 15H21m0-6h-6.344\"/><path d=\"M3 15h12v6\"/><path d=\"M3 9h6v12M8.656 3H19a2 2 0 0 1 2 2v10.343M9 3v.344\"/></g></svg>")
 }

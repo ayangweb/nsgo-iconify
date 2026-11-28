@@ -2,14 +2,11 @@
 // Iconify icon: lucide:circle-letter-z
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCircleLetterZ lazy.Cache
+var cacheCircleLetterZ iconCache
 
 // CircleLetterZ returns the circle-letter-z icon from the Lucide collection.
 func CircleLetterZ() *core.SVG {
-	return cacheCircleLetterZ.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M9 8h5.501a.5.5 0 0 1 .37.836L9.13 15.164A.5.5 0 0 0 9.5 16H15\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
+	return cacheCircleLetterZ.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M9 8h5.501a.5.5 0 0 1 .37.836L9.13 15.164A.5.5 0 0 0 9.5 16H15\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
 }

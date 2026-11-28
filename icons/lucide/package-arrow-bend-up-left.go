@@ -2,14 +2,11 @@
 // Iconify icon: lucide:package-arrow-bend-up-left
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cachePackageArrowBendUpLeft lazy.Cache
+var cachePackageArrowBendUpLeft iconCache
 
 // PackageArrowBendUpLeft returns the package-arrow-bend-up-left icon from the Lucide collection.
 func PackageArrowBendUpLeft() *core.SVG {
-	return cachePackageArrowBendUpLeft.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 15.343V12l8.71-5M17 22l-3-3l3-3\"/><path d=\"M21 15V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4\"/><path d=\"M22 22v-1a2 2 0 0 0-2-2h-6M3.29 7L12 12M7.5 4.27l9 5.15\"/></g></svg>")
+	return cachePackageArrowBendUpLeft.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 15.343V12l8.71-5M17 22l-3-3l3-3\"/><path d=\"M21 15V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4\"/><path d=\"M22 22v-1a2 2 0 0 0-2-2h-6M3.29 7L12 12M7.5 4.27l9 5.15\"/></g></svg>")
 }

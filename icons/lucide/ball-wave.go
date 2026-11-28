@@ -2,14 +2,11 @@
 // Iconify icon: lucide:ball-wave
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheBallWave lazy.Cache
+var cacheBallWave iconCache
 
 // BallWave returns the ball-wave icon from the Lucide collection.
 func BallWave() *core.SVG {
-	return cacheBallWave.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M2 20c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M7.757 13.243a2 6 45 1 0 8.486-8.486a2 6 45 1 0-8.486 8.486\"/><circle cx=\"12\" cy=\"9\" r=\"6\"/></g></svg>")
+	return cacheBallWave.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M2 20c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M7.757 13.243a2 6 45 1 0 8.486-8.486a2 6 45 1 0-8.486 8.486\"/><circle cx=\"12\" cy=\"9\" r=\"6\"/></g></svg>")
 }

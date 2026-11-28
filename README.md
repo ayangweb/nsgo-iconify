@@ -68,7 +68,9 @@ core.Icon{SVG: mdi.Home()}
 core.Icon{SVG: tabler.Home()}
 ```
 
-The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, individual `.svg` assets, `LICENSE`, `ATTRIBUTION.md` and `upstream.json`. A later generation prunes only stale files named by that pack's prior generated manifest. Review API removals or renames in the Git diff before updating an app.
+The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, individual `.svg` assets, `LICENSE`, `ATTRIBUTION.md` and `upstream.json`. Each pack includes its own unexported cache helper, so `-out` also works inside another Go module: the generated code depends only on NSGo, with no import of this repository's internal packages. For example, from this repository, run `go run ./cmd/iconiforge generate -set lucide -icons search,house -out ../my-app/icons`, then import the generated package using **your app's actual module path**. The destination module needs the NSGo dependency from this repository's `go.mod`.
+
+Each collection is prepared in a temporary sibling directory before replacing its existing pack. Validation, formatting and pruning errors preserve the previous pack; unmanaged files are copied into the replacement. Stale files are pruned only when named in that pack's prior generated manifest, and malformed manifests fail explicitly. This is per-collection replacement, not a transaction across several collections or the catalog/license locks. Avoid concurrent generation into the same pack. Review API removals or renames in the Git diff before updating an app.
 
 On first generation of a collection, the tool obtains its upstream license text and locks it under `data/licenses/<prefix>.txt` and `.json`. GitHub license URLs are resolved to immutable commit URLs; other hosts are locked by the downloaded text and SHA-256. Later generation reuses the lock and verifies its digest, so it does not depend on a moving license URL. Keep these snapshots in version control. `licenses -set PREFIX` explicitly refreshes them; if a catalog URL serves HTML, use `licenses -set PREFIX -url https://.../LICENSE` with the actual upstream text URL. A changed catalog license requires a refreshed lock. `-check` never creates snapshots.
 
@@ -96,6 +98,7 @@ The NSGo TSX bundler embeds local SVG assets in the application bundle and esbui
 ```sh
 go test ./...
 go vet ./...
+go test -race ./cmd/iconiforge ./icons/lucide
 python3 scripts/verify-treeshaking.py
 ```
 

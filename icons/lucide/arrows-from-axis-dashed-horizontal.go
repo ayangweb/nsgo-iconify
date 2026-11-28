@@ -2,14 +2,11 @@
 // Iconify icon: lucide:arrows-from-axis-dashed-horizontal
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheArrowsFromAxisDashedHorizontal lazy.Cache
+var cacheArrowsFromAxisDashedHorizontal iconCache
 
 // ArrowsFromAxisDashedHorizontal returns the arrows-from-axis-dashed-horizontal icon from the Lucide collection.
 func ArrowsFromAxisDashedHorizontal() *core.SVG {
-	return cacheArrowsFromAxisDashedHorizontal.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 12H8m4 4v6m0-20v6m4 4h-2m8 0h-2M4 12H2m7 7l3 3l3-3M9 5l3-3l3 3\"/></svg>")
+	return cacheArrowsFromAxisDashedHorizontal.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 12H8m4 4v6m0-20v6m4 4h-2m8 0h-2M4 12H2m7 7l3 3l3-3M9 5l3-3l3 3\"/></svg>")
 }

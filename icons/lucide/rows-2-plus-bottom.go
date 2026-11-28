@@ -2,14 +2,11 @@
 // Iconify icon: lucide:rows-2-plus-bottom
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheRows_2PlusBottom lazy.Cache
+var cacheRows_2PlusBottom iconCache
 
 // Rows_2PlusBottom returns the rows-2-plus-bottom icon from the Lucide collection.
 func Rows_2PlusBottom() *core.SVG {
-	return cacheRows_2PlusBottom.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 22v-6m6.464 5H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h.535M21 12H3m6 7h6\"/></svg>")
+	return cacheRows_2PlusBottom.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 22v-6m6.464 5H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h.535M21 12H3m6 7h6\"/></svg>")
 }

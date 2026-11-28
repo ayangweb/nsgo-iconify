@@ -2,14 +2,11 @@
 // Iconify icon: lucide:globe-ban
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheGlobeBan lazy.Cache
+var cacheGlobeBan iconCache
 
 // GlobeBan returns the globe-ban icon from the Lucide collection.
 func GlobeBan() *core.SVG {
-	return cacheGlobeBan.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 22a14.48 14.48 0 0 1-4.008-10C7.993 9.136 9 5.258 11 2.05A10 10 0 0 0 12 22m3.172-18.828l5.656 5.656M15.86 14a14.5 14.5 0 0 1-3.859 8a10 10 0 0 0 9.949-9M2 12h10.5\"/><circle cx=\"18\" cy=\"6\" r=\"4\"/></g></svg>")
+	return cacheGlobeBan.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 22a14.48 14.48 0 0 1-4.008-10C7.993 9.136 9 5.258 11 2.05A10 10 0 0 0 12 22m3.172-18.828l5.656 5.656M15.86 14a14.5 14.5 0 0 1-3.859 8a10 10 0 0 0 9.949-9M2 12h10.5\"/><circle cx=\"18\" cy=\"6\" r=\"4\"/></g></svg>")
 }

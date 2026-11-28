@@ -2,14 +2,11 @@
 // Iconify icon: lucide:circle-chevrons-up
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheCircleChevronsUp lazy.Cache
+var cacheCircleChevronsUp iconCache
 
 // CircleChevronsUp returns the circle-chevrons-up icon from the Lucide collection.
 func CircleChevronsUp() *core.SVG {
-	return cacheCircleChevronsUp.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m15 10l-3-3l-3 3m6 6l-3-3l-3 3\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
+	return cacheCircleChevronsUp.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m15 10l-3-3l-3 3m6 6l-3-3l-3 3\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
 }

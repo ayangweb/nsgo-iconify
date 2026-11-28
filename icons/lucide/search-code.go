@@ -2,14 +2,11 @@
 // Iconify icon: lucide:search-code
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSearchCode lazy.Cache
+var cacheSearchCode iconCache
 
 // SearchCode returns the search-code icon from the Lucide collection.
 func SearchCode() *core.SVG {
-	return cacheSearchCode.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m13 13.5l2-2.5l-2-2.5M21 21l-4.3-4.3M9 8.5L7 11l2 2.5\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></g></svg>")
+	return cacheSearchCode.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m13 13.5l2-2.5l-2-2.5M21 21l-4.3-4.3M9 8.5L7 11l2 2.5\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></g></svg>")
 }

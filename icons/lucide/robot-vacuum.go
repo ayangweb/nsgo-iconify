@@ -2,14 +2,11 @@
 // Iconify icon: lucide:robot-vacuum
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheRobotVacuum lazy.Cache
+var cacheRobotVacuum iconCache
 
 // RobotVacuum returns the robot-vacuum icon from the Lucide collection.
 func RobotVacuum() *core.SVG {
-	return cacheRobotVacuum.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M11 17h2m-1-5h.01M17 12a5 5 0 0 0-10 0M19 2v2.8M2 5h2.8M22 5h-2.8M5 2v2.8\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
+	return cacheRobotVacuum.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M11 17h2m-1-5h.01M17 12a5 5 0 0 0-10 0M19 2v2.8M2 5h2.8M22 5h-2.8M5 2v2.8\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></g></svg>")
 }

@@ -2,14 +2,11 @@
 // Iconify icon: lucide:list-filter-plus
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheListFilterPlus lazy.Cache
+var cacheListFilterPlus iconCache
 
 // ListFilterPlus returns the list-filter-plus icon from the Lucide collection.
 func ListFilterPlus() *core.SVG {
-	return cacheListFilterPlus.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5H2m4 7h12m-9 7h6m1-14h6m-3 3V2\"/></svg>")
+	return cacheListFilterPlus.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5H2m4 7h12m-9 7h6m1-14h6m-3 3V2\"/></svg>")
 }

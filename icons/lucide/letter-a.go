@@ -2,14 +2,11 @@
 // Iconify icon: lucide:letter-a
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheLetterA lazy.Cache
+var cacheLetterA iconCache
 
 // LetterA returns the letter-a icon from the Lucide collection.
 func LetterA() *core.SVG {
-	return cacheLetterA.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17.117 14H6.883M4 20l7.55-15.712a.5.5 0 0 1 .9 0L20 20\"/></svg>")
+	return cacheLetterA.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17.117 14H6.883M4 20l7.55-15.712a.5.5 0 0 1 .9 0L20 20\"/></svg>")
 }

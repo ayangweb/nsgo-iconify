@@ -2,14 +2,11 @@
 // Iconify icon: lucide:siren-off
 package lucide
 
-import (
-	"github.com/ayangweb/nsgo-iconify/icons/internal/lazy"
-	"github.com/nsgo-dev/nsgo/core"
-)
+import "github.com/nsgo-dev/nsgo/core"
 
-var cacheSirenOff lazy.Cache
+var cacheSirenOff iconCache
 
 // SirenOff returns the siren-off icon from the Lucide collection.
 func SirenOff() *core.SVG {
-	return cacheSirenOff.Get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 12v6m0-16v1m.707 4.05a5 5 0 0 1 4.243 4.243M17 17v1H7a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2m1.5-13.5L18 5M2 12h1M2 2l20 20m-1-10h1\"/><path d=\"M7 18v-6a5 5 0 0 1 1.464-3.536\"/></g></svg>")
+	return cacheSirenOff.get("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 12v6m0-16v1m.707 4.05a5 5 0 0 1 4.243 4.243M17 17v1H7a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2m1.5-13.5L18 5M2 12h1M2 2l20 20m-1-10h1\"/><path d=\"M7 18v-6a5 5 0 0 1 1.464-3.536\"/></g></svg>")
 }
