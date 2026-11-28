@@ -26,7 +26,7 @@
 - [x] 在生成前检查 NSGo 不支持或可能静默忽略的 SVG 特性，并调用实际的 `core.ParseSVG` 验证；不通过时报告具体图标，不静默删除或近似改写 SVG 特性。
 - [x] 每个图标单独生成 Go 源码和 SVG 资源；每个 accessor 使用自己的零值缓存。测试访问器目录仅用于测试。
 - [x] 支持生成文件校验、重复生成校验和按生成清单清理旧文件；单个图标集通过临时目录准备和替换，降低失败时破坏旧包的风险。
-- [x] 当前仓库包含 281 个图标集的元数据目录，以及 13 个完整生成并检查入库的图标包：Ant Design Icons（1,888）、Bootstrap Icons（2,090）、Charm（263）、Feather（286）、Heroicons（1,297）、Lucide（2,457）、Material Design Icons（14,001）、Octicons（988）、Phosphor（9,198）、Prime Icons（313）、Remix Icon（3,244）、Simple Icons（3,757）和 Tabler（6,806），共 46,588 个 accessor。
+- [x] 当前仓库包含 281 个图标集的元数据目录，以及 14 个完整生成并检查入库的图标包：Ant Design Icons（1,888）、Bootstrap Icons（2,090）、Charm（263）、Codicons（665）、Feather（286）、Heroicons（1,297）、Lucide（2,457）、Material Design Icons（14,001）、Octicons（988）、Phosphor（9,198）、Prime Icons（313）、Remix Icon（3,244）、Simple Icons（3,757）和 Tabler（6,806），共 47,253 个 accessor。
 - [x] 提供 Go 示例和 TSX 静态 SVG 示例，并在 README 及设计说明中记录使用方式、限制和已核实的上游参考。
 
 ### 按需编译与验证
@@ -43,7 +43,7 @@
 
 ### 扩大图标集覆盖
 
-- [ ] 从当前 13 个完整入库图标包继续扩展覆盖。每个新图标集先检查元数据和许可证，再运行兼容性审计、锁定许可证文本、生成并验证；不要把 281 个目录条目视为都已生成或都适合分发。
+- [ ] 从当前 14 个完整入库图标包继续扩展覆盖。每个新图标集先检查元数据和许可证，再运行兼容性审计、锁定许可证文本、生成并验证；不要把 281 个目录条目视为都已生成或都适合分发。
 - [ ] 分批审计更多 Iconify 图标集，建立“可完整生成 / 仅兼容子集 / 暂不分发”的清单。现有全量审计覆盖 26 个集合，不等于已审计全部目录。
 - [ ] 对审计通过且许可条件明确的集合，生成完整包并将独立包的生成、测试、vet 和许可证检查纳入 CI。兼容性和许可证均须逐集合确认。
 - [x] 新一批六个集合已审计：Feather、Octicons、Phosphor、Remix Icon 全量通过，已锁定许可证并作为完整包入库；IonIcons 拒绝 217 个、MingCute 拒绝 2 个，暂不能作为完整包生成。
