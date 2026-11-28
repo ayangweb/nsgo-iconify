@@ -171,6 +171,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/temaki"
 	"github.com/ayangweb/nsgo-iconify/icons/thesvg"
 	"github.com/ayangweb/nsgo-iconify/icons/token"
+	"github.com/ayangweb/nsgo-iconify/icons/token-branded"
 	"github.com/ayangweb/nsgo-iconify/icons/topcoat"
 	"github.com/ayangweb/nsgo-iconify/icons/twemoji"
 	"github.com/ayangweb/nsgo-iconify/icons/typcn"
@@ -419,6 +420,7 @@ var showcases = []showcase{
 	{"Weather Icons", "wi", "day-sunny", wi.DaySunny()},
 	{"Web Symbols Liga", "websymbol", "search", websymbol.Search()},
 	{"Web3 Icons", "token", "0x0", token.Icon__0x0()},
+	{"Web3 Icons Branded", "token-branded", "0x0", tokenbranded.Icon__0x0()},
 	{"WebHostingHub Glyphs", "whh", "magnifier", whh.Magnifier()},
 	{"with icons", "withicons", "search", withicons.Search()},
 	{"with icons Anime", "withicons-anime", "search", withiconsanime.Search()},

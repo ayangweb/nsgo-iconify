@@ -406,6 +406,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | TDesign Icons | `tdesign` | 2,371 | 2,372 | 1 | MIT |
 | theSVG | `thesvg` | 3,808 | 3,813 | 5 | MIT |
 | Web3 Icons | `token` | 1,879 | 1,880 | 1 | MIT |
+| Web3 Icons Branded | `token-branded` | 4,184 | 4,193 | 9 | MIT |
 | Twitter Emoji | `twemoji` | 4,727 | 4,728 | 1 | CC-BY-4.0 |
 | Unicons | `uil` | 1,243 | 1,244 | 1 | Apache-2.0 |
 | Unicons Thin Line | `uit` | 215 | 216 | 1 | Apache-2.0 |
