@@ -154,6 +154,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/sidekickicons"
 	"github.com/ayangweb/nsgo-iconify/icons/simple-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/simple-line-icons"
+	"github.com/ayangweb/nsgo-iconify/icons/skill-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/stash"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-block"
@@ -408,6 +409,7 @@ var showcases = []showcase{
 	{"Siemens Industrial Experience Icons", "ix", "search", ix.Search()},
 	{"Simple Icons", "simple-icons", "github", simpleicons.Github()},
 	{"Simple line icons", "simple-line-icons", "magnifier", simplelineicons.Magnifier()},
+	{"Skill Icons", "skill-icons", "ableton-dark", skillicons.AbletonDark()},
 	{"SmartIcons Glyph", "si-glyph", "magnifier", siglyph.Magnifier()},
 	{"Stash Icons", "stash", "search", stash.Search()},
 	{"Streamline", "streamline", "magnifying-glass", streamline.MagnifyingGlass()},
