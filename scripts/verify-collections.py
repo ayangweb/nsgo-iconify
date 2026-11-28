@@ -16,6 +16,7 @@ CASES = [
     ("tabler", []),
     ("mdi", []),
     ("octicon", []),
+    ("ri", []),
     ("simple-icons", []),
     ("logos", ["google-icon", "vue", "github-icon"]),
     ("noto", ["red-heart", "grinning-face"]),
