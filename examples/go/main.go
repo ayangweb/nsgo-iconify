@@ -9,6 +9,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/at-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/basil"
 	"github.com/ayangweb/nsgo-iconify/icons/bi"
+	"github.com/ayangweb/nsgo-iconify/icons/bitcoin-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/boxicons"
 	"github.com/ayangweb/nsgo-iconify/icons/brandico"
 	"github.com/ayangweb/nsgo-iconify/icons/bx"
@@ -226,6 +227,7 @@ var showcases = []showcase{
 	{"andrsrxn/icons", "andrsrxn", "search", andrsrxn.Search()},
 	{"Ant Design Icons", "ant-design", "search", antdesign.Search()},
 	{"Basil", "basil", "add-outline", basil.AddOutline()},
+	{"Bitcoin Icons", "bitcoin-icons", "address-book-filled", bitcoinicons.AddressBookFilled()},
 	{"Bootstrap Icons", "bi", "search", bi.Search()},
 	{"Boxicons", "boxicons", "search", boxicons.Search()},
 	{"Boxicons Brands", "bxl", "github", bxl.Github()},
