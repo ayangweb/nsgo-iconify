@@ -107,6 +107,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/iconmind"
 	"github.com/ayangweb/nsgo-iconify/icons/iconoir"
 	"github.com/ayangweb/nsgo-iconify/icons/icons8"
+	"github.com/ayangweb/nsgo-iconify/icons/ion"
 	"github.com/ayangweb/nsgo-iconify/icons/iwwa"
 	"github.com/ayangweb/nsgo-iconify/icons/ix"
 	"github.com/ayangweb/nsgo-iconify/icons/jam"
@@ -374,6 +375,7 @@ var showcases = []showcase{
 	{"IconPark Outline", "icon-park-outline", "search", iconparkoutline.Search()},
 	{"Icons8 Windows 10 Icons", "icons8", "search", icons8.Search()},
 	{"Innowatio Font", "iwwa", "search", iwwa.Search()},
+	{"IonIcons", "ion", "search", ion.Search()},
 	{"Jam Icons", "jam", "search", jam.Search()},
 	{"Kameleon color icons", "streamline-kameleon-color", "aid-kit", streamlinekameleoncolor.AidKit()},
 	{"Keyline Icons", "keyline-icons", "search", keylineicons.Search()},
