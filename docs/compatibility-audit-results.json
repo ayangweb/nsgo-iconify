@@ -1965,6 +1965,28 @@
       ]
     },
     {
+      "prefix": "material-symbols",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/material-symbols.json",
+      "source_sha256": "7876b7c7fb8b72a3daad5870307b0cec7c6aeca31bce2c2cb684d311f5900058",
+      "author": {
+        "name": "Google",
+        "url": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/google/material-design-icons/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/material-symbols.json: no such file or directory",
+      "canonical_entries_in_source": 16520,
+      "aliases_in_source": 8181,
+      "checked_icons": 24701,
+      "compatible_icons": 24701,
+      "incompatible_icons": []
+    },
+    {
       "prefix": "mingcute",
       "scope": "complete collection including aliases",
       "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/mingcute.json",
