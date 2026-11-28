@@ -42,7 +42,7 @@ jobs:
         run: python3 scripts/verify-collections.py
       - name: Audit complete color and UI collections without generating packs
         if: runner.os == 'Linux'
-        run: go run ./cmd/iconiforge audit -set bi,feather,flag,heroicons,ion,logos,mingcute,noto,octicon,ph,ri,solar > docs/compatibility-audit-results.json
+        run: go run ./cmd/iconiforge audit -set ant-design,bi,feather,flag,heroicons,ion,logos,mingcute,noto,octicon,ph,ri,solar > docs/compatibility-audit-results.json
       - name: Upload measured reports
         uses: actions/upload-artifact@v4
         with:

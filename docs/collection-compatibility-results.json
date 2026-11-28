@@ -7,6 +7,24 @@
   "limitations": "Selected samples do not establish whole-collection coverage. Parser checks and compiled tests do not prove pixel-identical native rendering.",
   "collections": [
     {
+      "prefix": "ant-design",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 1888,
+      "canonical_entries_in_source": 848,
+      "aliases_in_source": 1040,
+      "source_sha256": "c575d431a221f2da310b7b871a9943b1780fd24c39cc9d0571c0cdd947f933cc",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/ant-design/ant-design-icons/blob/master/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/ant-design/ant-design-icons/7f2516ac91226d2b41f93b35cb5197c8d94f7189/LICENSE",
+      "license_sha256": "5d367fb0a07340571542eb4ee8eb1add62d37b71bad6786a57c2e9a86bf76c70",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
       "prefix": "bi",
       "scope": "complete collection including aliases",
       "requested_icons": [],

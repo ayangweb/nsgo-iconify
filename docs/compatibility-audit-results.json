@@ -5,6 +5,27 @@
   "limitations": "Source checks and NSGo ParseSVG only; no native visual equivalence or legal suitability assessment. A missing license snapshot is reported without acquisition. Compatible subsets still require generation and compilation checks.",
   "collections": [
     {
+      "prefix": "ant-design",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/ant-design.json",
+      "source_sha256": "c575d431a221f2da310b7b871a9943b1780fd24c39cc9d0571c0cdd947f933cc",
+      "author": {
+        "name": "HeskeyBaozi",
+        "url": "https://github.com/ant-design/ant-design-icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/ant-design/ant-design-icons/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 848,
+      "aliases_in_source": 1040,
+      "checked_icons": 1888,
+      "compatible_icons": 1888,
+      "incompatible_icons": []
+    },
+    {
       "prefix": "bi",
       "scope": "complete collection including aliases",
       "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/bi.json",

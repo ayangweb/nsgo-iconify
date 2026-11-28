@@ -26,7 +26,7 @@
 - [x] 在生成前检查 NSGo 不支持或可能静默忽略的 SVG 特性，并调用实际的 `core.ParseSVG` 验证；不通过时报告具体图标，不静默删除或近似改写 SVG 特性。
 - [x] 每个图标单独生成 Go 源码和 SVG 资源；每个 accessor 使用自己的零值缓存。测试访问器目录仅用于测试。
 - [x] 支持生成文件校验、重复生成校验和按生成清单清理旧文件；单个图标集通过临时目录准备和替换，降低失败时破坏旧包的风险。
-- [x] 当前仓库包含 281 个图标集的元数据目录，以及 10 个完整生成并检查入库的图标包：Bootstrap Icons（2,090）、Feather（286）、Heroicons（1,297）、Lucide（2,457）、Material Design Icons（14,001）、Octicons（988）、Phosphor（9,198）、Remix Icon（3,244）、Simple Icons（3,757）和 Tabler（6,806），共 44,124 个 accessor。
+- [x] 当前仓库包含 281 个图标集的元数据目录，以及 11 个完整生成并检查入库的图标包：Ant Design Icons（1,888）、Bootstrap Icons（2,090）、Feather（286）、Heroicons（1,297）、Lucide（2,457）、Material Design Icons（14,001）、Octicons（988）、Phosphor（9,198）、Remix Icon（3,244）、Simple Icons（3,757）和 Tabler（6,806），共 46,012 个 accessor。
 - [x] 提供 Go 示例和 TSX 静态 SVG 示例，并在 README 及设计说明中记录使用方式、限制和已核实的上游参考。
 
 ### 按需编译与验证
@@ -35,7 +35,7 @@
 - [x] 已验证记录环境（Go 1.27.4、macOS arm64）下，0、1、10 个图标构建分别保留 0、1、10 个唯一 SVG 数据；100 个 accessor 对应 90 个唯一 SVG 数据。其余未使用的唯一 SVG 数据未出现在对应程序中。
 - [x] 记录二进制大小及其边界：0、1、10 个图标均为 3,693,522 字节；100 个图标为 3,759,570 字节。小数量时文件尺寸相同不代表 SVG 数据未裁剪，报告同时检查了 payload。
 - [x] 用独立模块验证 Bootstrap Icons、Feather、Heroicons、Tabler、MDI、Octicons、Phosphor、Remix Icon、Simple Icons 的完整包及 Logos、Noto、Flag 的指定样例；报告见 [`docs/collection-compatibility-results.json`](docs/collection-compatibility-results.json)。
-- [x] 对 Bootstrap Icons、Feather、Flag、Heroicons、IonIcons、Logos、MingCute、Noto、Octicons、Phosphor、Remix Icon、Solar 共 12 个集合（41,298 个条目）执行全量 SVG 源特性和 NSGo 解析审计；报告见 [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json)。
+- [x] 对 Ant Design Icons、Bootstrap Icons、Feather、Flag、Heroicons、IonIcons、Logos、MingCute、Noto、Octicons、Phosphor、Remix Icon、Solar 共 13 个集合（43,186 个条目）执行全量 SVG 源特性和 NSGo 解析审计；报告见 [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json)。
 - [x] 提供 Go 测试、vet、race、生成一致性、TSX 只打包导入 SVG 的测试，以及 Linux / macOS GitHub Actions 验证工作流。
 - [x] 验证 TSX 可导入本地生成的独立 `.svg` 文件，并由 NSGo `Image` 使用；`TestTSXBundlesOnlyImportedSVGAssets` 覆盖未使用资源的省略行为。
 

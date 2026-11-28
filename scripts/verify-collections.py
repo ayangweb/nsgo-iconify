@@ -10,6 +10,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Full path/stroke sets plus explicitly scoped color/gradient/clip-path samples.
 CASES = [
+    ("ant-design", []),
     ("bi", []),
     ("feather", []),
     ("heroicons", []),
