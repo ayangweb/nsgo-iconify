@@ -56,6 +56,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | BoxIcons v2 | `icons/bx` | 2,423 | MIT |
 | BoxIcons v2 Solid | `icons/bxs` | 665 | MIT |
 | Brandico | `icons/brandico` | 45 | CC-BY-SA-3.0 |
+| Bytesize Icons | `icons/bytesize` | 102 | MIT |
 | Carbon | `icons/carbon` | 2,808 | Apache-2.0 |
 | Charm Icons | `icons/charm` | 263 | MIT |
 | Circum Icons | `icons/circum` | 288 | MPL-2.0 |
@@ -64,15 +65,18 @@ These complete packs are checked in and can be installed directly with `go get g
 | coolicons v4 | `icons/ci` | 716 | CC-BY-4.0 |
 | CoreUI Brands | `icons/cib` | 831 | CC0-1.0 |
 | CoreUI Free | `icons/cil` | 562 | CC-BY-4.0 |
+| Covid Icons | `icons/covid` | 142 | CC-BY-4.0 |
 | Cryptocurrency Icons | `icons/cryptocurrency` | 489 | CC0-1.0 |
 | Cuida Icons | `icons/cuida` | 182 | Apache-2.0 |
 | Dinkie Icons | `icons/dinkie-icons` | 1,198 | MIT |
+| Duoicons | `icons/duo-icons` | 91 | MIT |
 | Element Plus | `icons/ep` | 293 | MIT |
 | Elusive Icons | `icons/el` | 304 | OFL-1.1 |
 | Emoji One (Monotone) | `icons/emojione-monotone` | 1,713 | CC-BY-4.0 |
 | Energy Icons | `icons/energy-icons` | 8,252 | MIT |
 | Entypo+ | `icons/entypo` | 321 | CC-BY-SA-4.0 |
 | Entypo+ Social | `icons/entypo-social` | 76 | CC-BY-SA-4.0 |
+| EVicons | `icons/evicons` | 92 | MIT |
 | Evil Icons | `icons/ei` | 70 | MIT |
 | Feather Icon | `icons/fe` | 255 | MIT |
 | Feather Icons | `icons/feather` | 286 | MIT |
@@ -92,8 +96,10 @@ These complete packs are checked in and can be installed directly with `go get g
 | Font Awesome Regular | `icons/fa7-regular` | 272 | CC-BY-4.0 |
 | Font Awesome Solid | `icons/fa7-solid` | 2,000 | CC-BY-4.0 |
 | Font-GIS | `icons/gis` | 367 | CC-BY-4.0 |
+| FontAudio | `icons/fad` | 155 | CC-BY-4.0 |
 | Fontelico | `icons/fontelico` | 34 | CC-BY-SA-3.0 |
 | Fontisto | `icons/fontisto` | 615 | MIT |
+| FormKit Icons | `icons/formkit` | 144 | MIT |
 | Framework7 Icons | `icons/f7` | 1,253 | MIT |
 | Freehand color icons | `icons/streamline-freehand-color` | 1,000 | CC-BY-4.0 |
 | Freehand free icons | `icons/streamline-freehand` | 1,000 | CC-BY-4.0 |
@@ -101,6 +107,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Garden SVG Icons | `icons/garden` | 1,491 | Apache-2.0 |
 | GeoGlyphs | `icons/geo` | 30 | MIT |
 | Ginetex Care Symbols | `icons/ginetex` | 50 | MIT |
+| Gitlab SVGs | `icons/pajamas` | 416 | MIT |
 | Glyphs | `icons/glyphs` | 3,452 | MIT |
 | Google Material Icons | `icons/ic` | 11,914 | Apache-2.0 |
 | Gravity UI Icons | `icons/gravity-ui` | 816 | MIT |
@@ -113,6 +120,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Huge Icons | `icons/hugeicons` | 6,166 | MIT |
 | Humbleicons | `icons/humbleicons` | 288 | MIT |
 | IconaMoon | `icons/iconamoon` | 1,818 | CC-BY-4.0 |
+| Iconito Food | `icons/iconito` | 120 | MIT |
 | Innowatio Font | `icons/iwwa` | 105 | Apache-2.0 |
 | Jam Icons | `icons/jam` | 940 | MIT |
 | Keyline Icons | `icons/keyline-icons` | 17,448 | MIT |
@@ -121,6 +129,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Logos free icons | `icons/streamline-logos` | 1,362 | CC-BY-4.0 |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 | Lucide Extended | `icons/lucide-extended` | 3,052 | ISC |
+| Lucide Lab | `icons/lucide-lab` | 388 | ISC |
 | Majesticons | `icons/majesticons` | 1,045 | MIT |
 | Maki | `icons/maki` | 604 | CC0-1.0 |
 | Map Icons | `icons/map` | 167 | OFL-1.1 |
@@ -129,17 +138,22 @@ These complete packs are checked in and can be installed directly with `go get g
 | Material Design Light | `icons/mdi-light` | 304 | OFL-1.1 |
 | Material Symbols | `icons/material-symbols` | 24,701 | Apache-2.0 |
 | Material Symbols Light | `icons/material-symbols-light` | 24,167 | Apache-2.0 |
+| Matita | `icons/matita` | 440 | MIT |
+| Medical Icons | `icons/medical-icon` | 144 | MIT |
 | Memes | `icons/streamline-memes` | 84 | CC-BY-4.0 |
 | Memory Icons | `icons/memory` | 655 | Apache-2.0 |
+| Meteor Icons | `icons/meteor-icons` | 440 | MIT |
 | Mono Icons | `icons/mi` | 180 | MIT |
 | Mono Icons | `icons/mono-icons` | 180 | MIT |
 | Myna UI Icons | `icons/mynaui` | 2,894 | MIT |
+| Nimbus | `icons/nimbus` | 140 | MIT |
 | Nonicons | `icons/nonicons` | 69 | MIT |
 | NRK Core Icons | `icons/nrk` | 637 | CC-BY-4.0 |
 | Octicons | `icons/octicon` | 988 | MIT |
 | OOUI | `icons/ooui` | 431 | MIT |
 | Open Iconic | `icons/oi` | 223 | MIT |
 | OpenSearch UI | `icons/oui` | 444 | Apache-2.0 |
+| Oreo Doodle Icons | `icons/doodle-icons` | 204 | MIT |
 | OSM Icons | `icons/osmic` | 169 | CC0-1.0 |
 | Pepicons | `icons/pepicons` | 430 | CC-BY-4.0 |
 | Pepicons Print | `icons/pepicons-print` | 1,286 | CC-BY-4.0 |
@@ -154,18 +168,22 @@ These complete packs are checked in and can be installed directly with `go get g
 | Prime Icons | `icons/prime` | 313 | MIT |
 | ProIcons | `icons/proicons` | 577 | MIT |
 | Remix Icon | `icons/ri` | 3,244 | Apache-2.0 |
+| Rivet Icons | `icons/rivet-icons` | 210 | BSD-3-Clause |
 | Röntgen | `icons/roentgen` | 574 | CC-BY-4.0 |
 | Sharp color icons | `icons/streamline-sharp-color` | 1,000 | CC-BY-4.0 |
 | Sharp free icons | `icons/streamline-sharp` | 1,500 | CC-BY-4.0 |
 | SidekickIcons | `icons/sidekickicons` | 672 | MIT |
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
+| Simple line icons | `icons/simple-line-icons` | 194 | MIT |
 | SmartIcons Glyph | `icons/si-glyph` | 799 | CC-BY-SA-4.0 |
 | Stash Icons | `icons/stash` | 982 | MIT |
 | Streamline Block | `icons/streamline-block` | 300 | CC-BY-4.0 |
 | Streamline Emojis | `icons/streamline-emojis` | 787 | CC-BY-4.0 |
 | Subway Icon Set | `icons/subway` | 307 | CC-BY-4.0 |
+| System UIcons | `icons/system-uicons` | 432 | Unlicense |
 | Tabler Flags | `icons/tabler-flags` | 297 | MIT |
 | Tabler Icons | `icons/tabler` | 6,806 | MIT |
+| Temaki | `icons/temaki` | 557 | CC0-1.0 |
 | TopCoat Icons | `icons/topcoat` | 89 | Apache-2.0 |
 | Typicons | `icons/typcn` | 336 | CC-BY-SA-4.0 |
 | uiw icons | `icons/uiw` | 214 | MIT |
@@ -205,7 +223,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 293,990 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 158 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 298,401 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 176 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
