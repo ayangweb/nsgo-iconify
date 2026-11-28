@@ -150,6 +150,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/oui"
 	"github.com/ayangweb/nsgo-iconify/icons/pajamas"
 	"github.com/ayangweb/nsgo-iconify/icons/pepicons"
+	"github.com/ayangweb/nsgo-iconify/icons/pepicons-pencil"
 	"github.com/ayangweb/nsgo-iconify/icons/pepicons-pop"
 	"github.com/ayangweb/nsgo-iconify/icons/pepicons-print"
 	"github.com/ayangweb/nsgo-iconify/icons/ph"
@@ -422,6 +423,7 @@ var showcases = []showcase{
 	{"Oreo Doodle Icons", "doodle-icons", "search", doodleicons.Search()},
 	{"OSM Icons", "osmic", "bank-14", osmic.Bank_14()},
 	{"Pepicons", "pepicons", "house", pepicons.House()},
+	{"Pepicons Pencil", "pepicons-pencil", "house", pepiconspencil.House()},
 	{"Pepicons Pop!", "pepicons-pop", "house", pepiconspop.House()},
 	{"Pepicons Print", "pepicons-print", "house", pepiconsprint.House()},
 	{"Phosphor", "ph", "magnifying-glass", ph.MagnifyingGlass()},
