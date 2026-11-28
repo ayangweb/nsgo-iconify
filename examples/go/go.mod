@@ -165,6 +165,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/tabler-flags v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/tdesign v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/temaki v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/thesvg v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/token v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/topcoat v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/twemoji v0.0.0
@@ -399,6 +400,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/tabler-flags => ../../icons/tabler-flags
 	github.com/ayangweb/nsgo-iconify/icons/tdesign => ../../icons/tdesign
 	github.com/ayangweb/nsgo-iconify/icons/temaki => ../../icons/temaki
+	github.com/ayangweb/nsgo-iconify/icons/thesvg => ../../icons/thesvg
 	github.com/ayangweb/nsgo-iconify/icons/token => ../../icons/token
 	github.com/ayangweb/nsgo-iconify/icons/topcoat => ../../icons/topcoat
 	github.com/ayangweb/nsgo-iconify/icons/twemoji => ../../icons/twemoji
