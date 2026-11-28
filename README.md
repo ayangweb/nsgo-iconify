@@ -398,6 +398,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Lsicon | `lsicon` | 714 | 716 | 2 | MIT |
 | MingCute Icon | `mingcute` | 4,572 | 4,574 | 2 | Apache-2.0 |
 | Qlementine Icons | `qlementine-icons` | 909 | 910 | 1 | MIT |
+| Quill Icons | `quill` | 137 | 146 | 9 | MIT |
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
 | Streamline | `streamline` | 4,001 | 4,002 | 1 | CC-BY-4.0 |
 | Streamline color | `streamline-color` | 1,999 | 2,000 | 1 | CC-BY-4.0 |
