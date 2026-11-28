@@ -19,6 +19,7 @@ CASES = [
     ("mdi", []),
     ("octicon", []),
     ("ph", []),
+    ("prime", []),
     ("ri", []),
     ("simple-icons", []),
     ("logos", ["google-icon", "vue", "github-icon"]),

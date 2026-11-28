@@ -169,6 +169,24 @@
       "license_terms_sha256": null
     },
     {
+      "prefix": "prime",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 313,
+      "canonical_entries_in_source": 313,
+      "aliases_in_source": 0,
+      "source_sha256": "4791cd6915a4d00375001b256cdc185900c182721d8d8f675bbd4a3c20d100f6",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/primefaces/primeicons/blob/master/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/primefaces/primeicons/aed1ddac1f001b0889679dca9821539bc1a69cc9/LICENSE",
+      "license_sha256": "140e5886a54d897d852dbf7eeffd2c464467eddfcb04374241f90c61658493bd",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
       "prefix": "ri",
       "scope": "complete collection including aliases",
       "requested_icons": [],
