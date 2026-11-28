@@ -1,7 +1,7 @@
 {
-  "revision": "4efd8187346d31de52a35e3a93658c498b20c7a5",
+  "revision": "5cac64042a783870d06112175cc84de35cfdf604",
   "module": "github.com/ayangweb/nsgo-iconify",
-  "version": "v0.0.0-20261128054658-4efd8187346d",
+  "version": "v0.0.0-20261128055627-5cac64042a78",
   "go_version": "go version go1.27.4 darwin/arm64",
   "goos": "darwin",
   "goarch": "arm64",
@@ -21,10 +21,40 @@
       "svg_size": "16x16"
     },
     {
+      "prefix": "bx",
+      "icon": "abacus",
+      "accessor": "Abacus",
+      "svg_size": "24x24"
+    },
+    {
+      "prefix": "carbon",
+      "icon": "3d-cursor",
+      "accessor": "Icon__3dCursor",
+      "svg_size": "32x32"
+    },
+    {
       "prefix": "charm",
       "icon": "anchor",
       "accessor": "Anchor",
       "svg_size": "16x16"
+    },
+    {
+      "prefix": "clarity",
+      "icon": "accessibility-1-line",
+      "accessor": "Accessibility_1Line",
+      "svg_size": "36x36"
+    },
+    {
+      "prefix": "codicon",
+      "icon": "account",
+      "accessor": "Account",
+      "svg_size": "16x16"
+    },
+    {
+      "prefix": "fa7-solid",
+      "icon": "0",
+      "accessor": "Icon__0",
+      "svg_size": "640x640"
     },
     {
       "prefix": "feather",
