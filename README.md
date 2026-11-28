@@ -48,6 +48,12 @@ go run ./cmd/iconiforge update -set lucide
 
 # Refresh only the catalog and source pin
 go run ./cmd/iconiforge catalog
+
+# Explicitly refresh a collection's locked upstream license text
+go run ./cmd/iconiforge licenses -set lucide
+
+# Verify a complete generated pack without changing files
+go run ./cmd/iconiforge generate -set lucide -check
 ```
 
 The output is `icons/<prefix>` by default. A prefix gives the Go import namespace, so same-named icons in different sets do not collide:
@@ -62,7 +68,9 @@ core.Icon{SVG: mdi.Home()}
 core.Icon{SVG: tabler.Home()}
 ```
 
-The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, individual `.svg` assets, `ATTRIBUTION.md` and `upstream.json`. A later generation prunes only stale files named by that pack's prior generated manifest. Review API removals or renames in the Git diff before updating an app.
+The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, individual `.svg` assets, `LICENSE`, `ATTRIBUTION.md` and `upstream.json`. A later generation prunes only stale files named by that pack's prior generated manifest. Review API removals or renames in the Git diff before updating an app.
+
+On first generation of a collection, the tool obtains its upstream license text and locks it under `data/licenses/<prefix>.txt` and `.json`. GitHub license URLs are resolved to immutable commit URLs; other hosts are locked by the downloaded text and SHA-256. Later generation reuses the lock and verifies its digest, so it does not depend on a moving license URL. Keep these snapshots in version control. `licenses -set PREFIX` explicitly refreshes them; if a catalog URL serves HTML, use `licenses -set PREFIX -url https://.../LICENSE` with the actual upstream text URL. A changed catalog license requires a refreshed lock. `-check` never creates snapshots.
 
 `update -all` refreshes and generates every collection in the catalog. That may create hundreds of thousands of files and consume substantial disk space. Iconify collections do not all share a license: generated packs record their own SPDX license, author, source URL and upstream commit. Review the pack's `ATTRIBUTION.md` and upstream terms before distributing or using it commercially; the library's Apache-2.0 license does not relicense icon data. This includes collections with non-commercial, share-alike or copyleft terms.
 
@@ -91,7 +99,7 @@ go vet ./...
 python3 scripts/verify-treeshaking.py
 ```
 
-The generator verifies each selected SVG with NSGo's parser as it writes it. `icons/lucide/upstream.json` records the exact source commit and SHA-256 digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license.
+The generator validates all selected SVGs before writing a pack. `icons/lucide/upstream.json` records the exact source commit, the SHA-256 of the **raw downloaded JSON bytes**, and the license snapshot URL and digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license. Lucide's bundled `LICENSE` preserves both its ISC terms and the inherited Feather MIT notices.
 
 ## Verified upstream references
 

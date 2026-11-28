@@ -123,6 +123,8 @@ type provenance struct {
 	GeneratedFiles []string `json:"generated_files"`
 	Author         author   `json:"author"`
 	License        license  `json:"license"`
+	LicenseURL     string   `json:"license_source_url"`
+	LicenseSHA256  string   `json:"license_sha256"`
 	Height         float64  `json:"height,omitempty"`
 	Category       string   `json:"category,omitempty"`
 	Tags           []string `json:"tags,omitempty"`
@@ -137,6 +139,8 @@ func main() {
 	switch os.Args[1] {
 	case "catalog":
 		err = catalog(os.Args[2:])
+	case "licenses":
+		err = licenses(os.Args[2:])
 	case "generate":
 		err = generate(os.Args[2:], false)
 	case "update":
@@ -153,6 +157,7 @@ func main() {
 func usage() {
 	fmt.Fprintln(os.Stderr, `Usage:
   iconiforge catalog [-data data] [-commit SHA]
+  iconiforge licenses -set PREFIX[,PREFIX...] [-data data] [-url URL]
   iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data]
   iconiforge update -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data]
   iconiforge update -all [-out icons] [-data data]
@@ -170,6 +175,9 @@ func catalog(args []string) error {
 	commit := fs.String("commit", "", "optional exact icon-sets Git commit SHA")
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	if fs.NArg() != 0 {
+		return fmt.Errorf("unexpected arguments: %s", strings.Join(fs.Args(), " "))
 	}
 	pin := *commit
 	if pin == "" {
@@ -243,13 +251,20 @@ func generate(args []string, update bool) error {
 	}
 	for _, prefix := range prefixes {
 		info, ok := collections[prefix]
-		if !ok {
+		if !ok || !validIconName(prefix) {
 			return fmt.Errorf("unknown Iconify prefix %q; see data/collections.json", prefix)
 		}
+		if info.Name == "" || info.Author.Name == "" || info.License.Title == "" {
+			return fmt.Errorf("%s has incomplete author/license metadata", prefix)
+		}
+		licenseText, licenseErr := prepareLicense(context.Background(), *dataDir, prefix, info.License, *check)
+		if licenseErr != nil {
+			return fmt.Errorf("%s license: %w", prefix, licenseErr)
+		}
 		if *check {
-			err = checkSet(context.Background(), pin, prefix, info, requestedIcons, *outDir)
+			err = checkSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText)
 		} else {
-			err = generateSet(context.Background(), pin, prefix, info, requestedIcons, *outDir)
+			err = generateSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText)
 		}
 		if err != nil {
 			return fmt.Errorf("%s: %w", prefix, err)
@@ -258,13 +273,13 @@ func generate(args []string, update bool) error {
 	return nil
 }
 
-func checkSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string) error {
+func checkSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot) error {
 	tmp, err := os.MkdirTemp("", "iconiforge-check-")
 	if err != nil {
 		return err
 	}
 	defer os.RemoveAll(tmp)
-	if err := generateSet(ctx, commit, prefix, info, names, tmp); err != nil {
+	if err := generateSet(ctx, commit, prefix, info, names, tmp, licenseText); err != nil {
 		return err
 	}
 	expectedRoot := filepath.Join(tmp, prefix)
@@ -337,20 +352,23 @@ func latestCommit(ctx context.Context) (string, error) {
 	if err := getJSON(ctx, "https://api.github.com/repos/iconify/icon-sets/commits/master", &response); err != nil {
 		return "", err
 	}
-	if !regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(response.SHA) {
+	if !validCommit(response.SHA) {
 		return "", fmt.Errorf("GitHub returned invalid commit SHA %q", response.SHA)
 	}
 	return response.SHA, nil
 }
 
 func writeCatalog(dataDir, commit string) error {
+	if !validCommit(commit) {
+		return fmt.Errorf("catalog requires an exact 40-character commit SHA, got %q", commit)
+	}
 	url := rawBase + "/" + commit + "/collections.json"
 	var collections map[string]collection
 	if err := getJSON(context.Background(), url, &collections); err != nil {
 		return err
 	}
 	for prefix, info := range collections {
-		if info.Name == "" || info.License.SPDX == "" || info.License.URL == "" {
+		if !validIconName(prefix) || info.Name == "" || info.Author.Name == "" || info.License.SPDX == "" || info.License.URL == "" {
 			return fmt.Errorf("collection %q has incomplete author/license metadata", prefix)
 		}
 	}
@@ -385,7 +403,7 @@ func loadCatalog(dataDir string) (string, map[string]collection, error) {
 	if err := json.Unmarshal(pinBytes, &pin); err != nil {
 		return "", nil, err
 	}
-	if !regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(pin.Commit) {
+	if !validCommit(pin.Commit) {
 		return "", nil, fmt.Errorf("%s/source.json has an invalid commit", dataDir)
 	}
 	catalogBytes, err := os.ReadFile(filepath.Join(dataDir, "collections.json"))
@@ -399,7 +417,7 @@ func loadCatalog(dataDir string) (string, map[string]collection, error) {
 	return pin.Commit, collections, nil
 }
 
-func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string) error {
+func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot) error {
 	url := rawBase + "/" + commit + "/json/" + prefix + ".json"
 	source, err := getData(ctx, url)
 	if err != nil {
@@ -462,7 +480,7 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 		outputs = append(outputs, generatedIcon{name, symbol, svg, item.Hidden})
 	}
 
-	return writeSet(commit, prefix, info, set, source, outputs, outDir, url)
+	return writeSet(commit, prefix, info, set, source, outputs, outDir, url, licenseText)
 }
 
 // Resolve properties before rendering: Iconify XORs flips and adds rotations
@@ -525,7 +543,7 @@ func mergeProperties(item resolvedIcon, props iconProperties) resolvedIcon {
 	return item
 }
 
-func writeSet(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string) error {
+func writeSet(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot) error {
 	packageName := packageIdentifier(prefix)
 	packageDir := filepath.Join(outDir, prefix)
 	if err := os.MkdirAll(packageDir, 0755); err != nil {
@@ -576,6 +594,7 @@ func %s() *core.SVG { return cache%s.Get(%s) }
 		Prefix: prefix, Name: info.Name, Version: info.Version, CanonicalCount: len(set.Icons), AliasCount: len(set.Aliases),
 		HiddenCount: hiddenCount, GeneratedCount: len(outputs), GeneratedFiles: generatedFiles,
 		Author: info.Author, License: info.License, Height: info.Height,
+		LicenseURL: licenseText.SourceURL, LicenseSHA256: licenseText.SHA256,
 		Category: info.Category, Tags: info.Tags, Palette: info.Palette,
 	}
 	metaJSON, err := json.MarshalIndent(meta, "", "  ")
@@ -605,7 +624,11 @@ func %s() *core.SVG { return cache%s.Get(%s) }
 		return err
 	}
 	attr := fmt.Sprintf("# %s\n\n- Iconify prefix: `%s`\n- Author: [%s](%s)\n- License: **%s** ([source license](%s))\n- Iconify source: [%s](%s)\n- Pinned icon-sets commit: `%s`\n\nThe SVG data in this package is redistributed under the license above. Check the upstream license and attribution requirements before redistribution or commercial use. The library's own Go code license does not relicense icon data.\n", info.Name, prefix, info.Author.Name, info.Author.URL, info.License.SPDX, info.License.URL, prefix, url, commit)
+	attr += fmt.Sprintf("\nThe complete upstream license and copyright notices are in [LICENSE](LICENSE).\n\n- License snapshot source: [%s](%s)\n- License SHA-256: `%s`\n", licenseText.SourceURL, licenseText.SourceURL, licenseText.SHA256)
 	if err := os.WriteFile(filepath.Join(packageDir, "ATTRIBUTION.md"), []byte(attr), 0644); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(packageDir, "LICENSE"), licenseText.Text, 0644); err != nil {
 		return err
 	}
 	fmt.Printf("Generated %d accessors in %s (%d canonical, %d aliases; %s, %s)\n", len(outputs), packageDir, len(set.Icons), len(set.Aliases), info.License.SPDX, commit)
@@ -651,6 +674,10 @@ func getData(ctx context.Context, url string) ([]byte, error) {
 
 func validIconName(name string) bool {
 	return regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`).MatchString(name)
+}
+
+func validCommit(commit string) bool {
+	return regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(commit)
 }
 
 func identifier(name string) (string, error) {

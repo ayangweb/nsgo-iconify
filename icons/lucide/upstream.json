@@ -2477,6 +2477,8 @@
     "spdx": "ISC",
     "url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE"
   },
+  "license_source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/4bf621064bed45d114ba31435b85760513830d1c/LICENSE",
+  "license_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
   "height": 24,
   "category": "UI 24px",
   "tags": [
