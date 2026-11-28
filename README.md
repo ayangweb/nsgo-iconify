@@ -387,6 +387,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | CoreUI Flags | `cif` | 183 | 199 | 16 | CC0-1.0 |
 | CodeX Icons | `codex` | 212 | 213 | 1 | MIT |
 | Cryptocurrency Color Icons | `cryptocurrency-color` | 480 | 483 | 3 | CC0-1.0 |
+| Devicon | `devicon` | 1,152 | 1,180 | 28 | MIT |
 | Devicon Plain | `devicon-plain` | 874 | 876 | 2 | MIT |
 | Emoji One (Colored) | `emojione` | 2,131 | 2,159 | 28 | CC-BY-4.0 |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
