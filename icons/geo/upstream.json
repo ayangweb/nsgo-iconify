@@ -1,0 +1,61 @@
+{
+  "repository": "https://github.com/iconify/icon-sets",
+  "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/geo.json",
+  "commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
+  "source_sha256": "d8cc8e08106b6e39bd436fb470ad71b3944c27e77d73f713008ae765e16ced9e",
+  "prefix": "geo",
+  "name": "GeoGlyphs",
+  "version": "0.0.10",
+  "canonical_icon_count": 30,
+  "alias_count": 0,
+  "hidden_icon_count": 0,
+  "generated_icon_count": 30,
+  "generated_files": [
+    "turf-along",
+    "turf-bbox-polygon",
+    "turf-bezier",
+    "turf-buffer",
+    "turf-center",
+    "turf-centroid",
+    "turf-concave",
+    "turf-convex",
+    "turf-destination",
+    "turf-envelope",
+    "turf-erased",
+    "turf-explode",
+    "turf-extent",
+    "turf-intersect",
+    "turf-kinks",
+    "turf-line-slice",
+    "turf-merge",
+    "turf-midpoint",
+    "turf-point-grid",
+    "turf-point-on-line",
+    "turf-point-on-surface",
+    "turf-simplify",
+    "turf-size",
+    "turf-square",
+    "turf-square-grid",
+    "turf-tin",
+    "turf-triangle-grid",
+    "turf-union",
+    "ui-earth-east",
+    "ui-earth-west"
+  ],
+  "author": {
+    "name": "Sam Matthews",
+    "url": "https://github.com/cugos/geoglyphs"
+  },
+  "license": {
+    "title": "MIT",
+    "spdx": "MIT",
+    "url": "https://github.com/cugos/geoglyphs/blob/main/LICENSE.md"
+  },
+  "license_source_url": "https://raw.githubusercontent.com/cugos/geoglyphs/88ddb2ed5f3c6912b6b22501e1ca37db8df88ffb/LICENSE.md",
+  "license_sha256": "7443794aaa23c79413b2056764a5473e57a9b455c53a5500e12c20654c8b6a8f",
+  "category": "Location",
+  "tags": [
+    "Has Padding"
+  ],
+  "palette": false
+}
