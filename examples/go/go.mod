@@ -33,6 +33,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/ei v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/el v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/emojione-monotone v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/emojione-v1 v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/energy-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/entypo v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/entypo-social v0.0.0
@@ -253,6 +254,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/ei => ../../icons/ei
 	github.com/ayangweb/nsgo-iconify/icons/el => ../../icons/el
 	github.com/ayangweb/nsgo-iconify/icons/emojione-monotone => ../../icons/emojione-monotone
+	github.com/ayangweb/nsgo-iconify/icons/emojione-v1 => ../../icons/emojione-v1
 	github.com/ayangweb/nsgo-iconify/icons/energy-icons => ../../icons/energy-icons
 	github.com/ayangweb/nsgo-iconify/icons/entypo => ../../icons/entypo
 	github.com/ayangweb/nsgo-iconify/icons/entypo-social => ../../icons/entypo-social

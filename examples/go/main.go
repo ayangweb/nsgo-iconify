@@ -33,6 +33,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/ei"
 	"github.com/ayangweb/nsgo-iconify/icons/el"
 	"github.com/ayangweb/nsgo-iconify/icons/emojione-monotone"
+	"github.com/ayangweb/nsgo-iconify/icons/emojione-v1"
 	"github.com/ayangweb/nsgo-iconify/icons/energy-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/entypo"
 	"github.com/ayangweb/nsgo-iconify/icons/entypo-social"
@@ -245,6 +246,7 @@ var showcases = []showcase{
 	{"Element Plus", "ep", "search", ep.Search()},
 	{"Elusive Icons", "el", "search", el.Search()},
 	{"Emoji One (Monotone)", "emojione-monotone", "grinning-face", emojionemonotone.GrinningFace()},
+	{"Emoji One (v1)", "emojione-v1", "house", emojionev1.House()},
 	{"Energy Icons", "energy-icons", "search-20", energyicons.Search_20()},
 	{"Entypo+", "entypo", "magnifying-glass", entypo.MagnifyingGlass()},
 	{"Entypo+ Social", "entypo-social", "github", entyposocial.Github()},
