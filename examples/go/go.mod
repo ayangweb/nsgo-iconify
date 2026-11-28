@@ -64,6 +64,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/fa7-regular v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fa7-solid v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fad v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/famicons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fe v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/feather v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/file-icons v0.0.0
@@ -332,6 +333,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/fa7-regular => ../../icons/fa7-regular
 	github.com/ayangweb/nsgo-iconify/icons/fa7-solid => ../../icons/fa7-solid
 	github.com/ayangweb/nsgo-iconify/icons/fad => ../../icons/fad
+	github.com/ayangweb/nsgo-iconify/icons/famicons => ../../icons/famicons
 	github.com/ayangweb/nsgo-iconify/icons/fe => ../../icons/fe
 	github.com/ayangweb/nsgo-iconify/icons/feather => ../../icons/feather
 	github.com/ayangweb/nsgo-iconify/icons/file-icons => ../../icons/file-icons

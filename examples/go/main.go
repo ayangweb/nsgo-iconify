@@ -64,6 +64,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/fa7-regular"
 	"github.com/ayangweb/nsgo-iconify/icons/fa7-solid"
 	"github.com/ayangweb/nsgo-iconify/icons/fad"
+	"github.com/ayangweb/nsgo-iconify/icons/famicons"
 	"github.com/ayangweb/nsgo-iconify/icons/fe"
 	"github.com/ayangweb/nsgo-iconify/icons/feather"
 	"github.com/ayangweb/nsgo-iconify/icons/file-icons"
@@ -312,6 +313,7 @@ var showcases = []showcase{
 	{"Eva Icons", "eva", "search-outline", eva.SearchOutline()},
 	{"EVicons", "evicons", "charging-station", evicons.ChargingStation()},
 	{"Evil Icons", "ei", "search", ei.Search()},
+	{"Famicons", "famicons", "search", famicons.Search()},
 	{"Feather Icon", "fe", "search", fe.Search()},
 	{"Feather Icons", "feather", "search", feather.Search()},
 	{"File Icons", "file-icons", "image", fileicons.Image()},

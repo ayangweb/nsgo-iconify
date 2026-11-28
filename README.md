@@ -393,6 +393,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Emoji One (Colored) | `emojione` | 2,131 | 2,159 | 28 | CC-BY-4.0 |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
 | EOS Icons | `eos-icons` | 243 | 253 | 10 | MIT |
+| Famicons | `famicons` | 1,128 | 1,342 | 214 | MIT |
 | Flag Icons | `flag` | 532 | 548 | 16 | MIT |
 | Flagpack | `flagpack` | 110 | 256 | 146 | MIT |
 | Flat UI Icons | `flat-ui` | 88 | 100 | 12 | MIT |
