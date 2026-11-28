@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/iconify/icon-sets",
+  "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/meteocons.json",
+  "commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
+  "source_sha256": "f6a84081871015b1505687f15255c4677542a2c6345fc9f9cd763086b7d7ad17",
+  "prefix": "meteocons",
+  "name": "Meteocons",
+  "version": "3.0.0",
+  "canonical_icon_count": 450,
+  "alias_count": 0,
+  "hidden_icon_count": 0,
+  "generated_icon_count": 20,
+  "generation_scope": "subset",
+  "generated_files": [
+    "moon-first-quarter",
+    "moon-first-quarter-fill",
+    "moon-full",
+    "moon-full-fill",
+    "moon-last-quarter",
+    "moon-last-quarter-fill",
+    "moon-new",
+    "moon-new-fill",
+    "moon-waning-crescent",
+    "moon-waning-crescent-fill",
+    "moon-waning-gibbous",
+    "moon-waning-gibbous-fill",
+    "moon-waxing-crescent",
+    "moon-waxing-crescent-fill",
+    "moon-waxing-gibbous",
+    "moon-waxing-gibbous-fill",
+    "not-available",
+    "not-available-fill",
+    "pressure-high-alt",
+    "pressure-low-alt"
+  ],
+  "author": {
+    "name": "Bas Milius",
+    "url": "https://github.com/basmilius/weather-icons"
+  },
+  "license": {
+    "title": "MIT",
+    "spdx": "MIT",
+    "url": "https://github.com/basmilius/weather-icons/blob/dev/LICENSE"
+  },
+  "license_source_url": "https://github.com/basmilius/weather-icons/raw/main/LICENSE",
+  "license_sha256": "2c7646145091766e97569d338a2266684c2c9e5fa7093764ef2d2dd620825c08",
+  "height": 32,
+  "category": "High Detail Multicolor",
+  "tags": [
+    "Uses Stroke",
+    "Contains Animations"
+  ],
+  "palette": true
+}

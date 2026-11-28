@@ -134,6 +134,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/mdi-light v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/medical-icon v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/memory v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/meteocons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/meteor-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/mi v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/mingcute v0.0.0
@@ -408,6 +409,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/mdi-light => ../../icons/mdi-light
 	github.com/ayangweb/nsgo-iconify/icons/medical-icon => ../../icons/medical-icon
 	github.com/ayangweb/nsgo-iconify/icons/memory => ../../icons/memory
+	github.com/ayangweb/nsgo-iconify/icons/meteocons => ../../icons/meteocons
 	github.com/ayangweb/nsgo-iconify/icons/meteor-icons => ../../icons/meteor-icons
 	github.com/ayangweb/nsgo-iconify/icons/mi => ../../icons/mi
 	github.com/ayangweb/nsgo-iconify/icons/mingcute => ../../icons/mingcute

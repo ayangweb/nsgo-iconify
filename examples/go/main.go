@@ -134,6 +134,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/mdi-light"
 	"github.com/ayangweb/nsgo-iconify/icons/medical-icon"
 	"github.com/ayangweb/nsgo-iconify/icons/memory"
+	"github.com/ayangweb/nsgo-iconify/icons/meteocons"
 	"github.com/ayangweb/nsgo-iconify/icons/meteor-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/mi"
 	"github.com/ayangweb/nsgo-iconify/icons/mingcute"
@@ -408,6 +409,7 @@ var showcases = []showcase{
 	{"Medical Icons", "medical-icon", "cardiology", medicalicon.Cardiology()},
 	{"Memes", "streamline-memes", "all-the-things-meme", streamlinememes.AllTheThingsMeme()},
 	{"Memory Icons", "memory", "search", memory.Search()},
+	{"Meteocons", "meteocons", "moon-first-quarter", meteocons.MoonFirstQuarter()},
 	{"Meteor Icons", "meteor-icons", "search", meteoricons.Search()},
 	{"MingCute Icon", "mingcute", "a-arrow-down-fill", mingcute.AArrowDownFill()},
 	{"Mono Icons", "mi", "search", mi.Search()},
