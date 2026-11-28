@@ -120,9 +120,35 @@ These complete packs are checked in and can be installed directly with `go get g
 | uiw icons | `icons/uiw` | 214 | MIT |
 | Vadivam | `icons/vadivam` | 2,046 | MIT |
 | WebHostingHub Glyphs | `icons/whh` | 2,125 | OFL-1.1 |
+| with icons | `icons/withicons` | 7,000 | MIT |
+| with icons Anime | `icons/withicons-anime` | 1,000 | MIT |
+| with icons Bauhaus | `icons/withicons-bauhaus` | 1,000 | MIT |
+| with icons Bento | `icons/withicons-bento` | 1,000 | MIT |
+| with icons Brutal | `icons/withicons-brutal` | 1,000 | MIT |
+| with icons Christmas | `icons/withicons-christmas` | 1,000 | MIT |
+| with icons Clay | `icons/withicons-clay` | 1,000 | MIT |
+| with icons Coquette | `icons/withicons-coquette` | 1,000 | MIT |
+| with icons Cunar | `icons/withicons-lunar` | 1,000 | MIT |
+| with icons Dock | `icons/withicons-dock` | 1,000 | MIT |
+| with icons Glass | `icons/withicons-glass` | 1,000 | MIT |
+| with icons Gothic | `icons/withicons-gothic` | 1,000 | MIT |
+| with icons Halloween | `icons/withicons-halloween` | 1,000 | MIT |
+| with icons Kawaii | `icons/withicons-kawaii` | 1,000 | MIT |
+| with icons Liquid | `icons/withicons-liquid` | 1,000 | MIT |
+| with icons Luxe | `icons/withicons-luxe` | 1,000 | MIT |
+| with icons Pastel | `icons/withicons-pastel` | 1,000 | MIT |
+| with icons Plush | `icons/withicons-plush` | 1,000 | MIT |
+| with icons Rangoli | `icons/withicons-rangoli` | 1,000 | MIT |
+| with icons Retro | `icons/withicons-retro` | 1,000 | MIT |
+| with icons Skeuo | `icons/withicons-skeuo` | 1,000 | MIT |
+| with icons Soft 3D | `icons/withicons-soft3d` | 1,000 | MIT |
+| with icons Sticker | `icons/withicons-sticker` | 1,000 | MIT |
+| with icons Suite | `icons/withicons-suite` | 1,000 | MIT |
+| with icons Utsav | `icons/withicons-utsav` | 1,000 | MIT |
+| with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 231,545 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 75 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Icons, la, Material Symbols Light, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 263,545 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 101 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Icons, la, Material Symbols Light, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
