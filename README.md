@@ -429,6 +429,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Ultimate color icons | `streamline-ultimate-color` | 990 | 998 | 8 | CC-BY-4.0 |
 | TDesign Icons | `tdesign` | 2,371 | 2,372 | 1 | MIT |
 | theSVG | `thesvg` | 3,808 | 3,813 | 5 | MIT |
+| theSVG Color | `thesvg-color` | 5,087 | 5,248 | 161 | MIT |
 | Web3 Icons | `token` | 1,879 | 1,880 | 1 | MIT |
 | Web3 Icons Branded | `token-branded` | 4,184 | 4,193 | 9 | MIT |
 | Twitter Emoji | `twemoji` | 4,727 | 4,728 | 1 | CC-BY-4.0 |

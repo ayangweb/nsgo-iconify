@@ -194,6 +194,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/tdesign"
 	"github.com/ayangweb/nsgo-iconify/icons/temaki"
 	"github.com/ayangweb/nsgo-iconify/icons/thesvg"
+	"github.com/ayangweb/nsgo-iconify/icons/thesvg-color"
 	"github.com/ayangweb/nsgo-iconify/icons/token"
 	"github.com/ayangweb/nsgo-iconify/icons/token-branded"
 	"github.com/ayangweb/nsgo-iconify/icons/topcoat"
@@ -451,6 +452,7 @@ var showcases = []showcase{
 	{"TDesign Icons", "tdesign", "search", tdesign.Search()},
 	{"Temaki", "temaki", "airport", temaki.Airport()},
 	{"theSVG", "thesvg", "github", thesvg.Github()},
+	{"theSVG Color", "thesvg-color", "01dotai", thesvgcolor.Icon__01dotai()},
 	{"TopCoat Icons", "topcoat", "search", topcoat.Search()},
 	{"Twitter Emoji", "twemoji", "house", twemoji.House()},
 	{"Typicons", "typcn", "home", typcn.Home()},
