@@ -48,6 +48,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | --- | --- | ---: | --- |
 | Ant Design Icons | `icons/ant-design` | 1,888 | MIT |
 | Bootstrap Icons | `icons/bi` | 2,090 | MIT |
+| Charm Icons | `icons/charm` | 263 | MIT |
 | Feather | `icons/feather` | 286 | MIT |
 | Heroicons | `icons/heroicons` | 1,297 | MIT |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
@@ -58,7 +59,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
 | Tabler | `icons/tabler` | 6,806 | MIT |
 
-The eleven packs contain 46,012 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` at the tested commit and execution of one accessor from each bundled pack in an independent consumer module. `icons/simple-icons` declares the Go package name `simpleicons`, `icons/ant-design` declares `antdesign`, and the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The twelve packs contain 46,275 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` at the tested commit and execution of one accessor from each pack bundled at that revision in an independent consumer module; newly added packs require a post-push rerun. `icons/simple-icons` declares the Go package name `simpleicons`, `icons/ant-design` declares `antdesign`, and the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -87,6 +88,7 @@ The [additional collection verification report](docs/collection-compatibility-re
 | --- | --- | ---: |
 | Ant Design Icons | Complete collection, including aliases | 1,888 |
 | Bootstrap Icons | Complete collection, including aliases | 2,090 |
+| Charm Icons | Complete collection, including aliases | 263 |
 | Feather | Complete collection, including aliases | 286 |
 | Heroicons | Complete collection, including aliases | 1,297 |
 | Tabler | Complete collection, including aliases | 6,806 |
@@ -99,7 +101,7 @@ The [additional collection verification report](docs/collection-compatibility-re
 | Noto | `red-heart`, `grinning-face` | 2 |
 | Flag | `cn-4x3`, `us-4x3` | 2 |
 
-These 43,562 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
+These 43,825 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
 The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 48,496 canonical entries and aliases in twenty collections through the source checks and NSGo parser:
 
@@ -126,7 +128,7 @@ The separate [complete collection audit](docs/compatibility-audit-results.json) 
 | Solar | 10,002 | 9,981 | 21 |
 | Teenyicons | 1,200 | 1,198 | 2 |
 
-The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. Charm and Prime Icons also pass completely and have locked MIT notices, ready for pack generation and compilation checks. css.gg passes parsing but is withheld because its current upstream license conflicts with the catalog MIT label. Akar Icons, Iconoir, IonIcons, MingCute, Radix Icons and Teenyicons require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. Charm also ships as a complete pack; Prime Icons passes completely and has locked MIT notices, ready for pack generation and compilation checks. css.gg passes parsing but is withheld because its current upstream license conflicts with the catalog MIT label. Akar Icons, Iconoir, IonIcons, MingCute, Radix Icons and Teenyicons require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
 
 ## Generate a collection
 

@@ -43,6 +43,24 @@
       "license_terms_sha256": null
     },
     {
+      "prefix": "charm",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 263,
+      "canonical_entries_in_source": 262,
+      "aliases_in_source": 1,
+      "source_sha256": "b9af122167f6189e05e6bc1f06e7da8b191ffeadd49d8b85fc28363811e3960a",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/jaynewey/charm-icons/blob/main/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/jaynewey/charm-icons/8115fa8fd3e1008815fe2734117e37d2b30882f1/LICENSE",
+      "license_sha256": "93aa1446e426e7e51a39de1a3a14ad2e5dbc5b13407bf9330c64bf1aae8cc7fb",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
       "prefix": "feather",
       "scope": "complete collection including aliases",
       "requested_icons": [],
