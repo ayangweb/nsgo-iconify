@@ -1,0 +1,102 @@
+# NSGo Iconify
+
+An offline, generated Iconify icon pack for NSGo. Each icon is an independent Go source file, each Iconify prefix is its own Go package, and the generated API returns the `*core.SVG` value NSGo already renders. The project includes the complete Lucide collection as a working pack; its generator can produce any prefix in the pinned Iconify catalog.
+
+```go
+import (
+	"github.com/ayangweb/nsgo-iconify/icons/lucide"
+	"github.com/nsgo-dev/nsgo/core"
+)
+
+var search core.Node = core.Icon{
+	SVG:   lucide.Search(),
+	Label: "搜索",
+	Style: core.Style{FontSize: 20},
+}
+```
+
+`core.Icon` inherits the surrounding text color for SVG `currentColor`; it preserves the source aspect ratio and accepts a label for accessibility. Use `core.SVGView` when the document should be sized and colored as authored. The SVG is parsed locally and cached on first use. No network access or Icônes service is involved at runtime.
+
+## Why Go packages work this way
+
+NSGo's `core.Icon` accepts `*core.SVG`, and `core.ParseSVG`/`core.MustParseSVG` provide the existing SVG path. The generator follows the same per-accessor lazy-cache pattern documented by NSGo's Lucide pack, but writes one Go file per icon. Each file has its own zero-value cache and function-local SVG string; there is no icon registry or package initializer containing the collection.
+
+Go does not have JavaScript-style package tree shaking, but its linker removes unreachable functions and their associated data. `scripts/verify-treeshaking.py` builds 1-, 10- and 100-icon programs and checks that the exact SVG payloads for unused accessors are absent from each executable. The measured sizes and checked payload counts are in [`docs/tree-shaking-results.json`](docs/tree-shaking-results.json). This verifies the generated Go package behavior on the recorded Go toolchain; other Go versions and build modes can change absolute binary size.
+
+## Included collection
+
+`icons/lucide` contains the pinned Iconify Lucide set: 2,209 canonical JSON entries and 248 aliases at the recorded source revision. This includes hidden upstream entries; the generated metadata separates canonical entries, aliases and hidden entries. Every accessor is a file such as `icons/lucide/search.go`, and its static source SVG is beside it under `icons/lucide/svg/search.svg`.
+
+The checked-in catalog lists 281 Iconify collections and their author, license, SPDX identifier, version, tags and category. At the pinned revision those collections report 564,705 icons in total. The other sets are generated on demand so the initial checkout does not contain hundreds of thousands of additional Go and SVG files.
+
+## Generate a collection
+
+The generator uses only the Go standard library plus NSGo's existing SVG parser. It downloads JSON from the official [`iconify/icon-sets`](https://github.com/iconify/icon-sets) repository and pins each generation to the 40-character commit in `data/source.json`.
+
+```sh
+# Generate a whole set (canonical icons and aliases)
+go run ./cmd/iconiforge generate -set mdi
+
+# Generate only named icons from one set
+go run ./cmd/iconiforge generate -set tabler -icons search,home,arrow-left
+
+# Generate several complete sets
+go run ./cmd/iconiforge generate -set lucide,mdi,tabler
+
+# Refresh the catalog and pin, then regenerate a set from the latest commit
+go run ./cmd/iconiforge update -set lucide
+
+# Refresh only the catalog and source pin
+go run ./cmd/iconiforge catalog
+```
+
+The output is `icons/<prefix>` by default. A prefix gives the Go import namespace, so same-named icons in different sets do not collide:
+
+```go
+import (
+	mdi "github.com/ayangweb/nsgo-iconify/icons/mdi"
+	tabler "github.com/ayangweb/nsgo-iconify/icons/tabler"
+)
+
+core.Icon{SVG: mdi.Home()}
+core.Icon{SVG: tabler.Home()}
+```
+
+The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, individual `.svg` assets, `ATTRIBUTION.md` and `upstream.json`. A later generation prunes only stale files named by that pack's prior generated manifest. Review API removals or renames in the Git diff before updating an app.
+
+`update -all` refreshes and generates every collection in the catalog. That may create hundreds of thousands of files and consume substantial disk space. Iconify collections do not all share a license: generated packs record their own SPDX license, author, source URL and upstream commit. Review the pack's `ATTRIBUTION.md` and upstream terms before distributing or using it commercially; the library's Apache-2.0 license does not relicense icon data. This includes collections with non-commercial, share-alike or copyleft terms.
+
+If an icon cannot be parsed by NSGo's actual `core.ParseSVG`, generation fails with the icon name and parser error instead of silently simplifying the SVG. NSGo's parser supports common static vector artwork, paths, transforms, inherited colors, gradients and several clipping features; it does not implement every SVG feature (for example filters, masks, patterns or animation). See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/main/docs/architecture/icons.md#svg-documents).
+
+## TSX use
+
+NSGo TSX can import local `.svg` files as `ImageAsset`s. The generator emits each SVG separately, so copy the required SVGs into the TSX app's source tree (or point `-out` at a directory in that tree) and import only what the app uses:
+
+```tsx
+import { Image } from "nsgo";
+import Search from "./assets/icons/lucide/search.svg";
+
+export function SearchIcon() {
+  return <Image src={Search} alt="Search" style={{ width: 20, height: 20 }} />;
+}
+```
+
+The NSGo TSX bundler embeds local SVG assets in the application bundle and esbuild omits unused imports. The test `TestTSXBundlesOnlyImportedSVGAssets` verifies that behavior. This route uses NSGo's `Image` asset handling, not `core.Icon`; it does not offer Go's inherited text-color behavior for `currentColor` on every native backend. For a recolorable vector icon with NSGo `core.Icon` semantics, call the generated Go accessor from Go code.
+
+## Development checks
+
+```sh
+go test ./...
+go vet ./...
+python3 scripts/verify-treeshaking.py
+```
+
+The generator verifies each selected SVG with NSGo's parser as it writes it. `icons/lucide/upstream.json` records the exact source commit and SHA-256 digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license.
+
+## Verified upstream references
+
+- [NSGo Icons architecture and `core.Icon`](https://github.com/nsgo-dev/nsgo/blob/main/docs/architecture/icons.md)
+- [NSGo's existing Lucide generator](https://github.com/nsgo-dev/nsgo/blob/main/tools/lucidegen/main.go)
+- [Iconify icon sets and collection metadata](https://github.com/iconify/icon-sets)
+- [Iconify icon JSON format](https://iconify.design/docs/types/iconify-json.html)
+- [Official Iconify collection metadata](https://github.com/iconify/icon-sets/blob/master/collections.json)
