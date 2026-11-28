@@ -27,6 +27,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/covid v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/cryptocurrency v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/cuida v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/devicon-plain v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/dinkie-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/doodle-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/duo-icons v0.0.0
@@ -249,6 +250,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/covid => ../../icons/covid
 	github.com/ayangweb/nsgo-iconify/icons/cryptocurrency => ../../icons/cryptocurrency
 	github.com/ayangweb/nsgo-iconify/icons/cuida => ../../icons/cuida
+	github.com/ayangweb/nsgo-iconify/icons/devicon-plain => ../../icons/devicon-plain
 	github.com/ayangweb/nsgo-iconify/icons/dinkie-icons => ../../icons/dinkie-icons
 	github.com/ayangweb/nsgo-iconify/icons/doodle-icons => ../../icons/doodle-icons
 	github.com/ayangweb/nsgo-iconify/icons/duo-icons => ../../icons/duo-icons

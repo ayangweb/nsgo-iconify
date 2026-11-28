@@ -27,6 +27,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/covid"
 	"github.com/ayangweb/nsgo-iconify/icons/cryptocurrency"
 	"github.com/ayangweb/nsgo-iconify/icons/cuida"
+	"github.com/ayangweb/nsgo-iconify/icons/devicon-plain"
 	"github.com/ayangweb/nsgo-iconify/icons/dinkie-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/doodle-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/duo-icons"
@@ -242,6 +243,7 @@ var showcases = []showcase{
 	{"Covid Icons", "covid", "covid-19-virus-pandemic-1", covid.Covid_19VirusPandemic_1()},
 	{"Cryptocurrency Icons", "cryptocurrency", "btc", cryptocurrency.Btc()},
 	{"Cuida Icons", "cuida", "search-outline", cuida.SearchOutline()},
+	{"Devicon Plain", "devicon-plain", "3dsmax", deviconplain.Icon__3dsmax()},
 	{"Dinkie Icons", "dinkie-icons", "gear", dinkieicons.Gear()},
 	{"Duoicons", "duo-icons", "sun", duoicons.Sun()},
 	{"Element Plus", "ep", "search", ep.Search()},

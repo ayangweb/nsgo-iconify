@@ -380,6 +380,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Collection | Prefix | Packed | Source entries | Not renderable | License |
 | --- | --- | ---: | ---: | ---: | --- |
 | CodeX Icons | `codex` | 212 | 213 | 1 | MIT |
+| Devicon Plain | `devicon-plain` | 874 | 876 | 2 | MIT |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
 | Glyphs Poly | `glyphs-poly` | 862 | 863 | 1 | MIT |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |
