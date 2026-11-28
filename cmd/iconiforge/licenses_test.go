@@ -109,6 +109,26 @@ func TestApacheNoticeAlsoBundlesFullTerms(t *testing.T) {
 	}
 }
 
+func TestExplicitLicenseURLWhenCatalogOmitsURL(t *testing.T) {
+	// Some catalog entries carry an SPDX identifier but no license URL. The
+	// explicit -url path must still lock the supplied upstream text, while
+	// automatic acquisition remains unavailable.
+	info := license{Title: "MIT", SPDX: "MIT"}
+	explicit := "https://example.org/explicit-license.txt"
+	text := "MIT License\nCopyright Fixture Authors\n"
+	fixtureHTTP(t, map[string]string{explicit: text})
+	snapshot, err := fetchLicense(context.Background(), info, explicit)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if snapshot.CatalogURL != "" || snapshot.SourceURL != explicit || string(snapshot.Text) != text {
+		t.Fatalf("explicit license URL was not preserved: %+v", snapshot)
+	}
+	if _, err := prepareLicense(context.Background(), t.TempDir(), "fixture", info, false); err == nil || !strings.Contains(err.Error(), "incomplete license metadata") {
+		t.Fatalf("automatic acquisition without a catalog URL must fail: %v", err)
+	}
+}
+
 func TestLicenseTextRejectsHTMLAndEmptyDocuments(t *testing.T) {
 	for _, text := range []string{"", " \n", "<!DOCTYPE html><html>License page</html>"} {
 		if err := validateLicenseText([]byte(text)); err == nil {

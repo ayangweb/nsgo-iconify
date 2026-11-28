@@ -144,7 +144,10 @@ func saveLicense(dataDir, prefix string, snapshot licenseSnapshot) error {
 }
 
 func fetchLicense(ctx context.Context, info license, sourceURL string) (licenseSnapshot, error) {
-	if info.SPDX == "" || info.URL == "" {
+	// The catalog occasionally identifies an SPDX license without a URL. An
+	// explicit -url may supply the missing text source; automatic acquisition
+	// still requires a catalog URL.
+	if info.SPDX == "" || sourceURL == "" {
 		return licenseSnapshot{}, errors.New("incomplete license metadata")
 	}
 	pinnedURL, err := pinLicenseURL(ctx, sourceURL)
