@@ -281,6 +281,74 @@ func TestGenerationRecordsSubsetScope(t *testing.T) {
 	}
 }
 
+func TestGenerateIconsFile(t *testing.T) {
+	commit, info, lic := fixtureSet(t, fixtureSource)
+	dir := t.TempDir()
+	dataDir := filepath.Join(dir, "data")
+	if err := saveCatalog(dataDir, commit, map[string]collection{"fixture": info}); err != nil {
+		t.Fatal(err)
+	}
+	if err := saveLicense(dataDir, "fixture", lic); err != nil {
+		t.Fatal(err)
+	}
+	selection := filepath.Join(dir, "selection.json")
+	// File input must work even when its contents exceed a Linux argv entry.
+	if err := os.WriteFile(selection, []byte(strings.Repeat(" ", 150000)+`["first","third"]`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(dir, "icons")
+	args := []string{"-set", "fixture", "-icons-file", selection, "-data", dataDir, "-out", out}
+	if err := generate(args, false); err != nil {
+		t.Fatal(err)
+	}
+	if err := generate(append(args, "-check"), false); err != nil {
+		t.Fatal(err)
+	}
+	var meta provenance
+	data, err := os.ReadFile(filepath.Join(out, "fixture", "upstream.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(data, &meta); err != nil {
+		t.Fatal(err)
+	}
+	if meta.GenerationScope != "subset" || !reflect.DeepEqual(meta.GeneratedFiles, []string{"first", "third"}) {
+		t.Fatalf("unexpected file selection: %+v", meta)
+	}
+	before := snapshotFiles(t, out)
+	for _, test := range []struct {
+		name, content, want string
+	}{
+		{"empty", `[]`, "non-empty JSON array"},
+		{"null", `null`, "non-empty JSON array"},
+		{"malformed", `{"first":true}`, "parse -icons-file"},
+		{"duplicate", `["first","first"]`, "duplicate name"},
+		{"unsafe", `["../escape"]`, "invalid or duplicate name"},
+		{"unknown", `["unknown"]`, "unknown"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if err := os.WriteFile(selection, []byte(test.content), 0644); err != nil {
+				t.Fatal(err)
+			}
+			if err := generate(args, false); err == nil || !strings.Contains(err.Error(), test.want) {
+				t.Fatalf("want %q, got %v", test.want, err)
+			}
+			if !reflect.DeepEqual(before, snapshotFiles(t, out)) {
+				t.Fatal("invalid selection modified the existing pack")
+			}
+		})
+	}
+	if err := generate(append(args, "-icons", "first"), false); err == nil || !strings.Contains(err.Error(), "not both") {
+		t.Fatalf("conflicting selectors: %v", err)
+	}
+	if err := os.Remove(selection); err != nil {
+		t.Fatal(err)
+	}
+	if err := generate(args, false); err == nil || !strings.Contains(err.Error(), "read -icons-file") {
+		t.Fatalf("missing selection file: %v", err)
+	}
+}
+
 func TestUnknownUpdatedCollectionPreservesCatalog(t *testing.T) {
 	commit := strings.Repeat("c", 40)
 	fixtureHTTP(t, map[string]string{

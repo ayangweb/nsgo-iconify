@@ -2,33 +2,44 @@
 """Test and vet every bundled pack as its own Go module."""
 import argparse
 import json
-import os
 import pathlib
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKS = ROOT / "icons"
 
 
-def check(prefix):
+def check(prefix, timeout=600):
     directory = PACKS / prefix
     status = {}
-    for name, command in (("test", ("go", "test", "./...")), ("vet", ("go", "vet", "./..."))):
-        result = subprocess.run(command, cwd=directory, text=True, capture_output=True)
-        status[name] = "ok" if result.returncode == 0 else (result.stdout + result.stderr).strip()
+    for name, command in (
+        ("test", ("go", "test", "-mod=readonly", "-timeout=2m", "./...")),
+        ("vet", ("go", "vet", "-mod=readonly", "./...")),
+    ):
+        try:
+            result = subprocess.run(command, cwd=directory, text=True, capture_output=True, timeout=timeout)
+            status[name] = "ok" if result.returncode == 0 else (
+                (result.stdout + result.stderr).strip() or f"exit status {result.returncode}"
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            status[name] = str(exc)
     return prefix, status
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--jobs", type=int, default=8, help="parallel pack builds (default 8)")
+    parser.add_argument("--jobs", type=int, default=2, help="parallel pack builds (default: 2)")
+    parser.add_argument("--timeout", type=float, default=600, help="seconds per Go command (default: 600)")
     parser.add_argument("--prefix", default="", help="comma-separated prefixes (default: all)")
     parser.add_argument("--output", default=str(ROOT / "docs" / "pack-module-results.json"))
     args = parser.parse_args()
+    if args.jobs < 1 or args.timeout <= 0:
+        parser.error("--jobs and --timeout must be positive")
 
-    prefixes = [p for p in args.prefix.split(",") if p.strip()] or sorted(
+    prefixes = sorted({p.strip() for p in args.prefix.split(",") if p.strip()}) or sorted(
         manifest.parent.name for manifest in PACKS.glob("*/upstream.json")
     )
     for prefix in prefixes:
@@ -37,12 +48,21 @@ def main():
 
     results = []
     failures = 0
+    started = time.monotonic()
+    print(f"Checking {len(prefixes)} pack modules with {args.jobs} workers", flush=True)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        for prefix, status in pool.map(check, prefixes):
+        futures = {pool.submit(check, prefix, args.timeout): prefix for prefix in prefixes}
+        for future in as_completed(futures):
+            prefix, status = future.result()
             results.append({"prefix": prefix, **status})
-            if status["test"] != "ok" or status["vet"] != "ok":
+            errors = [f"{name}: {error}" for name, error in status.items() if error != "ok"]
+            if errors:
                 failures += 1
-                print(f"FAIL {prefix}: {status['test'] or status['vet']}", file=sys.stderr)
+                print(f"FAIL {prefix}: " + "; ".join(errors), file=sys.stderr, flush=True)
+            print(f"[{len(results)}/{len(prefixes)}] {'FAIL' if errors else 'PASS'} {prefix} "
+                  f"({time.monotonic() - started:.1f}s elapsed)", flush=True)
+
+    results.sort(key=lambda row: row["prefix"])
 
     report = {
         "go_version": subprocess.run(
@@ -53,8 +73,9 @@ def main():
         "results": results,
     }
     target = pathlib.Path(args.output)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2) + "\n")
-    print(f"Checked {len(results)} pack modules, {failures} failed; wrote {target.relative_to(ROOT)}")
+    print(f"Checked {len(results)} pack modules, {failures} failed; wrote {target}", flush=True)
     if failures:
         raise SystemExit(1)
 

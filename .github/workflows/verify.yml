@@ -3,6 +3,7 @@ name: Verify
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,15 +12,77 @@ concurrency:
   group: verify-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Each pack is a separate Go process. Bound both levels of parallelism so
+  # large packs do not oversubscribe the hosted runners' CPUs and memory.
+  GOMAXPROCS: '2'
+  GOFLAGS: '-p=2'
+  PYTHONUNBUFFERED: '1'
+
 jobs:
   verify:
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Preserve license snapshot bytes on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
+      - name: Clear checked-in measurement snapshots
+        run: rm -f docs/tree-shaking-results.json docs/pack-module-results.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: |
+            go.sum
+            examples/go/go.sum
+            icons/*/upstream.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Test verification scripts
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Test and vet
+        run: |
+          go test ./...
+          go vet ./...
+          go test -race ./cmd/iconiforge
+      - name: Test and vet bundled pack modules
+        timeout-minutes: 35
+        run: python3 scripts/verify-packs.py --jobs 2 --timeout 600
+      - name: Build the Go example module
+        timeout-minutes: 15
+        working-directory: examples/go
+        run: go build -o "$RUNNER_TEMP/iconify-example" ./...
+      - name: Verify linked SVG payloads
+        timeout-minutes: 10
+        run: python3 scripts/verify-treeshaking.py
+      - name: Upload measured reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-${{ runner.os }}
+          path: |
+            docs/tree-shaking-results.json
+            docs/pack-module-results.json
+
+  generation:
+    name: Verify pinned generation and collection compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clear checked-in collection snapshots
+        run: rm -f docs/collection-compatibility-results.json docs/compatibility-audit-results.json
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -27,44 +90,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Test and vet
-        run: |
-          go test ./...
-          go vet ./...
-          go test -race ./cmd/iconiforge
-      - name: Test and vet bundled pack modules
-        run: python3 scripts/verify-packs.py
-      - name: Build the Go example module
-        run: |
-          cd examples/go
-          go build -o /dev/null ./...
       - name: Verify all bundled generated packs
+        timeout-minutes: 40
         run: |
           go build -o "$RUNNER_TEMP/iconiforge" ./cmd/iconiforge
           ICONIFORGE="$RUNNER_TEMP/iconiforge" python3 scripts/verify-generation.py
-      - name: Verify linked SVG payloads
-        run: python3 scripts/verify-treeshaking.py
       - name: Verify additional collections in an independent module
-        if: runner.os == 'Linux'
+        timeout-minutes: 15
         run: python3 scripts/verify-collections.py
       - name: Audit complete color and UI collections without generating packs
-        if: runner.os == 'Linux'
+        timeout-minutes: 10
         run: go run ./cmd/iconiforge audit -set akar-icons,ant-design,bi,charm,feather,flag,gg,heroicons,iconoir,ion,logos,mingcute,noto,octicon,ph,prime,radix-icons,ri,solar,teenyicons > docs/compatibility-audit-results.json
-      - name: Upload measured reports
-        uses: actions/upload-artifact@v4
-        with:
-          name: verification-${{ runner.os }}
-          path: |
-            docs/tree-shaking-results.json
-            docs/pack-module-results.json
       - name: Upload additional collection report
-        if: runner.os == 'Linux'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: collection-verification-${{ runner.os }}
           path: docs/collection-compatibility-results.json
       - name: Upload complete collection compatibility findings
-        if: runner.os == 'Linux'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: compatibility-audit-${{ runner.os }}

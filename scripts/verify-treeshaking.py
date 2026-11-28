@@ -2,6 +2,7 @@
 """Build zero, one, ten and one hundred accessors and inspect SVG payloads."""
 import glob
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -108,7 +109,7 @@ def main():
             "\tgithub.com/nsgo-dev/nsgo " + run("go", "list", "-m", "-f", "{{.Version}}", "github.com/nsgo-dev/nsgo"),
             ")",
             "",
-            "replace github.com/ayangweb/nsgo-iconify/icons/lucide => " + str(PACK),
+            "replace github.com/ayangweb/nsgo-iconify/icons/lucide => " + json.dumps(PACK.as_posix()),
             "",
         ])
         (tmp / "go.mod").write_text(goMod)
@@ -131,7 +132,7 @@ def main():
             code.append("}")
             source = tmp / f"main-{count}.go"
             source.write_text("\n".join(code) + "\n")
-            binary = tmp / f"icons-{count}"
+            binary = tmp / (f"icons-{count}" + (".exe" if os.name == "nt" else ""))
             run("go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w", "-o", str(binary),
                 "main-"+str(count)+".go", cwd=tmp)
             run(str(binary))  # Exercise the retained accessors, including parsing.

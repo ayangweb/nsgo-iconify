@@ -566,7 +566,7 @@ go vet ./...
 go test -race ./cmd/iconiforge
 # Each pack is its own module; tests and vet run inside all 255 of them:
 python3 scripts/verify-packs.py
-cd examples/go && go build -o /dev/null ./... && cd ../..
+cd examples/go && go build -o bin/iconify-example ./... && cd ../..
 python3 scripts/verify-treeshaking.py
 # Downloads pinned collection JSON and tests temporary independent packs:
 python3 scripts/verify-collections.py
@@ -578,7 +578,7 @@ go run ./cmd/iconiforge audit -all > docs/compatibility-audit-results.json
 
 The generator validates all selected SVGs before writing a pack. `icons/lucide/upstream.json` records the exact source commit, the SHA-256 of the **raw downloaded JSON bytes**, and the license snapshot URL and digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license. Lucide's bundled `LICENSE` preserves both its ISC terms and the inherited Feather MIT notices.
 
-GitHub Actions runs the Go suite, vet, race checks, pinned regeneration and executable payload checks on Linux and macOS. Linux also verifies the additional collections and repeats the complete collection audit. Measured reports are uploaded as workflow artifacts; binary sizes are measurements, not fixed cross-platform thresholds. Normal Go tests use local fixtures and dependency caches; source regeneration and collection verification require network access.
+GitHub Actions runs the Go suite, vet, race checks, every bundled pack module, the Go example build and executable payload checks on Linux, macOS and Windows. Pack verification uses two workers, bounded Go build parallelism, per-command timeouts and live completion logs. A separate Linux job checks all pinned generated packs, verifies the additional collections and repeats the complete collection audit. Large subset selections are passed through `-icons-file` (a JSON array of names) to avoid platform command-line length limits. Measured reports are uploaded as workflow artifacts; binary sizes are measurements, not fixed cross-platform thresholds. Normal Go tests use local fixtures and dependency caches; source regeneration and collection verification require network access.
 
 ## Verified upstream references
 

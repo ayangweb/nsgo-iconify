@@ -181,13 +181,14 @@ func usage() {
   iconiforge catalog [-data data] [-commit SHA]
   iconiforge licenses -set PREFIX[,PREFIX...] [-data data] [-url URL]
   iconiforge audit (-set PREFIX[,PREFIX...] | -all) [-icons name[,name...]] [-data data] [-list-compatible]
-  iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data] [-check] [-svg-assets]
-  iconiforge update -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data] [-svg-assets]
+  iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...] | -icons-file FILE] [-out icons] [-data data] [-check] [-svg-assets]
+  iconiforge update -set PREFIX[,PREFIX...] [-icons name[,name...] | -icons-file FILE] [-out icons] [-data data] [-svg-assets]
   iconiforge update -all [-out icons] [-data data] [-svg-assets]
 
 "generate" uses the pinned commit in data/source.json. "update" refreshes the official
 Iconify collections catalog and regenerates the selected set(s) from its new commit.
-Use -icons to generate a named subset; otherwise every canonical icon and alias in each
+Use -icons or -icons-file (a JSON array of names) to generate a named subset;
+otherwise every canonical icon and alias in each
 selected set is generated. The accessor literal is the only SVG source kept by default;
 -svg-assets also writes a standalone .svg file per icon for TSX bundlers.`)
 	os.Exit(2)
@@ -222,6 +223,7 @@ func generate(args []string, update bool) error {
 	fs := flag.NewFlagSet(name, flag.ContinueOnError)
 	setsFlag := fs.String("set", "", "Iconify prefixes, comma-separated")
 	iconsFlag := fs.String("icons", "", "icon names, comma-separated (default: all in selected set)")
+	iconsFile := fs.String("icons-file", "", "JSON array of icon names, instead of -icons (avoids command-line length limits)")
 	outDir := fs.String("out", "icons", "output directory")
 	dataDir := fs.String("data", "data", "catalog and source pin directory")
 	all := fs.Bool("all", false, "generate every collection in the official catalog")
@@ -239,6 +241,21 @@ func generate(args []string, update bool) error {
 	packModules := isRepositoryIconTree(*outDir)
 	prefixes := split(*setsFlag)
 	requestedIcons := split(*iconsFlag)
+	if *iconsFile != "" {
+		if *iconsFlag != "" {
+			return errors.New("use either -icons or -icons-file, not both")
+		}
+		data, err := os.ReadFile(*iconsFile)
+		if err != nil {
+			return fmt.Errorf("read -icons-file: %w", err)
+		}
+		if err := json.Unmarshal(data, &requestedIcons); err != nil {
+			return fmt.Errorf("parse -icons-file: %w", err)
+		}
+		if len(requestedIcons) == 0 {
+			return errors.New("-icons-file must contain a non-empty JSON array of icon names")
+		}
+	}
 	if *all && (!update || len(prefixes) > 0) {
 		return errors.New("use update -all without -set")
 	}
@@ -246,7 +263,7 @@ func generate(args []string, update bool) error {
 		return errors.New("provide -set or use update -all")
 	}
 	if (*all || len(prefixes) > 1) && len(requestedIcons) > 0 {
-		return errors.New("-icons applies to one set at a time")
+		return errors.New("-icons and -icons-file apply to one set at a time")
 	}
 	for _, group := range [][]string{prefixes, requestedIcons} {
 		seen := map[string]bool{}
