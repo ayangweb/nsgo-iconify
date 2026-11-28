@@ -58,6 +58,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Codicons | `icons/codicon` | 665 | CC-BY-4.0 |
 | Dinkie Icons | `icons/dinkie-icons` | 1,198 | MIT |
 | Feather Icons | `icons/feather` | 286 | MIT |
+| File Icons | `icons/file-icons` | 930 | ISC |
 | Font Awesome 4 | `icons/fa` | 786 | OFL-1.1 |
 | Font Awesome 5 Brands | `icons/fa-brands` | 461 | CC-BY-4.0 |
 | Font Awesome 5 Regular | `icons/fa-regular` | 151 | CC-BY-4.0 |
@@ -69,10 +70,13 @@ These complete packs are checked in and can be installed directly with `go get g
 | Font Awesome Regular | `icons/fa7-regular` | 272 | CC-BY-4.0 |
 | Font Awesome Solid | `icons/fa7-solid` | 2,000 | CC-BY-4.0 |
 | Framework7 Icons | `icons/f7` | 1,253 | MIT |
+| Gravity UI Icons | `icons/gravity-ui` | 816 | MIT |
 | HeroIcons | `icons/heroicons` | 1,297 | MIT |
 | HeroIcons v1 Outline | `icons/heroicons-outline` | 385 | MIT |
 | HeroIcons v1 Solid | `icons/heroicons-solid` | 389 | MIT |
+| Jam Icons | `icons/jam` | 940 | MIT |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
+| Majesticons | `icons/majesticons` | 1,045 | MIT |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
 | Material Symbols | `icons/material-symbols` | 24,701 | Apache-2.0 |
 | Myna UI Icons | `icons/mynaui` | 2,894 | MIT |
@@ -80,11 +84,13 @@ These complete packs are checked in and can be installed directly with `go get g
 | Phosphor | `icons/ph` | 9,198 | MIT |
 | Pixelarticons | `icons/pixelarticons` | 1,308 | MIT |
 | Prime Icons | `icons/prime` | 313 | MIT |
+| ProIcons | `icons/proicons` | 577 | MIT |
 | Remix Icon | `icons/ri` | 3,244 | Apache-2.0 |
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
+| Stash Icons | `icons/stash` | 982 | MIT |
 | Tabler Icons | `icons/tabler` | 6,806 | MIT |
 
-The bundled packs contain 97,843 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all thirty-seven bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Symbols, MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 103,133 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all forty-three bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Symbols, MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
