@@ -80,6 +80,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/iconmind v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/icons8 v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/iwwa v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/ix v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/jam v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/keyline-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/la v0.0.0
@@ -289,6 +290,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/iconmind => ../../icons/iconmind
 	github.com/ayangweb/nsgo-iconify/icons/icons8 => ../../icons/icons8
 	github.com/ayangweb/nsgo-iconify/icons/iwwa => ../../icons/iwwa
+	github.com/ayangweb/nsgo-iconify/icons/ix => ../../icons/ix
 	github.com/ayangweb/nsgo-iconify/icons/jam => ../../icons/jam
 	github.com/ayangweb/nsgo-iconify/icons/keyline-icons => ../../icons/keyline-icons
 	github.com/ayangweb/nsgo-iconify/icons/la => ../../icons/la

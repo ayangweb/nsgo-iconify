@@ -80,6 +80,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/iconmind"
 	"github.com/ayangweb/nsgo-iconify/icons/icons8"
 	"github.com/ayangweb/nsgo-iconify/icons/iwwa"
+	"github.com/ayangweb/nsgo-iconify/icons/ix"
 	"github.com/ayangweb/nsgo-iconify/icons/jam"
 	"github.com/ayangweb/nsgo-iconify/icons/keyline-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/la"
@@ -338,6 +339,7 @@ var showcases = []showcase{
 	{"Sharp color icons", "streamline-sharp-color", "magnifying-glass", streamlinesharpcolor.MagnifyingGlass()},
 	{"Sharp free icons", "streamline-sharp", "magnifying-glass", streamlinesharp.MagnifyingGlass()},
 	{"SidekickIcons", "sidekickicons", "calendar-check", sidekickicons.CalendarCheck()},
+	{"Siemens Industrial Experience Icons", "ix", "search", ix.Search()},
 	{"Simple Icons", "simple-icons", "github", simpleicons.Github()},
 	{"Simple line icons", "simple-line-icons", "magnifier", simplelineicons.Magnifier()},
 	{"SmartIcons Glyph", "si-glyph", "magnifier", siglyph.Magnifier()},
