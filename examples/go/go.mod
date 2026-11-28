@@ -111,6 +111,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/keyline-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/la v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/lineicons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/logos v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ls v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/lsicon v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/lucide v0.0.0
@@ -371,6 +372,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/keyline-icons => ../../icons/keyline-icons
 	github.com/ayangweb/nsgo-iconify/icons/la => ../../icons/la
 	github.com/ayangweb/nsgo-iconify/icons/lineicons => ../../icons/lineicons
+	github.com/ayangweb/nsgo-iconify/icons/logos => ../../icons/logos
 	github.com/ayangweb/nsgo-iconify/icons/ls => ../../icons/ls
 	github.com/ayangweb/nsgo-iconify/icons/lsicon => ../../icons/lsicon
 	github.com/ayangweb/nsgo-iconify/icons/lucide => ../../icons/lucide

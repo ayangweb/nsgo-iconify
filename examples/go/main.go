@@ -111,6 +111,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/keyline-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/la"
 	"github.com/ayangweb/nsgo-iconify/icons/lineicons"
+	"github.com/ayangweb/nsgo-iconify/icons/logos"
 	"github.com/ayangweb/nsgo-iconify/icons/ls"
 	"github.com/ayangweb/nsgo-iconify/icons/lsicon"
 	"github.com/ayangweb/nsgo-iconify/icons/lucide"
@@ -435,6 +436,7 @@ var showcases = []showcase{
 	{"Streamline color", "streamline-color", "magnifying-glass", streamlinecolor.MagnifyingGlass()},
 	{"Streamline Emojis", "streamline-emojis", "grinning-face", streamlineemojis.GrinningFace()},
 	{"Subway Icon Set", "subway", "search", subway.Search()},
+	{"SVG Logos", "logos", "github", logos.Github()},
 	{"System UIcons", "system-uicons", "search", systemuicons.Search()},
 	{"Tabler Flags", "tabler-flags", "china", tablerflags.China()},
 	{"Tabler Icons", "tabler", "search", tabler.Search()},
