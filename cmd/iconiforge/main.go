@@ -163,14 +163,15 @@ func usage() {
   iconiforge catalog [-data data] [-commit SHA]
   iconiforge licenses -set PREFIX[,PREFIX...] [-data data] [-url URL]
   iconiforge audit (-set PREFIX[,PREFIX...] | -all) [-icons name[,name...]] [-data data] [-list-compatible]
-  iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data] [-check]
-  iconiforge update -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data]
-  iconiforge update -all [-out icons] [-data data]
+  iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data] [-check] [-svg-assets]
+  iconiforge update -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data] [-svg-assets]
+  iconiforge update -all [-out icons] [-data data] [-svg-assets]
 
 "generate" uses the pinned commit in data/source.json. "update" refreshes the official
 Iconify collections catalog and regenerates the selected set(s) from its new commit.
 Use -icons to generate a named subset; otherwise every canonical icon and alias in each
-selected set is generated.`)
+selected set is generated. The accessor literal is the only SVG source kept by default;
+-svg-assets also writes a standalone .svg file per icon for TSX bundlers.`)
 	os.Exit(2)
 }
 
@@ -207,6 +208,7 @@ func generate(args []string, update bool) error {
 	dataDir := fs.String("data", "data", "catalog and source pin directory")
 	all := fs.Bool("all", false, "generate every collection in the official catalog")
 	check := fs.Bool("check", false, "verify generated files without writing (generate only)")
+	assets := fs.Bool("svg-assets", false, "also write standalone .svg files next to each accessor for TSX bundlers")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -280,9 +282,9 @@ func generate(args []string, update bool) error {
 			return fmt.Errorf("%s license: %w", prefix, licenseErr)
 		}
 		if *check {
-			err = checkSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText)
+			err = checkSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText, *assets)
 		} else {
-			err = generateSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText)
+			err = generateSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText, *assets)
 		}
 		if err != nil {
 			return fmt.Errorf("%s: %w", prefix, err)
@@ -291,13 +293,13 @@ func generate(args []string, update bool) error {
 	return nil
 }
 
-func checkSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot) error {
+func checkSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot, assets bool) error {
 	tmp, err := os.MkdirTemp("", "iconiforge-check-")
 	if err != nil {
 		return err
 	}
 	defer os.RemoveAll(tmp)
-	if err := generateSet(ctx, commit, prefix, info, names, tmp, licenseText); err != nil {
+	if err := generateSet(ctx, commit, prefix, info, names, tmp, licenseText, assets); err != nil {
 		return err
 	}
 	expectedRoot := filepath.Join(tmp, prefix)
@@ -327,17 +329,20 @@ func checkSet(ctx context.Context, commit, prefix string, info collection, names
 	}); err != nil {
 		return err
 	}
-	// Detect orphaned accessors even if they are no longer in the manifest.
+	// Detect orphaned accessors and SVG assets even if they are no longer produced.
 	if err := filepath.Walk(actualRoot, func(path string, entry os.FileInfo, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
 		}
-		if entry.IsDir() || !strings.HasSuffix(path, ".go") {
+		if entry.IsDir() || !(strings.HasSuffix(path, ".go") || strings.HasSuffix(path, ".svg")) {
 			return nil
 		}
 		rel, err := filepath.Rel(actualRoot, path)
 		if err != nil || files[rel] {
 			return err
+		}
+		if strings.HasSuffix(path, ".svg") {
+			return fmt.Errorf("stale generated SVG asset %s", path)
 		}
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -452,7 +457,7 @@ func loadCatalog(dataDir string) (string, map[string]collection, error) {
 	return pin.Commit, collections, nil
 }
 
-func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot) error {
+func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot, assets bool) error {
 	set, source, url, err := fetchSet(ctx, commit, prefix)
 	if err != nil {
 		return err
@@ -478,7 +483,7 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 		outputs = append(outputs, icon)
 	}
 
-	return writeSet(commit, prefix, info, set, source, outputs, outDir, url, licenseText)
+	return writeSet(commit, prefix, info, set, source, outputs, outDir, url, licenseText, assets)
 }
 
 func fetchSet(ctx context.Context, commit, prefix string) (iconSet, []byte, string, error) {
@@ -602,7 +607,7 @@ func mergeProperties(item resolvedIcon, props iconProperties) resolvedIcon {
 	return item
 }
 
-func writeSet(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot) error {
+func writeSet(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot, assets bool) error {
 	// Build beside the target, preserving unmanaged files. Validation, formatting
 	// and pruning failures leave the prior pack intact. Renames stay on one volume.
 	if err := os.MkdirAll(outDir, 0755); err != nil {
@@ -626,7 +631,7 @@ func writeSet(commit, prefix string, info collection, set iconSet, source []byte
 	} else if !os.IsNotExist(statErr) {
 		return statErr
 	}
-	if err := writeSetFiles(commit, prefix, info, set, source, outputs, stage, url, licenseText); err != nil {
+	if err := writeSetFiles(commit, prefix, info, set, source, outputs, stage, url, licenseText, assets); err != nil {
 		return err
 	}
 	backup := filepath.Join(stage, ".previous")
@@ -650,7 +655,7 @@ func writeSet(commit, prefix string, info collection, set iconSet, source []byte
 	return nil
 }
 
-func writeSetFiles(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot) error {
+func writeSetFiles(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot, assets bool) error {
 	packageName := packageIdentifier(prefix)
 	packageDir := filepath.Join(outDir, prefix)
 	if err := os.MkdirAll(packageDir, 0755); err != nil {
@@ -684,12 +689,30 @@ func %s() *core.SVG { return cache%s.get(%s) }
 		if err := os.WriteFile(fileName, formatted, 0644); err != nil {
 			return err
 		}
-		svgDir := filepath.Join(packageDir, "svg")
-		if err := os.MkdirAll(svgDir, 0755); err != nil {
-			return err
+		if assets {
+			svgDir := filepath.Join(packageDir, "svg")
+			if err := os.MkdirAll(svgDir, 0755); err != nil {
+				return err
+			}
+			if err := os.WriteFile(filepath.Join(svgDir, icon.name+".svg"), []byte(icon.svg+"\n"), 0644); err != nil {
+				return err
+			}
 		}
-		if err := os.WriteFile(filepath.Join(svgDir, icon.name+".svg"), []byte(icon.svg+"\n"), 0644); err != nil {
-			return err
+	}
+	if !assets {
+		// The accessor literal is the source of truth; drop SVG assets copied
+		// from a pack that was generated with -svg-assets.
+		svgDir := filepath.Join(packageDir, "svg")
+		for _, iconName := range old.GeneratedFiles {
+			if !validIconName(iconName) {
+				continue
+			}
+			if err := os.Remove(filepath.Join(svgDir, iconName+".svg")); err != nil && !os.IsNotExist(err) {
+				return fmt.Errorf("remove SVG asset: %w", err)
+			}
+		}
+		if err := os.Remove(svgDir); err != nil && !os.IsNotExist(err) {
+			// A directory with user-owned files is left in place.
 		}
 	}
 	if err := writePackSupport(packageDir, packageName, outputs); err != nil {

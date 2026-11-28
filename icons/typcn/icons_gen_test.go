@@ -352,22 +352,21 @@ func TestGeneratedIconsParseAndCache(t *testing.T) {
 		{"zoom-outline", ZoomOutline},
 	} {
 		t.Run(icon.name, func(t *testing.T) {
-			source, err := os.ReadFile("svg/" + icon.name + ".svg")
-			if err != nil {
-				t.Fatal(err)
-			}
-			expected, err := core.ParseSVG(source)
-			if err != nil {
-				t.Fatal(err)
-			}
 			first, second := icon.get(), icon.get()
 			if first == nil || first != second {
 				t.Fatal("accessor must return a shared SVG")
 			}
-			w, h := first.Size()
-			ew, eh := expected.Size()
-			if w != ew || h != eh {
-				t.Fatalf("size = %gx%g, want %gx%g", w, h, ew, eh)
+			// Packs generated with -svg-assets also verify the standalone asset.
+			if source, err := os.ReadFile("svg/" + icon.name + ".svg"); err == nil {
+				expected, err := core.ParseSVG(source)
+				if err != nil {
+					t.Fatal(err)
+				}
+				w, h := first.Size()
+				ew, eh := expected.Size()
+				if w != ew || h != eh {
+					t.Fatalf("size = %gx%g, want %gx%g", w, h, ew, eh)
+				}
 			}
 		})
 	}

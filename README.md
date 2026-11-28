@@ -42,7 +42,7 @@ Some names share SVG data. Section alignment explains equal file sizes for small
 
 ## Included collections
 
-These complete packs are checked in and need no generation step. Because the repository now holds 182 packs, its Git archive is about 590 MiB and exceeds the 500 MiB limit Go applies when it fetches a repository directly, so `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest` currently fails with `downloaded zip file too large`. Clone the repository and point a `replace` directive at `icons/<prefix>` until the packs are served from a module proxy or split across repositories. Counts include canonical entries and aliases, including hidden upstream entries.
+These complete packs are checked in and need no generation step. Packs no longer carry a second copy of every SVG, so the Git archive at HEAD is 338,279,675 bytes, below the 500 MiB limit Go applies when it fetches a repository directly, and `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest` works again. Counts include canonical entries and aliases, including hidden upstream entries.
 
 | Collection | Import path suffix | Accessors | Icon-data license |
 | --- | --- | ---: | --- |
@@ -229,7 +229,7 @@ These complete packs are checked in and need no generation step. Because the rep
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 406,261 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` and one accessor call per package for the earlier 19-pack revision. Rerunning it for all 182 packs reproduces the archive-size failure described above rather than a per-pack problem: `git archive` at HEAD is 590,082,669 bytes against Go's 500 MiB `MaxZipFile`, and every subdirectory module in direct mode needs that whole archive before it can be sliced. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 406,261 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` and one accessor call per package for the earlier 19-pack revision. Dropping the duplicated SVG assets brought `git archive` at HEAD from 590,082,669 to 338,279,675 bytes, which is what direct-mode fetches need to stay under Go's 500 MiB `MaxZipFile`. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json` and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -248,7 +248,7 @@ var home core.Node = core.Icon{SVG: mdi.Home(), Label: "Home"}
 var searchTabler core.Node = core.Icon{SVG: tabler.Search(), Label: "Search"}
 ```
 
-`icons/lucide` contains the pinned Iconify Lucide set: 2,209 canonical JSON entries and 248 aliases at the recorded source revision. This includes hidden upstream entries; the generated metadata separates canonical entries, aliases and hidden entries. Every accessor is a file such as `icons/lucide/search.go`, and its static source SVG is beside it under `icons/lucide/svg/search.svg`.
+`icons/lucide` contains the pinned Iconify Lucide set: 2,209 canonical JSON entries and 248 aliases at the recorded source revision. This includes hidden upstream entries; the generated metadata separates canonical entries, aliases and hidden entries. Every accessor is a file such as `icons/lucide/search.go`, and the SVG string literal in that file is the only copy of the icon: standalone `.svg` assets are written only when generation is called with `-svg-assets`.
 
 The checked-in catalog lists 281 Iconify collections and their author, license, SPDX identifier, version, tags and category. At the pinned revision those collections report 564,705 icons in total. Collections outside the table can be generated on demand, subject to their individual licenses and SVG compatibility.
 
@@ -442,7 +442,7 @@ core.Icon{SVG: mdi.Home()}
 core.Icon{SVG: tabler.Home()}
 ```
 
-The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, individual `.svg` assets, `LICENSE`, `ATTRIBUTION.md` and `upstream.json`. Each pack includes its own unexported cache helper, so `-out` also works inside another Go module: the generated code depends only on NSGo, with no import of this repository's internal packages. For example, from this repository, run `go run ./cmd/iconiforge generate -set lucide -icons search,house -out ../my-app/icons`, then import the generated package using **your app's actual module path**. The destination module needs the NSGo dependency from this repository's `go.mod`.
+The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, `LICENSE`, `ATTRIBUTION.md` and `upstream.json`; add `-svg-assets` to also write one standalone `.svg` per icon. Each pack includes its own unexported cache helper, so `-out` also works inside another Go module: the generated code depends only on NSGo, with no import of this repository's internal packages. For example, from this repository, run `go run ./cmd/iconiforge generate -set lucide -icons search,house -out ../my-app/icons`, then import the generated package using **your app's actual module path**. The destination module needs the NSGo dependency from this repository's `go.mod`.
 
 Each collection is prepared in a temporary sibling directory before replacing its existing pack. Validation, formatting and pruning errors preserve the previous pack; unmanaged files are copied into the replacement. Stale files are pruned only when named in that pack's prior generated manifest, and malformed manifests fail explicitly. This is per-collection replacement, not a transaction across several collections or the catalog/license locks. Avoid concurrent generation into the same pack. Review API removals or renames in the Git diff before updating an app.
 
@@ -458,7 +458,11 @@ Generation checks for known SVG features that NSGo silently ignores, then valida
 
 ## TSX use
 
-NSGo TSX can import local `.svg` files as `ImageAsset`s. The generator emits each SVG separately, so copy the required SVGs into the TSX app's source tree (or point `-out` at a directory in that tree) and import only what the app uses:
+NSGo TSX can import local `.svg` files as `ImageAsset`s. Packs ship without standalone SVG files, so generate them into the TSX source tree on demand and import only what the app uses:
+
+```sh
+go run ./cmd/iconiforge generate -set lucide -icons search,house -svg-assets -out ./src
+```
 
 ```tsx
 import { Image } from "nsgo";

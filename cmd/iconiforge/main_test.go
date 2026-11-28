@@ -15,7 +15,7 @@ import (
 func TestProvenanceHashesExactDownloadedBytes(t *testing.T) {
 	source := []byte("{\n  \"prefix\": \"fixture\", \"extra_metadata\": true\n}\n")
 	dir := t.TempDir()
-	if err := writeSet("commit", "fixture", collection{}, iconSet{}, source, nil, dir, "source-url", licenseSnapshot{}); err != nil {
+	if err := writeSet("commit", "fixture", collection{}, iconSet{}, source, nil, dir, "source-url", licenseSnapshot{}, false); err != nil {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(filepath.Join(dir, "fixture", "upstream.json"))
