@@ -74,6 +74,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/flowbite"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-color"
+	"github.com/ayangweb/nsgo-iconify/icons/fluent-emoji"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-flat"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-high-contrast"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-mdl2"
@@ -335,6 +336,7 @@ var showcases = []showcase{
 	{"Flex color icons", "streamline-flex-color", "magnifying-glass", streamlineflexcolor.MagnifyingGlass()},
 	{"Flex free icons", "streamline-flex", "magnifying-glass", streamlineflex.MagnifyingGlass()},
 	{"Flowbite Icons", "flowbite", "add-column-after-outline", flowbite.AddColumnAfterOutline()},
+	{"Fluent Emoji", "fluent-emoji", "angry-face", fluentemoji.AngryFace()},
 	{"Fluent Emoji Flat", "fluent-emoji-flat", "house", fluentemojiflat.House()},
 	{"Fluent Emoji High Contrast", "fluent-emoji-high-contrast", "house", fluentemojihighcontrast.House()},
 	{"Fluent UI MDL2", "fluent-mdl2", "search", fluentmdl2.Search()},

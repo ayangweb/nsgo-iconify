@@ -399,6 +399,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Flat UI Icons | `flat-ui` | 88 | 100 | 12 | MIT |
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
 | Fluent UI System Color Icons | `fluent-color` | 880 | 890 | 10 | MIT |
+| Fluent Emoji | `fluent-emoji` | 182 | 3,181 | 2,999 | MIT |
 | Fluent Emoji Flat | `fluent-emoji-flat` | 3,174 | 3,181 | 7 | MIT |
 | Fluent Emoji High Contrast | `fluent-emoji-high-contrast` | 1,586 | 1,596 | 10 | MIT |
 | Firefox OS Emoji | `fxemoji` | 1,030 | 1,034 | 4 | Apache-2.0 |
