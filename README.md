@@ -402,6 +402,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Kubernetes Icons | `k8s` | 24 | 38 | 14 | Apache-2.0 |
 | Lineicons | `lineicons` | 961 | 962 | 1 | MIT |
 | Lsicon | `lsicon` | 714 | 716 | 2 | MIT |
+| Material Icon Theme | `material-icon-theme` | 1,167 | 1,182 | 15 | MIT |
 | MingCute Icon | `mingcute` | 4,572 | 4,574 | 2 | Apache-2.0 |
 | Qlementine Icons | `qlementine-icons` | 909 | 910 | 1 | MIT |
 | Quill Icons | `quill` | 137 | 146 | 9 | MIT |

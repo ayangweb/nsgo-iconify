@@ -112,6 +112,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/majesticons"
 	"github.com/ayangweb/nsgo-iconify/icons/maki"
 	"github.com/ayangweb/nsgo-iconify/icons/map"
+	"github.com/ayangweb/nsgo-iconify/icons/material-icon-theme"
 	"github.com/ayangweb/nsgo-iconify/icons/material-symbols"
 	"github.com/ayangweb/nsgo-iconify/icons/material-symbols-light"
 	"github.com/ayangweb/nsgo-iconify/icons/matita"
@@ -361,6 +362,7 @@ var showcases = []showcase{
 	{"Material Design Iconic Font", "zmdi", "search", zmdi.Search()},
 	{"Material Design Icons", "mdi", "search", mdi.Search()},
 	{"Material Design Light", "mdi-light", "magnify", mdilight.Magnify()},
+	{"Material Icon Theme", "material-icon-theme", "search", materialicontheme.Search()},
 	{"Material Symbols", "material-symbols", "search", materialsymbols.Search()},
 	{"Material Symbols Light", "material-symbols-light", "search", materialsymbolslight.Search()},
 	{"Matita", "matita", "search", matita.Search()},

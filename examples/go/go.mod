@@ -112,6 +112,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/majesticons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/maki v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/map v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/material-icon-theme v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/material-symbols v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/material-symbols-light v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/matita v0.0.0
@@ -360,6 +361,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/majesticons => ../../icons/majesticons
 	github.com/ayangweb/nsgo-iconify/icons/maki => ../../icons/maki
 	github.com/ayangweb/nsgo-iconify/icons/map => ../../icons/map
+	github.com/ayangweb/nsgo-iconify/icons/material-icon-theme => ../../icons/material-icon-theme
 	github.com/ayangweb/nsgo-iconify/icons/material-symbols => ../../icons/material-symbols
 	github.com/ayangweb/nsgo-iconify/icons/material-symbols-light => ../../icons/material-symbols-light
 	github.com/ayangweb/nsgo-iconify/icons/matita => ../../icons/matita
