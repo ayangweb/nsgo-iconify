@@ -89,6 +89,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/la"
 	"github.com/ayangweb/nsgo-iconify/icons/lineicons"
 	"github.com/ayangweb/nsgo-iconify/icons/ls"
+	"github.com/ayangweb/nsgo-iconify/icons/lsicon"
 	"github.com/ayangweb/nsgo-iconify/icons/lucide"
 	"github.com/ayangweb/nsgo-iconify/icons/lucide-extended"
 	"github.com/ayangweb/nsgo-iconify/icons/lucide-lab"
@@ -309,6 +310,7 @@ var showcases = []showcase{
 	{"Line Awesome", "la", "search", la.Search()},
 	{"Lineicons", "lineicons", "search", lineicons.Search()},
 	{"Logos free icons", "streamline-logos", "apple-logo", streamlinelogos.AppleLogo()},
+	{"Lsicon", "lsicon", "add-chat-filled", lsicon.AddChatFilled()},
 	{"Lucide", "lucide", "search", lucide.Search()},
 	{"Lucide Extended", "lucide-extended", "search-filled", lucideextended.SearchFilled()},
 	{"Lucide Lab", "lucide-lab", "house", lucidelab.House()},
