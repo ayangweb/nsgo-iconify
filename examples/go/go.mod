@@ -142,6 +142,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/mynaui v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/nimbus v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/nonicons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/noto v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/noto-v1 v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/nrk v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/octicon v0.0.0
@@ -417,6 +418,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/mynaui => ../../icons/mynaui
 	github.com/ayangweb/nsgo-iconify/icons/nimbus => ../../icons/nimbus
 	github.com/ayangweb/nsgo-iconify/icons/nonicons => ../../icons/nonicons
+	github.com/ayangweb/nsgo-iconify/icons/noto => ../../icons/noto
 	github.com/ayangweb/nsgo-iconify/icons/noto-v1 => ../../icons/noto-v1
 	github.com/ayangweb/nsgo-iconify/icons/nrk => ../../icons/nrk
 	github.com/ayangweb/nsgo-iconify/icons/octicon => ../../icons/octicon

@@ -142,6 +142,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/mynaui"
 	"github.com/ayangweb/nsgo-iconify/icons/nimbus"
 	"github.com/ayangweb/nsgo-iconify/icons/nonicons"
+	"github.com/ayangweb/nsgo-iconify/icons/noto"
 	"github.com/ayangweb/nsgo-iconify/icons/noto-v1"
 	"github.com/ayangweb/nsgo-iconify/icons/nrk"
 	"github.com/ayangweb/nsgo-iconify/icons/octicon"
@@ -417,6 +418,7 @@ var showcases = []showcase{
 	{"Myna UI Icons", "mynaui", "search", mynaui.Search()},
 	{"Nimbus", "nimbus", "search", nimbus.Search()},
 	{"Nonicons", "nonicons", "typescript-16", nonicons.Typescript_16()},
+	{"Noto Emoji", "noto", "house", noto.House()},
 	{"Noto Emoji (v1)", "noto-v1", "house", notov1.House()},
 	{"NRK Core Icons", "nrk", "search", nrk.Search()},
 	{"Octicons", "octicon", "search", octicon.Search()},
