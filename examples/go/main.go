@@ -68,6 +68,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/feather"
 	"github.com/ayangweb/nsgo-iconify/icons/file-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/flag"
+	"github.com/ayangweb/nsgo-iconify/icons/flagpack"
 	"github.com/ayangweb/nsgo-iconify/icons/flat-ui"
 	"github.com/ayangweb/nsgo-iconify/icons/flowbite"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent"
@@ -312,6 +313,7 @@ var showcases = []showcase{
 	{"File Icons", "file-icons", "image", fileicons.Image()},
 	{"Firefox OS Emoji", "fxemoji", "star", fxemoji.Star()},
 	{"Flag Icons", "flag", "ac-1x1", flag.Ac_1x1()},
+	{"Flagpack", "flagpack", "ad", flagpack.Ad()},
 	{"Flat UI Icons", "flat-ui", "settings", flatui.Settings()},
 	{"Flex color icons", "streamline-flex-color", "magnifying-glass", streamlineflexcolor.MagnifyingGlass()},
 	{"Flex free icons", "streamline-flex", "magnifying-glass", streamlineflex.MagnifyingGlass()},
