@@ -61,29 +61,26 @@ type sourcePin struct {
 }
 
 type iconSet struct {
+	iconProperties
 	Prefix       string               `json:"prefix"`
 	Info         collection           `json:"info"`
 	LastModified int64                `json:"lastModified"`
-	Width        float64              `json:"width"`
-	Height       float64              `json:"height"`
 	Icons        map[string]iconData  `json:"icons"`
 	Aliases      map[string]aliasData `json:"aliases"`
 }
 
 type iconData struct {
-	Body   string  `json:"body"`
-	Width  float64 `json:"width,omitempty"`
-	Height float64 `json:"height,omitempty"`
-	Left   float64 `json:"left,omitempty"`
-	Top    float64 `json:"top,omitempty"`
-	HFlip  bool    `json:"hFlip,omitempty"`
-	VFlip  bool    `json:"vFlip,omitempty"`
-	Rotate int     `json:"rotate,omitempty"`
-	Hidden bool    `json:"hidden,omitempty"`
+	iconProperties
+	Body string `json:"body"`
 }
 
 type aliasData struct {
-	Parent string   `json:"parent"`
+	iconProperties
+	Parent string `json:"parent"`
+}
+
+// Pointers distinguish omitted properties from explicit zero/false overrides.
+type iconProperties struct {
 	Width  *float64 `json:"width,omitempty"`
 	Height *float64 `json:"height,omitempty"`
 	Left   *float64 `json:"left,omitempty"`
@@ -91,6 +88,7 @@ type aliasData struct {
 	HFlip  bool     `json:"hFlip,omitempty"`
 	VFlip  bool     `json:"vFlip,omitempty"`
 	Rotate int      `json:"rotate,omitempty"`
+	Hidden *bool    `json:"hidden,omitempty"`
 }
 
 type resolvedIcon struct {
@@ -100,6 +98,14 @@ type resolvedIcon struct {
 	Left   float64
 	Top    float64
 	Hidden bool
+	HFlip  bool
+	VFlip  bool
+	Rotate int
+}
+
+type generatedIcon struct {
+	name, symbol, svg string
+	hidden            bool
 }
 
 type provenance struct {
@@ -395,8 +401,12 @@ func loadCatalog(dataDir string) (string, map[string]collection, error) {
 
 func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string) error {
 	url := rawBase + "/" + commit + "/json/" + prefix + ".json"
+	source, err := getData(ctx, url)
+	if err != nil {
+		return err
+	}
 	var set iconSet
-	if err := getJSON(ctx, url, &set); err != nil {
+	if err := json.Unmarshal(source, &set); err != nil {
 		return err
 	}
 	if set.Prefix != prefix {
@@ -405,58 +415,7 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 	if len(set.Icons) == 0 {
 		return errors.New("source set has no icons")
 	}
-	resolved := make(map[string]resolvedIcon, len(set.Icons)+len(set.Aliases))
-	state := make(map[string]uint8, len(set.Icons)+len(set.Aliases))
-	var resolve func(string) (resolvedIcon, error)
-	resolve = func(iconName string) (resolvedIcon, error) {
-		if item, ok := resolved[iconName]; ok {
-			return item, nil
-		}
-		if state[iconName] == 1 {
-			return resolvedIcon{}, fmt.Errorf("alias cycle at %q", iconName)
-		}
-		state[iconName] = 1
-		if icon, ok := set.Icons[iconName]; ok {
-			w, h := icon.Width, icon.Height
-			if w == 0 {
-				w = set.Width
-			}
-			if h == 0 {
-				h = set.Height
-			}
-			if w <= 0 || h <= 0 {
-				return resolvedIcon{}, fmt.Errorf("%q has invalid dimensions %gx%g", iconName, w, h)
-			}
-			item := resolvedIcon{Body: icon.Body, Width: w, Height: h, Left: icon.Left, Top: icon.Top, Hidden: icon.Hidden}
-			item = transformIcon(item, icon.HFlip, icon.VFlip, icon.Rotate)
-			resolved[iconName], state[iconName] = item, 2
-			return item, nil
-		}
-		alias, ok := set.Aliases[iconName]
-		if !ok {
-			return resolvedIcon{}, fmt.Errorf("unknown icon %q", iconName)
-		}
-		parent, err := resolve(alias.Parent)
-		if err != nil {
-			return resolvedIcon{}, fmt.Errorf("alias %q parent: %w", iconName, err)
-		}
-		item := parent
-		if alias.Width != nil {
-			item.Width = *alias.Width
-		}
-		if alias.Height != nil {
-			item.Height = *alias.Height
-		}
-		if alias.Left != nil {
-			item.Left = *alias.Left
-		}
-		if alias.Top != nil {
-			item.Top = *alias.Top
-		}
-		item = transformIcon(item, alias.HFlip, alias.VFlip, alias.Rotate)
-		resolved[iconName], state[iconName] = item, 2
-		return item, nil
-	}
+	resolve := newResolver(set)
 
 	if len(names) == 0 {
 		for name := range set.Icons {
@@ -471,11 +430,7 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 	sort.Strings(names)
 	seen := map[string]bool{}
 	identifiers := map[string]string{}
-	outputs := make([]struct {
-		name, symbol, svg string
-		hidden            bool
-	}, 0, len(names))
-	hash := sha256.New()
+	outputs := make([]generatedIcon, 0, len(names))
 	for _, name := range names {
 		if seen[name] {
 			return fmt.Errorf("duplicate icon name %q", name)
@@ -496,17 +451,78 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 		if err != nil {
 			return err
 		}
+		item = transformIcon(item, item.HFlip, item.VFlip, item.Rotate)
 		svg := makeSVG(item)
 		if _, err := core.ParseSVG([]byte(svg)); err != nil {
 			return fmt.Errorf("%q SVG is incompatible with NSGo core.ParseSVG: %w", name, err)
 		}
-		fmt.Fprintf(hash, "%s\x00%s\x00", name, svg)
-		outputs = append(outputs, struct {
-			name, symbol, svg string
-			hidden            bool
-		}{name, symbol, svg, item.Hidden})
+		outputs = append(outputs, generatedIcon{name, symbol, svg, item.Hidden})
 	}
 
+	return writeSet(commit, prefix, info, set, source, outputs, outDir, url)
+}
+
+// Resolve properties before rendering: Iconify XORs flips and adds rotations
+// across the entire alias chain, then transforms the body exactly once.
+// See @iconify/utils icon/merge.ts and icon-set/get-icon.ts.
+func newResolver(set iconSet) func(string) (resolvedIcon, error) {
+	resolved := make(map[string]resolvedIcon, len(set.Icons)+len(set.Aliases))
+	state := make(map[string]uint8, len(set.Icons)+len(set.Aliases))
+	var resolve func(string) (resolvedIcon, error)
+	resolve = func(iconName string) (resolvedIcon, error) {
+		if item, ok := resolved[iconName]; ok {
+			return item, nil
+		}
+		if state[iconName] == 1 {
+			return resolvedIcon{}, fmt.Errorf("alias cycle at %q", iconName)
+		}
+		state[iconName] = 1
+		if icon, ok := set.Icons[iconName]; ok {
+			item := mergeProperties(resolvedIcon{Body: icon.Body, Width: 16, Height: 16}, set.iconProperties)
+			item = mergeProperties(item, icon.iconProperties)
+			resolved[iconName], state[iconName] = item, 2
+			return item, nil
+		}
+		alias, ok := set.Aliases[iconName]
+		if !ok {
+			return resolvedIcon{}, fmt.Errorf("unknown icon %q", iconName)
+		}
+		parent, err := resolve(alias.Parent)
+		if err != nil {
+			return resolvedIcon{}, fmt.Errorf("alias %q parent: %w", iconName, err)
+		}
+		item := mergeProperties(parent, alias.iconProperties)
+		resolved[iconName], state[iconName] = item, 2
+		return item, nil
+	}
+	return func(name string) (resolvedIcon, error) {
+		item, err := resolve(name)
+		if err == nil && (item.Width <= 0 || item.Height <= 0) {
+			err = fmt.Errorf("%q has invalid dimensions %gx%g", name, item.Width, item.Height)
+		}
+		return item, err
+	}
+}
+
+func mergeProperties(item resolvedIcon, props iconProperties) resolvedIcon {
+	for _, pair := range []struct {
+		dst *float64
+		src *float64
+	}{{&item.Width, props.Width}, {&item.Height, props.Height}, {&item.Left, props.Left}, {&item.Top, props.Top}} {
+		if pair.src != nil {
+			*pair.dst = *pair.src
+		}
+	}
+	if props.Hidden != nil {
+		item.Hidden = *props.Hidden
+	}
+	item.HFlip = item.HFlip != props.HFlip
+	item.VFlip = item.VFlip != props.VFlip
+	item.Rotate = (item.Rotate + props.Rotate) % 4
+	return item
+}
+
+func writeSet(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string) error {
 	packageName := packageIdentifier(prefix)
 	packageDir := filepath.Join(outDir, prefix)
 	if err := os.MkdirAll(packageDir, 0755); err != nil {
@@ -543,7 +559,7 @@ func %s() *core.SVG { return cache%s.Get(%s) }
 			return err
 		}
 	}
-	setDigest := sha256.Sum256(mustJSON(set))
+	setDigest := sha256.Sum256(source)
 	generatedFiles := make([]string, 0, len(outputs))
 	var hiddenCount int
 	for _, icon := range outputs {
@@ -593,34 +609,41 @@ func %s() *core.SVG { return cache%s.Get(%s) }
 	return nil
 }
 
-func mustJSON(value any) []byte {
-	b, err := json.Marshal(value)
-	if err != nil {
-		panic(err)
-	}
-	return b
-}
-
 func getJSON(ctx context.Context, url string, target any) error {
-	request, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	data, err := getData(ctx, url)
 	if err != nil {
 		return err
+	}
+	if err := json.Unmarshal(data, target); err != nil {
+		return fmt.Errorf("decode %s: %w", url, err)
+	}
+	return nil
+}
+
+func getData(ctx context.Context, url string) ([]byte, error) {
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
 	}
 	request.Header.Set("User-Agent", "nsgo-iconify-iconiforge/0.1")
 	client := &http.Client{Timeout: 45 * time.Second}
 	response, err := client.Do(request)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
-		return fmt.Errorf("GET %s: %s", url, response.Status)
+		return nil, fmt.Errorf("GET %s: %s", url, response.Status)
 	}
-	decoder := json.NewDecoder(io.LimitReader(response.Body, 64<<20))
-	if err := decoder.Decode(target); err != nil {
-		return fmt.Errorf("decode %s: %w", url, err)
+	const maxSize = 64 << 20
+	data, err := io.ReadAll(io.LimitReader(response.Body, maxSize+1))
+	if err != nil {
+		return nil, err
 	}
-	return nil
+	if len(data) > maxSize {
+		return nil, fmt.Errorf("GET %s: response exceeds %d bytes", url, maxSize)
+	}
+	return data, nil
 }
 
 func validIconName(name string) bool {
@@ -672,34 +695,50 @@ func makeSVG(icon resolvedIcon) string {
 	return fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" viewBox="%s %s %s %s">%s</svg>`, number(width), number(height), number(left), number(top), number(width), number(height), icon.Body)
 }
 
-func number(value float64) string { return strconv.FormatFloat(value, 'f', -1, 64) }
-
-// Iconify aliases may mirror or rotate a parent icon. Keep the raw body and
-// express those operations as a centered SVG transform, preserving its frame.
-func applyTransform(body string, left, top, width, height float64, hFlip, vFlip bool, rotate int) string {
-	rotate = ((rotate % 4) + 4) % 4
-	if !hFlip && !vFlip && rotate == 0 {
-		return body
+func number(value float64) string {
+	if value == 0 {
+		return "0"
 	}
-	cx, cy := left+width/2, top+height/2
-	sx, sy := 1.0, 1.0
-	if hFlip {
-		sx = -1
-	}
-	if vFlip {
-		sy = -1
-	}
-	transform := fmt.Sprintf("translate(%s %s) rotate(%d) scale(%s %s) translate(%s %s)", number(cx), number(cy), rotate*90, number(sx), number(sy), number(-cx), number(-cy))
-	return `<g transform="` + transform + `">` + body + `</g>`
+	return strconv.FormatFloat(value, 'f', -1, 64)
 }
 
+// Follow Iconify's iconToSVG frame convention (utils/src/svg/build.ts).
 func transformIcon(item resolvedIcon, hFlip, vFlip bool, rotate int) resolvedIcon {
-	oldLeft, oldTop, oldWidth, oldHeight := item.Left, item.Top, item.Width, item.Height
-	item.Body = applyTransform(item.Body, oldLeft, oldTop, oldWidth, oldHeight, hFlip, vFlip, rotate)
+	var transforms []string
+	if hFlip && vFlip {
+		rotate += 2
+	} else if hFlip {
+		transforms = append(transforms, fmt.Sprintf("translate(%s %s) scale(-1 1)", number(item.Width+item.Left), number(-item.Top)))
+		item.Left, item.Top = 0, 0
+	} else if vFlip {
+		transforms = append(transforms, fmt.Sprintf("translate(%s %s) scale(1 -1)", number(-item.Left), number(item.Height+item.Top)))
+		item.Left, item.Top = 0, 0
+	}
+	rotate = ((rotate % 4) + 4) % 4
+	var rotation string
+	switch rotate {
+	case 1:
+		center := number(item.Height/2 + item.Top)
+		rotation = "rotate(90 " + center + " " + center + ")"
+	case 2:
+		rotation = fmt.Sprintf("rotate(180 %s %s)", number(item.Width/2+item.Left), number(item.Height/2+item.Top))
+	case 3:
+		center := number(item.Width/2 + item.Left)
+		rotation = "rotate(-90 " + center + " " + center + ")"
+	}
+	if rotation != "" {
+		transforms = append([]string{rotation}, transforms...)
+	}
 	if rotate%2 != 0 {
-		cx, cy := oldLeft+oldWidth/2, oldTop+oldHeight/2
-		item.Width, item.Height = oldHeight, oldWidth
-		item.Left, item.Top = cx-item.Width/2, cy-item.Height/2
+		item.Width, item.Height = item.Height, item.Width
+		item.Left, item.Top = item.Top, item.Left
+	}
+	if len(transforms) > 0 {
+		// Definitions remain outside the transformed group, as in Iconify.
+		defs := regexp.MustCompile(`(?s)<defs\b[^>]*>.*?</defs\s*>`)
+		definitions := strings.Join(defs.FindAllString(item.Body, -1), "")
+		body := defs.ReplaceAllString(item.Body, "")
+		item.Body = definitions + `<g transform="` + strings.Join(transforms, " ") + `">` + body + `</g>`
 	}
 	return item
 }

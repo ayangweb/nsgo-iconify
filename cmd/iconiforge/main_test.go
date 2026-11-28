@@ -1,11 +1,35 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/nsgo-dev/nsgo/core"
 )
+
+func TestProvenanceHashesExactDownloadedBytes(t *testing.T) {
+	source := []byte("{\n  \"prefix\": \"fixture\", \"extra_metadata\": true\n}\n")
+	dir := t.TempDir()
+	if err := writeSet("commit", "fixture", collection{}, iconSet{}, source, nil, dir, "source-url"); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "fixture", "upstream.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var meta provenance
+	if err := json.Unmarshal(data, &meta); err != nil {
+		t.Fatal(err)
+	}
+	if want := fmt.Sprintf("%x", sha256.Sum256(source)); meta.SourceSHA256 != want {
+		t.Fatalf("source digest = %s, want SHA-256 of raw response %s", meta.SourceSHA256, want)
+	}
+}
 
 func TestIdentifierKeepsNumericNamesDistinct(t *testing.T) {
 	cases := map[string]string{
@@ -44,12 +68,76 @@ func TestBuildSVGPreservesDimensionsAndCurrentColor(t *testing.T) {
 
 func TestAliasTransformKeepsBodyAndChangesOrientation(t *testing.T) {
 	body := `<path d="M0 0h30v10z"/>`
-	got := applyTransform(body, 0, 0, 30, 10, true, false, 1)
-	if !strings.Contains(got, `rotate(90)`) || !strings.Contains(got, `scale(-1 1)`) || !strings.Contains(got, body) {
-		t.Fatalf("alias transforms were not encoded around the source body: %s", got)
+	got := transformIcon(resolvedIcon{Body: body, Width: 30, Height: 10}, true, false, 1)
+	if !strings.Contains(got.Body, `rotate(90 5 5) translate(30 0) scale(-1 1)`) || !strings.Contains(got.Body, body) {
+		t.Fatalf("alias transforms were not encoded around the source body: %s", got.Body)
 	}
 	item := transformIcon(resolvedIcon{Body: body, Width: 30, Height: 10}, false, false, 1)
-	if item.Width != 10 || item.Height != 30 || item.Left != 10 || item.Top != -10 {
-		t.Fatalf("quarter-turn frame = (%g,%g,%g,%g), want (10,-10,10,30)", item.Left, item.Top, item.Width, item.Height)
+	if item.Width != 10 || item.Height != 30 || item.Left != 0 || item.Top != 0 {
+		t.Fatalf("quarter-turn frame = (%g,%g,%g,%g), want (0,0,10,30)", item.Left, item.Top, item.Width, item.Height)
+	}
+}
+
+func TestResolveIconifyDefaultsAndAliasProperties(t *testing.T) {
+	var set iconSet
+	if err := json.Unmarshal([]byte(`{
+		"left": -2, "top": 3,
+		"icons": {"base": {"body": "<path d=\"M0 0h30v10z\"/>", "width": 30, "height": 10, "rotate": 1, "hidden": true},
+			"default": {"body": "<path/>"}, "zero": {"body": "<path/>", "width": 0}},
+		"aliases": {"flip": {"parent": "base", "hFlip": true, "width": 40},
+			"cancel": {"parent": "flip", "hFlip": true, "rotate": -1, "hidden": false, "left": 0}}
+	}`), &set); err != nil {
+		t.Fatal(err)
+	}
+	resolve := newResolver(set)
+	item, err := resolve("default")
+	if err != nil || item.Width != 16 || item.Height != 16 || item.Left != -2 || item.Top != 3 {
+		t.Fatalf("Iconify defaults = %+v, %v", item, err)
+	}
+	item, err = resolve("cancel")
+	if err != nil || item.Width != 40 || item.Height != 10 || item.Left != 0 || item.Top != 3 || item.Hidden || item.HFlip || item.Rotate != 0 || strings.Contains(item.Body, "transform") {
+		t.Fatalf("alias chain must merge properties before transforming: %+v, %v", item, err)
+	}
+	if _, err := resolve("zero"); err == nil {
+		t.Fatal("an explicit zero width must not fall back to the default")
+	}
+}
+
+func TestAliasCyclesAndMissingParents(t *testing.T) {
+	set := iconSet{Aliases: map[string]aliasData{
+		"a": {Parent: "b"}, "b": {Parent: "a"}, "missing": {Parent: "unknown"},
+	}}
+	for _, name := range []string{"a", "missing"} {
+		if _, err := newResolver(set)(name); err == nil {
+			t.Errorf("%s: expected an alias resolution error", name)
+		}
+	}
+}
+
+func TestTransformMatchesIconifyOffsetFrames(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		h, v      bool
+		r         int
+		frame     string
+		transform string
+	}{
+		{"quarter", false, false, 1, "3 -2 10 30", "rotate(90 8 8)"},
+		{"negative", false, false, -1, "3 -2 10 30", "rotate(-90 13 13)"},
+		{"horizontal", true, false, 0, "0 0 30 10", "translate(28 -3) scale(-1 1)"},
+		{"vertical", false, true, 0, "0 0 30 10", "translate(2 13) scale(1 -1)"},
+		{"both", true, true, 0, "-2 3 30 10", "rotate(180 13 8)"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			item := transformIcon(resolvedIcon{Width: 30, Height: 10, Left: -2, Top: 3,
+				Body: `<defs><path id="p" d="M0 0h1"/></defs><use href="#p"/>`}, tc.h, tc.v, tc.r)
+			svg := makeSVG(item)
+			if !strings.Contains(svg, `viewBox="`+tc.frame+`"`) || !strings.Contains(svg, `transform="`+tc.transform+`"`) || !strings.Contains(svg, `</defs><g`) {
+				t.Fatalf("unexpected transformed SVG: %s", svg)
+			}
+			if _, err := core.ParseSVG([]byte(svg)); err != nil {
+				t.Fatal(err)
+			}
+		})
 	}
 }
