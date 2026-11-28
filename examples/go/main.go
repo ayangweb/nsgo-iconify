@@ -185,6 +185,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-plump-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-sharp"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-sharp-color"
+	"github.com/ayangweb/nsgo-iconify/icons/streamline-stickies-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate-color"
 	"github.com/ayangweb/nsgo-iconify/icons/subway"
@@ -440,6 +441,7 @@ var showcases = []showcase{
 	{"SmartIcons Glyph", "si-glyph", "magnifier", siglyph.Magnifier()},
 	{"Solar", "solar", "4k-bold", solar.Icon__4kBold()},
 	{"Stash Icons", "stash", "search", stash.Search()},
+	{"Stickies color icons", "streamline-stickies-color", "shop-store-duo", streamlinestickiescolor.ShopStoreDuo()},
 	{"Streamline", "streamline", "magnifying-glass", streamline.MagnifyingGlass()},
 	{"Streamline Block", "streamline-block", "arrowheads-down", streamlineblock.ArrowheadsDown()},
 	{"Streamline color", "streamline-color", "magnifying-glass", streamlinecolor.MagnifyingGlass()},
