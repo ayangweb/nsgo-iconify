@@ -153,6 +153,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/tabler-flags"
 	"github.com/ayangweb/nsgo-iconify/icons/tdesign"
 	"github.com/ayangweb/nsgo-iconify/icons/temaki"
+	"github.com/ayangweb/nsgo-iconify/icons/token"
 	"github.com/ayangweb/nsgo-iconify/icons/topcoat"
 	"github.com/ayangweb/nsgo-iconify/icons/twemoji"
 	"github.com/ayangweb/nsgo-iconify/icons/typcn"
@@ -381,6 +382,7 @@ var showcases = []showcase{
 	{"Vesper Icons", "vs", "globe", vs.Globe()},
 	{"Weather Icons", "wi", "day-sunny", wi.DaySunny()},
 	{"Web Symbols Liga", "websymbol", "search", websymbol.Search()},
+	{"Web3 Icons", "token", "0x0", token.Icon__0x0()},
 	{"WebHostingHub Glyphs", "whh", "magnifier", whh.Magnifier()},
 	{"with icons", "withicons", "search", withicons.Search()},
 	{"with icons Anime", "withicons-anime", "search", withiconsanime.Search()},
