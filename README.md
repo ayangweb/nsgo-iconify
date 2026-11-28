@@ -428,6 +428,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
 | Reicon | `reicon` | 6,204 | 6,590 | 386 | MIT |
 | selfh.st/icons | `selfhst` | 7,491 | 7,501 | 10 | CC-BY-4.0 |
+| Sargam Icons | `si` | 633 | 1,305 | 672 | MIT |
 | Skill Icons | `skill-icons` | 385 | 400 | 15 | MIT |
 | Solar | `solar` | 9,981 | 10,002 | 21 | CC-BY-4.0 |
 | Streamline | `streamline` | 4,001 | 4,002 | 1 | CC-BY-4.0 |

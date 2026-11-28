@@ -170,6 +170,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/rivet-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/roentgen"
 	"github.com/ayangweb/nsgo-iconify/icons/selfhst"
+	"github.com/ayangweb/nsgo-iconify/icons/si"
 	"github.com/ayangweb/nsgo-iconify/icons/si-glyph"
 	"github.com/ayangweb/nsgo-iconify/icons/sidekickicons"
 	"github.com/ayangweb/nsgo-iconify/icons/simple-icons"
@@ -448,6 +449,7 @@ var showcases = []showcase{
 	{"Remix Icon", "ri", "search-line", ri.SearchLine()},
 	{"Rivet Icons", "rivet-icons", "magnifying-glass", riveticons.MagnifyingGlass()},
 	{"Röntgen", "roentgen", "globe", roentgen.Globe()},
+	{"Sargam Icons", "si", "actions-duotone", si.ActionsDuotone()},
 	{"selfh.st/icons", "selfhst", "github", selfhst.Github()},
 	{"Sharp color icons", "streamline-sharp-color", "magnifying-glass", streamlinesharpcolor.MagnifyingGlass()},
 	{"Sharp free icons", "streamline-sharp", "magnifying-glass", streamlinesharp.MagnifyingGlass()},

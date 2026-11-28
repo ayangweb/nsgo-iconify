@@ -170,6 +170,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/rivet-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/roentgen v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/selfhst v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/si v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/si-glyph v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/sidekickicons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/simple-icons v0.0.0
@@ -446,6 +447,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/rivet-icons => ../../icons/rivet-icons
 	github.com/ayangweb/nsgo-iconify/icons/roentgen => ../../icons/roentgen
 	github.com/ayangweb/nsgo-iconify/icons/selfhst => ../../icons/selfhst
+	github.com/ayangweb/nsgo-iconify/icons/si => ../../icons/si
 	github.com/ayangweb/nsgo-iconify/icons/si-glyph => ../../icons/si-glyph
 	github.com/ayangweb/nsgo-iconify/icons/sidekickicons => ../../icons/sidekickicons
 	github.com/ayangweb/nsgo-iconify/icons/simple-icons => ../../icons/simple-icons
