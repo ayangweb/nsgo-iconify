@@ -50,7 +50,27 @@ These complete packs are checked in and can be installed directly with `go get g
 | Heroicons | `icons/heroicons` | 1,297 | MIT |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
+| Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
 | Tabler | `icons/tabler` | 6,806 | MIT |
+
+The six packs contain 30,408 accessors in total. `icons/simple-icons` declares the Go package name `simpleicons`; the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI also includes the complete Apache terms as `LICENSE-TERMS`.
+
+For example, install and use two different collections directly:
+
+```sh
+go get github.com/ayangweb/nsgo-iconify/icons/mdi@latest github.com/ayangweb/nsgo-iconify/icons/tabler@latest
+```
+
+```go
+import (
+	"github.com/ayangweb/nsgo-iconify/icons/mdi"
+	"github.com/ayangweb/nsgo-iconify/icons/tabler"
+	"github.com/nsgo-dev/nsgo/core"
+)
+
+var home core.Node = core.Icon{SVG: mdi.Home(), Label: "Home"}
+var searchTabler core.Node = core.Icon{SVG: tabler.Search(), Label: "Search"}
+```
 
 `icons/lucide` contains the pinned Iconify Lucide set: 2,209 canonical JSON entries and 248 aliases at the recorded source revision. This includes hidden upstream entries; the generated metadata separates canonical entries, aliases and hidden entries. Every accessor is a file such as `icons/lucide/search.go`, and its static source SVG is beside it under `icons/lucide/svg/search.svg`.
 
