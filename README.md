@@ -79,6 +79,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Framework7 Icons | `icons/f7` | 1,253 | MIT |
 | Glyphs | `icons/glyphs` | 3,452 | MIT |
 | Gravity UI Icons | `icons/gravity-ui` | 816 | MIT |
+| Griddy Icons | `icons/griddy-icons` | 2,010 | MIT |
 | Health Icons | `icons/healthicons` | 3,579 | MIT |
 | HeroIcons | `icons/heroicons` | 1,297 | MIT |
 | HeroIcons v1 Outline | `icons/heroicons-outline` | 385 | MIT |
@@ -99,6 +100,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Octicons | `icons/octicon` | 988 | MIT |
 | Open Iconic | `icons/oi` | 223 | MIT |
 | Phosphor | `icons/ph` | 9,198 | MIT |
+| Pinhead Map Icons | `icons/pinhead` | 3,287 | CC0-1.0 |
 | Pixelarticons | `icons/pixelarticons` | 1,308 | MIT |
 | Prime Icons | `icons/prime` | 313 | MIT |
 | ProIcons | `icons/proicons` | 577 | MIT |
@@ -108,10 +110,11 @@ These complete packs are checked in and can be installed directly with `go get g
 | Stash Icons | `icons/stash` | 982 | MIT |
 | Tabler Icons | `icons/tabler` | 6,806 | MIT |
 | uiw icons | `icons/uiw` | 214 | MIT |
+| Vadivam | `icons/vadivam` | 2,046 | MIT |
 | WebHostingHub Glyphs | `icons/whh` | 2,125 | OFL-1.1 |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 129,489 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 64 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, la, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 136,832 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 67 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, la, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
