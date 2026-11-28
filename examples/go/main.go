@@ -65,6 +65,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/ginetex"
 	"github.com/ayangweb/nsgo-iconify/icons/gis"
 	"github.com/ayangweb/nsgo-iconify/icons/glyphs"
+	"github.com/ayangweb/nsgo-iconify/icons/glyphs-poly"
 	"github.com/ayangweb/nsgo-iconify/icons/gravity-ui"
 	"github.com/ayangweb/nsgo-iconify/icons/griddy-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/guidance"
@@ -275,6 +276,7 @@ var showcases = []showcase{
 	{"Ginetex Care Symbols", "ginetex", "hand-wash-ambient-temperature", ginetex.HandWashAmbientTemperature()},
 	{"Gitlab SVGs", "pajamas", "search", pajamas.Search()},
 	{"Glyphs", "glyphs", "search", glyphs.Search()},
+	{"Glyphs Poly", "glyphs-poly", "search", glyphspoly.Search()},
 	{"Google Material Icons", "ic", "search", ic.Search()},
 	{"Gravity UI Icons", "gravity-ui", "magnifier", gravityui.Magnifier()},
 	{"Griddy Icons", "griddy-icons", "search", griddyicons.Search()},

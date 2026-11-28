@@ -65,6 +65,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/ginetex v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/gis v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/glyphs v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/glyphs-poly v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/gravity-ui v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/griddy-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/guidance v0.0.0
@@ -278,6 +279,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/ginetex => ../../icons/ginetex
 	github.com/ayangweb/nsgo-iconify/icons/gis => ../../icons/gis
 	github.com/ayangweb/nsgo-iconify/icons/glyphs => ../../icons/glyphs
+	github.com/ayangweb/nsgo-iconify/icons/glyphs-poly => ../../icons/glyphs-poly
 	github.com/ayangweb/nsgo-iconify/icons/gravity-ui => ../../icons/gravity-ui
 	github.com/ayangweb/nsgo-iconify/icons/griddy-icons => ../../icons/griddy-icons
 	github.com/ayangweb/nsgo-iconify/icons/guidance => ../../icons/guidance
