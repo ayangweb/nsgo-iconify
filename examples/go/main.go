@@ -11,6 +11,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/bi"
 	"github.com/ayangweb/nsgo-iconify/icons/bitcoin-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/boxicons"
+	"github.com/ayangweb/nsgo-iconify/icons/bpmn"
 	"github.com/ayangweb/nsgo-iconify/icons/brandico"
 	"github.com/ayangweb/nsgo-iconify/icons/bx"
 	"github.com/ayangweb/nsgo-iconify/icons/bxl"
@@ -236,6 +237,7 @@ var showcases = []showcase{
 	{"Boxicons Brands", "bxl", "github", bxl.Github()},
 	{"BoxIcons v2", "bx", "search", bx.Search()},
 	{"BoxIcons v2 Solid", "bxs", "search", bxs.Search()},
+	{"BPMN", "bpmn", "ad-hoc-marker", bpmn.AdHocMarker()},
 	{"Brandico", "brandico", "github", brandico.Github()},
 	{"Bytesize Icons", "bytesize", "search", bytesize.Search()},
 	{"Carbon", "carbon", "search", carbon.Search()},

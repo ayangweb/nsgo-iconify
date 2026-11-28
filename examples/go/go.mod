@@ -11,6 +11,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/bi v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/bitcoin-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/boxicons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/bpmn v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/brandico v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/bx v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/bxl v0.0.0
@@ -240,6 +241,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/bi => ../../icons/bi
 	github.com/ayangweb/nsgo-iconify/icons/bitcoin-icons => ../../icons/bitcoin-icons
 	github.com/ayangweb/nsgo-iconify/icons/boxicons => ../../icons/boxicons
+	github.com/ayangweb/nsgo-iconify/icons/bpmn => ../../icons/bpmn
 	github.com/ayangweb/nsgo-iconify/icons/brandico => ../../icons/brandico
 	github.com/ayangweb/nsgo-iconify/icons/bx => ../../icons/bx
 	github.com/ayangweb/nsgo-iconify/icons/bxl => ../../icons/bxl
