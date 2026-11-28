@@ -17,6 +17,7 @@
 ## Implementation conventions
 
 - Keep one exported accessor and its SVG payload in each icon's Go file. Use a separate zero-value `iconCache` per accessor and keep the SVG literal referenced from that accessor so Go can discard unused icons at link time. Do not add an eager registry or package initializer that references the whole collection. Exhaustive accessor lists belong only in test files.
+- Every newly added icon pack under `icons/<prefix>` must also be added to `examples/go`: an import, one `showcases` entry with a representative icon that exists in that pack, and the matching `require` and `replace` lines in `examples/go/go.mod`. The example is the manual check that every integrated set still renders; updating it is part of adding the pack, not optional cleanup.
 - Generated SVG must retain source geometry, offsets, transforms, and paint data, and must parse with NSGo's `core.ParseSVG`. Add or update focused tests in `cmd/iconiforge` when changing name conversion, alias transforms, SVG generation, or file pruning.
 - Keep generation deterministic for a fixed source pin. Update `data/source.json` and generated provenance through the generator rather than editing pinned commits or hashes by hand.
 - Use `go.mod` as the Go version and dependency source of truth. Network access is needed for catalog or icon-set generation, not for normal runtime icon use.
