@@ -69,6 +69,7 @@
     "file-icons",
     "flag",
     "flagpack",
+    "flat-color-icons",
     "flat-ui",
     "flowbite",
     "fluent",
@@ -591,6 +592,11 @@
     },
     {
       "prefix": "flagpack",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "flat-color-icons",
       "test": "ok",
       "vet": "ok"
     },

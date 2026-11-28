@@ -6871,8 +6871,7 @@
         "spdx": "MIT",
         "url": ""
       },
-      "license_snapshot_verified": false,
-      "license_snapshot_error": "open data/licenses/flat-color-icons.json: no such file or directory",
+      "license_snapshot_verified": true,
       "canonical_entries_in_source": 329,
       "aliases_in_source": 0,
       "checked_icons": 329,

@@ -229,7 +229,7 @@ These complete packs are checked in and need no generation step. Each `icons/<pr
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 541,886 accessors across 255 modules: 182 complete packs and 73 explicitly labelled compatible subset packs. The [installation report](docs/installation-results.json) records a public `go get` of all 182 complete pack modules at the recorded revision plus one accessor call per pack; every one of the 255 pack modules, subsets included, is covered by in-repo `go test`/`go vet` in [docs/pack-module-results.json](docs/pack-module-results.json). Each pack carries its own `go.mod`; the root module keeps only the generator and library tests, so packs are tested per module rather than through `go test ./...`. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json` and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 542,210 accessors across 256 modules: 182 complete packs and 74 explicitly labelled compatible subset packs. The [installation report](docs/installation-results.json) records a public `go get` of all 182 complete pack modules at the recorded revision plus one accessor call per pack; every one of the 256 pack modules, subsets included, is covered by in-repo `go test`/`go vet` in [docs/pack-module-results.json](docs/pack-module-results.json). Each pack carries its own `go.mod`; the root module keeps only the generator and library tests, so packs are tested per module rather than through `go test ./...`. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json` and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -361,7 +361,7 @@ The audit records every rejected name and reason, including masks, filters and u
 
 ## Collections that are not packaged
 
-Three filters decide whether a collection ships: every entry must pass the parser audit, the upstream icon license must be redistributable, and the license text must be lockable so the pack carries its notices. 182 of the 197 fully compatible collections ship as complete packs; the remaining exclusions are license decisions. Collections that are only partially compatible never ship as complete packs, but a collection with a redistributable license ships every entry NSGo can parse as an explicitly labelled [compatible subset pack](#compatible-subset-packs); 73 such subsets are bundled today.
+Three filters decide whether a collection ships: every entry must pass the parser audit, the upstream icon license must be redistributable, and the license text must be lockable so the pack carries its notices. 182 of the 197 fully compatible collections ship as complete packs; the remaining exclusions are license decisions. Collections that are only partially compatible never ship as complete packs, but a collection with a redistributable license ships every entry NSGo can parse as an explicitly labelled [compatible subset pack](#compatible-subset-packs); 74 such subsets are bundled today.
 
 | Reason | Collections |
 | --- | --- |
@@ -369,7 +369,7 @@ Three filters decide whether a collection ships: every entry must pass the parse
 | Strong copyleft | `icomoon-free`, `wordpress`, `dashicons`, `gridicons`, `et`, `gala` — GPL data in a general-purpose library would bind every consumer |
 | Non-commercial only | `cbi` (CC BY-NC-SA 4.0), `ps` (CC BY-NC 4.0) |
 | No lockable upstream license text | `marketeq`, `wpf`, `foundation`, `raphael`, `weui`, `il` |
-| Partial collections whose license could not be locked | `flat-color-icons` (upstream terms conflict with the MIT label), `iconoven`, `struq`, `teenyicons` (repository no longer exists), `unjs` (upstream site license is CC BY-NC-SA) |
+| Partial collections whose license could not be locked | `iconoven`, `struq`, `teenyicons`, `unjs` |
 
 Any of these can still be generated locally with the commands below when you accept its license terms; this repository simply does not redistribute them by default.
 
@@ -397,6 +397,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Famicons | `famicons` | 1,128 | 1,342 | 214 | MIT |
 | Flag Icons | `flag` | 532 | 548 | 16 | MIT |
 | Flagpack | `flagpack` | 110 | 256 | 146 | MIT |
+| Flat Color Icons | `flat-color-icons` | 324 | 329 | 5 | MIT |
 | Flat UI Icons | `flat-ui` | 88 | 100 | 12 | MIT |
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
 | Fluent UI System Color Icons | `fluent-color` | 880 | 890 | 10 | MIT |
@@ -564,7 +565,7 @@ The NSGo TSX bundler embeds local SVG assets in the application bundle and esbui
 go test ./...
 go vet ./...
 go test -race ./cmd/iconiforge
-# Each pack is its own module; tests and vet run inside all 255 of them:
+# Each pack is its own module; tests and vet run inside all 256 of them:
 python3 scripts/verify-packs.py
 cd examples/go && go build -o bin/iconify-example ./... && cd ../..
 python3 scripts/verify-treeshaking.py
