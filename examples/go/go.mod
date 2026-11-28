@@ -23,6 +23,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/charm v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ci v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/cib v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/cif v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/cil v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/circum v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/clarity v0.0.0
@@ -274,6 +275,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/charm => ../../icons/charm
 	github.com/ayangweb/nsgo-iconify/icons/ci => ../../icons/ci
 	github.com/ayangweb/nsgo-iconify/icons/cib => ../../icons/cib
+	github.com/ayangweb/nsgo-iconify/icons/cif => ../../icons/cif
 	github.com/ayangweb/nsgo-iconify/icons/cil => ../../icons/cil
 	github.com/ayangweb/nsgo-iconify/icons/circum => ../../icons/circum
 	github.com/ayangweb/nsgo-iconify/icons/clarity => ../../icons/clarity

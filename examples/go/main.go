@@ -23,6 +23,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/charm"
 	"github.com/ayangweb/nsgo-iconify/icons/ci"
 	"github.com/ayangweb/nsgo-iconify/icons/cib"
+	"github.com/ayangweb/nsgo-iconify/icons/cif"
 	"github.com/ayangweb/nsgo-iconify/icons/cil"
 	"github.com/ayangweb/nsgo-iconify/icons/circum"
 	"github.com/ayangweb/nsgo-iconify/icons/clarity"
@@ -272,6 +273,7 @@ var showcases = []showcase{
 	{"coolicons", "coolicons", "search", coolicons.Search()},
 	{"coolicons v4", "ci", "search", ci.Search()},
 	{"CoreUI Brands", "cib", "github", cib.Github()},
+	{"CoreUI Flags", "cif", "ad", cif.Ad()},
 	{"CoreUI Free", "cil", "search", cil.Search()},
 	{"Covid Icons", "covid", "covid-19-virus-pandemic-1", covid.Covid_19VirusPandemic_1()},
 	{"Cryptocurrency Color Icons", "cryptocurrency-color", "0xbtc", cryptocurrencycolor.Icon__0xbtc()},
