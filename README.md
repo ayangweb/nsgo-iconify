@@ -66,6 +66,8 @@ These complete packs are checked in and can be installed directly with `go get g
 | Feather Icon | `icons/fe` | 255 | MIT |
 | Feather Icons | `icons/feather` | 286 | MIT |
 | File Icons | `icons/file-icons` | 930 | ISC |
+| Flex color icons | `icons/streamline-flex-color` | 1,000 | CC-BY-4.0 |
+| Flex free icons | `icons/streamline-flex` | 1,500 | CC-BY-4.0 |
 | Fluent UI MDL2 | `icons/fluent-mdl2` | 1,735 | MIT |
 | Fluent UI System Icons | `icons/fluent` | 20,894 | MIT |
 | Font Awesome 4 | `icons/fa` | 786 | OFL-1.1 |
@@ -80,6 +82,8 @@ These complete packs are checked in and can be installed directly with `go get g
 | Font Awesome Solid | `icons/fa7-solid` | 2,000 | CC-BY-4.0 |
 | Fontisto | `icons/fontisto` | 615 | MIT |
 | Framework7 Icons | `icons/f7` | 1,253 | MIT |
+| Freehand color icons | `icons/streamline-freehand-color` | 1,000 | CC-BY-4.0 |
+| Freehand free icons | `icons/streamline-freehand` | 1,000 | CC-BY-4.0 |
 | Game Icons | `icons/game-icons` | 4,137 | CC-BY-3.0 |
 | Glyphs | `icons/glyphs` | 3,452 | MIT |
 | Google Material Icons | `icons/ic` | 11,914 | Apache-2.0 |
@@ -95,12 +99,14 @@ These complete packs are checked in and can be installed directly with `go get g
 | Jam Icons | `icons/jam` | 940 | MIT |
 | Keyline Icons | `icons/keyline-icons` | 17,448 | MIT |
 | Line Awesome | `icons/la` | 2,353 | Apache-2.0 |
+| Logos free icons | `icons/streamline-logos` | 1,362 | CC-BY-4.0 |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 | Lucide Extended | `icons/lucide-extended` | 3,052 | ISC |
 | Majesticons | `icons/majesticons` | 1,045 | MIT |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
 | Material Symbols | `icons/material-symbols` | 24,701 | Apache-2.0 |
 | Material Symbols Light | `icons/material-symbols-light` | 24,167 | Apache-2.0 |
+| Memes | `icons/streamline-memes` | 84 | CC-BY-4.0 |
 | Memory Icons | `icons/memory` | 655 | Apache-2.0 |
 | Mono Icons | `icons/mi` | 180 | MIT |
 | Mono Icons | `icons/mono-icons` | 180 | MIT |
@@ -109,13 +115,20 @@ These complete packs are checked in and can be installed directly with `go get g
 | Open Iconic | `icons/oi` | 223 | MIT |
 | Phosphor | `icons/ph` | 9,198 | MIT |
 | Pinhead Map Icons | `icons/pinhead` | 3,287 | CC0-1.0 |
+| Pixel free icons | `icons/streamline-pixel` | 662 | CC-BY-4.0 |
 | Pixelarticons | `icons/pixelarticons` | 1,308 | MIT |
+| Plump color icons | `icons/streamline-plump-color` | 1,000 | CC-BY-4.0 |
+| Plump free icons | `icons/streamline-plump` | 1,499 | CC-BY-4.0 |
 | Prime Icons | `icons/prime` | 313 | MIT |
 | ProIcons | `icons/proicons` | 577 | MIT |
 | Remix Icon | `icons/ri` | 3,244 | Apache-2.0 |
+| Sharp color icons | `icons/streamline-sharp-color` | 1,000 | CC-BY-4.0 |
+| Sharp free icons | `icons/streamline-sharp` | 1,500 | CC-BY-4.0 |
 | SidekickIcons | `icons/sidekickicons` | 672 | MIT |
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
 | Stash Icons | `icons/stash` | 982 | MIT |
+| Streamline Block | `icons/streamline-block` | 300 | CC-BY-4.0 |
+| Streamline Emojis | `icons/streamline-emojis` | 787 | CC-BY-4.0 |
 | Tabler Icons | `icons/tabler` | 6,806 | MIT |
 | uiw icons | `icons/uiw` | 214 | MIT |
 | Vadivam | `icons/vadivam` | 2,046 | MIT |
@@ -148,7 +161,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 263,545 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 101 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Icons, la, Material Symbols Light, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 276,239 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 114 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Icons, la, Material Symbols Light, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
