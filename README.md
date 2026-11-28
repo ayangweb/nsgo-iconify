@@ -407,6 +407,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Grommet Icons | `grommet-icons` | 633 | 637 | 4 | Apache-2.0 |
 | IconPark | `icon-park` | 2,583 | 2,658 | 75 | Apache-2.0 |
 | IconPark Outline | `icon-park-outline` | 2,583 | 2,658 | 75 | Apache-2.0 |
+| IconPark Solid | `icon-park-solid` | 975 | 1,970 | 995 | Apache-2.0 |
 | Iconoir | `iconoir` | 1,980 | 2,020 | 40 | MIT |
 | IonIcons | `ion` | 2,390 | 2,607 | 217 | MIT |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |

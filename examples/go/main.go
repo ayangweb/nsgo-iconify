@@ -102,6 +102,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/ic"
 	"github.com/ayangweb/nsgo-iconify/icons/icon-park"
 	"github.com/ayangweb/nsgo-iconify/icons/icon-park-outline"
+	"github.com/ayangweb/nsgo-iconify/icons/icon-park-solid"
 	"github.com/ayangweb/nsgo-iconify/icons/iconamoon"
 	"github.com/ayangweb/nsgo-iconify/icons/iconito"
 	"github.com/ayangweb/nsgo-iconify/icons/iconmind"
@@ -381,6 +382,7 @@ var showcases = []showcase{
 	{"Iconoir", "iconoir", "search", iconoir.Search()},
 	{"IconPark", "icon-park", "search", iconpark.Search()},
 	{"IconPark Outline", "icon-park-outline", "search", iconparkoutline.Search()},
+	{"IconPark Solid", "icon-park-solid", "apple", iconparksolid.Apple()},
 	{"Icons8 Windows 10 Icons", "icons8", "search", icons8.Search()},
 	{"Innowatio Font", "iwwa", "search", iwwa.Search()},
 	{"IonIcons", "ion", "search", ion.Search()},

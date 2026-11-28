@@ -102,6 +102,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/ic v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/icon-park v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/icon-park-outline v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/icon-park-solid v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/iconamoon v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/iconito v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/iconmind v0.0.0
@@ -379,6 +380,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/ic => ../../icons/ic
 	github.com/ayangweb/nsgo-iconify/icons/icon-park => ../../icons/icon-park
 	github.com/ayangweb/nsgo-iconify/icons/icon-park-outline => ../../icons/icon-park-outline
+	github.com/ayangweb/nsgo-iconify/icons/icon-park-solid => ../../icons/icon-park-solid
 	github.com/ayangweb/nsgo-iconify/icons/iconamoon => ../../icons/iconamoon
 	github.com/ayangweb/nsgo-iconify/icons/iconito => ../../icons/iconito
 	github.com/ayangweb/nsgo-iconify/icons/iconmind => ../../icons/iconmind
