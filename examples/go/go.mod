@@ -4,6 +4,7 @@ go 1.27.3
 
 require (
 	github.com/ayangweb/nsgo-iconify/icons/academicons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/akar-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/andrsrxn v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ant-design v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/at-icons v0.0.0
@@ -248,6 +249,7 @@ require (
 
 replace (
 	github.com/ayangweb/nsgo-iconify/icons/academicons => ../../icons/academicons
+	github.com/ayangweb/nsgo-iconify/icons/akar-icons => ../../icons/akar-icons
 	github.com/ayangweb/nsgo-iconify/icons/andrsrxn => ../../icons/andrsrxn
 	github.com/ayangweb/nsgo-iconify/icons/ant-design => ../../icons/ant-design
 	github.com/ayangweb/nsgo-iconify/icons/at-icons => ../../icons/at-icons

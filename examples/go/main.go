@@ -4,6 +4,7 @@ import (
 	"strconv"
 
 	"github.com/ayangweb/nsgo-iconify/icons/academicons"
+	"github.com/ayangweb/nsgo-iconify/icons/akar-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/andrsrxn"
 	"github.com/ayangweb/nsgo-iconify/icons/ant-design"
 	"github.com/ayangweb/nsgo-iconify/icons/at-icons"
@@ -242,6 +243,7 @@ type showcase struct {
 var showcases = []showcase{
 	{"@icons", "at-icons", "magnifying-glass", aticons.MagnifyingGlass()},
 	{"Academicons", "academicons", "google-scholar", academicons.GoogleScholar()},
+	{"Akar Icons", "akar-icons", "search", akaricons.Search()},
 	{"andrsrxn/icons", "andrsrxn", "search", andrsrxn.Search()},
 	{"Ant Design Icons", "ant-design", "search", antdesign.Search()},
 	{"Basil", "basil", "add-outline", basil.AddOutline()},
