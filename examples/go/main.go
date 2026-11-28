@@ -149,6 +149,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/octicon"
 	"github.com/ayangweb/nsgo-iconify/icons/oi"
 	"github.com/ayangweb/nsgo-iconify/icons/ooui"
+	"github.com/ayangweb/nsgo-iconify/icons/openmoji"
 	"github.com/ayangweb/nsgo-iconify/icons/osmic"
 	"github.com/ayangweb/nsgo-iconify/icons/oui"
 	"github.com/ayangweb/nsgo-iconify/icons/pajamas"
@@ -427,6 +428,7 @@ var showcases = []showcase{
 	{"Octicons", "octicon", "search", octicon.Search()},
 	{"OOUI", "ooui", "search", ooui.Search()},
 	{"Open Iconic", "oi", "magnifying-glass", oi.MagnifyingGlass()},
+	{"OpenMoji", "openmoji", "github", openmoji.Github()},
 	{"OpenSearch UI", "oui", "search", oui.Search()},
 	{"Oreo Doodle Icons", "doodle-icons", "search", doodleicons.Search()},
 	{"OSM Icons", "osmic", "bank-14", osmic.Bank_14()},

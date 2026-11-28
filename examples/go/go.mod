@@ -149,6 +149,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/octicon v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/oi v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ooui v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/openmoji v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/osmic v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/oui v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/pajamas v0.0.0
@@ -427,6 +428,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/octicon => ../../icons/octicon
 	github.com/ayangweb/nsgo-iconify/icons/oi => ../../icons/oi
 	github.com/ayangweb/nsgo-iconify/icons/ooui => ../../icons/ooui
+	github.com/ayangweb/nsgo-iconify/icons/openmoji => ../../icons/openmoji
 	github.com/ayangweb/nsgo-iconify/icons/osmic => ../../icons/osmic
 	github.com/ayangweb/nsgo-iconify/icons/oui => ../../icons/oui
 	github.com/ayangweb/nsgo-iconify/icons/pajamas => ../../icons/pajamas

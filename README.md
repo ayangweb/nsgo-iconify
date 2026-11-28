@@ -422,6 +422,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | MingCute Icon | `mingcute` | 4,572 | 4,574 | 2 | Apache-2.0 |
 | Noto Emoji | `noto` | 3,660 | 4,123 | 463 | Apache-2.0 |
 | Noto Emoji (v1) | `noto-v1` | 2,106 | 2,319 | 213 | Apache-2.0 |
+| OpenMoji | `openmoji` | 1,930 | 4,655 | 2,725 | CC-BY-SA-4.0 |
 | Pepicons Pencil | `pepicons-pencil` | 1,020 | 1,275 | 255 | CC-BY-4.0 |
 | Pepicons Pop! | `pepicons-pop` | 1,043 | 1,298 | 255 | CC-BY-4.0 |
 | Qlementine Icons | `qlementine-icons` | 909 | 910 | 1 | MIT |
