@@ -120,6 +120,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/lucide v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/lucide-extended v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/lucide-lab v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/mage v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/majesticons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/maki v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/map v0.0.0
@@ -384,6 +385,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/lucide => ../../icons/lucide
 	github.com/ayangweb/nsgo-iconify/icons/lucide-extended => ../../icons/lucide-extended
 	github.com/ayangweb/nsgo-iconify/icons/lucide-lab => ../../icons/lucide-lab
+	github.com/ayangweb/nsgo-iconify/icons/mage => ../../icons/mage
 	github.com/ayangweb/nsgo-iconify/icons/majesticons => ../../icons/majesticons
 	github.com/ayangweb/nsgo-iconify/icons/maki => ../../icons/maki
 	github.com/ayangweb/nsgo-iconify/icons/map => ../../icons/map

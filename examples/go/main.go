@@ -120,6 +120,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/lucide"
 	"github.com/ayangweb/nsgo-iconify/icons/lucide-extended"
 	"github.com/ayangweb/nsgo-iconify/icons/lucide-lab"
+	"github.com/ayangweb/nsgo-iconify/icons/mage"
 	"github.com/ayangweb/nsgo-iconify/icons/majesticons"
 	"github.com/ayangweb/nsgo-iconify/icons/maki"
 	"github.com/ayangweb/nsgo-iconify/icons/map"
@@ -381,6 +382,7 @@ var showcases = []showcase{
 	{"Lucide", "lucide", "search", lucide.Search()},
 	{"Lucide Extended", "lucide-extended", "search-filled", lucideextended.SearchFilled()},
 	{"Lucide Lab", "lucide-lab", "house", lucidelab.House()},
+	{"Mage Icons", "mage", "search", mage.Search()},
 	{"Majesticons", "majesticons", "search", majesticons.Search()},
 	{"Maki", "maki", "home", maki.Home()},
 	{"Map Icons", "map", "search", setmap.Search()},
