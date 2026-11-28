@@ -149,6 +149,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/temaki"
 	"github.com/ayangweb/nsgo-iconify/icons/topcoat"
 	"github.com/ayangweb/nsgo-iconify/icons/typcn"
+	"github.com/ayangweb/nsgo-iconify/icons/uil"
 	"github.com/ayangweb/nsgo-iconify/icons/uim"
 	"github.com/ayangweb/nsgo-iconify/icons/uis"
 	"github.com/ayangweb/nsgo-iconify/icons/uiw"
@@ -356,6 +357,7 @@ var showcases = []showcase{
 	{"uiw icons", "uiw", "search", uiw.Search()},
 	{"UIX Icons Regular", "uix", "search", uix.Search()},
 	{"UIX Icons Solid", "uix-solid", "search", uixsolid.Search()},
+	{"Unicons", "uil", "search", uil.Search()},
 	{"Unicons Monochrome", "uim", "star", uim.Star()},
 	{"Unicons Solid", "uis", "star", uis.Star()},
 	{"Vaadin Icons", "vaadin", "search", vaadin.Search()},

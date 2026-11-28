@@ -149,6 +149,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/temaki v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/topcoat v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/typcn v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/uil v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uim v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uis v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/uiw v0.0.0
@@ -359,6 +360,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/temaki => ../../icons/temaki
 	github.com/ayangweb/nsgo-iconify/icons/topcoat => ../../icons/topcoat
 	github.com/ayangweb/nsgo-iconify/icons/typcn => ../../icons/typcn
+	github.com/ayangweb/nsgo-iconify/icons/uil => ../../icons/uil
 	github.com/ayangweb/nsgo-iconify/icons/uim => ../../icons/uim
 	github.com/ayangweb/nsgo-iconify/icons/uis => ../../icons/uis
 	github.com/ayangweb/nsgo-iconify/icons/uiw => ../../icons/uiw
