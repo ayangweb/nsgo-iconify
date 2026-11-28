@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Install a pushed revision and run one accessor from each bundled Go pack."""
+import argparse
+import json
+import os
+import pathlib
+import re
+import subprocess
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+MODULE = "github.com/ayangweb/nsgo-iconify"
+
+
+def run(*args, cwd=ROOT, env=None):
+    result = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stdout + result.stderr)
+    return result.stdout.strip()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", default="HEAD", help="already pushed local Git revision (default: HEAD)")
+    args = parser.parse_args()
+    revision = run("git", "rev-parse", "--verify", args.revision + "^{commit}")
+    packs = []
+    for manifest in sorted((ROOT / "icons").glob("*/upstream.json")):
+        meta = json.loads(manifest.read_text())
+        name = meta["generated_files"][0]
+        source = (manifest.parent / (name + ".go")).read_text()
+        symbol = re.search(r"func ([A-Za-z0-9_]+)\(\) \*core\.SVG", source)
+        if symbol is None:
+            raise RuntimeError(f"No accessor in {manifest.parent / (name + '.go')}")
+        packs.append({"prefix": meta["prefix"], "icon": name, "accessor": symbol.group(1)})
+    if not packs:
+        raise RuntimeError("No bundled packs found")
+
+    env = dict(os.environ, GOWORK="off")
+    with tempfile.TemporaryDirectory(prefix="nsgo-iconify-installation-") as folder:
+        run("go", "mod", "init", "example.org/iconify-consumer", cwd=folder, env=env)
+        print(f"Installing {len(packs)} public packages at {revision}", flush=True)
+        run("go", "get", *[f"{MODULE}/icons/{p['prefix']}@{revision}" for p in packs], cwd=folder, env=env)
+        imports = ['"fmt"', '"github.com/nsgo-dev/nsgo/core"']
+        calls = []
+        for index, pack in enumerate(packs):
+            imports.append(f'pack{index} "{MODULE}/icons/{pack["prefix"]}"')
+            calls.append(f'{{{json.dumps(pack["prefix"])}, pack{index}.{pack["accessor"]}()}},')
+        source = "\n".join([
+            "package main",
+            "import (" + ";".join(imports) + ")",
+            "func main() {",
+            "for _, icon := range []struct { prefix string; svg *core.SVG }{",
+            *calls,
+            "} {",
+            "w, h := icon.svg.Size()",
+            'if w <= 0 || h <= 0 { panic("invalid SVG size: " + icon.prefix) }',
+            'fmt.Printf("%s %gx%g\\n", icon.prefix, w, h)',
+            "}}",
+        ]) + "\n"
+        pathlib.Path(folder, "main.go").write_text(source)
+        output = run("go", "run", "-mod=readonly", ".", cwd=folder, env=env)
+        rows = output.splitlines()
+        if len(rows) != len(packs):
+            raise RuntimeError(f"Unexpected consumer output: {output}")
+        for pack, row in zip(packs, rows):
+            prefix, size = row.split()
+            if prefix != pack["prefix"]:
+                raise RuntimeError(f"Unexpected pack in consumer output: {row}")
+            pack["svg_size"] = size
+        installed = json.loads(run("go", "list", "-m", "-json", MODULE, cwd=folder, env=env))
+        if installed.get("Replace"):
+            raise RuntimeError("Consumer must install the public module without a local replacement")
+
+    report = {
+        "revision": revision,
+        "module": installed["Path"],
+        "version": installed["Version"],
+        "go_version": run("go", "version"),
+        "goos": run("go", "env", "GOOS"),
+        "goarch": run("go", "env", "GOARCH"),
+        "method": "go get all bundled package paths at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
+        "limitations": "Tests the recorded revision and selected accessors only; does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
+        "collections": packs,
+    }
+    target = ROOT / "docs/installation-results.json"
+    target.write_text(json.dumps(report, indent=2) + "\n")
+    print(output)
+    print(f"Installed {report['module']}@{report['version']}; wrote {target.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

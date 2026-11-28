@@ -57,7 +57,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
 | Tabler | `icons/tabler` | 6,806 | MIT |
 
-The ten packs contain 44,124 accessors in total. `icons/simple-icons` declares the Go package name `simpleicons`; the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The ten packs contain 44,124 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` at the tested commit and execution of one accessor from each of these ten packs in an independent consumer module. `icons/simple-icons` declares the Go package name `simpleicons`; the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -224,6 +224,8 @@ go test -race ./cmd/iconiforge ./icons/...
 python3 scripts/verify-treeshaking.py
 # Downloads pinned collection JSON and tests temporary independent packs:
 python3 scripts/verify-collections.py
+# After pushing a revision, verify public installation (requires network):
+python3 scripts/verify-installation.py --revision HEAD
 # Records whole-collection findings, including unsupported icons:
 go run ./cmd/iconiforge audit -set bi,feather,flag,heroicons,ion,logos,mingcute,noto,octicon,ph,ri,solar > docs/compatibility-audit-results.json
 ```

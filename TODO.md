@@ -60,7 +60,8 @@
 
 - [ ] 明确 Iconify 数据更新和许可证复核的维护节奏。目前已有手动 `update`、`catalog`、`licenses` 命令及 push / pull request CI，但没有周期性上游更新任务。
 - [ ] 每次更新后检查 pin 变化、图标新增/删除/重命名、许可证快照和生成 diff；更新 Tree Shaking 与兼容性报告，并审阅完整 Git diff。
-- [ ] 发布前确认版本标签和 Go 模块安装流程；当前本地仓库没有 Git tag。通过独立消费者模块验证 `go get` 和各子包导入后，再将 README 的安装示例与实际发布状态对齐。
+- [x] 独立消费者已通过公开 `go get` 安装提交 `9c33369b479b8d5983db34afb7e7343a23f9e226`，并导入和运行全部 10 个图标包的代表 accessor；可用 `scripts/verify-installation.py --revision HEAD` 在推送后复验，报告见 [`docs/installation-results.json`](docs/installation-results.json)。
+- [ ] 发布前确认版本标签；当前仍使用 Go pseudo-version，尚未创建或验证正式版本标签。发布标签后，重新验证对应版本的安装流程并更新 README。
 - [ ] 若要声称特定工具链下的二进制大小，使用该工具链重跑实验并更新报告。当前 Tree Shaking 报告记录 Go 1.27.4，而模块的 `go.mod` 声明 Go 1.27.3；不同 Go 版本、平台和构建参数可能改变绝对大小。
 
 ## 后续会话的建议顺序
