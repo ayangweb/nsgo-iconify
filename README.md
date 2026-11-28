@@ -48,14 +48,23 @@ These complete packs are checked in and can be installed directly with `go get g
 | --- | --- | ---: | --- |
 | Ant Design Icons | `icons/ant-design` | 1,888 | MIT |
 | Bootstrap Icons | `icons/bi` | 2,090 | MIT |
-| BoxIcons | `icons/bx` | 2,423 | MIT |
+| BoxIcons v2 | `icons/bx` | 2,423 | MIT |
 | Carbon | `icons/carbon` | 2,808 | Apache-2.0 |
 | Charm Icons | `icons/charm` | 263 | MIT |
 | Clarity | `icons/clarity` | 1,105 | MIT |
 | Codicons | `icons/codicon` | 665 | CC-BY-4.0 |
-| Feather | `icons/feather` | 286 | MIT |
+| Feather Icons | `icons/feather` | 286 | MIT |
+| Font Awesome 4 | `icons/fa` | 786 | OFL-1.1 |
+| Font Awesome 5 Brands | `icons/fa-brands` | 461 | CC-BY-4.0 |
+| Font Awesome 5 Regular | `icons/fa-regular` | 151 | CC-BY-4.0 |
+| Font Awesome 5 Solid | `icons/fa-solid` | 1,024 | CC-BY-4.0 |
+| Font Awesome 6 Brands | `icons/fa6-brands` | 518 | CC-BY-4.0 |
+| Font Awesome 6 Regular | `icons/fa6-regular` | 164 | CC-BY-4.0 |
+| Font Awesome 6 Solid | `icons/fa6-solid` | 1,408 | CC-BY-4.0 |
+| Font Awesome Brands | `icons/fa7-brands` | 608 | CC-BY-4.0 |
+| Font Awesome Regular | `icons/fa7-regular` | 272 | CC-BY-4.0 |
 | Font Awesome Solid | `icons/fa7-solid` | 2,000 | CC-BY-4.0 |
-| Heroicons | `icons/heroicons` | 1,297 | MIT |
+| HeroIcons | `icons/heroicons` | 1,297 | MIT |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
 | Material Symbols | `icons/material-symbols` | 24,701 | Apache-2.0 |
@@ -64,9 +73,9 @@ These complete packs are checked in and can be installed directly with `go get g
 | Prime Icons | `icons/prime` | 313 | MIT |
 | Remix Icon | `icons/ri` | 3,244 | Apache-2.0 |
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
-| Tabler | `icons/tabler` | 6,806 | MIT |
+| Tabler Icons | `icons/tabler` | 6,806 | MIT |
 
-The bundled packs contain 80,290 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all nineteen bundled packages at commit `567fe5d76fc7` and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. `icons/simple-icons` declares the Go package name `simpleicons`, `icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, and the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI, Remix Icon, Carbon and Material Symbols also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 85,682 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all twenty-eight bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, Material Symbols, MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -111,39 +120,90 @@ The [additional collection verification report](docs/collection-compatibility-re
 
 These 44,138 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
-The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 83,378 canonical entries and aliases in twenty-seven collections through the source checks and NSGo parser:
+The separate [complete collection audit](docs/compatibility-audit-results.json) inspects 580,903 canonical entries and aliases across 277 of the 281 catalogued collections through the source checks and NSGo parser. 193 collections pass every entry; `circle-flags`, `icon-park-twotone`, `line-md`, `streamline-cyber`, `svg-spinners` and `uix-sharp` are rejected wholesale.
 
-| Collection | Entries checked | Compatible | Rejected |
-| --- | ---: | ---: | ---: |
-| Ant Design Icons | 1,888 | 1,888 | 0 |
-| Akar Icons | 464 | 454 | 10 |
-| Bootstrap Icons | 2,090 | 2,090 | 0 |
-| BoxIcons | 2,423 | 2,423 | 0 |
-| Carbon | 2,808 | 2,808 | 0 |
-| Charm Icons | 263 | 263 | 0 |
-| Clarity | 1,105 | 1,105 | 0 |
-| Codicons | 665 | 665 | 0 |
-| css.gg | 705 | 705 | 0 |
-| Devicon | 1,180 | 1,152 | 28 |
-| Feather | 286 | 286 | 0 |
-| Font Awesome Solid | 2,000 | 2,000 | 0 |
-| Heroicons | 1,297 | 1,297 | 0 |
-| Iconoir | 2,020 | 1,980 | 40 |
-| IonIcons | 2,607 | 2,390 | 217 |
-| Logos | 2,341 | 2,254 | 87 |
-| Material Symbols | 24,701 | 24,701 | 0 |
-| MingCute | 4,574 | 4,572 | 2 |
-| Noto | 4,123 | 3,660 | 463 |
-| Octicons | 988 | 988 | 0 |
-| Phosphor | 9,198 | 9,198 | 0 |
-| Prime Icons | 313 | 313 | 0 |
-| Radix Icons | 345 | 339 | 6 |
-| Remix Icon | 3,244 | 3,244 | 0 |
-| Flag | 548 | 532 | 16 |
-| Solar | 10,002 | 9,981 | 21 |
-| Teenyicons | 1,200 | 1,198 | 2 |
+| Collection | Prefix | Entries checked | Compatible | Rejected |
+| --- | --- | ---: | ---: | ---: |
+| IconOven | `iconoven` | 18,236 | 8,577 | 9,659 |
+| Fluent Emoji | `fluent-emoji` | 3,181 | 182 | 2,999 |
+| OpenMoji | `openmoji` | 4,655 | 1,930 | 2,725 |
+| IconPark Solid | `icon-park-solid` | 1,970 | 975 | 995 |
+| Sargam Icons | `si` | 1,305 | 633 | 672 |
+| Noto Emoji | `noto` | 4,123 | 3,660 | 463 |
+| Meteocons | `meteocons` | 450 | 20 | 430 |
+| Reicon | `reicon` | 6,590 | 6,204 | 386 |
+| Pepicons Pencil | `pepicons-pencil` | 1,275 | 1,020 | 255 |
+| Pepicons Pop! | `pepicons-pop` | 1,298 | 1,043 | 255 |
+| Cyber color icons | `streamline-cyber-color` | 500 | 272 | 228 |
+| IonIcons | `ion` | 2,607 | 2,390 | 217 |
+| Famicons | `famicons` | 1,342 | 1,128 | 214 |
+| Noto Emoji (v1) | `noto-v1` | 2,319 | 2,106 | 213 |
+| Stickies color icons | `streamline-stickies-color` | 200 | 1 | 199 |
+| theSVG Color | `thesvg-color` | 5,248 | 5,087 | 161 |
+| Mage Icons | `mage` | 1,042 | 883 | 159 |
+| Flagpack | `flagpack` | 256 | 110 | 146 |
+| Lets Icons | `lets-icons` | 1,544 | 1,404 | 140 |
+| Struq Icons | `struq` | 347 | 207 | 140 |
+| Arcticons | `arcticons` | 15,865 | 15,765 | 100 |
+| SVG Logos | `logos` | 2,341 | 2,254 | 87 |
+| VSCode Icons | `vscode-icons` | 1,733 | 1,651 | 82 |
+| IconPark | `icon-park` | 2,658 | 2,583 | 75 |
+| IconPark Outline | `icon-park-outline` | 2,658 | 2,583 | 75 |
+| Ultimate free icons | `streamline-ultimate` | 1,999 | 1,945 | 54 |
+| Iconoir | `iconoir` | 2,020 | 1,980 | 40 |
+| Devicon | `devicon` | 1,180 | 1,152 | 28 |
+| Emoji One (Colored) | `emojione` | 2,159 | 2,131 | 28 |
+| Solar | `solar` | 10,002 | 9,981 | 21 |
+| CoreUI Flags | `cif` | 199 | 183 | 16 |
+| Flag Icons | `flag` | 548 | 532 | 16 |
+| Material Icon Theme | `material-icon-theme` | 1,182 | 1,167 | 15 |
+| Skill Icons | `skill-icons` | 400 | 385 | 15 |
+| Kubernetes Icons | `k8s` | 38 | 24 | 14 |
+| UnJS Logos | `unjs` | 63 | 50 | 13 |
+| Flat UI Icons | `flat-ui` | 100 | 88 | 12 |
+| Akar Icons | `akar-icons` | 464 | 454 | 10 |
+| EOS Icons | `eos-icons` | 253 | 243 | 10 |
+| Fluent UI System Color Icons | `fluent-color` | 890 | 880 | 10 |
+| Fluent Emoji High Contrast | `fluent-emoji-high-contrast` | 1,596 | 1,586 | 10 |
+| selfh.st/icons | `selfhst` | 7,501 | 7,491 | 10 |
+| Quill Icons | `quill` | 146 | 137 | 9 |
+| Web3 Icons Branded | `token-branded` | 4,193 | 4,184 | 9 |
+| Ultimate color icons | `streamline-ultimate-color` | 998 | 990 | 8 |
+| Fluent Emoji Flat | `fluent-emoji-flat` | 3,181 | 3,174 | 7 |
+| Google Cloud Icons | `gcp` | 214 | 207 | 7 |
+| Kameleon color icons | `streamline-kameleon-color` | 600 | 593 | 7 |
+| Radix Icons | `radix-icons` | 345 | 339 | 6 |
+| Flat Color Icons | `flat-color-icons` | 329 | 324 | 5 |
+| theSVG | `thesvg` | 3,813 | 3,808 | 5 |
+| Catppuccin Icons | `catppuccin` | 660 | 656 | 4 |
+| Firefox OS Emoji | `fxemoji` | 1,034 | 1,030 | 4 |
+| Grommet Icons | `grommet-icons` | 637 | 633 | 4 |
+| Xero Emoji | `xero-emoji` | 3,958 | 3,954 | 4 |
+| BPMN | `bpmn` | 112 | 109 | 3 |
+| Cryptocurrency Color Icons | `cryptocurrency-color` | 483 | 480 | 3 |
+| Flowbite Icons | `flowbite` | 833 | 830 | 3 |
+| with icons Chrome | `withicons-chrome` | 1,000 | 997 | 3 |
+| Basil | `basil` | 497 | 495 | 2 |
+| Bitcoin Icons | `bitcoin-icons` | 330 | 328 | 2 |
+| Devicon Plain | `devicon-plain` | 876 | 874 | 2 |
+| Lsicon | `lsicon` | 716 | 714 | 2 |
+| MingCute Icon | `mingcute` | 4,574 | 4,572 | 2 |
+| Teenyicons | `teenyicons` | 1,200 | 1,198 | 2 |
+| CodeX Icons | `codex` | 213 | 212 | 1 |
+| Emoji One (v1) | `emojione-v1` | 1,529 | 1,528 | 1 |
+| Glyphs Poly | `glyphs-poly` | 863 | 862 | 1 |
+| Siemens Industrial Experience Icons | `ix` | 1,509 | 1,508 | 1 |
+| Lineicons | `lineicons` | 962 | 961 | 1 |
+| Qlementine Icons | `qlementine-icons` | 910 | 909 | 1 |
+| Streamline | `streamline` | 4,002 | 4,001 | 1 |
+| Streamline color | `streamline-color` | 2,000 | 1,999 | 1 |
+| TDesign Icons | `tdesign` | 2,372 | 2,371 | 1 |
+| Web3 Icons | `token` | 1,880 | 1,879 | 1 |
+| Twitter Emoji | `twemoji` | 4,728 | 4,727 | 1 |
+| Unicons | `uil` | 1,244 | 1,243 | 1 |
+| Unicons Thin Line | `uit` | 216 | 215 | 1 |
 
-The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. Charm and Prime Icons also ship as complete packs with locked MIT notices. BoxIcons, Carbon, Clarity, Codicons, Font Awesome Solid and Material Symbols pass the full audit and have locked license snapshots. css.gg passes parsing but is withheld because its current upstream license conflicts with the catalog MIT label. Akar Icons, Devicon, Iconoir, IonIcons, MingCute, Radix Icons and Teenyicons require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile compatible subsets or prove their native rendering. Collections in the table are withheld as complete packs until NSGo supports the rejected SVG features; shipping a partial pack would mean dropping icons, which this project does not do silently. Passing the audit is one precondition only: a pack is published after its license text is also locked and the generated package compiles and passes its tests.
 
 ## Generate a collection
 
