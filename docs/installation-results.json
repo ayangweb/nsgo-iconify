@@ -1,7 +1,7 @@
 {
-  "revision": "5cac64042a783870d06112175cc84de35cfdf604",
+  "revision": "567fe5d76fc70aee06e0d425738fd45dd80d5c28",
   "module": "github.com/ayangweb/nsgo-iconify",
-  "version": "v0.0.0-20261128055627-5cac64042a78",
+  "version": "v0.0.0-20261128060056-567fe5d76fc7",
   "go_version": "go version go1.27.4 darwin/arm64",
   "goos": "darwin",
   "goarch": "arm64",
@@ -72,6 +72,12 @@
       "prefix": "lucide",
       "icon": "a-arrow-down",
       "accessor": "AArrowDown",
+      "svg_size": "24x24"
+    },
+    {
+      "prefix": "material-symbols",
+      "icon": "10k",
+      "accessor": "Icon__10k",
       "svg_size": "24x24"
     },
     {
