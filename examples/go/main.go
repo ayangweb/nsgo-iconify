@@ -182,6 +182,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-bento"
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-brutal"
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-christmas"
+	"github.com/ayangweb/nsgo-iconify/icons/withicons-chrome"
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-clay"
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-coquette"
 	"github.com/ayangweb/nsgo-iconify/icons/withicons-dock"
@@ -402,6 +403,7 @@ var showcases = []showcase{
 	{"with icons Bento", "withicons-bento", "search", withiconsbento.Search()},
 	{"with icons Brutal", "withicons-brutal", "search", withiconsbrutal.Search()},
 	{"with icons Christmas", "withicons-christmas", "search", withiconschristmas.Search()},
+	{"with icons Chrome", "withicons-chrome", "search", withiconschrome.Search()},
 	{"with icons Clay", "withicons-clay", "search", withiconsclay.Search()},
 	{"with icons Coquette", "withicons-coquette", "search", withiconscoquette.Search()},
 	{"with icons Cunar", "withicons-lunar", "search", withiconslunar.Search()},

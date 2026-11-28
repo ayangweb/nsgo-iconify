@@ -182,6 +182,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/withicons-bento v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/withicons-brutal v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/withicons-christmas v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/withicons-chrome v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/withicons-clay v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/withicons-coquette v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/withicons-dock v0.0.0
@@ -408,6 +409,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/withicons-bento => ../../icons/withicons-bento
 	github.com/ayangweb/nsgo-iconify/icons/withicons-brutal => ../../icons/withicons-brutal
 	github.com/ayangweb/nsgo-iconify/icons/withicons-christmas => ../../icons/withicons-christmas
+	github.com/ayangweb/nsgo-iconify/icons/withicons-chrome => ../../icons/withicons-chrome
 	github.com/ayangweb/nsgo-iconify/icons/withicons-clay => ../../icons/withicons-clay
 	github.com/ayangweb/nsgo-iconify/icons/withicons-coquette => ../../icons/withicons-coquette
 	github.com/ayangweb/nsgo-iconify/icons/withicons-dock => ../../icons/withicons-dock
