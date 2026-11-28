@@ -21,6 +21,8 @@ NSGo v0.3.4 intentionally skips unknown elements and unread paint without return
 
 This is conservative source validation, not a complete SVG implementation or a visual equivalence test. Unused unsupported definitions can also reject an icon. No unsupported features are stripped or approximated, and there is no switch to silently skip failing icons. Use `-icons` to request a known compatible subset. Renderer and platform limitations still apply, including group-opacity overlap, font availability for SVG text, gradient fallbacks and native drawing differences. Revisit the validation rules when changing the NSGo dependency. The source of truth is the [v0.3.4 Icons architecture](https://github.com/nsgo-dev/nsgo/blob/v0.3.4/docs/architecture/icons.md#svg-documents), `internal/driver/svg.go` and `svg_paint.go`.
 
+The source check also rejects external `url(...)` paint, clip and marker references (including CSS declarations), conditional rendering attributes, and `symbol` view boxes or transforms. NSGo resolves drawing references only inside the document, picks the first drawable `switch` child without evaluating conditions, and renders symbols as groups without their viewport or transform. Local references, unconditional switches, plain symbols and hyperlink destinations remain supported.
+
 ## Go linker behavior
 
 Go compilation is package-based, not a JavaScript module bundler. The linker can still drop unreachable function symbols and data that only those functions reference. Each icon source file keeps its SVG literal inside the corresponding accessor and gives that accessor a separate zero-value cache. The collection is not referenced by an initializer, map, reflection table or generated runtime registry.

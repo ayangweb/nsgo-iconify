@@ -75,7 +75,16 @@ func validateSVG(source string) error {
 func validateProperty(name, value, element string) error {
 	value = strings.TrimSpace(value)
 	lower := strings.ToLower(value)
+	// NSGo draws symbols as groups and always chooses the first drawable
+	// switch child. Neither behavior implements these source semantics.
+	if element == "symbol" && (name == "viewBox" || name == "transform") {
+		return fmt.Errorf("NSGo does not implement SVG symbol %s", name)
+	}
 	switch name {
+	case "requiredFeatures", "requiredExtensions", "systemLanguage":
+		if value != "" {
+			return fmt.Errorf("NSGo does not evaluate SVG conditional attribute %s", name)
+		}
 	case "mask", "filter", "mix-blend-mode", "isolation":
 		if lower == "none" || lower == "normal" || lower == "auto" {
 			return nil
@@ -99,6 +108,15 @@ func validateProperty(name, value, element string) error {
 			return fmt.Errorf("external SVG reference %q is not supported", value)
 		}
 	}
+	switch name {
+	case "fill", "stroke", "clip-path", "marker", "marker-start", "marker-mid", "marker-end":
+		for _, match := range svgURLReferences.FindAllStringSubmatch(value, -1) {
+			ref := strings.Trim(strings.TrimSpace(match[1]), `"'`)
+			if !strings.HasPrefix(ref, "#") || len(ref) == 1 {
+				return fmt.Errorf("external or empty SVG %s reference %q is not supported", name, ref)
+			}
+		}
+	}
 	return nil
 }
 
@@ -120,6 +138,7 @@ func validateDeclarations(source, element string) error {
 }
 
 var cssComments = regexp.MustCompile(`(?s)/\*.*?\*/`)
+var svgURLReferences = regexp.MustCompile(`(?i)url\(\s*([^)]*)\)`)
 
 func validateStylesheet(source string) error {
 	source = cssComments.ReplaceAllString(source, "")

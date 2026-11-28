@@ -21,6 +21,16 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<clipPath clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>`,
 		`<linearGradient id="g"><stop stop-color="currentColor"/></linearGradient>`,
 		`<use href="https://example.org/icons.svg#p"/>`,
+		`<path fill="url(https://example.org/paint.svg#g) red" d="M0 0h1v1z"/>`,
+		`<path style="stroke:url('other.svg#g') blue"/>`,
+		`<g clip-path="url(other.svg#c)"><path/></g>`,
+		`<path marker-end="url(other.svg#m)"/>`,
+		`<style>path {marker:url(other.svg#m)}</style><path/>`,
+		`<defs><symbol id="s" viewBox="0 0 10 10"><path/></symbol></defs><use href="#s"/>`,
+		`<symbol id="s" transform="scale(2)"><path/></symbol><use href="#s"/>`,
+		`<switch><path systemLanguage="zh"/><path/></switch>`,
+		`<g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Shape"><path/></g>`,
+		`<path requiredExtensions="urn:fixture"/>`,
 		`<svg viewBox="0 0 10 10"><path/></svg>`,
 		`<style>.a > path {fill:red}</style><path class="a"/>`,
 		`<style>@media screen {path{fill:red}}</style><path/>`,
@@ -37,6 +47,25 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 				t.Fatal("unsupported SVG passed compatibility validation")
 			}
 		})
+	}
+}
+
+func TestSupportedLocalReferencesAndUnconditionalSwitch(t *testing.T) {
+	svg := makeSVG(resolvedIcon{Width: 24, Height: 24, Body: `
+		<defs>
+		<linearGradient id="g"><stop stop-color="red"/></linearGradient>
+		<clipPath id="c"><rect width="24" height="24"/></clipPath>
+		<symbol id="s"><path fill="url('#g') blue" d="M0 0h10v10z"/></symbol>
+		<marker id="m"><path d="M0 0h1v1z"/></marker>
+		</defs>
+		<switch><g clip-path="url( '#c' )"><use href="#s"/></g></switch>
+		<path marker-end="url(#m)" d="M0 0h10"/>
+		<a href="https://example.org"><path d="M0 0h1"/></a>`})
+	if err := validateSVG(svg); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := core.ParseSVG([]byte(svg)); err != nil {
+		t.Fatal(err)
 	}
 }
 
