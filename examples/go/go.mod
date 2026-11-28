@@ -103,6 +103,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/memory v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/meteor-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/mi v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/mingcute v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/mono-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/mynaui v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/nimbus v0.0.0
@@ -324,6 +325,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/memory => ../../icons/memory
 	github.com/ayangweb/nsgo-iconify/icons/meteor-icons => ../../icons/meteor-icons
 	github.com/ayangweb/nsgo-iconify/icons/mi => ../../icons/mi
+	github.com/ayangweb/nsgo-iconify/icons/mingcute => ../../icons/mingcute
 	github.com/ayangweb/nsgo-iconify/icons/mono-icons => ../../icons/mono-icons
 	github.com/ayangweb/nsgo-iconify/icons/mynaui => ../../icons/mynaui
 	github.com/ayangweb/nsgo-iconify/icons/nimbus => ../../icons/nimbus

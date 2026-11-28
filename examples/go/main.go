@@ -103,6 +103,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/memory"
 	"github.com/ayangweb/nsgo-iconify/icons/meteor-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/mi"
+	"github.com/ayangweb/nsgo-iconify/icons/mingcute"
 	"github.com/ayangweb/nsgo-iconify/icons/mono-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/mynaui"
 	"github.com/ayangweb/nsgo-iconify/icons/nimbus"
@@ -322,6 +323,7 @@ var showcases = []showcase{
 	{"Memes", "streamline-memes", "all-the-things-meme", streamlinememes.AllTheThingsMeme()},
 	{"Memory Icons", "memory", "search", memory.Search()},
 	{"Meteor Icons", "meteor-icons", "search", meteoricons.Search()},
+	{"MingCute Icon", "mingcute", "a-arrow-down-fill", mingcute.AArrowDownFill()},
 	{"Mono Icons", "mi", "search", mi.Search()},
 	{"Mono Icons", "mono-icons", "search", monoicons.Search()},
 	{"Myna UI Icons", "mynaui", "search", mynaui.Search()},

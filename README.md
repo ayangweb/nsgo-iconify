@@ -384,6 +384,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Glyphs Poly | `glyphs-poly` | 862 | 863 | 1 | MIT |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |
 | Lineicons | `lineicons` | 961 | 962 | 1 | MIT |
+| MingCute Icon | `mingcute` | 4,572 | 4,574 | 2 | Apache-2.0 |
 | Qlementine Icons | `qlementine-icons` | 909 | 910 | 1 | MIT |
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
 | Streamline | `streamline` | 4,001 | 4,002 | 1 | CC-BY-4.0 |
