@@ -115,6 +115,24 @@
       "license_terms_sha256": null
     },
     {
+      "prefix": "ph",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 9198,
+      "canonical_entries_in_source": 9161,
+      "aliases_in_source": 37,
+      "source_sha256": "c530113dab503dae58492e46cad79c7bb3e4d6fbe85b1c181e7c6208cbfa28f8",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/phosphor-icons/core/blob/main/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/LICENSE",
+      "license_sha256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
       "prefix": "ri",
       "scope": "complete collection including aliases",
       "requested_icons": [],

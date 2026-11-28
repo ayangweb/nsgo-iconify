@@ -52,11 +52,12 @@ These complete packs are checked in and can be installed directly with `go get g
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
 | Octicons | `icons/octicon` | 988 | MIT |
+| Phosphor | `icons/ph` | 9,198 | MIT |
 | Remix Icon | `icons/ri` | 3,244 | Apache-2.0 |
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
 | Tabler | `icons/tabler` | 6,806 | MIT |
 
-The nine packs contain 34,926 accessors in total. `icons/simple-icons` declares the Go package name `simpleicons`; the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The ten packs contain 44,124 accessors in total. `icons/simple-icons` declares the Go package name `simpleicons`; the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -89,13 +90,14 @@ The [additional collection verification report](docs/collection-compatibility-re
 | Tabler | Complete collection, including aliases | 6,806 |
 | MDI | Complete collection, including aliases | 14,001 |
 | Octicons | Complete collection, including aliases | 988 |
+| Phosphor | Complete collection, including aliases | 9,198 |
 | Remix Icon | Complete collection, including aliases | 3,244 |
 | Simple Icons | Complete collection, including aliases | 3,757 |
 | Logos | `google-icon`, `vue`, `github-icon` | 3 |
 | Noto | `red-heart`, `grinning-face` | 2 |
 | Flag | `cn-4x3`, `us-4x3` | 2 |
 
-These 32,476 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
+These 41,674 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
 The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 41,298 canonical entries and aliases in twelve collections through the source checks and NSGo parser:
 
@@ -114,7 +116,7 @@ The separate [complete collection audit](docs/compatibility-audit-results.json) 
 | Flag | 548 | 532 | 16 |
 | Solar | 10,002 | 9,981 | 21 |
 
-The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and have locked license snapshots ready for generation. IonIcons and MingCute require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. IonIcons and MingCute require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
 
 ## Generate a collection
 
