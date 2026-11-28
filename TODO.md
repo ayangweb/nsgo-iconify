@@ -19,7 +19,7 @@
 
 ### 图标生成与数据
 
-- [x] 实现 `cmd/iconiforge`，支持 `catalog`、`licenses`、`audit`、`generate` 和 `update`，可按图标集或指定图标名称生成，并可批量更新。
+- [x] 实现 `cmd/iconiforge`，支持 `catalog`、`licenses`、`audit`、`generate` 和 `update`，可按图标集或指定图标名称生成，并可批量更新；`licenses -url` 可在目录仅缺许可证 URL 时锁定显式上游文本。
 - [x] 固定 Iconify 数据源提交版本；为下载的原始图标集 JSON 记录 SHA-256、来源及上游版本信息。
 - [x] 记录集合作者、版本、许可证、SPDX 标识、归属信息和上游来源；按图标集保存许可证文本及校验信息，Apache 集合另附完整许可证条款。
 - [x] 解析 Iconify 别名和继承属性，处理尺寸、偏移、翻转、旋转及隐藏属性；保留源 SVG 的几何、显式颜色、`currentColor` 和比例信息。
@@ -35,7 +35,7 @@
 - [x] 已验证记录环境（Go 1.27.4、macOS arm64）下，0、1、10 个图标构建分别保留 0、1、10 个唯一 SVG 数据；100 个 accessor 对应 90 个唯一 SVG 数据。其余未使用的唯一 SVG 数据未出现在对应程序中。
 - [x] 记录二进制大小及其边界：0、1、10 个图标均为 3,693,522 字节；100 个图标为 3,759,570 字节。小数量时文件尺寸相同不代表 SVG 数据未裁剪，报告同时检查了 payload。
 - [x] 用独立模块验证 Ant Design Icons、Bootstrap Icons、Charm、Feather、Heroicons、Tabler、MDI、Octicons、Phosphor、Prime Icons、Remix Icon、Simple Icons 的完整包及 Logos、Noto、Flag 的指定样例；报告见 [`docs/collection-compatibility-results.json`](docs/collection-compatibility-results.json)。
-- [x] 对 20 个集合（48,496 个条目）执行全量 SVG 源特性和 NSGo 解析审计；新增 Akar Icons、Charm、css.gg、Iconoir、Prime Icons、Radix Icons、Teenyicons，报告见 [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json)。
+- [x] 对 26 个集合（58,677 个条目）执行全量 SVG 源特性和 NSGo 解析审计；涵盖 Akar Icons、BoxIcons、Carbon、Charm、Clarity、Codicons、css.gg、Devicon、Font Awesome Solid、Iconoir、Prime Icons、Radix Icons、Teenyicons 等，报告见 [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json)。
 - [x] 提供 Go 测试、vet、race、生成一致性、TSX 只打包导入 SVG 的测试，以及 Linux / macOS GitHub Actions 验证工作流。
 - [x] 验证 TSX 可导入本地生成的独立 `.svg` 文件，并由 NSGo `Image` 使用；`TestTSXBundlesOnlyImportedSVGAssets` 覆盖未使用资源的省略行为。
 
@@ -44,11 +44,12 @@
 ### 扩大图标集覆盖
 
 - [ ] 从当前 13 个完整入库图标包继续扩展覆盖。每个新图标集先检查元数据和许可证，再运行兼容性审计、锁定许可证文本、生成并验证；不要把 281 个目录条目视为都已生成或都适合分发。
-- [ ] 分批审计更多 Iconify 图标集，建立“可完整生成 / 仅兼容子集 / 暂不分发”的清单。现有全量审计覆盖 20 个集合，不等于已审计全部目录。
+- [ ] 分批审计更多 Iconify 图标集，建立“可完整生成 / 仅兼容子集 / 暂不分发”的清单。现有全量审计覆盖 26 个集合，不等于已审计全部目录。
 - [ ] 对审计通过且许可条件明确的集合，生成完整包并将独立包的生成、测试、vet 和许可证检查纳入 CI。兼容性和许可证均须逐集合确认。
 - [x] 新一批六个集合已审计：Feather、Octicons、Phosphor、Remix Icon 全量通过，已锁定许可证并作为完整包入库；IonIcons 拒绝 217 个、MingCute 拒绝 2 个，暂不能作为完整包生成。
 - [x] 再审计七个集合：Charm（263）和 Prime Icons（313）全量通过并锁定 MIT 许可证，两个集合均已作为完整包入库；css.gg（705）解析通过，但现行上游许可限制商用和修改，与目录 MIT 标记冲突，暂不分发；Akar Icons 拒绝 10 个、Iconoir 拒绝 40 个、Radix Icons 拒绝 6 个、Teenyicons 拒绝 2 个，需等待相应 SVG 特性支持或显式选择兼容子集。
 - [ ] 处理审计中因 NSGo 当前 SVG 能力而被拒绝的图标：待 NSGo 支持相应 SVG 特性后重新审计。不要通过丢弃、简化或静默替换绘图内容来增加计数。
+- [x] 再审计六个集合：BoxIcons（2,423）、Carbon（2,808）、Clarity（1,105）、Codicons（665）和 Font Awesome Solid（2,000）全量通过并锁定许可证；Devicon 拒绝 28 个，需显式兼容子集。Carbon 目录缺少许可证 URL，`licenses -set carbon -url` 现已支持在仅缺 URL 时用显式上游文本锁定。
 - [ ] Solar 当前报告中有 9,981 / 10,002 个条目通过源特性与解析检查，但 `data/licenses/solar` 许可证快照缺失；在补齐并校验许可证来源前，不把 Solar 作为可分发完整包生成。
 
 ### 原生渲染与兼容性

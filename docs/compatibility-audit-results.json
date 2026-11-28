@@ -110,6 +110,48 @@
       "incompatible_icons": []
     },
     {
+      "prefix": "bx",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/bx.json",
+      "source_sha256": "59eb6e43a9dcf07355dbb39654642fb2be87320e35c44afd15e2bbee501d27e9",
+      "author": {
+        "name": "Boxicons",
+        "url": "https://github.com/box-icons/boxicons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/box-icons/boxicons/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 1609,
+      "aliases_in_source": 814,
+      "checked_icons": 2423,
+      "compatible_icons": 2423,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "carbon",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/carbon.json",
+      "source_sha256": "01a103328198cc73932d30259012a18d2164cbb151fab952a84787ae45190e7c",
+      "author": {
+        "name": "IBM",
+        "url": "https://github.com/carbon-design-system/carbon/tree/main/packages/icons"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": ""
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 2789,
+      "aliases_in_source": 19,
+      "checked_icons": 2808,
+      "compatible_icons": 2808,
+      "incompatible_icons": []
+    },
+    {
       "prefix": "charm",
       "scope": "complete collection including aliases",
       "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/charm.json",
@@ -128,6 +170,204 @@
       "aliases_in_source": 1,
       "checked_icons": 263,
       "compatible_icons": 263,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "clarity",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/clarity.json",
+      "source_sha256": "006fb834a6329acb5c49afd53f61b86d3738e85f313330516ed1d9d669fa2be1",
+      "author": {
+        "name": "VMware",
+        "url": "https://github.com/vmware/clarity"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/vmware/clarity-assets/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 1105,
+      "aliases_in_source": 0,
+      "checked_icons": 1105,
+      "compatible_icons": 1105,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "codicon",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/codicon.json",
+      "source_sha256": "0a5ddec71d23a5bfccf35a2a2ec787de2036f0e2571ae9df311902e1d1bba10a",
+      "author": {
+        "name": "Microsoft Corporation",
+        "url": "https://github.com/microsoft/vscode-codicons"
+      },
+      "license": {
+        "title": "CC BY 4.0",
+        "spdx": "CC-BY-4.0",
+        "url": "https://github.com/microsoft/vscode-codicons/blob/main/LICENSE"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 662,
+      "aliases_in_source": 3,
+      "checked_icons": 665,
+      "compatible_icons": 665,
+      "incompatible_icons": []
+    },
+    {
+      "prefix": "devicon",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/devicon.json",
+      "source_sha256": "a344b59bb85f4d23b509d916c560e5c3101bd0ca50d1c25d86a47f93d5922e0b",
+      "author": {
+        "name": "konpa",
+        "url": "https://github.com/devicons/devicon/tree/master"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/devicons/devicon/blob/master/LICENSE"
+      },
+      "license_snapshot_verified": false,
+      "license_snapshot_error": "open data/licenses/devicon.json: no such file or directory",
+      "canonical_entries_in_source": 1177,
+      "aliases_in_source": 3,
+      "checked_icons": 1180,
+      "compatible_icons": 1152,
+      "incompatible_icons": [
+        {
+          "name": "antigravity",
+          "reason": "\"antigravity\" SVG is incompatible with NSGo: NSGo does not implement SVG filter=\"url(#SVGRrunXczG)\""
+        },
+        {
+          "name": "argocd",
+          "reason": "\"argocd\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "bootstrap",
+          "reason": "\"bootstrap\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
+        },
+        {
+          "name": "bootstrap-wordmark",
+          "reason": "\"bootstrap-wordmark\" SVG is incompatible with NSGo: NSGo does not implement SVG filter=\"url(#SVGgVVQzdBj)\""
+        },
+        {
+          "name": "cordova",
+          "reason": "\"cordova\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
+        },
+        {
+          "name": "cordova-wordmark",
+          "reason": "\"cordova-wordmark\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
+        },
+        {
+          "name": "filezilla-wordmark",
+          "reason": "\"filezilla-wordmark\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
+        },
+        {
+          "name": "gemini",
+          "reason": "\"gemini\" SVG is incompatible with NSGo: NSGo does not implement SVG filter=\"url(#SVGvfO3YbvO)\""
+        },
+        {
+          "name": "gemini-wordmark",
+          "reason": "\"gemini-wordmark\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
+        },
+        {
+          "name": "groovy",
+          "reason": "\"groovy\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "helix",
+          "reason": "\"helix\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "jekyll",
+          "reason": "\"jekyll\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "jekyll-wordmark",
+          "reason": "\"jekyll-wordmark\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "kalilinux-wordmark",
+          "reason": "\"kalilinux-wordmark\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
+        },
+        {
+          "name": "kubeflow-wordmark",
+          "reason": "\"kubeflow-wordmark\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "lovable",
+          "reason": "\"lovable\" SVG is incompatible with NSGo: NSGo does not implement SVG filter=\"url(#SVGisokdbCk)\""
+        },
+        {
+          "name": "lovable-wordmark",
+          "reason": "\"lovable-wordmark\" SVG is incompatible with NSGo: NSGo does not implement SVG filter=\"url(#SVGlUwBfaro)\""
+        },
+        {
+          "name": "matplotlib",
+          "reason": "\"matplotlib\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "matplotlib-wordmark",
+          "reason": "\"matplotlib-wordmark\" SVG is incompatible with NSGo: NSGo does not implement SVG stroke-miterlimit"
+        },
+        {
+          "name": "maven",
+          "reason": "\"maven\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "maven-wordmark",
+          "reason": "\"maven-wordmark\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "memcached",
+          "reason": "\"memcached\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "primeng",
+          "reason": "\"primeng\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "renpy",
+          "reason": "\"renpy\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
+        },
+        {
+          "name": "starship",
+          "reason": "\"starship\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "towergit",
+          "reason": "\"towergit\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "vscode",
+          "reason": "\"vscode\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        },
+        {
+          "name": "vscode-wordmark",
+          "reason": "\"vscode-wordmark\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
+        }
+      ]
+    },
+    {
+      "prefix": "fa7-solid",
+      "scope": "complete collection including aliases",
+      "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/fa7-solid.json",
+      "source_sha256": "6331359cbc9b23f1552b9dbfcee76444930e8864526a72f0641e98afa7c5a151",
+      "author": {
+        "name": "Dave Gandy",
+        "url": "https://github.com/FortAwesome/Font-Awesome"
+      },
+      "license": {
+        "title": "CC BY 4.0",
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "license_snapshot_verified": true,
+      "canonical_entries_in_source": 2000,
+      "aliases_in_source": 0,
+      "checked_icons": 2000,
+      "compatible_icons": 2000,
       "incompatible_icons": []
     },
     {
@@ -1376,59 +1616,59 @@
       "incompatible_icons": [
         {
           "name": "aider",
-          "reason": "\"aider\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"aider\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "antigravity",
-          "reason": "\"antigravity\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"antigravity\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "apache-camel",
-          "reason": "\"apache-camel\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"apache-camel\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "apache-sedona",
-          "reason": "\"apache-sedona\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"apache-sedona\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "bosun",
-          "reason": "\"bosun\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"bosun\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "brackets",
-          "reason": "\"brackets\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"brackets\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "buddy",
-          "reason": "\"buddy\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"buddy\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "chrome-web-store",
-          "reason": "\"chrome-web-store\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"chrome-web-store\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "compass",
-          "reason": "\"compass\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"compass\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "crossplane",
-          "reason": "\"crossplane\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"crossplane\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "crossplane-icon",
-          "reason": "\"crossplane-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"crossplane-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "designernews",
-          "reason": "\"designernews\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"designernews\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "dialogflow",
-          "reason": "\"dialogflow\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"dialogflow\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "discover",
-          "reason": "\"discover\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"discover\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "ember-tomster",
@@ -1436,139 +1676,139 @@
         },
         {
           "name": "epsagon",
-          "reason": "\"epsagon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"epsagon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "epsagon-icon",
-          "reason": "\"epsagon-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"epsagon-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "eventsentry",
-          "reason": "\"eventsentry\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"eventsentry\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "gitup",
-          "reason": "\"gitup\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"gitup\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-360suite",
-          "reason": "\"google-360suite\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-360suite\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-calendar",
-          "reason": "\"google-calendar\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-calendar\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-cloud-functions",
-          "reason": "\"google-cloud-functions\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"google-cloud-functions\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "google-developers-icon",
-          "reason": "\"google-developers-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-developers-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-drive",
-          "reason": "\"google-drive\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"google-drive\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "google-gemini-icon",
-          "reason": "\"google-gemini-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-gemini-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-inbox",
-          "reason": "\"google-inbox\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-inbox\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-keep",
-          "reason": "\"google-keep\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-keep\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-meet",
-          "reason": "\"google-meet\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-meet\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "google-plus",
-          "reason": "\"google-plus\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"google-plus\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "grape",
-          "reason": "\"grape\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"grape\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "grove",
-          "reason": "\"grove\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"grove\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "imagemin",
-          "reason": "\"imagemin\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"imagemin\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "kimi-icon",
-          "reason": "\"kimi-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"kimi-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "lateral",
-          "reason": "\"lateral\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"lateral\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "lateral-icon",
-          "reason": "\"lateral-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"lateral-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "less",
-          "reason": "\"less\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"less\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "lighthouse",
-          "reason": "\"lighthouse\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"lighthouse\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "linux-tux",
-          "reason": "\"linux-tux\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"linux-tux\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "lovable",
-          "reason": "\"lovable\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"lovable\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "lovable-icon",
-          "reason": "\"lovable-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"lovable-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "matomo",
-          "reason": "\"matomo\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"matomo\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "matomo-icon",
-          "reason": "\"matomo-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"matomo-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "meta-ai",
-          "reason": "\"meta-ai\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"meta-ai\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "microsoft-power-bi",
-          "reason": "\"microsoft-power-bi\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"microsoft-power-bi\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "moon",
-          "reason": "\"moon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"moon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "nextjs-icon",
-          "reason": "\"nextjs-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"nextjs-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "nodejs",
-          "reason": "\"nodejs\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"nodejs\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "nodejs-icon-alt",
-          "reason": "\"nodejs-icon-alt\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"nodejs-icon-alt\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "origami",
-          "reason": "\"origami\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"origami\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "oxc",
@@ -1588,27 +1828,27 @@
         },
         {
           "name": "puppy-linux",
-          "reason": "\"puppy-linux\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"puppy-linux\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "pushbullet",
-          "reason": "\"pushbullet\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"pushbullet\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "react-styleguidist",
-          "reason": "\"react-styleguidist\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"react-styleguidist\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "realm",
-          "reason": "\"realm\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"realm\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rolldown",
-          "reason": "\"rolldown\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rolldown\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rolldown-dark",
-          "reason": "\"rolldown-dark\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rolldown-dark\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rolldown-icon",
@@ -1620,51 +1860,51 @@
         },
         {
           "name": "safari",
-          "reason": "\"safari\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"safari\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "skype",
-          "reason": "\"skype\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"skype\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "stacksmith",
-          "reason": "\"stacksmith\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"stacksmith\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "storybook",
-          "reason": "\"storybook\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"storybook\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "storybook-icon",
-          "reason": "\"storybook-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"storybook-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "styleguidst",
-          "reason": "\"styleguidst\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"styleguidst\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "sugarss",
-          "reason": "\"sugarss\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"sugarss\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "titon",
-          "reason": "\"titon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"titon\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "tsnode",
-          "reason": "\"tsnode\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"tsnode\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "tux",
-          "reason": "\"tux\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"tux\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "unitjs",
-          "reason": "\"unitjs\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"unitjs\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "visual-studio-code",
-          "reason": "\"visual-studio-code\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"visual-studio-code\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "vite",
@@ -1684,43 +1924,43 @@
         },
         {
           "name": "viteplus",
-          "reason": "\"viteplus\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"viteplus\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "viteplus-dark",
-          "reason": "\"viteplus-dark\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"viteplus-dark\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "viteplus-icon",
-          "reason": "\"viteplus-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"viteplus-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "viteplus-icon-dark",
-          "reason": "\"viteplus-icon-dark\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"viteplus-icon-dark\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "vlang",
-          "reason": "\"vlang\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cfilter\u003e"
+          "reason": "\"vlang\" SVG is incompatible with NSGo: NSGo does not render SVG <filter>"
         },
         {
           "name": "volar",
-          "reason": "\"volar\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"volar\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "waffle-icon",
-          "reason": "\"waffle-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cpattern\u003e"
+          "reason": "\"waffle-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <pattern>"
         },
         {
           "name": "watchman",
-          "reason": "\"watchman\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"watchman\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "webix",
-          "reason": "\"webix\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"webix\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "webix-icon",
-          "reason": "\"webix-icon\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"webix-icon\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         }
       ]
     },
@@ -3715,27 +3955,27 @@
       "incompatible_icons": [
         {
           "name": "panel-bottom",
-          "reason": "\"panel-bottom\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"panel-bottom\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "panel-bottom-minimized",
-          "reason": "\"panel-bottom-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"panel-bottom-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "panel-left",
-          "reason": "\"panel-left\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"panel-left\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "panel-left-minimized",
-          "reason": "\"panel-left-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"panel-left-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "panel-right",
-          "reason": "\"panel-right\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"panel-right\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "panel-right-minimized",
-          "reason": "\"panel-right-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"panel-right-minimized\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         }
       ]
     },
@@ -3783,87 +4023,87 @@
       "incompatible_icons": [
         {
           "name": "accumulator-bold",
-          "reason": "\"accumulator-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"accumulator-bold\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "magnifer-bug-line-duotone",
-          "reason": "\"magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "magnifer-line-duotone",
-          "reason": "\"magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "magnifer-zoom-in-line-duotone",
-          "reason": "\"magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "magnifer-zoom-out-line-duotone",
-          "reason": "\"magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "minimalistic-magnifer-bug-line-duotone",
-          "reason": "\"minimalistic-magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"minimalistic-magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "minimalistic-magnifer-line-duotone",
-          "reason": "\"minimalistic-magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"minimalistic-magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "minimalistic-magnifer-zoom-in-bold",
-          "reason": "\"minimalistic-magnifer-zoom-in-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"minimalistic-magnifer-zoom-in-bold\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "minimalistic-magnifer-zoom-in-line-duotone",
-          "reason": "\"minimalistic-magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"minimalistic-magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "minimalistic-magnifer-zoom-out-bold",
-          "reason": "\"minimalistic-magnifer-zoom-out-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"minimalistic-magnifer-zoom-out-bold\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "minimalistic-magnifer-zoom-out-line-duotone",
-          "reason": "\"minimalistic-magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"minimalistic-magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "pallete-2-linear",
-          "reason": "\"pallete-2-linear\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"pallete-2-linear\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "qr-code-broken",
-          "reason": "\"qr-code-broken\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"qr-code-broken\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "qr-code-line-duotone",
-          "reason": "\"qr-code-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"qr-code-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "qr-code-linear",
-          "reason": "\"qr-code-linear\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"qr-code-linear\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rounded-magnifer-bug-line-duotone",
-          "reason": "\"rounded-magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rounded-magnifer-bug-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rounded-magnifer-line-duotone",
-          "reason": "\"rounded-magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rounded-magnifer-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rounded-magnifer-zoom-in-bold",
-          "reason": "\"rounded-magnifer-zoom-in-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rounded-magnifer-zoom-in-bold\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rounded-magnifer-zoom-in-line-duotone",
-          "reason": "\"rounded-magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rounded-magnifer-zoom-in-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rounded-magnifer-zoom-out-bold",
-          "reason": "\"rounded-magnifer-zoom-out-bold\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rounded-magnifer-zoom-out-bold\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         },
         {
           "name": "rounded-magnifer-zoom-out-line-duotone",
-          "reason": "\"rounded-magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG \u003cmask\u003e"
+          "reason": "\"rounded-magnifer-zoom-out-line-duotone\" SVG is incompatible with NSGo: NSGo does not render SVG <mask>"
         }
       ]
     },

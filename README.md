@@ -105,16 +105,22 @@ The [additional collection verification report](docs/collection-compatibility-re
 
 These 44,138 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
-The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 48,496 canonical entries and aliases in twenty collections through the source checks and NSGo parser:
+The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 58,677 canonical entries and aliases in twenty-six collections through the source checks and NSGo parser:
 
 | Collection | Entries checked | Compatible | Rejected |
 | --- | ---: | ---: | ---: |
 | Ant Design Icons | 1,888 | 1,888 | 0 |
 | Akar Icons | 464 | 454 | 10 |
 | Bootstrap Icons | 2,090 | 2,090 | 0 |
+| BoxIcons | 2,423 | 2,423 | 0 |
+| Carbon | 2,808 | 2,808 | 0 |
 | Charm Icons | 263 | 263 | 0 |
+| Clarity | 1,105 | 1,105 | 0 |
+| Codicons | 665 | 665 | 0 |
 | css.gg | 705 | 705 | 0 |
+| Devicon | 1,180 | 1,152 | 28 |
 | Feather | 286 | 286 | 0 |
+| Font Awesome Solid | 2,000 | 2,000 | 0 |
 | Heroicons | 1,297 | 1,297 | 0 |
 | Iconoir | 2,020 | 1,980 | 40 |
 | IonIcons | 2,607 | 2,390 | 217 |
@@ -130,7 +136,7 @@ The separate [complete collection audit](docs/compatibility-audit-results.json) 
 | Solar | 10,002 | 9,981 | 21 |
 | Teenyicons | 1,200 | 1,198 | 2 |
 
-The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. Charm and Prime Icons also ship as complete packs with locked MIT notices. css.gg passes parsing but is withheld because its current upstream license conflicts with the catalog MIT label. Akar Icons, Iconoir, IonIcons, MingCute, Radix Icons and Teenyicons require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
+The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile those compatible subsets or prove their native rendering. Feather, Octicons, Phosphor and Remix Icon pass the full audit and ship as complete packs with locked license snapshots. Charm and Prime Icons also ship as complete packs with locked MIT notices. BoxIcons, Carbon, Clarity, Codicons and Font Awesome Solid pass the full audit and have locked license snapshots. css.gg passes parsing but is withheld because its current upstream license conflicts with the catalog MIT label. Akar Icons, Devicon, Iconoir, IonIcons, MingCute, Radix Icons and Teenyicons require explicit compatible subsets; their complete collections cannot currently be generated. Feather's catalog license URL uses an obsolete branch, so its lock preserves the catalog URL and pins the upstream `main` license. Solar's license is identified in the catalog but its upstream license text is not locked here; audit results alone do not make a pack ready to distribute.
 
 ## Generate a collection
 
