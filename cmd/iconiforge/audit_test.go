@@ -54,10 +54,10 @@ func TestAuditIsDeterministicReadOnlyAndMatchesGeneration(t *testing.T) {
 	}
 	// The exact compatible list must also pass the real generator, while the
 	// complete collection still fails. No alternate SVG validation path exists.
-	if err := generateSet(t.Context(), commit, "fixture", info, row.CompatibleNames, t.TempDir(), lic, false); err != nil {
+	if err := generateSet(t.Context(), commit, "fixture", info, row.CompatibleNames, t.TempDir(), lic, false, false); err != nil {
 		t.Fatal(err)
 	}
-	if err := generateSet(t.Context(), commit, "fixture", info, nil, t.TempDir(), lic, false); err == nil {
+	if err := generateSet(t.Context(), commit, "fixture", info, nil, t.TempDir(), lic, false, false); err == nil {
 		t.Fatal("generation accepted the incompatible complete collection")
 	}
 	if err := saveLicense(dir, "fixture", lic); err != nil {

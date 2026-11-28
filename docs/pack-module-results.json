@@ -1,0 +1,1100 @@
+{
+  "go_version": "go version go1.27.4 darwin/arm64",
+  "method": "go test ./... and go vet ./... inside every icons/<prefix> module with GOFLAGS=-mod=mod",
+  "pack_modules": [
+    "academicons",
+    "andrsrxn",
+    "ant-design",
+    "at-icons",
+    "bi",
+    "boxicons",
+    "brandico",
+    "bx",
+    "bxl",
+    "bxs",
+    "bytesize",
+    "carbon",
+    "charm",
+    "ci",
+    "cib",
+    "cil",
+    "circum",
+    "clarity",
+    "codicon",
+    "coolicons",
+    "covid",
+    "cryptocurrency",
+    "cuida",
+    "dinkie-icons",
+    "doodle-icons",
+    "duo-icons",
+    "ei",
+    "el",
+    "emojione-monotone",
+    "energy-icons",
+    "entypo",
+    "entypo-social",
+    "ep",
+    "eva",
+    "evicons",
+    "f7",
+    "fa",
+    "fa-brands",
+    "fa-regular",
+    "fa-solid",
+    "fa6-brands",
+    "fa6-regular",
+    "fa6-solid",
+    "fa7-brands",
+    "fa7-regular",
+    "fa7-solid",
+    "fad",
+    "fe",
+    "feather",
+    "file-icons",
+    "fluent",
+    "fluent-mdl2",
+    "fontelico",
+    "fontisto",
+    "formkit",
+    "game-icons",
+    "garden",
+    "geo",
+    "ginetex",
+    "gis",
+    "glyphs",
+    "gravity-ui",
+    "griddy-icons",
+    "guidance",
+    "healthicons",
+    "heroicons",
+    "heroicons-outline",
+    "heroicons-solid",
+    "hugeicons",
+    "humbleicons",
+    "ic",
+    "iconamoon",
+    "iconito",
+    "iconmind",
+    "icons8",
+    "iwwa",
+    "jam",
+    "keyline-icons",
+    "la",
+    "ls",
+    "lucide",
+    "lucide-extended",
+    "lucide-lab",
+    "majesticons",
+    "maki",
+    "map",
+    "material-symbols",
+    "material-symbols-light",
+    "matita",
+    "mdi",
+    "mdi-light",
+    "medical-icon",
+    "memory",
+    "meteor-icons",
+    "mi",
+    "mono-icons",
+    "mynaui",
+    "nimbus",
+    "nonicons",
+    "nrk",
+    "octicon",
+    "oi",
+    "ooui",
+    "osmic",
+    "oui",
+    "pajamas",
+    "pepicons",
+    "pepicons-print",
+    "ph",
+    "picon",
+    "pinhead",
+    "pixel",
+    "pixelarticons",
+    "prime",
+    "proicons",
+    "ri",
+    "rivet-icons",
+    "roentgen",
+    "si-glyph",
+    "sidekickicons",
+    "simple-icons",
+    "simple-line-icons",
+    "stash",
+    "streamline-block",
+    "streamline-emojis",
+    "streamline-flex",
+    "streamline-flex-color",
+    "streamline-freehand",
+    "streamline-freehand-color",
+    "streamline-logos",
+    "streamline-memes",
+    "streamline-pixel",
+    "streamline-plump",
+    "streamline-plump-color",
+    "streamline-sharp",
+    "streamline-sharp-color",
+    "subway",
+    "system-uicons",
+    "tabler",
+    "tabler-flags",
+    "temaki",
+    "topcoat",
+    "typcn",
+    "uim",
+    "uis",
+    "uiw",
+    "uix",
+    "uix-solid",
+    "vaadin",
+    "vadivam",
+    "vs",
+    "websymbol",
+    "whh",
+    "wi",
+    "withicons",
+    "withicons-anime",
+    "withicons-bauhaus",
+    "withicons-bento",
+    "withicons-brutal",
+    "withicons-christmas",
+    "withicons-clay",
+    "withicons-coquette",
+    "withicons-dock",
+    "withicons-glass",
+    "withicons-gothic",
+    "withicons-halloween",
+    "withicons-kawaii",
+    "withicons-liquid",
+    "withicons-lunar",
+    "withicons-luxe",
+    "withicons-pastel",
+    "withicons-plush",
+    "withicons-rangoli",
+    "withicons-retro",
+    "withicons-skeuo",
+    "withicons-soft3d",
+    "withicons-sticker",
+    "withicons-suite",
+    "withicons-utsav",
+    "withicons-valentine",
+    "zmdi",
+    "zondicons"
+  ],
+  "results": [
+    {
+      "prefix": "academicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "andrsrxn",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ant-design",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "at-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "bi",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "boxicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "brandico",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "bx",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "bxl",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "bxs",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "bytesize",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "carbon",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "charm",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ci",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "cib",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "cil",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "circum",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "clarity",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "codicon",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "coolicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "covid",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "cryptocurrency",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "cuida",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "dinkie-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "doodle-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "duo-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ei",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "el",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "emojione-monotone",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "energy-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "entypo",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "entypo-social",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ep",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "eva",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "evicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "f7",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa-brands",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa-regular",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa-solid",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa6-brands",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa6-regular",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa6-solid",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa7-brands",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa7-regular",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fa7-solid",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fad",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fe",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "feather",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "file-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fluent",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fluent-mdl2",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fontelico",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "fontisto",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "formkit",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "game-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "garden",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "geo",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ginetex",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "gis",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "glyphs",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "gravity-ui",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "griddy-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "guidance",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "healthicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "heroicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "heroicons-outline",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "heroicons-solid",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "hugeicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "humbleicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ic",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "iconamoon",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "iconito",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "iconmind",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "icons8",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "iwwa",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "jam",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "keyline-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "la",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ls",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "lucide",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "lucide-extended",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "lucide-lab",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "majesticons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "maki",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "map",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "material-symbols",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "material-symbols-light",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "matita",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "mdi",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "mdi-light",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "medical-icon",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "memory",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "meteor-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "mi",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "mono-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "mynaui",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "nimbus",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "nonicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "nrk",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "octicon",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "oi",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ooui",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "osmic",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "oui",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "pajamas",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "pepicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "pepicons-print",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ph",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "picon",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "pinhead",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "pixel",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "pixelarticons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "prime",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "proicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "ri",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "rivet-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "roentgen",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "si-glyph",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "sidekickicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "simple-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "simple-line-icons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "stash",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-block",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-emojis",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-flex",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-flex-color",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-freehand",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-freehand-color",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-logos",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-memes",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-pixel",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-plump",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-plump-color",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-sharp",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "streamline-sharp-color",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "subway",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "system-uicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "tabler",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "tabler-flags",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "temaki",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "topcoat",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "typcn",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "uim",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "uis",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "uiw",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "uix",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "uix-solid",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "vaadin",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "vadivam",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "vs",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "websymbol",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "whh",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "wi",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-anime",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-bauhaus",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-bento",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-brutal",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-christmas",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-clay",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-coquette",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-dock",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-glass",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-gothic",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-halloween",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-kawaii",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-liquid",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-lunar",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-luxe",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-pastel",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-plush",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-rangoli",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-retro",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-skeuo",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-soft3d",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-sticker",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-suite",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-utsav",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "withicons-valentine",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "zmdi",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "zondicons",
+      "test": "ok",
+      "vet": "ok"
+    }
+  ]
+}

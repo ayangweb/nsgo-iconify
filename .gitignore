@@ -1,0 +1,3 @@
+# Pack modules resolve NSGo from the module cache during in-repo tests.
+/icons/*/go.sum
+/examples/go/go

@@ -29,6 +29,14 @@ import (
 const (
 	repository = "https://github.com/iconify/icon-sets"
 	rawBase    = "https://raw.githubusercontent.com/iconify/icon-sets"
+
+	// moduleRoot is this library's own module path. A pack under
+	// <moduleRoot>/icons/<prefix> is published as its own module so `go get`
+	// only has to fetch that pack instead of the whole repository.
+	moduleRoot = "github.com/ayangweb/nsgo-iconify"
+	packDir    = "icons"
+	packGo     = "1.27.3"
+	packNSGo   = "v0.3.4"
 )
 
 type collection struct {
@@ -218,6 +226,7 @@ func generate(args []string, update bool) error {
 	if update && *check {
 		return errors.New("-check applies to generate; run update first, then check the pinned result")
 	}
+	packModules := isRepositoryIconTree(*outDir)
 	prefixes := split(*setsFlag)
 	requestedIcons := split(*iconsFlag)
 	if *all && (!update || len(prefixes) > 0) {
@@ -282,9 +291,9 @@ func generate(args []string, update bool) error {
 			return fmt.Errorf("%s license: %w", prefix, licenseErr)
 		}
 		if *check {
-			err = checkSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText, *assets)
+			err = checkSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText, *assets, packModules)
 		} else {
-			err = generateSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText, *assets)
+			err = generateSet(context.Background(), pin, prefix, info, requestedIcons, *outDir, licenseText, *assets, packModules)
 		}
 		if err != nil {
 			return fmt.Errorf("%s: %w", prefix, err)
@@ -293,13 +302,13 @@ func generate(args []string, update bool) error {
 	return nil
 }
 
-func checkSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot, assets bool) error {
+func checkSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot, assets, packModule bool) error {
 	tmp, err := os.MkdirTemp("", "iconiforge-check-")
 	if err != nil {
 		return err
 	}
 	defer os.RemoveAll(tmp)
-	if err := generateSet(ctx, commit, prefix, info, names, tmp, licenseText, assets); err != nil {
+	if err := generateSet(ctx, commit, prefix, info, names, tmp, licenseText, assets, packModule); err != nil {
 		return err
 	}
 	expectedRoot := filepath.Join(tmp, prefix)
@@ -457,7 +466,7 @@ func loadCatalog(dataDir string) (string, map[string]collection, error) {
 	return pin.Commit, collections, nil
 }
 
-func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot, assets bool) error {
+func generateSet(ctx context.Context, commit, prefix string, info collection, names []string, outDir string, licenseText licenseSnapshot, assets, packModule bool) error {
 	set, source, url, err := fetchSet(ctx, commit, prefix)
 	if err != nil {
 		return err
@@ -483,7 +492,7 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 		outputs = append(outputs, icon)
 	}
 
-	return writeSet(commit, prefix, info, set, source, outputs, outDir, url, licenseText, assets)
+	return writeSet(commit, prefix, info, set, source, outputs, outDir, url, licenseText, assets, packModule)
 }
 
 func fetchSet(ctx context.Context, commit, prefix string) (iconSet, []byte, string, error) {
@@ -607,7 +616,7 @@ func mergeProperties(item resolvedIcon, props iconProperties) resolvedIcon {
 	return item
 }
 
-func writeSet(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot, assets bool) error {
+func writeSet(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot, assets, packModule bool) error {
 	// Build beside the target, preserving unmanaged files. Validation, formatting
 	// and pruning failures leave the prior pack intact. Renames stay on one volume.
 	if err := os.MkdirAll(outDir, 0755); err != nil {
@@ -631,7 +640,7 @@ func writeSet(commit, prefix string, info collection, set iconSet, source []byte
 	} else if !os.IsNotExist(statErr) {
 		return statErr
 	}
-	if err := writeSetFiles(commit, prefix, info, set, source, outputs, stage, url, licenseText, assets); err != nil {
+	if err := writeSetFiles(commit, prefix, info, set, source, outputs, stage, url, licenseText, assets, packModule); err != nil {
 		return err
 	}
 	backup := filepath.Join(stage, ".previous")
@@ -655,7 +664,42 @@ func writeSet(commit, prefix string, info collection, set iconSet, source []byte
 	return nil
 }
 
-func writeSetFiles(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot, assets bool) error {
+// isRepositoryIconTree reports whether outDir is the icons directory of this
+// repository, where each pack is published as its own module. Generating into
+// another module keeps plain packages so the documented -out flow still works.
+func isRepositoryIconTree(outDir string) bool {
+	abs, err := filepath.Abs(outDir)
+	if err != nil {
+		return false
+	}
+	for root := abs; ; {
+		data, err := os.ReadFile(filepath.Join(root, "go.mod"))
+		if err == nil {
+			if declaredModulePath(data) != moduleRoot {
+				return false
+			}
+			rel, err := filepath.Rel(root, abs)
+			return err == nil && rel == packDir
+		}
+		parent := filepath.Dir(root)
+		if parent == root {
+			return false
+		}
+		root = parent
+	}
+}
+
+func declaredModulePath(data []byte) string {
+	for _, line := range strings.Split(string(data), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 2 && fields[0] == "module" {
+			return fields[1]
+		}
+	}
+	return ""
+}
+
+func writeSetFiles(commit, prefix string, info collection, set iconSet, source []byte, outputs []generatedIcon, outDir, url string, licenseText licenseSnapshot, assets, packModule bool) error {
 	packageName := packageIdentifier(prefix)
 	packageDir := filepath.Join(outDir, prefix)
 	if err := os.MkdirAll(packageDir, 0755); err != nil {
@@ -668,6 +712,12 @@ func writeSetFiles(commit, prefix string, info collection, set iconSet, source [
 		}
 	} else if !os.IsNotExist(err) {
 		return err
+	}
+	if packModule {
+		content := fmt.Sprintf("module %s/%s/%s\n\ngo %s\n\nrequire github.com/nsgo-dev/nsgo %s\n", moduleRoot, packDir, prefix, packGo, packNSGo)
+		if err := os.WriteFile(filepath.Join(packageDir, "go.mod"), []byte(content), 0644); err != nil {
+			return err
+		}
 	}
 	for _, icon := range outputs {
 		code := fmt.Sprintf(`// Code generated by iconiforge; DO NOT EDIT.

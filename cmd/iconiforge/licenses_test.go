@@ -98,7 +98,7 @@ func TestApacheNoticeAlsoBundlesFullTerms(t *testing.T) {
 	if _, err := loadLicense(dir, "fixture", info); err != nil {
 		t.Fatal(err)
 	}
-	if err := writeSet("commit", "fixture", collection{License: info}, iconSet{}, nil, nil, filepath.Join(dir, "icons"), "source-url", snapshot, false); err != nil {
+	if err := writeSet("commit", "fixture", collection{License: info}, iconSet{}, nil, nil, filepath.Join(dir, "icons"), "source-url", snapshot, false, false); err != nil {
 		t.Fatal(err)
 	}
 	for name, want := range map[string]string{"LICENSE": notice, "LICENSE-TERMS": terms} {

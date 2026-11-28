@@ -97,6 +97,22 @@ def main():
     measurements = []
     with tempfile.TemporaryDirectory(prefix="nsgo-iconify-tree-") as tmp_name:
         tmp = pathlib.Path(tmp_name)
+        # The pack is its own module, so build a consumer module that replaces it.
+        goMod = "\n".join([
+            "module example.org/treeshaking",
+            "",
+            "go " + run("go", "list", "-m", "-f", "{{.GoVersion}}"),
+            "",
+            "require (",
+            "\tgithub.com/ayangweb/nsgo-iconify/icons/lucide v0.0.0",
+            "\tgithub.com/nsgo-dev/nsgo " + run("go", "list", "-m", "-f", "{{.Version}}", "github.com/nsgo-dev/nsgo"),
+            ")",
+            "",
+            "replace github.com/ayangweb/nsgo-iconify/icons/lucide => " + str(PACK),
+            "",
+        ])
+        (tmp / "go.mod").write_text(goMod)
+        (tmp / "go.sum").write_text((ROOT / "go.sum").read_text())
         for count in (0, 1, 10, 100):
             selected = icons[:count]
             package_alias = "lucide" if count else "_"
@@ -116,7 +132,8 @@ def main():
             source = tmp / f"main-{count}.go"
             source.write_text("\n".join(code) + "\n")
             binary = tmp / f"icons-{count}"
-            run("go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w", "-o", str(binary), str(source))
+            run("go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w", "-o", str(binary),
+                "main-"+str(count)+".go", cwd=tmp)
             run(str(binary))  # Exercise the retained accessors, including parsing.
             payload = binary.read_bytes()
             selected_payloads = {payloads_for_name[name] for name in selected}
