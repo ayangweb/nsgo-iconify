@@ -399,6 +399,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Glyphs Poly | `glyphs-poly` | 862 | 863 | 1 | MIT |
 | Grommet Icons | `grommet-icons` | 633 | 637 | 4 | Apache-2.0 |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |
+| Kubernetes Icons | `k8s` | 24 | 38 | 14 | Apache-2.0 |
 | Lineicons | `lineicons` | 961 | 962 | 1 | MIT |
 | Lsicon | `lsicon` | 714 | 716 | 2 | MIT |
 | MingCute Icon | `mingcute` | 4,572 | 4,574 | 2 | Apache-2.0 |

@@ -1,0 +1,57 @@
+{
+  "repository": "https://github.com/iconify/icon-sets",
+  "source_url": "https://raw.githubusercontent.com/iconify/icon-sets/2f52b4c291f69e6a5de6515a6188f1a5f63ff576/json/k8s.json",
+  "commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
+  "source_sha256": "4716fde3c7be1975f2f9353ae7c83d0cf9cafc9117d8dc7822c70cf35a56a67d",
+  "prefix": "k8s",
+  "name": "Kubernetes Icons",
+  "canonical_icon_count": 38,
+  "alias_count": 0,
+  "hidden_icon_count": 0,
+  "generated_icon_count": 24,
+  "generation_scope": "subset",
+  "generated_files": [
+    "api-server",
+    "cloud-controller-manager",
+    "clusterrole",
+    "clusterrolebinding",
+    "controller-manager",
+    "cronjob",
+    "customresourcedefinition",
+    "deployment",
+    "etcd-cluster",
+    "group",
+    "horizontalpodautoscaler",
+    "ingress",
+    "job",
+    "kube-proxy",
+    "kubelet",
+    "limitrange",
+    "networkpolicy",
+    "pod",
+    "podsecuritypolicy",
+    "resourcequota",
+    "scheduler",
+    "serviceaccount",
+    "user",
+    "worker-node"
+  ],
+  "author": {
+    "name": "The Kubernetes Authors",
+    "url": "https://kubernetes.io"
+  },
+  "license": {
+    "title": "Apache 2.0",
+    "spdx": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "license_source_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "license_terms_source_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "license_terms_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "category": "Programming",
+  "tags": [
+    "Precise Shapes"
+  ],
+  "palette": true
+}
