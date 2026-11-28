@@ -77,6 +77,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/glyphs-poly"
 	"github.com/ayangweb/nsgo-iconify/icons/gravity-ui"
 	"github.com/ayangweb/nsgo-iconify/icons/griddy-icons"
+	"github.com/ayangweb/nsgo-iconify/icons/grommet-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/guidance"
 	"github.com/ayangweb/nsgo-iconify/icons/healthicons"
 	"github.com/ayangweb/nsgo-iconify/icons/heroicons"
@@ -308,6 +309,7 @@ var showcases = []showcase{
 	{"Google Material Icons", "ic", "search", ic.Search()},
 	{"Gravity UI Icons", "gravity-ui", "magnifier", gravityui.Magnifier()},
 	{"Griddy Icons", "griddy-icons", "search", griddyicons.Search()},
+	{"Grommet Icons", "grommet-icons", "search", grommeticons.Search()},
 	{"Guidance", "guidance", "search", guidance.Search()},
 	{"Health Icons", "healthicons", "magnifying-glass", healthicons.MagnifyingGlass()},
 	{"HeroIcons", "heroicons", "magnifying-glass", heroicons.MagnifyingGlass()},

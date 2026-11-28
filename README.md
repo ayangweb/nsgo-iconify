@@ -390,6 +390,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
 | Firefox OS Emoji | `fxemoji` | 1,030 | 1,034 | 4 | Apache-2.0 |
 | Glyphs Poly | `glyphs-poly` | 862 | 863 | 1 | MIT |
+| Grommet Icons | `grommet-icons` | 633 | 637 | 4 | Apache-2.0 |
 | Siemens Industrial Experience Icons | `ix` | 1,508 | 1,509 | 1 | MIT |
 | Lineicons | `lineicons` | 961 | 962 | 1 | MIT |
 | Lsicon | `lsicon` | 714 | 716 | 2 | MIT |

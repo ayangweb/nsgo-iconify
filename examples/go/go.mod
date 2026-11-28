@@ -77,6 +77,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/glyphs-poly v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/gravity-ui v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/griddy-icons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/grommet-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/guidance v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/healthicons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/heroicons v0.0.0
@@ -310,6 +311,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/glyphs-poly => ../../icons/glyphs-poly
 	github.com/ayangweb/nsgo-iconify/icons/gravity-ui => ../../icons/gravity-ui
 	github.com/ayangweb/nsgo-iconify/icons/griddy-icons => ../../icons/griddy-icons
+	github.com/ayangweb/nsgo-iconify/icons/grommet-icons => ../../icons/grommet-icons
 	github.com/ayangweb/nsgo-iconify/icons/guidance => ../../icons/guidance
 	github.com/ayangweb/nsgo-iconify/icons/healthicons => ../../icons/healthicons
 	github.com/ayangweb/nsgo-iconify/icons/heroicons => ../../icons/heroicons
