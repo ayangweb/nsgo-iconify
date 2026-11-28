@@ -274,7 +274,7 @@ The [additional collection verification report](docs/collection-compatibility-re
 
 These 44,138 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
-The separate [complete collection audit](docs/compatibility-audit-results.json) inspects 580,903 canonical entries and aliases across 277 of the 281 catalogued collections through the source checks and NSGo parser. 193 collections pass every entry; `circle-flags`, `icon-park-twotone`, `line-md`, `streamline-cyber`, `svg-spinners` and `uix-sharp` are rejected wholesale.
+The separate [complete collection audit](docs/compatibility-audit-results.json) is refreshed against the pinned commit and covers all 281 catalogued collections: 607,924 canonical entries and aliases. 197 collections pass every entry, 78 need an explicit compatible subset, and `circle-flags`, `icon-park-twotone`, `line-md`, `streamline-cyber`, `svg-spinners` and `uix-sharp` are rejected wholesale.
 
 | Collection | Prefix | Entries checked | Compatible | Rejected |
 | --- | --- | ---: | ---: | ---: |
@@ -358,6 +358,19 @@ The separate [complete collection audit](docs/compatibility-audit-results.json) 
 | Unicons Thin Line | `uit` | 216 | 215 | 1 |
 
 The audit records every rejected name and reason, including masks, filters and unread stroke attributes. These are conservative rejections, including attributes whose values might happen to match a backend default. It does not compile compatible subsets or prove their native rendering. Collections in the table are withheld as complete packs until NSGo supports the rejected SVG features; shipping a partial pack would mean dropping icons, which this project does not do silently. Passing the audit is one precondition only: a pack is published after its license text is also locked and the generated package compiles and passes its tests.
+
+## Collections that are not packaged
+
+Three filters decide whether a collection ships: every entry must pass the parser audit, the upstream icon license must be redistributable, and the license text must be lockable so the pack carries its notices. 182 of the 197 fully compatible collections ship; the remaining exclusions are license decisions, and the 78 partially compatible collections stay out until NSGo supports their rejected SVG features:
+
+| Reason | Collections |
+| --- | --- |
+| Upstream terms conflict with the catalog label | `gg` — its current upstream license forbids commercial use and modification, while the catalog reports MIT |
+| Strong copyleft | `icomoon-free`, `wordpress`, `dashicons`, `gridicons`, `et`, `gala` — GPL data in a general-purpose library would bind every consumer |
+| Non-commercial only | `cbi` (CC BY-NC-SA 4.0), `ps` (CC BY-NC 4.0) |
+| No lockable upstream license text | `marketeq`, `wpf`, `foundation`, `raphael`, `weui`, `il` |
+
+Any of these can still be generated locally with the commands below when you accept its license terms; this repository simply does not redistribute them by default.
 
 ## Generate a collection
 
@@ -470,7 +483,7 @@ python3 scripts/verify-collections.py
 # After pushing a revision, verify public installation (requires network):
 python3 scripts/verify-installation.py --revision HEAD
 # Records whole-collection findings, including unsupported icons:
-go run ./cmd/iconiforge audit -set akar-icons,ant-design,bi,charm,feather,flag,gg,heroicons,iconoir,ion,logos,mingcute,noto,octicon,ph,prime,radix-icons,ri,solar,teenyicons > docs/compatibility-audit-results.json
+go run ./cmd/iconiforge audit -all > docs/compatibility-audit-results.json
 ```
 
 The generator validates all selected SVGs before writing a pack. `icons/lucide/upstream.json` records the exact source commit, the SHA-256 of the **raw downloaded JSON bytes**, and the license snapshot URL and digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license. Lucide's bundled `LICENSE` preserves both its ISC terms and the inherited Feather MIT notices.
