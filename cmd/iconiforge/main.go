@@ -37,6 +37,15 @@ const (
 	packDir    = "icons"
 	packGo     = "1.27.3"
 	packNSGo   = "v0.3.4"
+	// A pack module builds with its own go.mod in read-only module mode. Go
+	// records the modules that NSGo's package graph pulls in for every target
+	// platform as indirect requirements, so the same two entries are written
+	// for every pack. Keep this block in step with NSGo when packNSGo changes.
+	packIndirect = `
+require (
+	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+)`
 )
 
 type collection struct {
@@ -715,7 +724,7 @@ func writeSetFiles(commit, prefix string, info collection, set iconSet, source [
 		return err
 	}
 	if packModule {
-		content := fmt.Sprintf("module %s/%s/%s\n\ngo %s\n\nrequire github.com/nsgo-dev/nsgo %s\n", moduleRoot, packDir, prefix, packGo, packNSGo)
+		content := fmt.Sprintf("module %s/%s/%s\n\ngo %s\n\nrequire github.com/nsgo-dev/nsgo %s\n%s\n", moduleRoot, packDir, prefix, packGo, packNSGo, packIndirect)
 		if err := os.WriteFile(filepath.Join(packageDir, "go.mod"), []byte(content), 0644); err != nil {
 			return err
 		}

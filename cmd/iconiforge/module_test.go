@@ -68,7 +68,7 @@ func TestGeneratedPackModuleOwnsItsGoMod(t *testing.T) {
 	if err := generateSet(ctx, commit, "fixture", info, nil, icons, lic, false, true); err != nil {
 		t.Fatal(err)
 	}
-	want := "module " + moduleRoot + "/" + packDir + "/fixture\n\ngo " + packGo + "\n\nrequire github.com/nsgo-dev/nsgo " + packNSGo + "\n"
+	want := "module " + moduleRoot + "/" + packDir + "/fixture\n\ngo " + packGo + "\n\nrequire github.com/nsgo-dev/nsgo " + packNSGo + "\n" + packIndirect + "\n"
 	got, err := os.ReadFile(filepath.Join(icons, "fixture", "go.mod"))
 	if err != nil {
 		t.Fatal(err)

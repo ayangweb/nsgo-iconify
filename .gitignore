@@ -1,4 +1,3 @@
-# Pack modules resolve NSGo from the module cache during in-repo tests.
-/icons/*/go.sum
+# Pack modules commit their resolved go.sum so read-only module builds work.
 /examples/go/go
 /examples/go/bin/

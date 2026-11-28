@@ -14,10 +14,9 @@ PACKS = ROOT / "icons"
 
 def check(prefix):
     directory = PACKS / prefix
-    env = dict(os.environ, GOFLAGS="-mod=mod")
     status = {}
     for name, command in (("test", ("go", "test", "./...")), ("vet", ("go", "vet", "./..."))):
-        result = subprocess.run(command, cwd=directory, env=env, text=True, capture_output=True)
+        result = subprocess.run(command, cwd=directory, text=True, capture_output=True)
         status[name] = "ok" if result.returncode == 0 else (result.stdout + result.stderr).strip()
     return prefix, status
 
@@ -49,7 +48,7 @@ def main():
         "go_version": subprocess.run(
             ["go", "version"], cwd=ROOT, text=True, capture_output=True, check=True
         ).stdout.strip(),
-        "method": "go test ./... and go vet ./... inside every icons/<prefix> module with GOFLAGS=-mod=mod",
+        "method": "go test ./... and go vet ./... inside every icons/<prefix> module in read-only module mode",
         "pack_modules": [row["prefix"] for row in results],
         "results": results,
     }
