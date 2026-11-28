@@ -18,6 +18,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/bxs v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/bytesize v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/carbon v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/catppuccin v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/charm v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ci v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/cib v0.0.0
@@ -250,6 +251,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/bxs => ../../icons/bxs
 	github.com/ayangweb/nsgo-iconify/icons/bytesize => ../../icons/bytesize
 	github.com/ayangweb/nsgo-iconify/icons/carbon => ../../icons/carbon
+	github.com/ayangweb/nsgo-iconify/icons/catppuccin => ../../icons/catppuccin
 	github.com/ayangweb/nsgo-iconify/icons/charm => ../../icons/charm
 	github.com/ayangweb/nsgo-iconify/icons/ci => ../../icons/ci
 	github.com/ayangweb/nsgo-iconify/icons/cib => ../../icons/cib

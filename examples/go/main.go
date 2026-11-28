@@ -18,6 +18,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/bxs"
 	"github.com/ayangweb/nsgo-iconify/icons/bytesize"
 	"github.com/ayangweb/nsgo-iconify/icons/carbon"
+	"github.com/ayangweb/nsgo-iconify/icons/catppuccin"
 	"github.com/ayangweb/nsgo-iconify/icons/charm"
 	"github.com/ayangweb/nsgo-iconify/icons/ci"
 	"github.com/ayangweb/nsgo-iconify/icons/cib"
@@ -243,6 +244,7 @@ var showcases = []showcase{
 	{"Brandico", "brandico", "github", brandico.Github()},
 	{"Bytesize Icons", "bytesize", "search", bytesize.Search()},
 	{"Carbon", "carbon", "search", carbon.Search()},
+	{"Catppuccin Icons", "catppuccin", "search", catppuccin.Search()},
 	{"Charm Icons", "charm", "search", charm.Search()},
 	{"Circum Icons", "circum", "search", circum.Search()},
 	{"Clarity", "clarity", "search-line", clarity.SearchLine()},
