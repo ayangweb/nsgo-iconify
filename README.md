@@ -388,6 +388,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Devicon Plain | `devicon-plain` | 874 | 876 | 2 | MIT |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
+| Fluent Emoji Flat | `fluent-emoji-flat` | 3,174 | 3,181 | 7 | MIT |
 | Firefox OS Emoji | `fxemoji` | 1,030 | 1,034 | 4 | Apache-2.0 |
 | Glyphs Poly | `glyphs-poly` | 862 | 863 | 1 | MIT |
 | Grommet Icons | `grommet-icons` | 633 | 637 | 4 | Apache-2.0 |
