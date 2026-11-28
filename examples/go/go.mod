@@ -63,6 +63,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/file-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/flowbite v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/fluent-color v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-flat v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-high-contrast v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent-mdl2 v0.0.0
@@ -306,6 +307,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/file-icons => ../../icons/file-icons
 	github.com/ayangweb/nsgo-iconify/icons/flowbite => ../../icons/flowbite
 	github.com/ayangweb/nsgo-iconify/icons/fluent => ../../icons/fluent
+	github.com/ayangweb/nsgo-iconify/icons/fluent-color => ../../icons/fluent-color
 	github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-flat => ../../icons/fluent-emoji-flat
 	github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-high-contrast => ../../icons/fluent-emoji-high-contrast
 	github.com/ayangweb/nsgo-iconify/icons/fluent-mdl2 => ../../icons/fluent-mdl2

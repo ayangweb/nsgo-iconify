@@ -63,6 +63,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/file-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/flowbite"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent"
+	"github.com/ayangweb/nsgo-iconify/icons/fluent-color"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-flat"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-emoji-high-contrast"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-mdl2"
@@ -291,6 +292,7 @@ var showcases = []showcase{
 	{"Fluent Emoji Flat", "fluent-emoji-flat", "house", fluentemojiflat.House()},
 	{"Fluent Emoji High Contrast", "fluent-emoji-high-contrast", "house", fluentemojihighcontrast.House()},
 	{"Fluent UI MDL2", "fluent-mdl2", "search", fluentmdl2.Search()},
+	{"Fluent UI System Color Icons", "fluent-color", "add-circle-16", fluentcolor.AddCircle_16()},
 	{"Fluent UI System Icons", "fluent", "search-32-light", fluent.Search_32Light()},
 	{"Font Awesome 4", "fa", "search", fa.Search()},
 	{"Font Awesome 5 Brands", "fa-brands", "github", fabrands.Github()},
