@@ -157,6 +157,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/simple-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/simple-line-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/skill-icons"
+	"github.com/ayangweb/nsgo-iconify/icons/solar"
 	"github.com/ayangweb/nsgo-iconify/icons/stash"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-block"
@@ -415,6 +416,7 @@ var showcases = []showcase{
 	{"Simple line icons", "simple-line-icons", "magnifier", simplelineicons.Magnifier()},
 	{"Skill Icons", "skill-icons", "ableton-dark", skillicons.AbletonDark()},
 	{"SmartIcons Glyph", "si-glyph", "magnifier", siglyph.Magnifier()},
+	{"Solar", "solar", "4k-bold", solar.Icon__4kBold()},
 	{"Stash Icons", "stash", "search", stash.Search()},
 	{"Streamline", "streamline", "magnifying-glass", streamline.MagnifyingGlass()},
 	{"Streamline Block", "streamline-block", "arrowheads-down", streamlineblock.ArrowheadsDown()},

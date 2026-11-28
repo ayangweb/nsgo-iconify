@@ -157,6 +157,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/simple-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/simple-line-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/skill-icons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/solar v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/stash v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-block v0.0.0
@@ -409,6 +410,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/simple-icons => ../../icons/simple-icons
 	github.com/ayangweb/nsgo-iconify/icons/simple-line-icons => ../../icons/simple-line-icons
 	github.com/ayangweb/nsgo-iconify/icons/skill-icons => ../../icons/skill-icons
+	github.com/ayangweb/nsgo-iconify/icons/solar => ../../icons/solar
 	github.com/ayangweb/nsgo-iconify/icons/stash => ../../icons/stash
 	github.com/ayangweb/nsgo-iconify/icons/streamline => ../../icons/streamline
 	github.com/ayangweb/nsgo-iconify/icons/streamline-block => ../../icons/streamline-block
