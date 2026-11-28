@@ -400,6 +400,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Qlementine Icons | `qlementine-icons` | 909 | 910 | 1 | MIT |
 | Quill Icons | `quill` | 137 | 146 | 9 | MIT |
 | Radix Icons | `radix-icons` | 339 | 345 | 6 | MIT |
+| selfh.st/icons | `selfhst` | 7,491 | 7,501 | 10 | CC-BY-4.0 |
 | Streamline | `streamline` | 4,001 | 4,002 | 1 | CC-BY-4.0 |
 | Streamline color | `streamline-color` | 1,999 | 2,000 | 1 | CC-BY-4.0 |
 | Kameleon color icons | `streamline-kameleon-color` | 593 | 600 | 7 | CC-BY-4.0 |
