@@ -151,6 +151,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/tabler-flags"
 	"github.com/ayangweb/nsgo-iconify/icons/temaki"
 	"github.com/ayangweb/nsgo-iconify/icons/topcoat"
+	"github.com/ayangweb/nsgo-iconify/icons/twemoji"
 	"github.com/ayangweb/nsgo-iconify/icons/typcn"
 	"github.com/ayangweb/nsgo-iconify/icons/uil"
 	"github.com/ayangweb/nsgo-iconify/icons/uim"
@@ -360,6 +361,7 @@ var showcases = []showcase{
 	{"Tabler Icons", "tabler", "search", tabler.Search()},
 	{"Temaki", "temaki", "airport", temaki.Airport()},
 	{"TopCoat Icons", "topcoat", "search", topcoat.Search()},
+	{"Twitter Emoji", "twemoji", "house", twemoji.House()},
 	{"Typicons", "typcn", "home", typcn.Home()},
 	{"uiw icons", "uiw", "search", uiw.Search()},
 	{"UIX Icons Regular", "uix", "search", uix.Search()},
