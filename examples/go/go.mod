@@ -162,6 +162,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/streamline-plump-color v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-sharp v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-sharp-color v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate-color v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/subway v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/system-uicons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/tabler v0.0.0
@@ -400,6 +401,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/streamline-plump-color => ../../icons/streamline-plump-color
 	github.com/ayangweb/nsgo-iconify/icons/streamline-sharp => ../../icons/streamline-sharp
 	github.com/ayangweb/nsgo-iconify/icons/streamline-sharp-color => ../../icons/streamline-sharp-color
+	github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate-color => ../../icons/streamline-ultimate-color
 	github.com/ayangweb/nsgo-iconify/icons/subway => ../../icons/subway
 	github.com/ayangweb/nsgo-iconify/icons/system-uicons => ../../icons/system-uicons
 	github.com/ayangweb/nsgo-iconify/icons/tabler => ../../icons/tabler

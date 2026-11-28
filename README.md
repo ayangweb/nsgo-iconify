@@ -402,6 +402,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Streamline | `streamline` | 4,001 | 4,002 | 1 | CC-BY-4.0 |
 | Streamline color | `streamline-color` | 1,999 | 2,000 | 1 | CC-BY-4.0 |
 | Kameleon color icons | `streamline-kameleon-color` | 593 | 600 | 7 | CC-BY-4.0 |
+| Ultimate color icons | `streamline-ultimate-color` | 990 | 998 | 8 | CC-BY-4.0 |
 | TDesign Icons | `tdesign` | 2,371 | 2,372 | 1 | MIT |
 | theSVG | `thesvg` | 3,808 | 3,813 | 5 | MIT |
 | Web3 Icons | `token` | 1,879 | 1,880 | 1 | MIT |
