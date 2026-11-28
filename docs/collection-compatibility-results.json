@@ -1,0 +1,128 @@
+{
+  "source_commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
+  "go_version": "go version go1.27.4 darwin/arm64",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "method": "source compatibility checks + NSGo ParseSVG; generate -check; go test and go vet in an independent module, including all generated accessors",
+  "limitations": "Selected samples do not establish whole-collection coverage. Parser checks and compiled tests do not prove pixel-identical native rendering.",
+  "collections": [
+    {
+      "prefix": "tabler",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 6806,
+      "canonical_entries_in_source": 6612,
+      "aliases_in_source": 194,
+      "source_sha256": "d675ae9a7f17f58d9f0e7077991ebcf3f401c280d154fe558e74bf15aac41bf1",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/tabler/tabler-icons/a1422751964ae9c7d9acb5c8d9a7a9c1ff0f8192/LICENSE",
+      "license_sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
+      "prefix": "mdi",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 14001,
+      "canonical_entries_in_source": 7638,
+      "aliases_in_source": 6363,
+      "source_sha256": "cf9b89dda466f1c384af19d3c7bf835c3c1e75eccf313f7821ac48c14f2c8c7b",
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/Templarian/MaterialDesign/2424e748e0cc63ab7b9c095a099b9fe239b737c0/LICENSE",
+      "license_sha256": "3bae6305bcaa6d10219b999f65c342034c2d40b1c0e8567fa08605e73ccba829",
+      "license_terms_source_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "license_terms_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "prefix": "simple-icons",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 3757,
+      "canonical_entries_in_source": 3745,
+      "aliases_in_source": 12,
+      "source_sha256": "087e8017a10746df75f4adbc185ff6f92e14da329f4bfc18869253d378cd2463",
+      "license": {
+        "title": "CC0 1.0",
+        "spdx": "CC0-1.0",
+        "url": "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/simple-icons/simple-icons/801eaab5b70f4933137069397ebbd2ce5f9ad56e/LICENSE.md",
+      "license_sha256": "9046848b63a5c92bff14e4accca80bd987e0623b74adf9226ce5198d312b79d5",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
+      "prefix": "logos",
+      "scope": "selected icons",
+      "requested_icons": [
+        "google-icon",
+        "vue",
+        "github-icon"
+      ],
+      "generated_accessors": 3,
+      "canonical_entries_in_source": 2332,
+      "aliases_in_source": 9,
+      "source_sha256": "7cecfa515e3e938310da123db570a2fce569db22e33ba8d8e074643210e809ca",
+      "license": {
+        "title": "CC0",
+        "spdx": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/gilbarbara/logos/master/LICENSE.txt"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/gilbarbara/logos/875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/LICENSE.txt",
+      "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
+      "prefix": "noto",
+      "scope": "selected icons",
+      "requested_icons": [
+        "red-heart",
+        "grinning-face"
+      ],
+      "generated_accessors": 2,
+      "canonical_entries_in_source": 3819,
+      "aliases_in_source": 304,
+      "source_sha256": "63be972f232f474f978d779abf94fd8eef6cb70816206f891aa0f4e69f0f917a",
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/googlefonts/noto-emoji/blob/main/svg/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/googlefonts/noto-emoji/99701e07d3d1fe1bdbcdb14964547f0fd592966f/2D/svg/LICENSE",
+      "license_sha256": "611ceab36dae96644ca84e8ace6873821790192bf6f73b0d0624a21b24b4b332",
+      "license_terms_source_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "license_terms_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "prefix": "flag",
+      "scope": "selected icons",
+      "requested_icons": [
+        "cn-4x3",
+        "us-4x3"
+      ],
+      "generated_accessors": 2,
+      "canonical_entries_in_source": 542,
+      "aliases_in_source": 6,
+      "source_sha256": "ed883cf5dade49e40ad0329d03189e66b40c7172a040b3e2202f094b024ed211",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/lipis/flag-icons/blob/main/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/lipis/flag-icons/4612960fd030e9e37648ec0f0cd19a663e27831e/LICENSE",
+      "license_sha256": "8f1195d55a2fd315a07d812328470ca9ba2abb78c8d317ff19619d5125e00cea",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    }
+  ]
+}

@@ -2,8 +2,19 @@
   "go_version": "go version go1.27.4 darwin/arm64",
   "goos": "darwin",
   "goarch": "arm64",
-  "method": "go build -trimpath -ldflags='-s -w'; exact generated SVG strings checked in each executable",
+  "accessors_in_pack": 2457,
+  "unique_svg_payloads_in_pack": 2208,
+  "method": "go build -trimpath -buildvcs=false -ldflags='-s -w'; same SVG renderer in zero-icon baseline; executables run; exact generated SVG strings checked in each executable",
   "measurements": [
+    {
+      "icons_used": 0,
+      "binary_bytes": 3693522,
+      "unique_svg_payloads_present": 0,
+      "unique_svg_payloads_absent": 2208,
+      "icon_names_sharing_payloads": 226,
+      "icons": [],
+      "bytes_above_baseline": 0
+    },
     {
       "icons_used": 1,
       "binary_bytes": 3693522,
@@ -12,7 +23,8 @@
       "icon_names_sharing_payloads": 226,
       "icons": [
         "a-arrow-down"
-      ]
+      ],
+      "bytes_above_baseline": 0
     },
     {
       "icons_used": 10,
@@ -31,7 +43,8 @@
         "air-vent",
         "airplay",
         "alarm-check"
-      ]
+      ],
+      "bytes_above_baseline": 0
     },
     {
       "icons_used": 100,
@@ -140,7 +153,8 @@
         "arrow-down-narrow-wide",
         "arrow-down-right-from-circle",
         "arrow-down-right-from-square"
-      ]
+      ],
+      "bytes_above_baseline": 66048
     }
   ]
 }

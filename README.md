@@ -1,6 +1,12 @@
 # NSGo Iconify
 
-An offline, generated Iconify icon pack for NSGo. Each icon is an independent Go source file, each Iconify prefix is its own Go package, and the generated API returns the `*core.SVG` value NSGo already renders. The project includes the complete Lucide collection as a working pack; its generator can produce any prefix in the pinned Iconify catalog.
+An offline, generated Iconify icon pack for NSGo. Each icon is an independent Go source file, each Iconify prefix is its own Go package, and the generated API returns the `*core.SVG` value NSGo already renders. The project includes the complete Lucide collection as a working pack; the generator accepts prefixes from the pinned Iconify catalog and checks their SVG compatibility before emitting a pack.
+
+Use the Go version and NSGo dependency declared in `go.mod` (currently Go 1.27.3 and NSGo v0.3.4). Install the included pack with:
+
+```sh
+go get github.com/ayangweb/nsgo-iconify/icons/lucide@latest
+```
 
 ```go
 import (
@@ -21,13 +27,37 @@ var search core.Node = core.Icon{
 
 NSGo's `core.Icon` accepts `*core.SVG`, and `core.ParseSVG`/`core.MustParseSVG` provide the existing SVG path. The generator follows the same per-accessor lazy-cache pattern documented by NSGo's Lucide pack, but writes one Go file per icon. Each file has its own zero-value cache and function-local SVG string; there is no icon registry or package initializer containing the collection.
 
-Go does not have JavaScript-style package tree shaking, but its linker removes unreachable functions and their associated data. `scripts/verify-treeshaking.py` builds 1-, 10- and 100-icon programs and checks that the exact SVG payloads for unused accessors are absent from each executable. The measured sizes and checked payload counts are in [`docs/tree-shaking-results.json`](docs/tree-shaking-results.json). This verifies the generated Go package behavior on the recorded Go toolchain; other Go versions and build modes can change absolute binary size.
+Go does not have JavaScript-style package tree shaking, but its linker removes unreachable functions and their associated data. `scripts/verify-treeshaking.py` builds and runs 0-, 1-, 10- and 100-icon programs and checks that the exact SVG payloads for unused accessors are absent from each executable. The zero-icon control blank-imports the pack while keeping the SVG renderer reachable. The measured sizes and checked payload counts are in [`docs/tree-shaking-results.json`](docs/tree-shaking-results.json). This verifies the generated Go package behavior on the recorded Go toolchain; other Go versions and build modes can change absolute binary size.
+
+Measured with Go 1.27.4 on macOS arm64 using `-trimpath -buildvcs=false -ldflags='-s -w'`:
+
+| Accessors used | Executable bytes | Unique pack SVGs retained | Unique pack SVGs absent |
+| ---: | ---: | ---: | ---: |
+| 0 | 3,693,522 | 0 | 2,208 |
+| 1 | 3,693,522 | 1 | 2,207 |
+| 10 | 3,693,522 | 10 | 2,198 |
+| 100 | 3,759,570 | 90 | 2,118 |
+
+Some names share SVG data. Section alignment explains equal file sizes for small counts; inspecting the payloads establishes removal directly.
 
 ## Included collection
 
 `icons/lucide` contains the pinned Iconify Lucide set: 2,209 canonical JSON entries and 248 aliases at the recorded source revision. This includes hidden upstream entries; the generated metadata separates canonical entries, aliases and hidden entries. Every accessor is a file such as `icons/lucide/search.go`, and its static source SVG is beside it under `icons/lucide/svg/search.svg`.
 
 The checked-in catalog lists 281 Iconify collections and their author, license, SPDX identifier, version, tags and category. At the pinned revision those collections report 564,705 icons in total. The other sets are generated on demand so the initial checkout does not contain hundreds of thousands of additional Go and SVG files.
+
+The [additional collection verification report](docs/collection-compatibility-results.json) records generation, read-only regeneration, compilation, exhaustive accessor tests and vet in an independent module:
+
+| Collection | Verified scope | Generated accessors |
+| --- | --- | ---: |
+| Tabler | Complete collection, including aliases | 6,806 |
+| MDI | Complete collection, including aliases | 14,001 |
+| Simple Icons | Complete collection, including aliases | 3,757 |
+| Logos | `google-icon`, `vue`, `github-icon` | 3 |
+| Noto | `red-heart`, `grinning-face` | 2 |
+| Flag | `cn-4x3`, `us-4x3` | 2 |
+
+These 24,571 accessors are generated in a temporary module during verification; only Lucide is checked in. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
 ## Generate a collection
 
@@ -74,6 +104,8 @@ Each collection is prepared in a temporary sibling directory before replacing it
 
 On first generation of a collection, the tool obtains its upstream license text and locks it under `data/licenses/<prefix>.txt` and `.json`. GitHub license URLs are resolved to immutable commit URLs; other hosts are locked by the downloaded text and SHA-256. Later generation reuses the lock and verifies its digest, so it does not depend on a moving license URL. Keep these snapshots in version control. `licenses -set PREFIX` explicitly refreshes them; if a catalog URL serves HTML, use `licenses -set PREFIX -url https://.../LICENSE` with the actual upstream text URL. A changed catalog license requires a refreshed lock. `-check` never creates snapshots.
 
+Some upstream license files contain only short Apache notices. For Apache-2.0 collections the tool also locks the [complete Apache terms](https://www.apache.org/licenses/LICENSE-2.0.txt) as `<prefix>.terms.txt` and distributes them in `LICENSE-TERMS`, alongside the original upstream notices. Catalog URLs can become stale: the checked Tabler and Logos snapshots use their verified `main` branch paths, and Noto uses its moved `2D/svg/LICENSE`. The snapshot metadata retains both the catalog URL and the actual pinned text URL.
+
 `update -all` refreshes and generates every collection in the catalog. That may create hundreds of thousands of files and consume substantial disk space. Iconify collections do not all share a license: generated packs record their own SPDX license, author, source URL and upstream commit. Review the pack's `ATTRIBUTION.md` and upstream terms before distributing or using it commercially; the library's Apache-2.0 license does not relicense icon data. This includes collections with non-commercial, share-alike or copyleft terms.
 
 Generation checks for known SVG features that NSGo silently ignores, then validates the document with the actual `core.ParseSVG`. Unsupported elements (including filters, masks, patterns, images and animation), unsupported paint/CSS features, external drawing references and nested SVG viewports fail with the icon name before any pack files are written. This conservative check protects source fidelity; it cannot prove identical pixels across native backends. To use a compatible subset of a collection, pass `-icons` explicitly. See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/v0.3.4/docs/architecture/icons.md#svg-documents).
@@ -100,9 +132,13 @@ go test ./...
 go vet ./...
 go test -race ./cmd/iconiforge ./icons/lucide
 python3 scripts/verify-treeshaking.py
+# Downloads pinned collection JSON and tests temporary independent packs:
+python3 scripts/verify-collections.py
 ```
 
 The generator validates all selected SVGs before writing a pack. `icons/lucide/upstream.json` records the exact source commit, the SHA-256 of the **raw downloaded JSON bytes**, and the license snapshot URL and digest; `data/source.json` pins the catalog revision. The source data and per-set license/author details are kept independently from this library's own license. Lucide's bundled `LICENSE` preserves both its ISC terms and the inherited Feather MIT notices.
+
+GitHub Actions runs the Go suite, vet, race checks, pinned regeneration and executable payload checks on Linux and macOS. Linux also verifies the additional collections. Measured reports are uploaded as workflow artifacts; binary sizes are measurements, not fixed cross-platform thresholds. Normal Go tests use local fixtures and dependency caches; source regeneration and collection verification require network access.
 
 ## Verified upstream references
 
@@ -111,3 +147,4 @@ The generator validates all selected SVGs before writing a pack. `icons/lucide/u
 - [Iconify icon sets and collection metadata](https://github.com/iconify/icon-sets)
 - [Iconify icon JSON format](https://iconify.design/docs/types/iconify-json.html)
 - [Official Iconify collection metadata](https://github.com/iconify/icon-sets/blob/master/collections.json)
+- [Icônes dependency manifest (`@iconify/json`)](https://github.com/antfu-collective/icones/blob/main/package.json)

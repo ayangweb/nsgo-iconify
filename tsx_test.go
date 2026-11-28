@@ -2,12 +2,27 @@ package nsgoiconify_test
 
 import (
 	"encoding/base64"
+	"os"
 	"strings"
 	"testing"
 	"testing/fstest"
 
 	"github.com/nsgo-dev/nsgo/tsx/bundler"
 )
+
+func TestRepositoryTSXExampleBundlesItsGeneratedSVG(t *testing.T) {
+	bundle, err := bundler.Compile(os.DirFS("examples/tsx"), "App.tsx")
+	if err != nil {
+		t.Fatal(err)
+	}
+	source, err := os.ReadFile("examples/tsx/assets/icons/lucide/search.svg")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(bundle, base64.StdEncoding.EncodeToString(source)) {
+		t.Fatal("the repository TSX example did not bundle its real SVG asset")
+	}
+}
 
 func TestTSXBundlesOnlyImportedSVGAssets(t *testing.T) {
 	used := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24z"/></svg>`

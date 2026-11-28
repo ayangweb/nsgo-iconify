@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Test and vet
+        run: |
+          go test ./...
+          go vet ./...
+          go test -race ./cmd/iconiforge ./icons/lucide
+      - name: Verify generated Lucide pack
+        run: go run ./cmd/iconiforge generate -set lucide -check
+      - name: Verify linked SVG payloads
+        run: python3 scripts/verify-treeshaking.py
+      - name: Verify additional collections in an independent module
+        if: runner.os == 'Linux'
+        run: python3 scripts/verify-collections.py
+      - name: Upload measured reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-${{ runner.os }}
+          path: docs/tree-shaking-results.json
+      - name: Upload additional collection report
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: collection-verification-${{ runner.os }}
+          path: docs/collection-compatibility-results.json

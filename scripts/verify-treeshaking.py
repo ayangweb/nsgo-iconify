@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Build one, ten and one hundred Lucide accessors and inspect SVG payloads."""
+"""Build zero, one, ten and one hundred accessors and inspect SVG payloads."""
 import glob
 import json
-import os
 import pathlib
-import platform
 import re
 import subprocess
 import tempfile
@@ -35,12 +33,18 @@ def main():
     measurements = []
     with tempfile.TemporaryDirectory(prefix="nsgo-iconify-tree-") as tmp_name:
         tmp = pathlib.Path(tmp_name)
-        for count in (1, 10, 100):
+        for count in (0, 1, 10, 100):
             selected = icons[:count]
+            package_alias = "lucide" if count else "_"
             code = [
                 "package main",
-                "import (\"fmt\"; lucide \"github.com/ayangweb/nsgo-iconify/icons/lucide\")",
+                'import ("fmt"; "github.com/nsgo-dev/nsgo/core"; '
+                f'{package_alias} "github.com/ayangweb/nsgo-iconify/icons/lucide")',
                 "func main() {",
+                # Keep the same SVG renderer in the baseline, without retaining
+                # any Lucide accessor. Blank import also detects eager init data.
+                'baseline := core.MustParseSVG([]byte(`<svg viewBox="0 0 1 1"><path d="M0 0h1v1z"/></svg>`)); '
+                'w, h := baseline.Size(); fmt.Print(w, h)',
             ]
             for index, name in enumerate(selected):
                 code.append(f"w{index}, h{index} := lucide.{symbols[name]}().Size(); fmt.Print(w{index}, h{index})")
@@ -48,7 +52,8 @@ def main():
             source = tmp / f"main-{count}.go"
             source.write_text("\n".join(code) + "\n")
             binary = tmp / f"icons-{count}"
-            run("go", "build", "-trimpath", "-ldflags=-s -w", "-o", str(binary), str(source))
+            run("go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w", "-o", str(binary), str(source))
+            run(str(binary))  # Exercise the retained accessors, including parsing.
             payload = binary.read_bytes()
             selected_payloads = {
                 (SVG_DIR / f"{name}.svg").read_bytes().strip() for name in selected
@@ -71,11 +76,16 @@ def main():
             })
     result = {
         "go_version": run("go", "version"),
-        "goos": platform.system().lower(),
-        "goarch": platform.machine(),
-        "method": "go build -trimpath -ldflags='-s -w'; exact generated SVG strings checked in each executable",
+        "goos": run("go", "env", "GOOS"),
+        "goarch": run("go", "env", "GOARCH"),
+        "accessors_in_pack": len(icons),
+        "unique_svg_payloads_in_pack": len(payloads),
+        "method": "go build -trimpath -buildvcs=false -ldflags='-s -w'; same SVG renderer in zero-icon baseline; executables run; exact generated SVG strings checked in each executable",
         "measurements": measurements,
     }
+    baseline_bytes = measurements[0]["binary_bytes"]
+    for row in measurements:
+        row["bytes_above_baseline"] = row["binary_bytes"] - baseline_bytes
     output = ROOT / "docs" / "tree-shaking-results.json"
     output.write_text(json.dumps(result, indent=2) + "\n")
     for row in measurements:
