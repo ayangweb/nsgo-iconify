@@ -25,6 +25,24 @@
       "license_terms_sha256": null
     },
     {
+      "prefix": "feather",
+      "scope": "complete collection including aliases",
+      "requested_icons": [],
+      "generated_accessors": 286,
+      "canonical_entries_in_source": 286,
+      "aliases_in_source": 0,
+      "source_sha256": "02b55814997df1313c24a89c768f2cc4b60baff17b9d5a4dd9ff8895a9ddd11b",
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/feathericons/feather/blob/master/LICENSE"
+      },
+      "license_source_url": "https://raw.githubusercontent.com/feathericons/feather/3dc050d97405062eba78aa57115c0a15c63abdaa/LICENSE",
+      "license_sha256": "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee",
+      "license_terms_source_url": null,
+      "license_terms_sha256": null
+    },
+    {
       "prefix": "heroicons",
       "scope": "complete collection including aliases",
       "requested_icons": [],

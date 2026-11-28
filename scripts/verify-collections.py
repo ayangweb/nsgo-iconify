@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Full path/stroke sets plus explicitly scoped color/gradient/clip-path samples.
 CASES = [
     ("bi", []),
+    ("feather", []),
     ("heroicons", []),
     ("tabler", []),
     ("mdi", []),

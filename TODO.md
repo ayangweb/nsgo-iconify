@@ -26,7 +26,7 @@
 - [x] 在生成前检查 NSGo 不支持或可能静默忽略的 SVG 特性，并调用实际的 `core.ParseSVG` 验证；不通过时报告具体图标，不静默删除或近似改写 SVG 特性。
 - [x] 每个图标单独生成 Go 源码和 SVG 资源；每个 accessor 使用自己的零值缓存。测试访问器目录仅用于测试。
 - [x] 支持生成文件校验、重复生成校验和按生成清单清理旧文件；单个图标集通过临时目录准备和替换，降低失败时破坏旧包的风险。
-- [x] 当前仓库包含 281 个图标集的元数据目录，以及 6 个完整生成并检查入库的图标包：Bootstrap Icons（2,090）、Heroicons（1,297）、Lucide（2,457）、Material Design Icons（14,001）、Simple Icons（3,757）和 Tabler（6,806），共 30,408 个 accessor。
+- [x] 当前仓库包含 281 个图标集的元数据目录，以及 7 个完整生成并检查入库的图标包：Bootstrap Icons（2,090）、Feather（286）、Heroicons（1,297）、Lucide（2,457）、Material Design Icons（14,001）、Simple Icons（3,757）和 Tabler（6,806），共 30,694 个 accessor。
 - [x] 提供 Go 示例和 TSX 静态 SVG 示例，并在 README 及设计说明中记录使用方式、限制和已核实的上游参考。
 
 ### 按需编译与验证
@@ -34,7 +34,7 @@
 - [x] 用 Go 链接器实际构建并执行使用 0、1、10、100 个图标的程序；检查最终二进制中每个唯一 SVG 字符串的存在与否。报告见 [`docs/tree-shaking-results.json`](docs/tree-shaking-results.json)。
 - [x] 已验证记录环境（Go 1.27.4、macOS arm64）下，0、1、10 个图标构建分别保留 0、1、10 个唯一 SVG 数据；100 个 accessor 对应 90 个唯一 SVG 数据。其余未使用的唯一 SVG 数据未出现在对应程序中。
 - [x] 记录二进制大小及其边界：0、1、10 个图标均为 3,693,522 字节；100 个图标为 3,759,570 字节。小数量时文件尺寸相同不代表 SVG 数据未裁剪，报告同时检查了 payload。
-- [x] 用独立模块验证 Bootstrap Icons、Heroicons、Tabler、MDI、Simple Icons 的完整包及 Logos、Noto、Flag 的指定样例；报告见 [`docs/collection-compatibility-results.json`](docs/collection-compatibility-results.json)。
+- [x] 用独立模块验证 Bootstrap Icons、Feather、Heroicons、Tabler、MDI、Simple Icons 的完整包及 Logos、Noto、Flag 的指定样例；报告见 [`docs/collection-compatibility-results.json`](docs/collection-compatibility-results.json)。
 - [x] 对 Bootstrap Icons、Feather、Flag、Heroicons、IonIcons、Logos、MingCute、Noto、Octicons、Phosphor、Remix Icon、Solar 共 12 个集合（41,298 个条目）执行全量 SVG 源特性和 NSGo 解析审计；报告见 [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json)。
 - [x] 提供 Go 测试、vet、race、生成一致性、TSX 只打包导入 SVG 的测试，以及 Linux / macOS GitHub Actions 验证工作流。
 - [x] 验证 TSX 可导入本地生成的独立 `.svg` 文件，并由 NSGo `Image` 使用；`TestTSXBundlesOnlyImportedSVGAssets` 覆盖未使用资源的省略行为。
@@ -43,7 +43,7 @@
 
 ### 扩大图标集覆盖
 
-- [ ] 从当前 6 个完整入库图标包继续扩展覆盖。每个新图标集先检查元数据和许可证，再运行兼容性审计、锁定许可证文本、生成并验证；不要把 281 个目录条目视为都已生成或都适合分发。
+- [ ] 从当前 7 个完整入库图标包继续扩展覆盖。每个新图标集先检查元数据和许可证，再运行兼容性审计、锁定许可证文本、生成并验证；不要把 281 个目录条目视为都已生成或都适合分发。
 - [ ] 分批审计更多 Iconify 图标集，建立“可完整生成 / 仅兼容子集 / 暂不分发”的清单。现有全量审计覆盖 12 个集合，不等于已审计全部目录。
 - [ ] 对审计通过且许可条件明确的集合，生成完整包并将独立包的生成、测试、vet 和许可证检查纳入 CI。兼容性和许可证均须逐集合确认。
 - [x] 新一批六个集合已审计：Feather、Octicons、Phosphor、Remix Icon 全量通过且已锁定许可证；IonIcons 拒绝 217 个、MingCute 拒绝 2 个，暂不能作为完整包生成。

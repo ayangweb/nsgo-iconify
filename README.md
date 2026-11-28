@@ -47,13 +47,14 @@ These complete packs are checked in and can be installed directly with `go get g
 | Collection | Import path suffix | Accessors | Icon-data license |
 | --- | --- | ---: | --- |
 | Bootstrap Icons | `icons/bi` | 2,090 | MIT |
+| Feather | `icons/feather` | 286 | MIT |
 | Heroicons | `icons/heroicons` | 1,297 | MIT |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
 | Simple Icons | `icons/simple-icons` | 3,757 | CC0-1.0 |
 | Tabler | `icons/tabler` | 6,806 | MIT |
 
-The six packs contain 30,408 accessors in total. `icons/simple-icons` declares the Go package name `simpleicons`; the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI also includes the complete Apache terms as `LICENSE-TERMS`.
+The seven packs contain 30,694 accessors in total. `icons/simple-icons` declares the Go package name `simpleicons`; the other package names match their prefixes. Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. MDI also includes the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -81,6 +82,7 @@ The [additional collection verification report](docs/collection-compatibility-re
 | Collection | Verified scope | Generated accessors |
 | --- | --- | ---: |
 | Bootstrap Icons | Complete collection, including aliases | 2,090 |
+| Feather | Complete collection, including aliases | 286 |
 | Heroicons | Complete collection, including aliases | 1,297 |
 | Tabler | Complete collection, including aliases | 6,806 |
 | MDI | Complete collection, including aliases | 14,001 |
@@ -89,7 +91,7 @@ The [additional collection verification report](docs/collection-compatibility-re
 | Noto | `red-heart`, `grinning-face` | 2 |
 | Flag | `cn-4x3`, `us-4x3` | 2 |
 
-These 27,958 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
+These 28,244 accessors are also generated in a temporary independent module during verification. The table under **Included collections** identifies which complete packs ship in the repository. Color/gradient/flag samples establish the listed samples' parser and build compatibility, not entire-collection coverage or visual equivalence on every native backend.
 
 The separate [complete collection audit](docs/compatibility-audit-results.json) inspects all 41,298 canonical entries and aliases in twelve collections through the source checks and NSGo parser:
 
