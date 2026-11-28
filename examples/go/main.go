@@ -178,6 +178,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-plump-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-sharp"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-sharp-color"
+	"github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate-color"
 	"github.com/ayangweb/nsgo-iconify/icons/subway"
 	"github.com/ayangweb/nsgo-iconify/icons/system-uicons"
@@ -442,6 +443,7 @@ var showcases = []showcase{
 	{"UIX Icons Regular", "uix", "search", uix.Search()},
 	{"UIX Icons Solid", "uix-solid", "search", uixsolid.Search()},
 	{"Ultimate color icons", "streamline-ultimate-color", "ab-testing-monitors", streamlineultimatecolor.AbTestingMonitors()},
+	{"Ultimate free icons", "streamline-ultimate", "a11y-accessibility-disability", streamlineultimate.A11yAccessibilityDisability()},
 	{"Unicons", "uil", "search", uil.Search()},
 	{"Unicons Monochrome", "uim", "star", uim.Star()},
 	{"Unicons Solid", "uis", "star", uis.Star()},
