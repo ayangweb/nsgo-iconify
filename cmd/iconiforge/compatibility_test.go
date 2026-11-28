@@ -15,6 +15,7 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<image href="data:image/png;base64,AAAA"/>`,
 		`<path><animate attributeName="opacity"/></path>`,
 		`<path style="filter:url(#f)"/>`,
+		`<path style="/* effect */filter:url(#f)"/>`,
 		`<path stroke="var(--color)"/>`,
 		`<path stroke-miterlimit="10"/>`,
 		`<clipPath clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>`,

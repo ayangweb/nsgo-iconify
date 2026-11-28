@@ -103,6 +103,7 @@ func validateProperty(name, value, element string) error {
 }
 
 func validateDeclarations(source, element string) error {
+	source = cssComments.ReplaceAllString(source, "")
 	for _, declaration := range strings.Split(source, ";") {
 		name, value, ok := strings.Cut(declaration, ":")
 		if !ok {

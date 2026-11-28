@@ -109,26 +109,28 @@ type generatedIcon struct {
 }
 
 type provenance struct {
-	Repository     string   `json:"repository"`
-	SourceURL      string   `json:"source_url"`
-	Commit         string   `json:"commit"`
-	SourceSHA256   string   `json:"source_sha256"`
-	Prefix         string   `json:"prefix"`
-	Name           string   `json:"name"`
-	Version        string   `json:"version,omitempty"`
-	CanonicalCount int      `json:"canonical_icon_count"`
-	AliasCount     int      `json:"alias_count"`
-	HiddenCount    int      `json:"hidden_icon_count"`
-	GeneratedCount int      `json:"generated_icon_count"`
-	GeneratedFiles []string `json:"generated_files"`
-	Author         author   `json:"author"`
-	License        license  `json:"license"`
-	LicenseURL     string   `json:"license_source_url"`
-	LicenseSHA256  string   `json:"license_sha256"`
-	Height         float64  `json:"height,omitempty"`
-	Category       string   `json:"category,omitempty"`
-	Tags           []string `json:"tags,omitempty"`
-	Palette        bool     `json:"palette"`
+	Repository         string   `json:"repository"`
+	SourceURL          string   `json:"source_url"`
+	Commit             string   `json:"commit"`
+	SourceSHA256       string   `json:"source_sha256"`
+	Prefix             string   `json:"prefix"`
+	Name               string   `json:"name"`
+	Version            string   `json:"version,omitempty"`
+	CanonicalCount     int      `json:"canonical_icon_count"`
+	AliasCount         int      `json:"alias_count"`
+	HiddenCount        int      `json:"hidden_icon_count"`
+	GeneratedCount     int      `json:"generated_icon_count"`
+	GeneratedFiles     []string `json:"generated_files"`
+	Author             author   `json:"author"`
+	License            license  `json:"license"`
+	LicenseURL         string   `json:"license_source_url"`
+	LicenseSHA256      string   `json:"license_sha256"`
+	LicenseTermsURL    string   `json:"license_terms_source_url,omitempty"`
+	LicenseTermsSHA256 string   `json:"license_terms_sha256,omitempty"`
+	Height             float64  `json:"height,omitempty"`
+	Category           string   `json:"category,omitempty"`
+	Tags               []string `json:"tags,omitempty"`
+	Palette            bool     `json:"palette"`
 }
 
 func main() {
@@ -158,7 +160,7 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `Usage:
   iconiforge catalog [-data data] [-commit SHA]
   iconiforge licenses -set PREFIX[,PREFIX...] [-data data] [-url URL]
-  iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data]
+  iconiforge generate -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data] [-check]
   iconiforge update -set PREFIX[,PREFIX...] [-icons name[,name...]] [-out icons] [-data data]
   iconiforge update -all [-out icons] [-data data]
 
@@ -211,44 +213,49 @@ func generate(args []string, update bool) error {
 	if update && *check {
 		return errors.New("-check applies to generate; run update first, then check the pinned result")
 	}
-
-	pin, collections, err := loadCatalog(*dataDir)
-	if err != nil {
-		return err
+	prefixes := split(*setsFlag)
+	requestedIcons := split(*iconsFlag)
+	if *all && (!update || len(prefixes) > 0) {
+		return errors.New("use update -all without -set")
 	}
+	if !*all && len(prefixes) == 0 {
+		return errors.New("provide -set or use update -all")
+	}
+	if (*all || len(prefixes) > 1) && len(requestedIcons) > 0 {
+		return errors.New("-icons applies to one set at a time")
+	}
+	for _, group := range [][]string{prefixes, requestedIcons} {
+		seen := map[string]bool{}
+		for _, value := range group {
+			if !validIconName(value) || seen[value] {
+				return fmt.Errorf("invalid or duplicate name %q", value)
+			}
+			seen[value] = true
+		}
+	}
+
+	var pin string
+	var collections map[string]collection
+	var err error
 	if update {
 		pin, err = latestCommit(context.Background())
 		if err != nil {
 			return err
 		}
-		if err := writeCatalog(*dataDir, pin); err != nil {
-			return err
-		}
-		_, collections, err = loadCatalog(*dataDir)
-		if err != nil {
-			return err
-		}
+		collections, err = fetchCatalog(pin)
+	} else {
+		pin, collections, err = loadCatalog(*dataDir)
+	}
+	if err != nil {
+		return err
 	}
 
-	var prefixes []string
 	if *all {
-		if !update {
-			return errors.New("-all is supported only with update")
-		}
 		for prefix := range collections {
 			prefixes = append(prefixes, prefix)
 		}
-	} else {
-		prefixes = split(*setsFlag)
-		if len(prefixes) == 0 {
-			return errors.New("provide -set or use update -all")
-		}
 	}
 	sort.Strings(prefixes)
-	requestedIcons := split(*iconsFlag)
-	if len(prefixes) > 1 && len(requestedIcons) > 0 {
-		return errors.New("-icons applies to one set at a time")
-	}
 	for _, prefix := range prefixes {
 		info, ok := collections[prefix]
 		if !ok || !validIconName(prefix) {
@@ -257,6 +264,14 @@ func generate(args []string, update bool) error {
 		if info.Name == "" || info.Author.Name == "" || info.License.Title == "" {
 			return fmt.Errorf("%s has incomplete author/license metadata", prefix)
 		}
+	}
+	if update {
+		if err := saveCatalog(*dataDir, pin, collections); err != nil {
+			return err
+		}
+	}
+	for _, prefix := range prefixes {
+		info := collections[prefix]
 		licenseText, licenseErr := prepareLicense(context.Background(), *dataDir, prefix, info.License, *check)
 		if licenseErr != nil {
 			return fmt.Errorf("%s license: %w", prefix, licenseErr)
@@ -361,24 +376,39 @@ func latestCommit(ctx context.Context) (string, error) {
 }
 
 func writeCatalog(dataDir, commit string) error {
+	collections, err := fetchCatalog(commit)
+	if err != nil {
+		return err
+	}
+	return saveCatalog(dataDir, commit, collections)
+}
+
+func fetchCatalog(commit string) (map[string]collection, error) {
 	if !validCommit(commit) {
-		return fmt.Errorf("catalog requires an exact 40-character commit SHA, got %q", commit)
+		return nil, fmt.Errorf("catalog requires an exact 40-character commit SHA, got %q", commit)
 	}
 	url := rawBase + "/" + commit + "/collections.json"
 	var collections map[string]collection
 	if err := getJSON(context.Background(), url, &collections); err != nil {
-		return err
+		return nil, err
+	}
+	if len(collections) == 0 {
+		return nil, errors.New("Iconify returned an empty collections catalog")
 	}
 	for prefix, info := range collections {
 		if !validIconName(prefix) || info.Name == "" || info.Author.Name == "" || info.License.SPDX == "" || info.License.URL == "" {
-			return fmt.Errorf("collection %q has incomplete author/license metadata", prefix)
+			return nil, fmt.Errorf("collection %q has incomplete author/license metadata", prefix)
 		}
 	}
+	return collections, nil
+}
+
+func saveCatalog(dataDir, commit string, collections map[string]collection) error {
 	b, err := json.MarshalIndent(collections, "", "  ")
 	if err != nil {
 		return err
 	}
-	pin := sourcePin{repository, commit, url}
+	pin := sourcePin{repository, commit, rawBase + "/" + commit + "/collections.json"}
 	pinBytes, err := json.MarshalIndent(pin, "", "  ")
 	if err != nil {
 		return err
@@ -653,6 +683,7 @@ func %s() *core.SVG { return cache%s.get(%s) }
 		HiddenCount: hiddenCount, GeneratedCount: len(outputs), GeneratedFiles: generatedFiles,
 		Author: info.Author, License: info.License, Height: info.Height,
 		LicenseURL: licenseText.SourceURL, LicenseSHA256: licenseText.SHA256,
+		LicenseTermsURL: licenseText.TermsURL, LicenseTermsSHA256: licenseText.TermsSHA256,
 		Category: info.Category, Tags: info.Tags, Palette: info.Palette,
 	}
 	metaJSON, err := json.MarshalIndent(meta, "", "  ")
@@ -679,10 +710,20 @@ func %s() *core.SVG { return cache%s.get(%s) }
 	}
 	attr := fmt.Sprintf("# %s\n\n- Iconify prefix: `%s`\n- Author: [%s](%s)\n- License: **%s** ([source license](%s))\n- Iconify source: [%s](%s)\n- Pinned icon-sets commit: `%s`\n\nThe SVG data in this package is redistributed under the license above. Check the upstream license and attribution requirements before redistribution or commercial use. The library's own Go code license does not relicense icon data.\n", info.Name, prefix, info.Author.Name, info.Author.URL, info.License.SPDX, info.License.URL, prefix, url, commit)
 	attr += fmt.Sprintf("\nThe complete upstream license and copyright notices are in [LICENSE](LICENSE).\n\n- License snapshot source: [%s](%s)\n- License SHA-256: `%s`\n", licenseText.SourceURL, licenseText.SourceURL, licenseText.SHA256)
+	if len(licenseText.Terms) > 0 {
+		attr += fmt.Sprintf("\nFull Apache 2.0 terms are included in [LICENSE-TERMS](LICENSE-TERMS).\n\n- Terms source: [%s](%s)\n- Terms SHA-256: `%s`\n", licenseText.TermsURL, licenseText.TermsURL, licenseText.TermsSHA256)
+	}
 	if err := os.WriteFile(filepath.Join(packageDir, "ATTRIBUTION.md"), []byte(attr), 0644); err != nil {
 		return err
 	}
 	if err := os.WriteFile(filepath.Join(packageDir, "LICENSE"), licenseText.Text, 0644); err != nil {
+		return err
+	}
+	if len(licenseText.Terms) > 0 {
+		if err := os.WriteFile(filepath.Join(packageDir, "LICENSE-TERMS"), licenseText.Terms, 0644); err != nil {
+			return err
+		}
+	} else if err := os.Remove(filepath.Join(packageDir, "LICENSE-TERMS")); err != nil && !os.IsNotExist(err) {
 		return err
 	}
 	return nil

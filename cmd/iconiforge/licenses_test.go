@@ -59,13 +59,19 @@ func TestLicenseSnapshotPinsAndPreservesCopyrightNotices(t *testing.T) {
 	if _, err := loadLicense(dir, "fixture", info); err == nil || !strings.Contains(err.Error(), "digest mismatch") {
 		t.Fatalf("tampered license was not rejected: %v", err)
 	}
+	if err := os.Remove(filepath.Join(dir, "licenses", "fixture.txt")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := prepareLicense(context.Background(), dir, "fixture", info, false); err == nil || strings.Contains(err.Error(), "unexpected request") {
+		t.Fatalf("an incomplete existing snapshot must fail without refetching: %v", err)
+	}
 }
 
 func TestLicenseMetadataChangeRequiresRefresh(t *testing.T) {
 	dir := t.TempDir()
 	info := license{SPDX: "MIT", URL: "https://example.org/LICENSE"}
 	text := []byte("MIT License\nCopyright Fixture Authors\n")
-	snapshot := licenseSnapshot{"ISC", info.URL, info.URL, fmt.Sprintf("%x", sha256.Sum256(text)), text}
+	snapshot := licenseSnapshot{SPDX: "ISC", CatalogURL: info.URL, SourceURL: info.URL, SHA256: fmt.Sprintf("%x", sha256.Sum256(text)), Text: text}
 	if err := saveLicense(dir, "fixture", snapshot); err != nil {
 		t.Fatal(err)
 	}
@@ -74,6 +80,32 @@ func TestLicenseMetadataChangeRequiresRefresh(t *testing.T) {
 	}
 	if _, err := prepareLicense(context.Background(), t.TempDir(), "missing", info, true); err == nil {
 		t.Fatal("check mode must not download or create missing license locks")
+	}
+}
+
+func TestApacheNoticeAlsoBundlesFullTerms(t *testing.T) {
+	info := license{SPDX: "Apache-2.0", URL: "https://example.org/LICENSE"}
+	notice, terms := "Copyright Fixture Authors\nLicensed under Apache 2.0\n", "Apache License\nVersion 2.0\nFull fixture terms\n"
+	fixtureHTTP(t, map[string]string{info.URL: notice, apacheTermsURL: terms})
+	dir := t.TempDir()
+	snapshot, err := prepareLicense(context.Background(), dir, "fixture", info, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(snapshot.Text) != notice || string(snapshot.Terms) != terms || snapshot.TermsURL != apacheTermsURL {
+		t.Fatalf("license snapshot lost upstream notices or standard terms: %+v", snapshot)
+	}
+	if _, err := loadLicense(dir, "fixture", info); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeSet("commit", "fixture", collection{License: info}, iconSet{}, nil, nil, filepath.Join(dir, "icons"), "source-url", snapshot); err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range map[string]string{"LICENSE": notice, "LICENSE-TERMS": terms} {
+		data, err := os.ReadFile(filepath.Join(dir, "icons", "fixture", name))
+		if err != nil || string(data) != want {
+			t.Fatalf("%s = %q, %v", name, data, err)
+		}
 	}
 }
 

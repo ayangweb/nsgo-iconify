@@ -19,7 +19,7 @@ func fixtureSet(t *testing.T, source string) (string, collection, licenseSnapsho
 	fixtureHTTP(t, map[string]string{rawBase + "/" + commit + "/json/fixture.json": source})
 	info := collection{Name: "Fixture", Author: author{Name: "Fixture Authors"}, License: license{Title: "MIT", SPDX: "MIT", URL: "https://example.org/LICENSE"}}
 	text := []byte("MIT License\nCopyright Fixture Authors\n")
-	lic := licenseSnapshot{"MIT", info.License.URL, info.License.URL, fmt.Sprintf("%x", sha256.Sum256(text)), text}
+	lic := licenseSnapshot{SPDX: "MIT", CatalogURL: info.License.URL, SourceURL: info.License.URL, SHA256: fmt.Sprintf("%x", sha256.Sum256(text)), Text: text}
 	return commit, info, lic
 }
 
@@ -174,5 +174,45 @@ func TestPackageIdentifierAvoidsGoKeywords(t *testing.T) {
 		if got := packageIdentifier(prefix); got != want {
 			t.Errorf("packageIdentifier(%q) = %s, want %s", prefix, got, want)
 		}
+	}
+}
+
+func TestInvalidUpdateArgumentsDoNotFetchOrWrite(t *testing.T) {
+	fixtureHTTP(t, nil)
+	for _, args := range [][]string{
+		{}, {"-all", "-set", "fixture"}, {"-set", "fixture,other", "-icons", "first"},
+		{"-set", "fixture,fixture"}, {"-set", "../escape"}, {"-set", "fixture", "-check"},
+	} {
+		dir := t.TempDir()
+		args = append(args, "-data", dir)
+		err := generate(args, true)
+		if err == nil || strings.Contains(err.Error(), "unexpected request") {
+			t.Fatalf("invalid update must fail before HTTP: args=%v, err=%v", args, err)
+		}
+		if len(snapshotFiles(t, dir)) != 0 {
+			t.Fatal("invalid update wrote files")
+		}
+	}
+	if err := catalog([]string{"-commit", "master", "-data", t.TempDir()}); err == nil || strings.Contains(err.Error(), "unexpected request") {
+		t.Fatalf("catalog must require an immutable commit before fetching: %v", err)
+	}
+}
+
+func TestUnknownUpdatedCollectionPreservesCatalog(t *testing.T) {
+	commit := strings.Repeat("c", 40)
+	fixtureHTTP(t, map[string]string{
+		"https://api.github.com/repos/iconify/icon-sets/commits/master": `{"sha":"` + commit + `"}`,
+		rawBase + "/" + commit + "/collections.json":                    `{"fixture":{"name":"Fixture","author":{"name":"Fixture Authors"},"license":{"spdx":"MIT","url":"https://example.org/LICENSE"}}}`,
+	})
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "source.json"), []byte("existing catalog"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	before := snapshotFiles(t, dir)
+	if err := generate([]string{"-set", "unknown", "-data", dir}, true); err == nil || !strings.Contains(err.Error(), "unknown Iconify prefix") {
+		t.Fatalf("unexpected update result: %v", err)
+	}
+	if !reflect.DeepEqual(before, snapshotFiles(t, dir)) {
+		t.Fatal("unknown collection changed the pinned catalog")
 	}
 }

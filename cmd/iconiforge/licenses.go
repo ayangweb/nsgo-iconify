@@ -16,12 +16,17 @@ import (
 // License text is a separate, locked generation input: Iconify's catalog gives
 // a URL, not the copyright notices or the full terms needed for redistribution.
 type licenseSnapshot struct {
-	SPDX       string `json:"spdx"`
-	CatalogURL string `json:"catalog_url"`
-	SourceURL  string `json:"source_url"`
-	SHA256     string `json:"sha256"`
-	Text       []byte `json:"-"`
+	SPDX        string `json:"spdx"`
+	CatalogURL  string `json:"catalog_url"`
+	SourceURL   string `json:"source_url"`
+	SHA256      string `json:"sha256"`
+	TermsURL    string `json:"terms_source_url,omitempty"`
+	TermsSHA256 string `json:"terms_sha256,omitempty"`
+	Text        []byte `json:"-"`
+	Terms       []byte `json:"-"`
 }
+
+const apacheTermsURL = "https://www.apache.org/licenses/LICENSE-2.0.txt"
 
 func licenses(args []string) error {
 	fs := flag.NewFlagSet("licenses", flag.ContinueOnError)
@@ -83,12 +88,29 @@ func loadLicense(dataDir, prefix string, info license) (licenseSnapshot, error) 
 	if err := validateLicenseText(snapshot.Text); err != nil {
 		return snapshot, err
 	}
+	if info.SPDX == "Apache-2.0" {
+		if snapshot.TermsURL != apacheTermsURL {
+			return snapshot, fmt.Errorf("missing full Apache terms; run iconiforge licenses -set %s", prefix)
+		}
+		snapshot.Terms, err = os.ReadFile(path + ".terms.txt")
+		if err != nil {
+			return snapshot, fmt.Errorf("full license terms: %w", err)
+		}
+		if digest := fmt.Sprintf("%x", sha256.Sum256(snapshot.Terms)); digest != snapshot.TermsSHA256 {
+			return snapshot, fmt.Errorf("%s full license terms digest mismatch", prefix)
+		}
+	}
 	return snapshot, nil
 }
 
 func prepareLicense(ctx context.Context, dataDir, prefix string, info license, check bool) (licenseSnapshot, error) {
 	snapshot, err := loadLicense(dataDir, prefix, info)
-	if err == nil || !os.IsNotExist(err) {
+	if err == nil {
+		return snapshot, err
+	}
+	// Only a missing lock allows acquisition. Missing/corrupt files belonging to
+	// an existing lock must fail instead of silently replacing the locked input.
+	if _, statErr := os.Stat(filepath.Join(dataDir, "licenses", prefix+".json")); !os.IsNotExist(statErr) {
 		return snapshot, err
 	}
 	if check {
@@ -113,6 +135,11 @@ func saveLicense(dataDir, prefix string, snapshot licenseSnapshot) error {
 	if err := os.WriteFile(path+".txt", snapshot.Text, 0644); err != nil {
 		return err
 	}
+	if len(snapshot.Terms) > 0 {
+		if err := os.WriteFile(path+".terms.txt", snapshot.Terms, 0644); err != nil {
+			return err
+		}
+	}
 	return os.WriteFile(path+".json", append(data, '\n'), 0644)
 }
 
@@ -131,7 +158,21 @@ func fetchLicense(ctx context.Context, info license, sourceURL string) (licenseS
 	if err := validateLicenseText(text); err != nil {
 		return licenseSnapshot{}, err
 	}
-	return licenseSnapshot{info.SPDX, info.URL, pinnedURL, fmt.Sprintf("%x", sha256.Sum256(text)), text}, nil
+	snapshot := licenseSnapshot{SPDX: info.SPDX, CatalogURL: info.URL, SourceURL: pinnedURL, SHA256: fmt.Sprintf("%x", sha256.Sum256(text)), Text: text}
+	if info.SPDX == "Apache-2.0" {
+		// Some upstream LICENSE files are only short Apache notices. Preserve
+		// those notices and distribute the complete standard terms alongside.
+		snapshot.Terms, err = getData(ctx, apacheTermsURL)
+		if err != nil {
+			return snapshot, err
+		}
+		if err := validateLicenseText(snapshot.Terms); err != nil {
+			return snapshot, err
+		}
+		snapshot.TermsURL = apacheTermsURL
+		snapshot.TermsSHA256 = fmt.Sprintf("%x", sha256.Sum256(snapshot.Terms))
+	}
+	return snapshot, nil
 }
 
 func validateLicenseText(text []byte) error {
