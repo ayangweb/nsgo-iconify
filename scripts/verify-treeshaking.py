@@ -9,7 +9,67 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACK = ROOT / "icons" / "lucide"
-SVG_DIR = PACK / "svg"
+
+SIMPLE_ESCAPES = {
+    "a": "\a",
+    "b": "\b",
+    "f": "\f",
+    "n": "\n",
+    "r": "\r",
+    "t": "\t",
+    "v": "\v",
+    "\\": "\\",
+    '"': '"',
+    "'": "'",
+}
+
+
+def unquote_go(literal):
+    """Decode a Go interpreted string literal without shelling out to Go."""
+    if len(literal) < 2 or literal[0] != '"' or literal[-1] != '"':
+        raise ValueError(f"not a quoted Go string: {literal[:40]}")
+    inner = literal[1:-1]
+    out = []
+    index = 0
+    while index < len(inner):
+        char = inner[index]
+        if char != "\\":
+            out.append(char)
+            index += 1
+            continue
+        escape = inner[index + 1]
+        if escape in SIMPLE_ESCAPES:
+            out.append(SIMPLE_ESCAPES[escape])
+            index += 2
+        elif escape == "x":
+            out.append(chr(int(inner[index + 2:index + 4], 16)))
+            index += 4
+        elif escape == "u":
+            out.append(chr(int(inner[index + 2:index + 6], 16)))
+            index += 6
+        elif escape == "U":
+            out.append(chr(int(inner[index + 2:index + 10], 16)))
+            index += 10
+        elif escape in "01234567":
+            out.append(chr(int(inner[index + 1:index + 4], 8)))
+            index += 4
+        else:
+            raise ValueError(f"unsupported Go escape \\{escape}")
+    return "".join(out)
+
+
+def load_payloads():
+    """Accessors keep the only copy of each SVG, so read the Go literals."""
+    payloads = {}
+    for path in sorted(pathlib.Path(p) for p in glob.glob(str(PACK / "*.go"))):
+        text = path.read_text()
+        if not re.search(r"func [A-Za-z0-9_]+\(\) \*core\.SVG", text):
+            continue
+        match = re.search(r"\.get\((\"(?:[^\"\\]|\\.)*\")\)", text)
+        if not match:
+            raise SystemExit(f"no SVG literal in {path}")
+        payloads[path.stem] = unquote_go(match.group(1))
+    return payloads
 
 
 def run(*args, cwd=ROOT):
@@ -19,17 +79,21 @@ def run(*args, cwd=ROOT):
 def main():
     icons = []
     symbols = {}
-    payloads = {}
     for path in sorted(pathlib.Path(p) for p in glob.glob(str(PACK / "*.go"))):
         match = re.search(r"func ([A-Za-z0-9_]+)\(\) \*core\.SVG", path.read_text())
         if match:
             name = path.stem
             icons.append(name)
             symbols[name] = match.group(1)
-            svg = (SVG_DIR / f"{name}.svg").read_bytes().strip()
-            payloads.setdefault(svg, []).append(name)
     if len(icons) < 100:
         raise SystemExit(f"Lucide package has {len(icons)} accessors; 100 are needed")
+    quoted = load_payloads()
+    payloads = {}
+    payloads_for_name = {}
+    for name in icons:
+        svg = quoted[name].encode().strip()
+        payloads_for_name[name] = svg
+        payloads.setdefault(svg, []).append(name)
     measurements = []
     with tempfile.TemporaryDirectory(prefix="nsgo-iconify-tree-") as tmp_name:
         tmp = pathlib.Path(tmp_name)
@@ -55,9 +119,7 @@ def main():
             run("go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w", "-o", str(binary), str(source))
             run(str(binary))  # Exercise the retained accessors, including parsing.
             payload = binary.read_bytes()
-            selected_payloads = {
-                (SVG_DIR / f"{name}.svg").read_bytes().strip() for name in selected
-            }
+            selected_payloads = {payloads_for_name[name] for name in selected}
             present_payloads = {svg for svg in payloads if svg in payload}
             unexpected = [svg for svg in present_payloads if svg not in selected_payloads]
             missing = [svg for svg in selected_payloads if svg not in present_payloads]
