@@ -47,6 +47,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Collection | Import path suffix | Accessors | Icon-data license |
 | --- | --- | ---: | --- |
 | @icons | `icons/at-icons` | 706 | MIT |
+| Academicons | `icons/academicons` | 158 | OFL-1.1 |
 | andrsrxn/icons | `icons/andrsrxn` | 3,394 | MIT |
 | Ant Design Icons | `icons/ant-design` | 1,888 | MIT |
 | Bootstrap Icons | `icons/bi` | 2,090 | MIT |
@@ -64,8 +65,10 @@ These complete packs are checked in and can be installed directly with `go get g
 | CoreUI Brands | `icons/cib` | 831 | CC0-1.0 |
 | CoreUI Free | `icons/cil` | 562 | CC-BY-4.0 |
 | Cryptocurrency Icons | `icons/cryptocurrency` | 489 | CC0-1.0 |
+| Cuida Icons | `icons/cuida` | 182 | Apache-2.0 |
 | Dinkie Icons | `icons/dinkie-icons` | 1,198 | MIT |
 | Element Plus | `icons/ep` | 293 | MIT |
+| Elusive Icons | `icons/el` | 304 | OFL-1.1 |
 | Emoji One (Monotone) | `icons/emojione-monotone` | 1,713 | CC-BY-4.0 |
 | Energy Icons | `icons/energy-icons` | 8,252 | MIT |
 | Entypo+ | `icons/entypo` | 321 | CC-BY-SA-4.0 |
@@ -110,8 +113,10 @@ These complete packs are checked in and can be installed directly with `go get g
 | Huge Icons | `icons/hugeicons` | 6,166 | MIT |
 | Humbleicons | `icons/humbleicons` | 288 | MIT |
 | IconaMoon | `icons/iconamoon` | 1,818 | CC-BY-4.0 |
+| Innowatio Font | `icons/iwwa` | 105 | Apache-2.0 |
 | Jam Icons | `icons/jam` | 940 | MIT |
 | Keyline Icons | `icons/keyline-icons` | 17,448 | MIT |
+| Ligature Symbols | `icons/ls` | 348 | OFL-1.1 |
 | Line Awesome | `icons/la` | 2,353 | Apache-2.0 |
 | Logos free icons | `icons/streamline-logos` | 1,362 | CC-BY-4.0 |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
@@ -119,7 +124,9 @@ These complete packs are checked in and can be installed directly with `go get g
 | Majesticons | `icons/majesticons` | 1,045 | MIT |
 | Maki | `icons/maki` | 604 | CC0-1.0 |
 | Map Icons | `icons/map` | 167 | OFL-1.1 |
+| Material Design Iconic Font | `icons/zmdi` | 885 | OFL-1.1 |
 | Material Design Icons | `icons/mdi` | 14,001 | Apache-2.0 |
+| Material Design Light | `icons/mdi-light` | 304 | OFL-1.1 |
 | Material Symbols | `icons/material-symbols` | 24,701 | Apache-2.0 |
 | Material Symbols Light | `icons/material-symbols-light` | 24,167 | Apache-2.0 |
 | Memes | `icons/streamline-memes` | 84 | CC-BY-4.0 |
@@ -130,11 +137,14 @@ These complete packs are checked in and can be installed directly with `go get g
 | Nonicons | `icons/nonicons` | 69 | MIT |
 | NRK Core Icons | `icons/nrk` | 637 | CC-BY-4.0 |
 | Octicons | `icons/octicon` | 988 | MIT |
+| OOUI | `icons/ooui` | 431 | MIT |
 | Open Iconic | `icons/oi` | 223 | MIT |
+| OpenSearch UI | `icons/oui` | 444 | Apache-2.0 |
 | OSM Icons | `icons/osmic` | 169 | CC0-1.0 |
 | Pepicons | `icons/pepicons` | 430 | CC-BY-4.0 |
 | Pepicons Print | `icons/pepicons-print` | 1,286 | CC-BY-4.0 |
 | Phosphor | `icons/ph` | 9,198 | MIT |
+| Pico-icon | `icons/picon` | 824 | OFL-1.1 |
 | Pinhead Map Icons | `icons/pinhead` | 3,287 | CC0-1.0 |
 | Pixel free icons | `icons/streamline-pixel` | 662 | CC-BY-4.0 |
 | Pixel Icon | `icons/pixel` | 578 | CC-BY-4.0 |
@@ -156,8 +166,16 @@ These complete packs are checked in and can be installed directly with `go get g
 | Subway Icon Set | `icons/subway` | 307 | CC-BY-4.0 |
 | Tabler Flags | `icons/tabler-flags` | 297 | MIT |
 | Tabler Icons | `icons/tabler` | 6,806 | MIT |
+| TopCoat Icons | `icons/topcoat` | 89 | Apache-2.0 |
+| Typicons | `icons/typcn` | 336 | CC-BY-SA-4.0 |
 | uiw icons | `icons/uiw` | 214 | MIT |
+| Unicons Monochrome | `icons/uim` | 298 | Apache-2.0 |
+| Unicons Solid | `icons/uis` | 190 | Apache-2.0 |
+| Vaadin Icons | `icons/vaadin` | 636 | Apache-2.0 |
 | Vadivam | `icons/vadivam` | 2,046 | MIT |
+| Vesper Icons | `icons/vs` | 172 | OFL-1.1 |
+| Weather Icons | `icons/wi` | 601 | OFL-1.1 |
+| Web Symbols Liga | `icons/websymbol` | 85 | OFL-1.1 |
 | WebHostingHub Glyphs | `icons/whh` | 2,125 | OFL-1.1 |
 | with icons | `icons/withicons` | 7,000 | MIT |
 | with icons Anime | `icons/withicons-anime` | 1,000 | MIT |
@@ -187,7 +205,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 287,598 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 140 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, garden, Material Icons, la, Material Symbols Light, Material Symbols, MDI, memory and Remix Icon also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 293,990 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 158 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
