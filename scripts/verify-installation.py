@@ -22,10 +22,14 @@ def run(*args, cwd=ROOT, env=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", default="HEAD", help="already pushed local Git revision (default: HEAD)")
+    parser.add_argument("--prefix", default="", help="comma-separated prefixes to install (default: every pack)")
     args = parser.parse_args()
     revision = run("git", "rev-parse", "--verify", args.revision + "^{commit}")
+    wanted = [part.strip() for part in args.prefix.split(",") if part.strip()]
     packs = []
     for manifest in sorted((ROOT / "icons").glob("*/upstream.json")):
+        if wanted and manifest.parent.name not in wanted:
+            continue
         meta = json.loads(manifest.read_text())
         name = meta["generated_files"][0]
         source = (manifest.parent / (name + ".go")).read_text()
@@ -68,9 +72,12 @@ def main():
             if prefix != pack["prefix"]:
                 raise RuntimeError(f"Unexpected pack in consumer output: {row}")
             pack["svg_size"] = size
-        installed = json.loads(run("go", "list", "-m", "-json", MODULE, cwd=folder, env=env))
-        if installed.get("Replace"):
-            raise RuntimeError("Consumer must install the public module without a local replacement")
+        for pack in packs:
+            installed = json.loads(run("go", "list", "-m", "-json", f"{MODULE}/icons/{pack['prefix']}", cwd=folder, env=env))
+            if installed.get("Replace"):
+                raise RuntimeError(f"{pack['prefix']} must install without a local replacement")
+            pack["module_version"] = installed["Version"]
+        installed = json.loads(run("go", "list", "-m", "-json", f"{MODULE}/icons/{packs[0]['prefix']}", cwd=folder, env=env))
 
     report = {
         "revision": revision,
@@ -79,8 +86,8 @@ def main():
         "go_version": run("go", "version"),
         "goos": run("go", "env", "GOOS"),
         "goarch": run("go", "env", "GOARCH"),
-        "method": "go get all bundled package paths at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
-        "limitations": "Tests the recorded revision and selected accessors only; does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
+        "method": f"go get {'every bundled pack module path' if not wanted else 'the selected pack module paths'} at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
+        "limitations": "Covers the recorded revision and one accessor per installed pack. Does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
         "collections": packs,
     }
     target = ROOT / "docs/installation-results.json"

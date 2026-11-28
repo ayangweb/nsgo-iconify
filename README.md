@@ -42,7 +42,7 @@ Some names share SVG data. Section alignment explains equal file sizes for small
 
 ## Included collections
 
-These complete packs are checked in and need no generation step. Packs no longer carry a second copy of every SVG, so the Git archive at HEAD is 338,279,675 bytes and fits Go's 500 MiB repository-download limit, but `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>` still fails: every pack is a package of the single root module, and Go also caps a module source tree at 500 MiB, which this repository's 1.6 GiB of Go sources exceeds. Until each pack becomes its own module, install from a clone with a `replace` directive. Counts include canonical entries and aliases, including hidden upstream entries.
+These complete packs are checked in and need no generation step. Each `icons/<prefix>` is its own Go module (`module github.com/ayangweb/nsgo-iconify/icons/<prefix>`, requiring NSGo), so `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest` fetches only that pack instead of the whole repository. Packs also no longer carry a second copy of every SVG, which keeps `git archive` at HEAD to 338,279,675 bytes, inside Go's 500 MiB limit for a repository fetched directly. The first fetch of a revision still slices that archive, so installing one pack takes roughly a minute; later packs reuse the cached clone. Counts include canonical entries and aliases, including hidden upstream entries.
 
 | Collection | Import path suffix | Accessors | Icon-data license |
 | --- | --- | ---: | --- |
@@ -229,7 +229,7 @@ These complete packs are checked in and need no generation step. Packs no longer
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 406,261 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` and one accessor call per package for an earlier revision, when the repository's module tree still fit the 500 MiB limit. Dropping the duplicated SVG assets cut `git archive` from 590,082,669 to 338,279,675 bytes, which clears the repository-download check, but `go get <pack>@<revision>` now stops at `module source tree too large (max size is 524288000 bytes)`: without a `go.mod` inside `icons/<prefix>` the whole root module's 1.6 GiB of sources must be zipped. Making each pack its own module would let Go slice only that pack. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json` and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 406,261 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 182 pack modules at the recorded revision plus one accessor call per pack; every pack module is also covered by in-repo `go test`/`go vet` in [docs/pack-module-results.json](docs/pack-module-results.json). Each pack carries its own `go.mod`; the root module keeps only the generator and library tests, so packs are tested per module rather than through `go test ./...`. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json` and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
@@ -442,7 +442,7 @@ core.Icon{SVG: mdi.Home()}
 core.Icon{SVG: tabler.Home()}
 ```
 
-The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, `LICENSE`, `ATTRIBUTION.md` and `upstream.json`; add `-svg-assets` to also write one standalone `.svg` per icon. Each pack includes its own unexported cache helper, so `-out` also works inside another Go module: the generated code depends only on NSGo, with no import of this repository's internal packages. For example, from this repository, run `go run ./cmd/iconiforge generate -set lucide -icons search,house -out ../my-app/icons`, then import the generated package using **your app's actual module path**. The destination module needs the NSGo dependency from this repository's `go.mod`.
+The optional `-out` and `-data` flags let you direct generation to another tree. Generation writes `.go` accessors, `LICENSE`, `ATTRIBUTION.md` and `upstream.json`; add `-svg-assets` to also write one standalone `.svg` per icon. Writing into this repository's `icons` directory also emits a pack `go.mod`; `-out` into another module keeps plain packages. Each pack includes its own unexported cache helper, so `-out` also works inside another Go module: the generated code depends only on NSGo, with no import of this repository's internal packages. For example, from this repository, run `go run ./cmd/iconiforge generate -set lucide -icons search,house -out ../my-app/icons`, then import the generated package using **your app's actual module path**. The destination module needs the NSGo dependency from this repository's `go.mod`.
 
 Each collection is prepared in a temporary sibling directory before replacing its existing pack. Validation, formatting and pruning errors preserve the previous pack; unmanaged files are copied into the replacement. Stale files are pruned only when named in that pack's prior generated manifest, and malformed manifests fail explicitly. This is per-collection replacement, not a transaction across several collections or the catalog/license locks. Avoid concurrent generation into the same pack. Review API removals or renames in the Git diff before updating an app.
 
@@ -480,12 +480,15 @@ The NSGo TSX bundler embeds local SVG assets in the application bundle and esbui
 ```sh
 go test ./...
 go vet ./...
-go test -race ./cmd/iconiforge ./icons/...
+go test -race ./cmd/iconiforge
+# Each pack is its own module; tests and vet run inside all 182 of them:
+python3 scripts/verify-packs.py
+cd examples/go && go build -o /dev/null ./... && cd ../..
 python3 scripts/verify-treeshaking.py
 # Downloads pinned collection JSON and tests temporary independent packs:
 python3 scripts/verify-collections.py
 # After pushing a revision, verify public installation (requires network):
-python3 scripts/verify-installation.py --revision HEAD
+python3 scripts/verify-installation.py --revision HEAD --prefix zondicons,lucide,bi
 # Records whole-collection findings, including unsupported icons:
 go run ./cmd/iconiforge audit -all > docs/compatibility-audit-results.json
 ```

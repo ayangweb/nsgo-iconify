@@ -1,126 +1,1286 @@
 {
-  "revision": "567fe5d76fc70aee06e0d425738fd45dd80d5c28",
-  "module": "github.com/ayangweb/nsgo-iconify",
-  "version": "v0.0.0-20261128060056-567fe5d76fc7",
+  "revision": "8c6a8aa874e070d3dc143e3edb98c1d95e0f1290",
+  "module": "github.com/ayangweb/nsgo-iconify/icons/academicons",
+  "version": "v0.0.0-20261128093743-8c6a8aa874e0",
   "go_version": "go version go1.27.4 darwin/arm64",
   "goos": "darwin",
   "goarch": "arm64",
-  "method": "go get all bundled package paths at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
-  "limitations": "Tests the recorded revision and selected accessors only; does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
+  "method": "go get every bundled pack module path at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
+  "limitations": "Covers the recorded revision and one accessor per installed pack. Does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
   "collections": [
+    {
+      "prefix": "academicons",
+      "icon": "academia",
+      "accessor": "Academia",
+      "svg_size": "448x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "andrsrxn",
+      "icon": "2fa",
+      "accessor": "Icon__2fa",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
     {
       "prefix": "ant-design",
       "icon": "account-book",
       "accessor": "AccountBook",
-      "svg_size": "1024x1024"
+      "svg_size": "1024x1024",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "at-icons",
+      "icon": "airplane",
+      "accessor": "Airplane",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "bi",
       "icon": "0-circle",
       "accessor": "Icon__0Circle",
-      "svg_size": "16x16"
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "boxicons",
+      "icon": "8-ball",
+      "accessor": "Icon__8Ball",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "brandico",
+      "icon": "amex",
+      "accessor": "Amex",
+      "svg_size": "1000x1000",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "bx",
       "icon": "abacus",
       "accessor": "Abacus",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "bxl",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "bxs",
+      "icon": "add-to-queue",
+      "accessor": "AddToQueue",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "bytesize",
+      "icon": "activity",
+      "accessor": "Activity",
+      "svg_size": "32x32",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "carbon",
       "icon": "3d-cursor",
       "accessor": "Icon__3dCursor",
-      "svg_size": "32x32"
+      "svg_size": "32x32",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "charm",
       "icon": "anchor",
       "accessor": "Anchor",
-      "svg_size": "16x16"
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "ci",
+      "icon": "add-column",
+      "accessor": "AddColumn",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "cib",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "32x32",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "cil",
+      "icon": "3d",
+      "accessor": "Icon__3d",
+      "svg_size": "512x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "circum",
+      "icon": "airport-sign-1",
+      "accessor": "AirportSign_1",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "clarity",
       "icon": "accessibility-1-line",
       "accessor": "Accessibility_1Line",
-      "svg_size": "36x36"
+      "svg_size": "36x36",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "codicon",
       "icon": "account",
       "accessor": "Account",
-      "svg_size": "16x16"
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "coolicons",
+      "icon": "accessibility",
+      "accessor": "Accessibility",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "covid",
+      "icon": "covid-19-virus-4",
+      "accessor": "Covid_19Virus_4",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "cryptocurrency",
+      "icon": "0xbtc",
+      "accessor": "Icon__0xbtc",
+      "svg_size": "32x32",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "cuida",
+      "icon": "alert-outline",
+      "accessor": "AlertOutline",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "dinkie-icons",
+      "icon": "abacus",
+      "accessor": "Abacus",
+      "svg_size": "12x12",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "doodle-icons",
+      "icon": "archive",
+      "accessor": "Archive",
+      "svg_size": "48x48",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "duo-icons",
+      "icon": "add-circle",
+      "accessor": "AddCircle",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "ei",
+      "icon": "archive",
+      "accessor": "Archive",
+      "svg_size": "50x50",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "el",
+      "icon": "address-book",
+      "accessor": "AddressBook",
+      "svg_size": "1200x1200",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "emojione-monotone",
+      "icon": "1st-place-medal",
+      "accessor": "Icon__1stPlaceMedal",
+      "svg_size": "64x64",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "energy-icons",
+      "icon": "a-frame-20",
+      "accessor": "AFrame_20",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "entypo",
+      "icon": "add-to-list",
+      "accessor": "AddToList",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "entypo-social",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "ep",
+      "icon": "add-location",
+      "accessor": "AddLocation",
+      "svg_size": "1024x1024",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "eva",
+      "icon": "activity-fill",
+      "accessor": "ActivityFill",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "evicons",
+      "icon": "accessible-charging",
+      "accessor": "AccessibleCharging",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "f7",
+      "icon": "airplane",
+      "accessor": "Airplane",
+      "svg_size": "56x56",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "1408x1792",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa-brands",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "448x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa-regular",
+      "icon": "address-book",
+      "accessor": "AddressBook",
+      "svg_size": "448x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa-solid",
+      "icon": "abacus",
+      "accessor": "Abacus",
+      "svg_size": "576x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa6-brands",
+      "icon": "42-group",
+      "accessor": "Icon__42Group",
+      "svg_size": "640x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa6-regular",
+      "icon": "address-book",
+      "accessor": "AddressBook",
+      "svg_size": "512x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa6-solid",
+      "icon": "0",
+      "accessor": "Icon__0",
+      "svg_size": "320x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa7-brands",
+      "icon": "11ty",
+      "accessor": "Icon__11ty",
+      "svg_size": "640x640",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fa7-regular",
+      "icon": "address-book",
+      "accessor": "AddressBook",
+      "svg_size": "640x640",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "fa7-solid",
       "icon": "0",
       "accessor": "Icon__0",
-      "svg_size": "640x640"
+      "svg_size": "640x640",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fad",
+      "icon": "adr",
+      "accessor": "Adr",
+      "svg_size": "256x256",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fe",
+      "icon": "activity",
+      "accessor": "Activity",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "feather",
       "icon": "activity",
       "accessor": "Activity",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "file-icons",
+      "icon": "1c",
+      "accessor": "Icon__1c",
+      "svg_size": "512x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fluent",
+      "icon": "access-time-20-filled",
+      "accessor": "AccessTime_20Filled",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fluent-mdl2",
+      "icon": "accept",
+      "accessor": "Accept",
+      "svg_size": "2048x2048",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fontelico",
+      "icon": "chrome",
+      "accessor": "Chrome",
+      "svg_size": "1000x1000",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "fontisto",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "19x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "formkit",
+      "icon": "add",
+      "accessor": "Add",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "game-icons",
+      "icon": "3d-glasses",
+      "accessor": "Icon__3dGlasses",
+      "svg_size": "512x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "garden",
+      "icon": "123-20",
+      "accessor": "Icon__123_20",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "geo",
+      "icon": "turf-along",
+      "accessor": "TurfAlong",
+      "svg_size": "100x100",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "ginetex",
+      "icon": "30c-fine-wash",
+      "accessor": "Icon__30cFineWash",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "gis",
+      "icon": "360",
+      "accessor": "Icon__360",
+      "svg_size": "100x100",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "glyphs",
+      "icon": "a",
+      "accessor": "A",
+      "svg_size": "80x80",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "gravity-ui",
+      "icon": "abbr-api",
+      "accessor": "AbbrApi",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "griddy-icons",
+      "icon": "activity",
+      "accessor": "Activity",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "guidance",
+      "icon": "24-hours",
+      "accessor": "Icon__24Hours",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "healthicons",
+      "icon": "0",
+      "accessor": "Icon__0",
+      "svg_size": "48x48",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "heroicons",
       "icon": "academic-cap",
       "accessor": "AcademicCap",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "heroicons-outline",
+      "icon": "academic-cap",
+      "accessor": "AcademicCap",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "heroicons-solid",
+      "icon": "academic-cap",
+      "accessor": "AcademicCap",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "hugeicons",
+      "icon": "1st-bracket",
+      "accessor": "Icon__1stBracket",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "humbleicons",
+      "icon": "activity",
+      "accessor": "Activity",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "ic",
+      "icon": "3d-rotation",
+      "accessor": "Icon__3dRotation",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "iconamoon",
+      "icon": "3d",
+      "accessor": "Icon__3d",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "iconito",
+      "icon": "almond",
+      "accessor": "Almond",
+      "svg_size": "1024x1024",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "iconmind",
+      "icon": "a-record-duotone-bold",
+      "accessor": "ARecordDuotoneBold",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "icons8",
+      "icon": "add-shopping-cart",
+      "accessor": "AddShoppingCart",
+      "svg_size": "32x32",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "iwwa",
+      "icon": "add",
+      "accessor": "Add",
+      "svg_size": "40x40",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "jam",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "keyline-icons",
+      "icon": "a-arrow-down",
+      "accessor": "AArrowDown",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "la",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "32x32",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "ls",
+      "icon": "0",
+      "accessor": "Icon__0",
+      "svg_size": "502x772",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "lucide",
       "icon": "a-arrow-down",
       "accessor": "AArrowDown",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "lucide-extended",
+      "icon": "ad-duotone",
+      "accessor": "AdDuotone",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "lucide-lab",
+      "icon": "ampersand-square",
+      "accessor": "AmpersandSquare",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "majesticons",
+      "icon": "academic-cap",
+      "accessor": "AcademicCap",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "maki",
+      "icon": "aerialway",
+      "accessor": "Aerialway",
+      "svg_size": "15x15",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "map",
+      "icon": "abseiling",
+      "accessor": "Abseiling",
+      "svg_size": "50x50",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "material-symbols",
       "icon": "10k",
       "accessor": "Icon__10k",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "material-symbols-light",
+      "icon": "10k",
+      "accessor": "Icon__10k",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "matita",
+      "icon": "activity",
+      "accessor": "Activity",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "mdi",
       "icon": "1-2-3",
       "accessor": "Icon__1_2_3",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "mdi-light",
+      "icon": "account",
+      "accessor": "Account",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "medical-icon",
+      "icon": "accessibility",
+      "accessor": "Accessibility",
+      "svg_size": "64x64",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "memory",
+      "icon": "account",
+      "accessor": "Account",
+      "svg_size": "22x22",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "meteor-icons",
+      "icon": "adobe",
+      "accessor": "Adobe",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "mi",
+      "icon": "add",
+      "accessor": "Add",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "mono-icons",
+      "icon": "add",
+      "accessor": "Add",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "mynaui",
+      "icon": "a-arrow-down",
+      "accessor": "AArrowDown",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "nimbus",
+      "icon": "accordion",
+      "accessor": "Accordion",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "nonicons",
+      "icon": "angular-16",
+      "accessor": "Angular_16",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "nrk",
+      "icon": "360",
+      "accessor": "Icon__360",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "octicon",
       "icon": "accessibility-16",
       "accessor": "Accessibility_16",
-      "svg_size": "16x16"
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "oi",
+      "icon": "account-login",
+      "accessor": "AccountLogin",
+      "svg_size": "8x8",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "ooui",
+      "icon": "add",
+      "accessor": "Add",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "osmic",
+      "icon": "airport-14",
+      "accessor": "Airport_14",
+      "svg_size": "14x14",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "oui",
+      "icon": "accessibility",
+      "accessor": "Accessibility",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "pajamas",
+      "icon": "abuse",
+      "accessor": "Abuse",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "pepicons",
+      "icon": "airplane",
+      "accessor": "Airplane",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "pepicons-print",
+      "icon": "airplane",
+      "accessor": "Airplane",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "ph",
       "icon": "acorn",
       "accessor": "Acorn",
-      "svg_size": "256x256"
+      "svg_size": "256x256",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "picon",
+      "icon": "2g",
+      "accessor": "Icon__2g",
+      "svg_size": "8x8",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "pinhead",
+      "icon": "0",
+      "accessor": "Icon__0",
+      "svg_size": "15x15",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "pixel",
+      "icon": "ad",
+      "accessor": "Ad",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "pixelarticons",
+      "icon": "4g",
+      "accessor": "Icon__4g",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "prime",
       "icon": "address-book",
       "accessor": "AddressBook",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "proicons",
+      "icon": "accessibility",
+      "accessor": "Accessibility",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "ri",
       "icon": "24-hours-fill",
       "accessor": "Icon__24HoursFill",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "rivet-icons",
+      "icon": "alarm",
+      "accessor": "Alarm",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "roentgen",
+      "icon": "acorn",
+      "accessor": "Acorn",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "si-glyph",
+      "icon": "abacus",
+      "accessor": "Abacus",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "sidekickicons",
+      "icon": "ad",
+      "accessor": "Ad",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "simple-icons",
       "icon": "1001tracklists",
       "accessor": "Icon__1001tracklists",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "simple-line-icons",
+      "icon": "action-redo",
+      "accessor": "ActionRedo",
+      "svg_size": "1024x1024",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "stash",
+      "icon": "airplane",
+      "accessor": "Airplane",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-block",
+      "icon": "arrowheads-down",
+      "accessor": "ArrowheadsDown",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-emojis",
+      "icon": "2",
+      "accessor": "Icon__2",
+      "svg_size": "48x48",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-flex",
+      "icon": "3d-coordinate-axis",
+      "accessor": "Icon__3dCoordinateAxis",
+      "svg_size": "14x14",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-flex-color",
+      "icon": "3d-coordinate-axis",
+      "accessor": "Icon__3dCoordinateAxis",
+      "svg_size": "14x14",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-freehand",
+      "icon": "accessories-remote-shutter",
+      "accessor": "AccessoriesRemoteShutter",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-freehand-color",
+      "icon": "accessories-remote-shutter",
+      "accessor": "AccessoriesRemoteShutter",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-logos",
+      "icon": "3ds-max-logo",
+      "accessor": "Icon__3dsMaxLogo",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-memes",
+      "icon": "all-the-things-meme",
+      "accessor": "AllTheThingsMeme",
+      "svg_size": "48x48",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-pixel",
+      "icon": "beauty-barber-light-sign",
+      "accessor": "BeautyBarberLightSign",
+      "svg_size": "32x32",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-plump",
+      "icon": "3d-coordinate-axis",
+      "accessor": "Icon__3dCoordinateAxis",
+      "svg_size": "48x48",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-plump-color",
+      "icon": "3d-coordinate-axis",
+      "accessor": "Icon__3dCoordinateAxis",
+      "svg_size": "48x48",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-sharp",
+      "icon": "3d-move",
+      "accessor": "Icon__3dMove",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "streamline-sharp-color",
+      "icon": "3d-move",
+      "accessor": "Icon__3dMove",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "subway",
+      "icon": "add",
+      "accessor": "Add",
+      "svg_size": "512x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "system-uicons",
+      "icon": "airplay",
+      "accessor": "Airplay",
+      "svg_size": "21x21",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     },
     {
       "prefix": "tabler",
       "icon": "12-hours",
       "accessor": "Icon__12Hours",
-      "svg_size": "24x24"
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "tabler-flags",
+      "icon": "abkhazia",
+      "accessor": "Abkhazia",
+      "svg_size": "30x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "temaki",
+      "icon": "abseiling",
+      "accessor": "Abseiling",
+      "svg_size": "50x50",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "topcoat",
+      "icon": "alert",
+      "accessor": "Alert",
+      "svg_size": "42x42",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "typcn",
+      "icon": "adjust-brightness",
+      "accessor": "AdjustBrightness",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "uim",
+      "icon": "500px",
+      "accessor": "Icon__500px",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "uis",
+      "icon": "airplay",
+      "accessor": "Airplay",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "uiw",
+      "icon": "adobe",
+      "accessor": "Adobe",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "uix",
+      "icon": "3d-anatomy-model",
+      "accessor": "Icon__3dAnatomyModel",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "uix-solid",
+      "icon": "3d-anatomy-model",
+      "accessor": "Icon__3dAnatomyModel",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "vaadin",
+      "icon": "abacus",
+      "accessor": "Abacus",
+      "svg_size": "16x16",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "vadivam",
+      "icon": "a-arrow-down",
+      "accessor": "AArrowDown",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "vs",
+      "icon": "0-square",
+      "accessor": "Icon__0Square",
+      "svg_size": "1792x1792",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "websymbol",
+      "icon": "archive",
+      "accessor": "Archive",
+      "svg_size": "1217x1000",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "whh",
+      "icon": "0",
+      "accessor": "Icon__0",
+      "svg_size": "768x1024",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "wi",
+      "icon": "alien",
+      "accessor": "Alien",
+      "svg_size": "30x30",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-anime",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-bauhaus",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-bento",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-brutal",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-christmas",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-clay",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-coquette",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-dock",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-glass",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-gothic",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-halloween",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-kawaii",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-liquid",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-lunar",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-luxe",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-pastel",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-plush",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-rangoli",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-retro",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-skeuo",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-soft3d",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-sticker",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-suite",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-utsav",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "withicons-valentine",
+      "icon": "a-large-small",
+      "accessor": "ALargeSmall",
+      "svg_size": "24x24",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "zmdi",
+      "icon": "3d-rotation",
+      "accessor": "Icon__3dRotation",
+      "svg_size": "512x512",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
+    },
+    {
+      "prefix": "zondicons",
+      "icon": "add-outline",
+      "accessor": "AddOutline",
+      "svg_size": "20x20",
+      "module_version": "v0.0.0-20261128093743-8c6a8aa874e0"
     }
   ]
 }

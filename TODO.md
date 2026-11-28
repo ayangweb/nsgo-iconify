@@ -67,9 +67,11 @@
 - [ ] 随 NSGo 版本更新重新核对 SVG 支持文档和解析器实现；升级 `go.mod` 中的 NSGo 依赖后，重新运行兼容性审计及代表性视觉验证。
 - [x] 删除每个包里重复存放的 `svg/` 资源（182 个包共约 1.6 GiB），`git archive` 从 590,082,669 字节降到 338,279,675 字节，通过 Go 的仓库下载上限。
 - [x] 生成器新增 `-svg-assets`：默认只写 `.go`（accessor 里的 SVG 字面量是唯一真源），需要给 TSX 打包时才额外产出独立 `.svg`；`generate -check` 会把残留的 `svg/*.svg` 报为 stale，182 个包的 `icons_gen_test.go` 改为「有资源时顺便比对尺寸」。
-- [ ] 公开 `go get` 仍未恢复：每个包都是根模块里的 package，没有自己的 `go.mod`，Go 会把根模块整棵 1.6 GiB 源码树打包，触发 `module source tree too large (max size is 524288000 bytes)`。要让 Go 只切出单个包，需要给每个 `icons/<prefix>` 生成 `go.mod`（各自成为独立模块），并相应调整根模块测试、CI 与 tree-shaking 脚本的引用方式。
+- [x] 每个 `icons/<prefix>` 现在是独立 Go 模块（自带 `go.mod`，require NSGo），`go get .../icons/<prefix>@<rev>` 只切该包，`module source tree too large` 已解决；182 个模块在 `8c6a8aa874` 上全部公开 `go get` 成功并逐个跑通一个 accessor（17m42）。
+- [x] 生成器只在输出目录是本仓库 `icons` 树时才写 `go.mod`；`-out` 到其他模块仍产出普通 package，原有嵌入用法不受影响。
+- [x] 测试与 CI 改为按模块执行：`scripts/verify-packs.py`（182 个模块并行 `go test`/`go vet`，69 秒，报告 `docs/pack-module-results.json`）、`examples/go` 独立模块、tree-shaking 改为消费模块 + `replace`，CI 增加对应步骤。
 - [ ] 监控仓库归档体积：以后再加集合时用 `git archive --format=zip HEAD | wc -c` 复核，必须保持在 500 MiB 以内，否则连仓库下载都会失败。
-- [ ] [`docs/installation-results.json`](docs/installation-results.json) 仍只记录旧的 19 包提交，需要用 `scripts/verify-installation.py --revision HEAD` 对 182 个包重跑并更新。
+- [x] [`docs/installation-results.json`](docs/installation-results.json) 已按 182 个独立模块在 `8c6a8aa874` 上重跑（`scripts/verify-installation.py --revision HEAD`）。
 
 ## 后续会话的建议顺序
 
