@@ -58,6 +58,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/fe"
 	"github.com/ayangweb/nsgo-iconify/icons/feather"
 	"github.com/ayangweb/nsgo-iconify/icons/file-icons"
+	"github.com/ayangweb/nsgo-iconify/icons/flowbite"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent"
 	"github.com/ayangweb/nsgo-iconify/icons/fluent-mdl2"
 	"github.com/ayangweb/nsgo-iconify/icons/fontelico"
@@ -267,6 +268,7 @@ var showcases = []showcase{
 	{"File Icons", "file-icons", "image", fileicons.Image()},
 	{"Flex color icons", "streamline-flex-color", "magnifying-glass", streamlineflexcolor.MagnifyingGlass()},
 	{"Flex free icons", "streamline-flex", "magnifying-glass", streamlineflex.MagnifyingGlass()},
+	{"Flowbite Icons", "flowbite", "add-column-after-outline", flowbite.AddColumnAfterOutline()},
 	{"Fluent UI MDL2", "fluent-mdl2", "search", fluentmdl2.Search()},
 	{"Fluent UI System Icons", "fluent", "search-32-light", fluent.Search_32Light()},
 	{"Font Awesome 4", "fa", "search", fa.Search()},

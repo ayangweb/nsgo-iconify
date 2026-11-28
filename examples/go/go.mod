@@ -58,6 +58,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/fe v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/feather v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/file-icons v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/flowbite v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fluent-mdl2 v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/fontelico v0.0.0
@@ -285,6 +286,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/fe => ../../icons/fe
 	github.com/ayangweb/nsgo-iconify/icons/feather => ../../icons/feather
 	github.com/ayangweb/nsgo-iconify/icons/file-icons => ../../icons/file-icons
+	github.com/ayangweb/nsgo-iconify/icons/flowbite => ../../icons/flowbite
 	github.com/ayangweb/nsgo-iconify/icons/fluent => ../../icons/fluent
 	github.com/ayangweb/nsgo-iconify/icons/fluent-mdl2 => ../../icons/fluent-mdl2
 	github.com/ayangweb/nsgo-iconify/icons/fontelico => ../../icons/fontelico
