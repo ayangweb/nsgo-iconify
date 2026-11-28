@@ -77,6 +77,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Energy Icons | `icons/energy-icons` | 8,252 | MIT |
 | Entypo+ | `icons/entypo` | 321 | CC-BY-SA-4.0 |
 | Entypo+ Social | `icons/entypo-social` | 76 | CC-BY-SA-4.0 |
+| Eva Icons | `icons/eva` | 490 | MIT |
 | EVicons | `icons/evicons` | 92 | MIT |
 | Evil Icons | `icons/ei` | 70 | MIT |
 | Feather Icon | `icons/fe` | 255 | MIT |
@@ -123,6 +124,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | IconaMoon | `icons/iconamoon` | 1,818 | CC-BY-4.0 |
 | Iconito Food | `icons/iconito` | 120 | MIT |
 | IconMind | `icons/iconmind` | 31,722 | MIT |
+| Icons8 Windows 10 Icons | `icons/icons8` | 234 | MIT |
 | Innowatio Font | `icons/iwwa` | 105 | Apache-2.0 |
 | Jam Icons | `icons/jam` | 940 | MIT |
 | Keyline Icons | `icons/keyline-icons` | 17,448 | MIT |
@@ -227,7 +229,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | with icons Valentine | `icons/withicons-valentine` | 1,000 | MIT |
 | Zondicons | `icons/zondicons` | 301 | MIT |
 
-The bundled packs contain 405,537 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 180 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
+The bundled packs contain 406,261 accessors in total. The [installation report](docs/installation-results.json) records a public `go get` of all 182 bundled packages and execution of one accessor from each in an independent consumer module; newly added packs require a post-push rerun. Package names drop dashes from the prefix (`icons/ant-design` declares `antdesign`, `icons/fa7-solid` declares `fa7solid`, `icons/material-symbols` declares `materialsymbols`, `icons/simple-icons` declares `simpleicons`, and the rest of the dashed prefixes likewise). Each pack includes its own `LICENSE`, `ATTRIBUTION.md`, `upstream.json`, SVG assets and test-only accessor catalog. Carbon, cuida, garden, Material Icons, iwwa, la, Material Symbols Light, Material Symbols, MDI, memory, oui, Remix Icon, topcoat, uim, uis and vaadin also include the complete Apache terms as `LICENSE-TERMS`.
 
 For example, install and use two different collections directly:
 
