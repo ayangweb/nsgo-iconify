@@ -47,6 +47,7 @@ These complete packs are checked in and can be installed directly with `go get g
 | Collection | Import path suffix | Accessors | Icon-data license |
 | --- | --- | ---: | --- |
 | Bootstrap Icons | `icons/bi` | 2,090 | MIT |
+| Heroicons | `icons/heroicons` | 1,297 | MIT |
 | Lucide | `icons/lucide` | 2,457 | ISC, with inherited Feather MIT notices |
 
 `icons/lucide` contains the pinned Iconify Lucide set: 2,209 canonical JSON entries and 248 aliases at the recorded source revision. This includes hidden upstream entries; the generated metadata separates canonical entries, aliases and hidden entries. Every accessor is a file such as `icons/lucide/search.go`, and its static source SVG is beside it under `icons/lucide/svg/search.svg`.
