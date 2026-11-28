@@ -388,6 +388,7 @@ A subset pack contains every entry of a partially compatible collection that NSG
 | Cryptocurrency Color Icons | `cryptocurrency-color` | 480 | 483 | 3 | CC0-1.0 |
 | Devicon Plain | `devicon-plain` | 874 | 876 | 2 | MIT |
 | Emoji One (v1) | `emojione-v1` | 1,528 | 1,529 | 1 | CC-BY-SA-4.0 |
+| EOS Icons | `eos-icons` | 243 | 253 | 10 | MIT |
 | Flowbite Icons | `flowbite` | 830 | 833 | 3 | MIT |
 | Fluent UI System Color Icons | `fluent-color` | 880 | 890 | 10 | MIT |
 | Fluent Emoji Flat | `fluent-emoji-flat` | 3,174 | 3,181 | 7 | MIT |

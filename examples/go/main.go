@@ -44,6 +44,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/energy-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/entypo"
 	"github.com/ayangweb/nsgo-iconify/icons/entypo-social"
+	"github.com/ayangweb/nsgo-iconify/icons/eos-icons"
 	"github.com/ayangweb/nsgo-iconify/icons/ep"
 	"github.com/ayangweb/nsgo-iconify/icons/eva"
 	"github.com/ayangweb/nsgo-iconify/icons/evicons"
@@ -281,6 +282,7 @@ var showcases = []showcase{
 	{"Energy Icons", "energy-icons", "search-20", energyicons.Search_20()},
 	{"Entypo+", "entypo", "magnifying-glass", entypo.MagnifyingGlass()},
 	{"Entypo+ Social", "entypo-social", "github", entyposocial.Github()},
+	{"EOS Icons", "eos-icons", "3d-print", eosicons.Icon__3dPrint()},
 	{"Eva Icons", "eva", "search-outline", eva.SearchOutline()},
 	{"EVicons", "evicons", "charging-station", evicons.ChargingStation()},
 	{"Evil Icons", "ei", "search", ei.Search()},

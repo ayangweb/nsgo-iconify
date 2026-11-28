@@ -44,6 +44,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/energy-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/entypo v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/entypo-social v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/eos-icons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/ep v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/eva v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/evicons v0.0.0
@@ -289,6 +290,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/energy-icons => ../../icons/energy-icons
 	github.com/ayangweb/nsgo-iconify/icons/entypo => ../../icons/entypo
 	github.com/ayangweb/nsgo-iconify/icons/entypo-social => ../../icons/entypo-social
+	github.com/ayangweb/nsgo-iconify/icons/eos-icons => ../../icons/eos-icons
 	github.com/ayangweb/nsgo-iconify/icons/ep => ../../icons/ep
 	github.com/ayangweb/nsgo-iconify/icons/eva => ../../icons/eva
 	github.com/ayangweb/nsgo-iconify/icons/evicons => ../../icons/evicons
