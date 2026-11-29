@@ -121,6 +121,7 @@ func TestAuditRejectsInvalidRequestsBeforeDownloadsAndOutput(t *testing.T) {
 		{"-set", "fixture,other", "-icons", "first"}, {"-set", "fixture,fixture"},
 		{"-set", "../escape"}, {"-set", "fixture", "-icons", "first,first"},
 		{"-set", "fixture,unknown"}, {"-set", "fixture", "unexpected"},
+		{"-set", "fixture", "-icons", ""}, {"-set", "fixture", "-icons", " , "},
 	} {
 		var output bytes.Buffer
 		err := audit(append(args, "-data", dir), &output)

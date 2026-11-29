@@ -355,6 +355,38 @@ func TestGenerateIconsFile(t *testing.T) {
 	}
 }
 
+func TestExplicitEmptySelectionsNeverExpandToACompletePack(t *testing.T) {
+	commit, info, lic := fixtureSet(t, fixtureSource)
+	dir := t.TempDir()
+	dataDir, out := filepath.Join(dir, "data"), filepath.Join(dir, "icons")
+	if err := saveCatalog(dataDir, commit, map[string]collection{"fixture": info}); err != nil {
+		t.Fatal(err)
+	}
+	if err := saveLicense(dataDir, "fixture", lic); err != nil {
+		t.Fatal(err)
+	}
+	if err := generateSet(t.Context(), commit, "fixture", info, []string{"first"}, out, lic, false, false); err != nil {
+		t.Fatal(err)
+	}
+	before := snapshotFiles(t, dir)
+	fixtureHTTP(t, nil)
+	for _, update := range []bool{false, true} {
+		for _, selection := range [][]string{
+			{"-icons", ""}, {"-icons", " , "}, {"-icons-file", ""},
+			{"-icons", "", "-icons-file", "selection.json"},
+		} {
+			args := append([]string{"-set", "fixture", "-data", dataDir, "-out", out}, selection...)
+			err := generate(args, update)
+			if err == nil || strings.Contains(err.Error(), "unexpected request") {
+				t.Fatalf("empty selection should fail before downloading: update=%v args=%v err=%v", update, selection, err)
+			}
+			if !reflect.DeepEqual(before, snapshotFiles(t, dir)) {
+				t.Fatal("empty selection changed the existing subset or generation inputs")
+			}
+		}
+	}
+}
+
 func TestUnknownUpdatedCollectionPreservesCatalog(t *testing.T) {
 	commit := strings.Repeat("c", 40)
 	fixtureHTTP(t, map[string]string{

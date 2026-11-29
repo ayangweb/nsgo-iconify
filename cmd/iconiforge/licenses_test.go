@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -133,6 +134,44 @@ func TestLicenseTextRejectsHTMLAndEmptyDocuments(t *testing.T) {
 	for _, text := range []string{"", " \n", "<!DOCTYPE html><html>License page</html>"} {
 		if err := validateLicenseText([]byte(text)); err == nil {
 			t.Errorf("accepted invalid license text %q", text)
+		}
+	}
+}
+
+func TestInvalidLicenseSelectionsFailBeforeAcquisitionOrWrites(t *testing.T) {
+	commit, info, _ := fixtureSet(t, fixtureSource)
+	dir := t.TempDir()
+	if err := saveCatalog(dir, commit, map[string]collection{"fixture": info}); err != nil {
+		t.Fatal(err)
+	}
+	before := snapshotFiles(t, dir)
+	fixtureHTTP(t, nil)
+	for _, selected := range []string{"fixture,unknown", "fixture,fixture", "fixture,../escape"} {
+		err := licenses([]string{"-set", selected, "-data", dir})
+		if err == nil || strings.Contains(err.Error(), "unexpected request") {
+			t.Fatalf("invalid license selection should fail before HTTP: %q: %v", selected, err)
+		}
+		if !reflect.DeepEqual(before, snapshotFiles(t, dir)) {
+			t.Fatal("invalid license selection changed existing inputs")
+		}
+	}
+}
+
+func TestLicenseCommandRefreshesEveryValidatedSelection(t *testing.T) {
+	commit, info, _ := fixtureSet(t, fixtureSource)
+	dir := t.TempDir()
+	if err := saveCatalog(dir, commit, map[string]collection{"fixture": info, "other": info}); err != nil {
+		t.Fatal(err)
+	}
+	text := "MIT License\nCopyright Fixture Authors\n"
+	fixtureHTTP(t, map[string]string{info.License.URL: text})
+	if err := licenses([]string{"-set", "fixture,other", "-data", dir}); err != nil {
+		t.Fatal(err)
+	}
+	for _, prefix := range []string{"fixture", "other"} {
+		loaded, err := loadLicense(dir, prefix, info.License)
+		if err != nil || string(loaded.Text) != text {
+			t.Fatalf("%s: missing or invalid refreshed lock: %v", prefix, err)
 		}
 	}
 }

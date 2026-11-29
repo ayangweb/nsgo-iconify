@@ -242,9 +242,13 @@ func generate(args []string, update bool) error {
 	packModules := isRepositoryIconTree(*outDir)
 	prefixes := split(*setsFlag)
 	requestedIcons := split(*iconsFlag)
-	if *iconsFile != "" {
-		if *iconsFlag != "" {
+	iconsProvided, fileProvided := flagProvided(fs, "icons"), flagProvided(fs, "icons-file")
+	if fileProvided {
+		if iconsProvided {
 			return errors.New("use either -icons or -icons-file, not both")
+		}
+		if *iconsFile == "" {
+			return errors.New("-icons-file requires a non-empty filename")
 		}
 		data, err := os.ReadFile(*iconsFile)
 		if err != nil {
@@ -256,6 +260,8 @@ func generate(args []string, update bool) error {
 		if len(requestedIcons) == 0 {
 			return errors.New("-icons-file must contain a non-empty JSON array of icon names")
 		}
+	} else if iconsProvided && len(requestedIcons) == 0 {
+		return errors.New("-icons requires a non-empty list of icon names; omit the flag to select every icon")
 	}
 	if *all && (!update || len(prefixes) > 0) {
 		return errors.New("use update -all without -set")
@@ -410,6 +416,16 @@ func split(value string) []string {
 		}
 	}
 	return out
+}
+
+func flagProvided(fs *flag.FlagSet, name string) bool {
+	provided := false
+	fs.Visit(func(f *flag.Flag) {
+		if f.Name == name {
+			provided = true
+		}
+	})
+	return provided
 }
 
 func latestCommit(ctx context.Context) (string, error) {

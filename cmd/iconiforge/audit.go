@@ -57,6 +57,9 @@ func audit(args []string, output io.Writer) error {
 		return err
 	}
 	prefixes, names := split(*setsFlag), split(*iconsFlag)
+	if flagProvided(fs, "icons") && len(names) == 0 {
+		return errors.New("-icons requires a non-empty list of icon names; omit the flag to select every icon")
+	}
 	if fs.NArg() != 0 || (*all && len(prefixes) != 0) || (!*all && len(prefixes) == 0) {
 		return errors.New("use audit -set PREFIX[,PREFIX...] or audit -all")
 	}

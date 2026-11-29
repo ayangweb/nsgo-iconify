@@ -44,11 +44,20 @@ func licenses(args []string) error {
 	if err != nil {
 		return err
 	}
+	// Validate the entire request before refreshing the first snapshot. A typo
+	// late in a comma-separated selection must not leave earlier locks changed.
+	seen := make(map[string]bool, len(prefixes))
 	for _, prefix := range prefixes {
-		info, ok := collections[prefix]
-		if !ok || !validIconName(prefix) {
+		if !validIconName(prefix) || seen[prefix] {
+			return fmt.Errorf("invalid or duplicate name %q", prefix)
+		}
+		if _, ok := collections[prefix]; !ok {
 			return fmt.Errorf("unknown Iconify prefix %q", prefix)
 		}
+		seen[prefix] = true
+	}
+	for _, prefix := range prefixes {
+		info := collections[prefix]
 		sourceURL := *urlFlag
 		if sourceURL == "" {
 			sourceURL = info.License.URL
