@@ -44,23 +44,11 @@ project test drawings. The library license does not replace artwork terms.
 
 ## Recorded review
 
-On 2026-11-29 the macOS arm64 capture was inspected visually: all nine cases are
-visible, labels fit, inherited tint works, the flag keeps its proportions, the
-Marko clip bands stay inside its shape, Firefox shows blended color transitions,
-the opacity sample shows lighter knobs, and the controlled transform moves the
-orange marker from the upper left to the lower right.
-
-- [macOS screenshot](native-rendering/darwin-arm64.png)
-- [macOS measurements](native-rendering/darwin-arm64.json)
-
-The fixed-layout captures were repeated and inspected on 2026-11-29 after the
-NSGo v0.4.0 migration, using [CI run 46250235852](https://github.com/ayangweb/nsgo-iconify/actions/runs/46250235852),
+The captures were inspected on 2026-11-29 with NSGo v0.4.0, using
+[CI run 46250235852](https://github.com/ayangweb/nsgo-iconify/actions/runs/46250235852),
 revision `2e630179061eaadff342c9e5a40ab7cd751647f4`. All three native capture
 jobs succeeded with NSGo v0.4.0 and Go 1.27.4. The checked-in files below are
-their original PNG/JSON artifacts. Each PNG is byte-for-byte identical to the
-previously reviewed NSGo v0.3.4 capture from [run 46241789168](https://github.com/ayangweb/nsgo-iconify/actions/runs/46241789168)
-(`cbbbc6d2cb620cadece46c73686a0c8a97884b00`); the JSON now records NSGo v0.4.0.
-The separate `darwin-arm64` files above preserve the initial historical capture.
+their original PNG/JSON artifacts.
 
 | Backend / target | Captured pixels | Screenshot | Measurements |
 | --- | --- | --- | --- |
@@ -69,9 +57,8 @@ The separate `darwin-arm64` files above preserve the initial historical capture.
 | Windows native, amd64 | 1000 × 660 | [Windows.png](native-rendering/Windows.png) | [Windows.json](native-rendering/Windows.json) |
 
 All nine drawings, labels and complete card borders fit the captured surfaces.
-The smaller macOS surface previously clipped the bottom cards; the reduced card
-height now fits, and the automated checks cover whole card bounds as well as
-icon bounds. On all three captures the parent tint is pink, the Firefox gradients
+The automated checks cover whole card bounds as well as icon bounds. On all
+three captures the parent tint is pink, the Firefox gradients
 blend, the Marko bands remain clipped, the translucent knobs are lighter than
 the rails, the flag retains its proportions and star positions, and the orange
 fixture marker moves from upper left to lower right after the transform.

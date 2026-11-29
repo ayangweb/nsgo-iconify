@@ -20,6 +20,11 @@ license correction or dependency security advisory. A metadata comparison cannot
 detect every changed SVG body or changed license text. The full review below
 remains necessary even when the catalog comparison is empty.
 
+Local `docs/upstream-status.json` and `docs/pack-module-results.json` are ignored
+working reports. Regenerate them with `check-upstream.py` and `verify-packs.py`;
+CI uploads its own reports for each run. Keep durable source/parser findings,
+installation qualifications and reviewed native samples under `docs`.
+
 ## Source or dependency update
 
 1. Start from a clean branch and record the current source pin and passing CI.
@@ -45,9 +50,14 @@ remains necessary even when the catalog comparison is empty.
 6. Keep the Go showcase import, representative accessor and require/replace
    entries synchronized for every added module. Tidy new module sums before
    checking them with read-only module mode.
-7. Run the commands below and inspect the native rendering samples. Commit and
-   push each reviewed module separately; a failed check must be fixed before
-   continuing with another module.
+7. Run the commands below and inspect the native rendering samples. Review each
+   module separately; a failed check must be fixed before continuing with
+   another module.
+
+Run one generator at a time. Individual pack replacement is staged, but catalog,
+license and multi-pack updates are not a global transaction. There is no
+cross-process output lock or power-loss recovery guarantee; keep changes under
+version control and review the complete diff.
 
 ```sh
 python3 -m unittest discover -s scripts -p 'test_*.py' -v
@@ -74,6 +84,12 @@ After pushing the implementation revision, run
 modules. It uses an independent consumer, `GOWORK=off`, no local replacement,
 public `go get`, and one accessor per module. Commit the resulting installation
 report separately, so its recorded implementation commit is already public.
+Each run uses a fresh module cache, resolves every requested module with
+`go list -m -json`, checks that each pseudo-version's commit suffix matches the
+requested revision and that returned Git origins match when present, then
+installs the exact versions. Installed versions and complete module coverage
+are checked before success. This check runs separately from pull-request CI
+because local or fork revisions may be unavailable at the public module path.
 Installation uses batches of 16 modules and prints each completed batch, with
 a 1,800-second timeout per batch. Use `--batch-size` or `--timeout` for a slower
 network; no single total timeout covers all modules. A failed run can be retried
@@ -99,6 +115,31 @@ nested module and needs its own `icons/PREFIX/vX.Y.Z` tag to publish that versio
 a root `vX.Y.Z` tag alone does not version all packs. Check the documented
 import and the exact tagged revision through the public install verifier before
 announcing a release.
+
+## Outstanding release checks
+
+The retained evidence from 2026-11-29 leaves two checks open:
+
+- **Default public installation:** the [all-module report](installation-results.json)
+  covers 259 modules at `f26717b91c8f5598849b41cb28871b5502a8063c` using
+  `GOPROXY=direct` and `GONOSUMDB=github.com/ayangweb/nsgo-iconify*`. Third-party
+  dependency checksum checks remained enabled. The [default-service report](installation-default-service-results.json)
+  records failed full-install attempts, most recently at
+  `cfcd399426a1ec9b077523659cb012de7a91cd73`: the first batch failed after three
+  attempts because the checksum service reported a GitHub connection failure.
+  The consumer build and accessor calls did not run. A successful single-pack
+  smoke test does not close this check. Rerun the full verifier at the intended
+  public revision with default proxy/checksum settings and no exemptions before
+  claiming all-module availability through those services.
+- **Repository archive size:** the recorded ZIP archive of `2e63017906` was
+  499,926,417 bytes, only 24,361,583 bytes below Go's 524,288,000-byte (500 MiB)
+  direct-download limit. Recalculate `git archive --format=zip REVISION | wc -c`
+  at the intended revision before adding packs or SVG assets. Nested modules can
+  still require a repository archive download.
+
+The recorded [Verify run at `cfcd399426`](https://github.com/ayangweb/nsgo-iconify/actions/runs/46270354911)
+passed all eight jobs. This is a historical code-check baseline; CI success does
+not close the separate public-installation check or prove later revisions.
 
 ## Upstream-dependent follow-up
 

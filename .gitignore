@@ -1,3 +1,6 @@
 # Pack modules commit their resolved go.sum so read-only module builds work.
 /examples/go/go
 /examples/go/bin/
+# Ephemeral checks are regenerated locally and uploaded as CI artifacts.
+/docs/pack-module-results.json
+/docs/upstream-status.json
