@@ -12,8 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODULE = "github.com/ayangweb/nsgo-iconify"
 
 
-def run(*args, cwd=ROOT, env=None):
-    result = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True)
+def run(*args, cwd=ROOT, env=None, timeout=1800):
+    result = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout)
     if result.returncode:
         raise RuntimeError(result.stdout + result.stderr)
     return result.stdout.strip()
@@ -26,8 +26,12 @@ def main():
     args = parser.parse_args()
     revision = run("git", "rev-parse", "--verify", args.revision + "^{commit}")
     wanted = [part.strip() for part in args.prefix.split(",") if part.strip()]
+    manifests = sorted((ROOT / "icons").glob("*/upstream.json"))
+    missing = set(wanted) - {path.parent.name for path in manifests}
+    if missing:
+        parser.error("unknown pack prefixes: " + ", ".join(sorted(missing)))
     packs = []
-    for manifest in sorted((ROOT / "icons").glob("*/upstream.json")):
+    for manifest in manifests:
         if wanted and manifest.parent.name not in wanted:
             continue
         meta = json.loads(manifest.read_text())

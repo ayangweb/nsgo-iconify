@@ -19,6 +19,29 @@ def load_script(name):
 
 generation = load_script("verify-generation")
 packs = load_script("verify-packs")
+installation = load_script("verify-installation")
+
+
+class InstallationTests(unittest.TestCase):
+    def test_unknown_prefix_cannot_silently_reduce_requested_coverage(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            pack = root / "icons" / "known"
+            pack.mkdir(parents=True)
+            (pack / "upstream.json").write_text("{}", encoding="utf-8")
+            with patch.object(installation, "ROOT", root), \
+                    patch.object(installation, "run", return_value="a" * 40) as run, \
+                    patch("sys.argv", ["verify-installation.py", "--prefix", "known,typo"]), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as error:
+                    installation.main()
+            self.assertEqual(error.exception.code, 2)
+            self.assertEqual(run.call_count, 1)  # Git revision only; no installation.
+
+    def test_public_network_commands_have_a_finite_timeout(self):
+        with patch.object(installation.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "ok", "")) as run:
+            self.assertEqual(installation.run("go", "get", "example.org/pack"), "ok")
+        self.assertGreater(run.call_args.kwargs["timeout"], 0)
 
 
 class GenerationTests(unittest.TestCase):
