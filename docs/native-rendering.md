@@ -53,14 +53,14 @@ orange marker from the upper left to the lower right.
 - [macOS screenshot](native-rendering/darwin-arm64.png)
 - [macOS measurements](native-rendering/darwin-arm64.json)
 
-The fixed-layout captures were repeated and inspected on 2026-11-29 during
-the production audit, using [CI run 46241789168](https://github.com/ayangweb/nsgo-iconify/actions/runs/46241789168),
-revision `cbbbc6d2cb620cadece46c73686a0c8a97884b00`. All three native capture
-jobs succeeded with NSGo v0.3.4 and Go 1.27.4. The checked-in files below are
-their original PNG/JSON artifacts. Each PNG is byte-for-byte identical to its
-previously reviewed capture from [run 46226256665](https://github.com/ayangweb/nsgo-iconify/actions/runs/46226256665)
-(`42ce411c5f6e6d1bd3ab5e9626381754f5df256b`, Go 1.27.3); the measurement files
-now record the patched toolchain.
+The fixed-layout captures were repeated and inspected on 2026-11-29 after the
+NSGo v0.4.0 migration, using [CI run 46250235852](https://github.com/ayangweb/nsgo-iconify/actions/runs/46250235852),
+revision `2e630179061eaadff342c9e5a40ab7cd751647f4`. All three native capture
+jobs succeeded with NSGo v0.4.0 and Go 1.27.4. The checked-in files below are
+their original PNG/JSON artifacts. Each PNG is byte-for-byte identical to the
+previously reviewed NSGo v0.3.4 capture from [run 46241789168](https://github.com/ayangweb/nsgo-iconify/actions/runs/46241789168)
+(`cbbbc6d2cb620cadece46c73686a0c8a97884b00`); the JSON now records NSGo v0.4.0.
+The separate `darwin-arm64` files above preserve the initial historical capture.
 
 | Backend / target | Captured pixels | Screenshot | Measurements |
 | --- | --- | --- | --- |

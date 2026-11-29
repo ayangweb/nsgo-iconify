@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-11-29T04:29:58.543745+00:00",
+  "checked_at": "2026-11-29T09:48:28.298903+00:00",
   "source_commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
   "upstream_commit": "91cddda5881a81d7bb535b0a6b24f72ce966d486",
   "source_update_available": true,
   "nsgo": {
-    "pinned": "v0.3.4",
+    "pinned": "v0.4.0",
     "latest": "v0.4.0",
-    "update_available": true
+    "update_available": false
   },
   "catalog_changes": {
     "added": [

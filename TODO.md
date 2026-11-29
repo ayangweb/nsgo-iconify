@@ -11,7 +11,7 @@
 
 ### 调研与接口
 
-- [x] 以 `go.mod` 锁定的 `github.com/nsgo-dev/nsgo v0.3.4` 为依据，检查 NSGo 的 `core.Icon`、`core.SVG`、SVG 解析能力及图标相关文档。
+- [x] 以 `go.mod` 锁定的 `github.com/nsgo-dev/nsgo v0.4.0` 为依据，检查 NSGo 的 `core.Icon`、`core.SVG`、SVG 解析能力及图标相关文档。
 - [x] 检查 NSGo 已有的 Lucide 图标包及生成器，按其真实使用方式接入；没有另造图标组件或猜测不存在的 API。
 - [x] 核实 Iconify 官方 `icon-sets` JSON、图标集合元数据和 Icônes 对 `@iconify/json` 的依赖关系。数据生成不依赖 Icônes 网站运行时。
 - [x] 采用按图标集分包、按图标导出函数的 API。当前调用形式为 `core.Icon{SVG: lucide.Search(), Label: "Search"}`；图标函数返回 `*core.SVG`。
@@ -78,23 +78,32 @@
 - [x] 安装脚本为临时网络故障增加有限重试；未知版本与校验不匹配立即失败，12 项脚本回归测试通过。根模块 `go test ./...`、`go vet ./...` 与生成器 race 测试通过。提交 `f50d0a875a` 的七个 CI 作业全部通过，覆盖三平台模块测试、示例编译、Tree Shaking、原生渲染以及完整生成与审计。
 - [x] 收尾复核：提交 `1fe4e96783` 的七个 CI 作业全部通过（[运行记录](https://github.com/ayangweb/nsgo-iconify/actions/runs/46231072811)），12 项脚本回归再次通过；安装报告中的 259 个 prefix 与入库清单一致。2026-11-29 默认服务重验 `f50d0a875a` 时，Go 在安装嵌套模块过程中查询根模块 pseudo-version，`sum.golang.org` 返回 404；保留该外部服务限制，未扩大 checksum 豁免范围。两个验证提交间的图标包、示例和生成器内容一致。
 
-### 生产可用性审计（本轮）
+### 生产可用性审计（NSGo v0.3.4 历史记录）
 
-- [x] 完成代码、架构、异常、并发、资源、安全、性能与边界检查，11 个独立修复均逐项测试、提交、推送；确切提交与验证见 [`docs/production-readiness.md`](docs/production-readiness.md)。
+- [x] 完成代码、架构、异常、并发、资源、安全、性能与边界检查，11 个独立修复均逐项测试、提交、推送；确切提交与验证见 [历史生产审计](https://github.com/ayangweb/nsgo-iconify/blob/3268630913c9b5c1a9dc82f60568bed98787f657/docs/production-readiness.md)。
 - [x] Go 最低版本统一为 1.27.4；根模块、示例的 Staticcheck 与含测试代码的 govulncheck 通过，加入持续 CI 门禁；两个工作流 Actions 升级到 Node.js 24 并锁定完整 SHA。
 - [x] `cbbbc6d2cb` 的八个 CI 作业全部通过（[运行记录](https://github.com/ayangweb/nsgo-iconify/actions/runs/46241789168)）；本地 259 模块 test/vet、全部生成检查、完整目录审计、独立集合检查、Tree Shaking、代表性缓存 race、14 项 Python 回归通过。
 - [x] 三平台原生截图证据更新为 Go 1.27.4；全部 259 模块已从公开 Git 安装并逐包调用一个 accessor，报告固定到 `cbbbc6d2cb`。
 - [x] 同一 revision 默认服务重验三次仍失败：checksum 服务返回 404，响应报告连接 GitHub 失败。原始环境及失败范围单列于 [`docs/installation-default-service-results.json`](docs/installation-default-service-results.json)，不将 direct/项目范围 checksum 豁免结果算作默认服务通过。
 - [x] 结论：固定依赖与受支持图标范围具备有条件生产基础；默认公共分发链路尚不能无条件判定就绪。无已知尚可本地修复的可复现运行时故障；保留外部服务、SVG/平台视觉、许可、归档余量与未来发布边界。
 
+### 生产可用性复核（NSGo v0.4.0，当前）
+
+- [x] 根模块、生成器模板、示例和全部 259 个图标模块统一到 NSGo v0.4.0；固定 Iconify pin 与现有 SVG/API 不变。
+- [x] 完成六项独立修复并逐项测试、提交和推送：只读生成检查拒绝符号链接；验证 manifest 绑定实际目录；CSS 属性名按大小写无关校验；禁止 HTTPS 下载降级；拒绝渲染器忽略的 paint/转义语法；构建路径含空格可用。
+- [x] 最终代码 `2e63017906` 的八个 CI 作业全部通过（[运行记录](https://github.com/ayangweb/nsgo-iconify/actions/runs/46250235852)），覆盖三个平台的全部 259 模块 test/vet、完整再生成、281 集合审计、独立集合、链接裁剪、原生渲染及静态/漏洞检查；16 项 Python 回归通过。
+- [x] 下载并核对最终代码 CI artifacts；三平台原生样例逐张目视复核，JSON 标注 NSGo v0.4.0；完整固定目录结果与已有报告一致。
+- [x] 全部 259 模块公开 Git 安装与逐包 accessor 调用通过，使用 direct/项目范围 checksum 豁免，确切资格保留在报告；默认服务在前四批 `go get` 后仍因 fontelico checksum 查询失败，未完成全量消费验证。
+- [x] 当前结论：固定依赖、受支持图标、受控构建条件下有条件达到生产使用标准；默认公共分发链路尚未全量通过。完整问题、提交、证据和剩余边界见 [`docs/production-readiness.md`](docs/production-readiness.md)。
+
 ## 条件性后续维护
 
-当前交付范围固定为 Iconify `2f52b4c291f69e6a5de6515a6188f1a5f63ff576` 与 NSGo v0.3.4。以下事项由上游支持或后续版本迁移触发，不属于当前固定版本尚未完成的实现：
+当前交付范围固定为 Iconify `2f52b4c291f69e6a5de6515a6188f1a5f63ff576` 与 NSGo v0.4.0。以下事项由上游支持或后续版本迁移触发，不属于当前固定版本尚未完成的实现：
 
 - 78 个部分兼容集合及六个整体拒绝集合仍有不受支持的 SVG。待 NSGo 支持相应特性（蒙版、滤镜、未处理的 stroke 属性等）后重新审计，再决定升级子集或新增完整包。
-- 月度检查已记录 NSGo v0.4.0 和 Iconify 新源候选；采用它们需要单独核对 SVG 文档、解析器、许可证及 API diff，重新执行全量验证和原生样例检查，不自动修改当前依赖。
+- NSGo v0.4.0 已完成依赖迁移和后续审计；Iconify 新源仍为候选，采用时需要单独核对 SVG 文档、解析器、许可证及 API diff，重新执行全量验证和原生样例检查，不自动修改当前 pin。
 - 仅在获得新的具体资产许可证据或明确改变分发政策时，重审 `docs/license-review.md` 中的排除决定。
-- Go 公开代理/校验服务能完成对应版本查询后，按默认环境重跑全部模块安装验证；2026-11-29 对 `cbbbc6d2cb` 的三次重试仍因 checksum 服务连接 GitHub 失败并返回 404，当前报告已覆盖公开 Git 源安装，但不替代默认服务可用性证据。
+- Go 公开代理/校验服务能完成对应版本查询后，按默认环境重跑全部模块安装验证；2026-11-29 对 `f26717b91c` 的第五批安装在三次有限尝试后仍因 fontelico checksum 查询返回 404 而失败。全部 259 模块公开 Git 源安装通过，但不替代默认服务可用性证据。
 
 ## 后续会话的建议顺序
 

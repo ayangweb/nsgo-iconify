@@ -1,7 +1,7 @@
 {
-  "revision": "cbbbc6d2cb620cadece46c73686a0c8a97884b00",
+  "revision": "f26717b91c8f5598849b41cb28871b5502a8063c",
   "date": "2026-11-29",
-  "command": "python3 scripts/verify-installation.py --revision cbbbc6d2cb",
+  "command": "python3 scripts/verify-installation.py --revision f26717b91c --timeout 600",
   "go_version": "go version go1.27.4 darwin/arm64",
   "go_environment": {
     "GOPROXY": "https://proxy.golang.org,direct",
@@ -11,9 +11,20 @@
     "GONOPROXY": ""
   },
   "status": "failed",
-  "stage": "go get: first batch (packs 1-16 of 259)",
+  "stage": "go get: fifth batch (packs 65-80 of 259)",
   "attempts": 3,
-  "completed_batches": 0,
-  "failure": "Go checksum service returned HTTP 404 for requested bitcoin-icons and brandico module versions; its response reports that its git ls-remote could not connect to github.com:443. Three bounded attempts failed in the first 16-pack batch. No default-service success report was produced.",
-  "limitations": "This records a failed external-service attempt, not a failing generated accessor or a successful default-service installation. Successful direct-Git evidence is recorded separately and does not replace this gate."
+  "completed_batches": 4,
+  "pack_modules_in_completed_batches": 64,
+  "failed_prefixes": [
+    "fontelico"
+  ],
+  "failure": "The first four 16-pack go get batches succeeded. The fifth batch failed on fontelico after three bounded attempts: sum.golang.org returned HTTP 404 and reported that its git ls-remote could not connect to github.com:443. The final consumer and per-module checks did not run; this is not a successful 64-pack functional verification.",
+  "error_excerpt": "go: downloading github.com/ayangweb/nsgo-iconify/icons/fontelico v0.0.0-20261129094648-f26717b91c8f\ngo: github.com/ayangweb/nsgo-iconify/icons/fontelico@f26717b91c8f5598849b41cb28871b5502a8063c: github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: verifying module: github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: reading https://sum.golang.org/lookup/github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: 404 Not Found\n\tserver response:\n\tnot found: github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: invalid version: git ls-remote -q --end-of-options https://github.com/ayangweb/nsgo-iconify in /tmp/gopath/pkg/mod/cache/vcs/d818209069996e6c2a31ec2fd757c715aae20532a2d61a4dd2cda768bffe7563: exit status 128:\n\t\tfatal: unable to access 'https://github.com/ayangweb/nsgo-iconify/': Failed to connect to github.com port 443 after 7 ms: Could not connect to server",
+  "limitations": "Records the default-service failure for this revision. A successful single-pack smoke test at 586af15cf1 does not establish all-pack availability. Qualified direct-Git verification is recorded separately and does not replace this gate.",
+  "fresh_recheck_after_direct_installation": {
+    "prefix": "fontelico",
+    "status": "failed",
+    "environment": "new independent module, default public proxy/checksum settings, no exemptions",
+    "error_excerpt": "github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: verifying module: github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: reading https://sum.golang.org/lookup/github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: 404 Not Found\n\tserver response:\n\tnot found: github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: invalid version: git ls-remote -q --end-of-options https://github.com/ayangweb/nsgo-iconify in /tmp/gopath/pkg/mod/cache/vcs/d818209069996e6c2a31ec2fd757c715aae20532a2d61a4dd2cda768bffe7563: exit status 128:\n\t\tfatal: unable to access 'https://github.com/ayangweb/nsgo-iconify/': Failed to connect to github.com port 443 after 7 ms: Could not connect to server"
+  }
 }
