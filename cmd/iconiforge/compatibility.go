@@ -116,6 +116,9 @@ func validateProperty(name, value, element string) error {
 		if name == "stop-color" && lower == "currentcolor" {
 			return fmt.Errorf("NSGo does not inherit currentColor in gradient stops")
 		}
+		if (name == "fill" || name == "stroke") && value != lower && (lower == "none" || lower == "context-fill" || lower == "context-stroke") {
+			return fmt.Errorf("NSGo does not implement SVG paint keyword spelling %q", value)
+		}
 	case "href":
 		if (element == "use" || element == "linearGradient" || element == "radialGradient") && value != "" && !strings.HasPrefix(value, "#") {
 			return fmt.Errorf("external SVG reference %q is not supported", value)
@@ -123,7 +126,13 @@ func validateProperty(name, value, element string) error {
 	}
 	switch name {
 	case "fill", "stroke", "clip-path", "marker", "marker-start", "marker-mid", "marker-end":
+		if strings.Contains(value, `\`) {
+			return fmt.Errorf("NSGo does not implement CSS escapes in SVG %s", name)
+		}
 		for _, match := range svgURLReferences.FindAllStringSubmatch(value, -1) {
+			if !strings.HasPrefix(match[0], "url(") {
+				return fmt.Errorf("NSGo requires lowercase url() in SVG %s references", name)
+			}
 			ref := strings.Trim(strings.TrimSpace(match[1]), `"'`)
 			if !strings.HasPrefix(ref, "#") || len(ref) == 1 {
 				return fmt.Errorf("external or empty SVG %s reference %q is not supported", name, ref)
@@ -135,6 +144,9 @@ func validateProperty(name, value, element string) error {
 
 func validateDeclarations(source, element string) error {
 	source = cssComments.ReplaceAllString(source, "")
+	if strings.Contains(source, `\`) {
+		return fmt.Errorf("NSGo does not implement CSS escapes in SVG declarations")
+	}
 	for _, declaration := range strings.Split(source, ";") {
 		name, value, ok := strings.Cut(declaration, ":")
 		if !ok {
@@ -167,7 +179,7 @@ func validateStylesheet(source string) error {
 			return fmt.Errorf("unsupported nested SVG CSS rule")
 		}
 		for _, selector := range strings.Split(selectors, ",") {
-			if selector = strings.TrimSpace(selector); selector == "" || strings.ContainsAny(selector, " \t\n\r>+~:[()") {
+			if selector = strings.TrimSpace(selector); selector == "" || strings.ContainsAny(selector, " \t\n\r>+~:[()\\") {
 				return fmt.Errorf("NSGo does not implement SVG CSS selector %q", selector)
 			}
 		}

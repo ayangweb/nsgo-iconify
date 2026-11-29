@@ -19,6 +19,10 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<path style="FILTER:url(#f)"/>`,
 		`<path style="Stroke-Miterlimit:10"/>`,
 		`<path style="FiLl:var(--color)"/>`,
+		`<path fill="NONE" d="M0 0h24v24z"/>`,
+		`<path fill="URL(#g)" d="M0 0h24v24z"/>`,
+		`<path fill="u\72l(#g)" d="M0 0h24v24z"/>`,
+		`<path style="f\69ll:red" d="M0 0h24v24z"/>`,
 		`<path stroke="var(--color)"/>`,
 		`<path stroke-miterlimit="10"/>`,
 		`<clipPath clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>`,
@@ -41,6 +45,7 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<style>path {mask:url(#m)}</style><path/>`,
 		`<style>path {MaSk:url(#m)}</style><path/>`,
 		`<style>path {STROKE:url(other.svg#g)}</style><path/>`,
+		`<style>.\61 {fill:red}</style><path class="a"/>`,
 	} {
 		t.Run(body, func(t *testing.T) {
 			svg := makeSVG(resolvedIcon{Width: 24, Height: 24, Body: body})
@@ -78,7 +83,7 @@ func TestSupportedSVGGeometryPaintAndCSS(t *testing.T) {
 	svg := makeSVG(resolvedIcon{Width: 24, Height: 16, Left: -2, Top: 3, Body: `
 		<metadata><custom:record xmlns:custom="urn:fixture">license</custom:record></metadata>
 		<title>Example</title><desc>Paint and geometry</desc>
-		<style>/* comment */ path.a, #p {fill:currentColor;fill-rule:evenodd}</style>
+		<style>/* comment */ path.a, #p {FiLl:currentColor;fill-rule:evenodd}</style>
 		<defs><linearGradient id="g"><stop stop-color="#ff0000"/><stop offset="1" stop-color="blue"/></linearGradient>
 		<clipPath id="c"><rect width="24" height="16"/></clipPath></defs>
 		<g clip-path="url(#c)" transform="translate(1 2)"><path class="a" d="M0 0h10v10z"/>
