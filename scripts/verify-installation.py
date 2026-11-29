@@ -19,11 +19,26 @@ def run(*args, cwd=ROOT, env=None, timeout=1800):
     return result.stdout.strip()
 
 
+def install_packs(packs, revision, folder, env, batch_size, timeout):
+    for start in range(0, len(packs), batch_size):
+        batch = packs[start:start + batch_size]
+        end = start + len(batch)
+        print(f"Installing packs {start + 1}-{end}/{len(packs)}: " +
+              ", ".join(pack["prefix"] for pack in batch), flush=True)
+        run("go", "get", *[f"{MODULE}/icons/{p['prefix']}@{revision}" for p in batch],
+            cwd=folder, env=env, timeout=timeout)
+        print(f"Installed {end}/{len(packs)} public pack modules", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", default="HEAD", help="already pushed local Git revision (default: HEAD)")
     parser.add_argument("--prefix", default="", help="comma-separated prefixes to install (default: every pack)")
+    parser.add_argument("--batch-size", type=int, default=16, help="pack modules per go get (default: 16)")
+    parser.add_argument("--timeout", type=int, default=1800, help="timeout in seconds for each installation batch (default: 1800)")
     args = parser.parse_args()
+    if args.batch_size < 1 or args.timeout < 1:
+        parser.error("--batch-size and --timeout must be positive")
     revision = run("git", "rev-parse", "--verify", args.revision + "^{commit}")
     wanted = [part.strip() for part in args.prefix.split(",") if part.strip()]
     manifests = sorted((ROOT / "icons").glob("*/upstream.json"))
@@ -48,7 +63,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="nsgo-iconify-installation-") as folder:
         run("go", "mod", "init", "example.org/iconify-consumer", cwd=folder, env=env)
         print(f"Installing {len(packs)} public packages at {revision}", flush=True)
-        run("go", "get", *[f"{MODULE}/icons/{p['prefix']}@{revision}" for p in packs], cwd=folder, env=env)
+        install_packs(packs, revision, folder, env, args.batch_size, args.timeout)
         imports = ['"fmt"', '"github.com/nsgo-dev/nsgo/core"']
         calls = []
         for index, pack in enumerate(packs):

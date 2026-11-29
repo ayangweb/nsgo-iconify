@@ -38,6 +38,28 @@ class UpstreamTests(unittest.TestCase):
 
 
 class InstallationTests(unittest.TestCase):
+    def test_batches_preserve_every_requested_module_at_the_exact_revision(self):
+        selected = [{"prefix": f"pack{index}"} for index in range(5)]
+        with patch.object(installation, "run") as run, \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            installation.install_packs(selected, "a" * 40, "/consumer", {"GOWORK": "off"}, 2, 90)
+        self.assertEqual([len(call.args) - 2 for call in run.call_args_list], [2, 2, 1])
+        requested = [arg for call in run.call_args_list for arg in call.args[2:]]
+        self.assertEqual(requested, [f"{installation.MODULE}/icons/pack{i}@{'a' * 40}" for i in range(5)])
+        for call in run.call_args_list:
+            self.assertEqual(call.kwargs, {"cwd": "/consumer", "env": {"GOWORK": "off"}, "timeout": 90})
+        self.assertIn("Installed 5/5 public pack modules", output.getvalue())
+
+    def test_invalid_batch_limits_fail_before_running_commands(self):
+        for flag in ["--batch-size", "--timeout"]:
+            with self.subTest(flag=flag), patch.object(installation, "run") as run, \
+                    patch("sys.argv", ["verify-installation.py", flag, "0"]), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as error:
+                    installation.main()
+            self.assertEqual(error.exception.code, 2)
+            run.assert_not_called()
+
     def test_unknown_prefix_cannot_silently_reduce_requested_coverage(self):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)
