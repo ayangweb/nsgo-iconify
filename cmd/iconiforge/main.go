@@ -581,47 +581,45 @@ func renderIcon(name string, resolve func(string) (resolvedIcon, error)) (genera
 // See @iconify/utils icon/merge.ts and icon-set/get-icon.ts.
 func newResolver(set iconSet) func(string) (resolvedIcon, error) {
 	resolved := make(map[string]resolvedIcon, len(set.Icons)+len(set.Aliases))
-	state := make(map[string]uint8, len(set.Icons)+len(set.Aliases))
-	var resolve func(string) (resolvedIcon, error)
-	resolve = func(iconName string) (resolvedIcon, error) {
-		if item, ok := resolved[iconName]; ok {
-			return item, nil
-		}
-		if state[iconName] == 1 {
-			return resolvedIcon{}, fmt.Errorf("alias cycle at %q", iconName)
-		}
-		state[iconName] = 1
-		defer func() {
-			// A read-only audit continues after failures. Do not leave a missing
-			// parent or failed chain marked as active for the next icon.
-			if state[iconName] != 2 {
-				delete(state, iconName)
-			}
-		}()
-		if icon, ok := set.Icons[iconName]; ok {
-			item := mergeProperties(resolvedIcon{Body: icon.Body, Width: 16, Height: 16}, set.iconProperties)
-			item = mergeProperties(item, icon.iconProperties)
-			resolved[iconName], state[iconName] = item, 2
-			return item, nil
-		}
-		alias, ok := set.Aliases[iconName]
-		if !ok {
-			return resolvedIcon{}, fmt.Errorf("unknown icon %q", iconName)
-		}
-		parent, err := resolve(alias.Parent)
-		if err != nil {
-			return resolvedIcon{}, fmt.Errorf("alias %q parent: %w", iconName, err)
-		}
-		item := mergeProperties(parent, alias.iconProperties)
-		resolved[iconName], state[iconName] = item, 2
-		return item, nil
-	}
 	return func(name string) (resolvedIcon, error) {
-		item, err := resolve(name)
-		if err == nil && (item.Width <= 0 || item.Height <= 0) {
-			err = fmt.Errorf("%q has invalid dimensions %gx%g", name, item.Width, item.Height)
+		// Iterate rather than recursing through source-controlled alias depth.
+		// Wrapping an error once per parent also used quadratic memory and could
+		// produce megabytes of diagnostics for a single invalid source icon.
+		var chain []string
+		seen := map[string]bool{}
+		current := name
+		var item resolvedIcon
+		for {
+			if cached, ok := resolved[current]; ok {
+				item = cached
+				break
+			}
+			if icon, ok := set.Icons[current]; ok {
+				item = mergeProperties(resolvedIcon{Body: icon.Body, Width: 16, Height: 16}, set.iconProperties)
+				item = mergeProperties(item, icon.iconProperties)
+				resolved[current] = item
+				break
+			}
+			if seen[current] {
+				return resolvedIcon{}, fmt.Errorf("alias %q: alias cycle at %q", name, current)
+			}
+			alias, ok := set.Aliases[current]
+			if !ok {
+				return resolvedIcon{}, fmt.Errorf("resolving %q: unknown icon %q", name, current)
+			}
+			seen[current] = true
+			chain = append(chain, current)
+			current = alias.Parent
 		}
-		return item, err
+		for i := len(chain) - 1; i >= 0; i-- {
+			aliasName := chain[i]
+			item = mergeProperties(item, set.Aliases[aliasName].iconProperties)
+			resolved[aliasName] = item
+		}
+		if item.Width <= 0 || item.Height <= 0 {
+			return item, fmt.Errorf("%q has invalid dimensions %gx%g", name, item.Width, item.Height)
+		}
+		return item, nil
 	}
 }
 

@@ -172,3 +172,34 @@ func BenchmarkTransformIcon(b *testing.B) {
 		transformIcon(icon, true, false, 1)
 	}
 }
+
+func TestDeepAliasChainsHaveBoundedErrorsAndRecover(t *testing.T) {
+	set := iconSet{Aliases: make(map[string]aliasData)}
+	const depth = 2000
+	for i := range depth {
+		set.Aliases[fmt.Sprintf("alias-%d", i)] = aliasData{Parent: fmt.Sprintf("alias-%d", i+1)}
+	}
+	resolve := newResolver(set)
+	for _, name := range []string{"alias-0", "alias-1"} {
+		_, err := resolve(name)
+		if err == nil || !strings.Contains(err.Error(), `unknown icon "alias-2000"`) {
+			t.Fatalf("missing parent was not reported: %v", err)
+		}
+		if len(err.Error()) > 512 {
+			t.Fatalf("alias failure expanded to %d bytes", len(err.Error()))
+		}
+	}
+	// A failed traversal must not poison subsequent valid/cyclic traversals.
+	set.Aliases["alias-2000"] = aliasData{Parent: "alias-1000"}
+	if _, err := resolve("alias-0"); err == nil || !strings.Contains(err.Error(), "cycle") {
+		t.Fatalf("cycle was not reported: %v", err)
+	}
+	set.Icons = map[string]iconData{"base": {Body: "<path/>"}}
+	set.Aliases["alias-2000"] = aliasData{Parent: "base"}
+	// newResolver takes the source by value; create a fresh resolver after adding
+	// the canonical map, and exercise a chain far beyond ordinary source depth.
+	resolve = newResolver(set)
+	if icon, err := resolve("alias-0"); err != nil || icon.Body != "<path/>" || icon.Width != 16 {
+		t.Fatalf("valid deep chain failed: %+v, %v", icon, err)
+	}
+}
