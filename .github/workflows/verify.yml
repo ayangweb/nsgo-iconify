@@ -24,6 +24,29 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
+  quality:
+    name: Static analysis and vulnerability checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            examples/go/go.sum
+      - name: Analyze generator and library tests
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - name: Analyze the native example
+        working-directory: examples/go
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - name: Check reachable vulnerabilities in the generator and TSX dependencies
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -test ./...
+      - name: Check reachable vulnerabilities in the native example
+        working-directory: examples/go
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -test ./...
+
   verify:
     timeout-minutes: 60
     strategy:

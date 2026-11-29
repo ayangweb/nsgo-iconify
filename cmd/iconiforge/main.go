@@ -35,7 +35,7 @@ const (
 	// only has to fetch that pack instead of the whole repository.
 	moduleRoot = "github.com/ayangweb/nsgo-iconify"
 	packDir    = "icons"
-	packGo     = "1.27.3"
+	packGo     = "1.27.4"
 	packNSGo   = "v0.3.4"
 	// A pack module builds with its own go.mod in read-only module mode. Go
 	// records the modules that NSGo's package graph pulls in for every target
@@ -525,7 +525,7 @@ func generateSet(ctx context.Context, commit, prefix string, info collection, na
 			return err
 		}
 		if previous := identifiers[icon.symbol]; previous != "" {
-			return fmt.Errorf("Go name collision: %q and %q both become %s", previous, name, icon.symbol)
+			return fmt.Errorf("generated Go name collision: %q and %q both become %s", previous, name, icon.symbol)
 		}
 		identifiers[icon.symbol] = name
 		outputs = append(outputs, icon)

@@ -2,7 +2,7 @@
 
 An offline, generated Iconify icon library for NSGo. Each icon is an independent Go source file, each Iconify prefix is its own Go package, and the generated API returns the `*core.SVG` value NSGo already renders. The complete collections listed below are included as importable Go packages; the generator accepts additional prefixes from the pinned Iconify catalog and checks their SVG compatibility before emitting a pack.
 
-Use the Go version and NSGo dependency declared in `go.mod` (currently Go 1.27.3 and NSGo v0.3.4). Install the included pack with:
+Use the Go version and NSGo dependency declared in `go.mod` (currently Go 1.27.4 and NSGo v0.3.4). Install the included pack with:
 
 ```sh
 go get github.com/ayangweb/nsgo-iconify/icons/lucide@latest

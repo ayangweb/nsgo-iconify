@@ -1,6 +1,6 @@
 module github.com/ayangweb/nsgo-iconify/icons/k8s
 
-go 1.27.3
+go 1.27.4
 
 require github.com/nsgo-dev/nsgo v0.3.4
 

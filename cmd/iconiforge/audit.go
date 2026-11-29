@@ -137,7 +137,7 @@ func inspectSet(set iconSet, names []string, listCompatible bool) collectionAudi
 	for _, name := range names {
 		icon, err := renderIcon(name, resolve)
 		if err == nil && len(owners[icon.symbol]) > 1 {
-			err = fmt.Errorf("Go name collision: %v all become %s", owners[icon.symbol], icon.symbol)
+			err = fmt.Errorf("generated Go name collision: %v all become %s", owners[icon.symbol], icon.symbol)
 		}
 		if err != nil {
 			row.Incompatible = append(row.Incompatible, auditFailure{name, err.Error()})
