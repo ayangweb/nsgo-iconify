@@ -366,12 +366,12 @@ Three filters decide whether a collection ships: every entry must pass the parse
 | Reason | Collections |
 | --- | --- |
 | Upstream terms conflict with the catalog label | `gg` — its current upstream license forbids commercial use and modification, while the catalog reports MIT |
-| Strong copyleft | `icomoon-free`, `wordpress`, `dashicons`, `gridicons`, `et`, `gala` — GPL data in a general-purpose library would bind every consumer |
+| Copyleft distribution policy | `icomoon-free`, `wordpress`, `dashicons`, `gridicons`, `et`, `gala` — excluded from default redistribution pending review of their individual GPL obligations |
 | Non-commercial only | `cbi` (CC BY-NC-SA 4.0), `ps` (CC BY-NC 4.0) |
-| No lockable upstream license text | `marketeq`, `wpf`, `foundation`, `raphael`, `weui`, `il` |
-| Partial collections whose license could not be locked | `unjs` |
+| Conflicting upstream terms | `wpf` (Good Boy License rather than catalog MIT); `unjs` (artwork provenance and website terms do not establish the catalog's Apache grant) |
+| Insufficient applicable upstream license text | `marketeq`, `foundation`, `raphael`, `weui`, `il` |
 
-Any of these can still be generated locally with the commands below when you accept its license terms; this repository simply does not redistribute them by default.
+The [license review](docs/license-review.md) records the checked sources and the condition for reconsidering each exclusion. Local generation also requires an applicable license snapshot; accepting a catalog label alone does not resolve conflicting or missing terms.
 
 ## Compatible subset packs
 

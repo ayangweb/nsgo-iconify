@@ -56,12 +56,12 @@
 - [x] IconOven 官方 `@iconoven/svg@1.0.1` 包的 18,236 个 SVG 文件与固定 Iconify 集合条目数相同；其版本化 `LICENSE` 明确许可 Stroke 图标为 MIT，已锁定许可文本并生成通过兼容审计的子集。
 - [x] Teenyicons 的官方 `teenyicons@0.4.1` 发布包保留完整 MIT 文本及原作者版权；锁定版本化许可证并生成 1,198 个兼容 accessor（排除 2 个不支持图标）。
 - [x] Struq 的官方 `@struq/icons@1.2.1` 发布包包含对应的 347 个名称和 MIT 全文；锁定版本化文本并生成 207 个兼容 accessor，140 个不支持条目仍不分发。
-- [ ] 继续核实 `unjs` 的权利人许可文本和对应源数据范围，再决定是否分发兼容子集。
+- [x] 复核 `unjs`：官方设计网站为 CC BY-NC-SA 4.0，部分标志源于 Noto，未建立目录 Apache-2.0 与具体美术资产的许可对应关系；决定暂不分发。证据见 `docs/license-review.md`。
 - [ ] 78 个集合仍有被拒绝图标，待 NSGo 支持相应 SVG 特性（蒙版、滤镜、未处理的 stroke 属性等）后重新审计，届时可把子集升级为完整包。
 
 ### 许可证
 
-- [ ] 15 个全量通过但未入库的集合：如要分发，需先完成许可证复核（GPL 与非商业条款需单独评估；缺少上游文本的集合需找到可锁定的许可证文件）。
+- [x] 完成 15 个全量通过但未入库集合的分发复核：保留 GPL、非商业、条款冲突和具体资产许可文本不足的排除决定；纠正 WPF 的目录 MIT 与实际 Good Boy License 冲突，未把 Raphaël 代码许可当成图标许可。逐项证据及重审条件见 `docs/license-review.md`。
 - [ ] 明确 Iconify 数据更新和许可证复核的维护节奏。目前已有手动 `update`、`catalog`、`licenses` 命令及 push / pull request CI，但没有周期性上游更新任务。
 - [ ] 每次更新后检查 pin 变化、图标新增/删除/重命名、许可证快照和生成 diff；更新 Tree Shaking 与兼容性报告，并审阅完整 Git diff。
 
