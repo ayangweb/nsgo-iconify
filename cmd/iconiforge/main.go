@@ -436,15 +436,24 @@ func fetchCatalog(commit string) (map[string]collection, error) {
 	if err := getJSON(context.Background(), url, &collections); err != nil {
 		return nil, err
 	}
-	if len(collections) == 0 {
-		return nil, errors.New("Iconify returned an empty collections catalog")
-	}
-	for prefix, info := range collections {
-		if !validIconName(prefix) || info.Name == "" || info.Author.Name == "" || info.License.SPDX == "" || info.License.URL == "" {
-			return nil, fmt.Errorf("collection %q has incomplete author/license metadata", prefix)
-		}
+	if err := validateCatalog(collections); err != nil {
+		return nil, err
 	}
 	return collections, nil
+}
+
+func validateCatalog(collections map[string]collection) error {
+	if len(collections) == 0 {
+		return errors.New("empty collections catalog")
+	}
+	for prefix, info := range collections {
+		// Official entries may omit the license URL. Keep their metadata;
+		// generation still requires a verified snapshot or an explicit URL.
+		if !validIconName(prefix) || info.Name == "" || info.Author.Name == "" || info.License.SPDX == "" {
+			return fmt.Errorf("collection %q has incomplete author/license metadata", prefix)
+		}
+	}
+	return nil
 }
 
 func saveCatalog(dataDir, commit string, collections map[string]collection) error {
@@ -488,6 +497,9 @@ func loadCatalog(dataDir string) (string, map[string]collection, error) {
 	}
 	var collections map[string]collection
 	if err := json.Unmarshal(catalogBytes, &collections); err != nil {
+		return "", nil, err
+	}
+	if err := validateCatalog(collections); err != nil {
 		return "", nil, err
 	}
 	return pin.Commit, collections, nil
