@@ -25,6 +25,12 @@ This is conservative source validation, not a complete SVG implementation or a v
 
 The source check also rejects external `url(...)` paint, clip and marker references (including CSS declarations), conditional rendering attributes, and `symbol` view boxes or transforms. CSS property names are checked case-insensitively, matching NSGo, while the SVG payload is preserved unchanged. CSS escapes, uppercase `URL(...)`, and paint-keyword spellings that NSGo ignores are rejected explicitly. NSGo resolves drawing references only inside the document, picks the first drawable `switch` child without evaluating conditions, and renders symbols as groups without their viewport or transform. Local references, unconditional switches, plain symbols and hyperlink destinations remain supported.
 
+SVG `transform-origin` and `transform-box`, plus CSS's independent `translate`, `rotate` and `scale` properties, are rejected because NSGo ignores them. Numeric SVG transform lists and the separate SVG text `rotate` attribute remain supported; this rule does not rewrite an authored transform into an approximation.
+
+Drawing elements and style sheets inside `metadata`, `title` or `desc` are also rejected. NSGo indexes their IDs and collects their CSS even inside these otherwise non-rendering subtrees, so treating them as unchecked metadata could hide active drawing content. Plain descriptive text and foreign-namespace license records remain supported.
+
+Stylesheet comments are replaced with whitespace during validation, matching NSGo's parser. This prevents a comment-separated selector from being approved as a compound selector when the renderer would skip it as an unsupported descendant selector.
+
 ## Go linker behavior
 
 Go compilation is package-based, not a JavaScript module bundler. The linker can still drop unreachable function symbols and data that only those functions reference. Each icon source file keeps its SVG literal inside the corresponding accessor and gives that accessor a separate zero-value cache. The collection is not referenced by an initializer, map, reflection table or generated runtime registry.

@@ -45,6 +45,15 @@ func validateSVG(source string) error {
 			}
 			stack = append(stack, name)
 			if metadataDepth > 0 || name == "metadata" || name == "title" || name == "desc" {
+				// NSGo still collects styles and indexes IDs below metadata.
+				// A hidden stylesheet can affect the whole drawing, and <use>
+				// can render a hidden shape that skipped our property checks.
+				if token.Name.Space == "" || token.Name.Space == "http://www.w3.org/2000/svg" {
+					switch name {
+					case "svg", "g", "a", "switch", "use", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "tspan", "defs", "symbol", "linearGradient", "radialGradient", "stop", "clipPath", "marker", "style":
+						return fmt.Errorf("NSGo can activate SVG <%s> inside metadata; keep drawing content outside metadata, title and desc", name)
+					}
+				}
 				metadataDepth++
 				continue
 			}
@@ -108,7 +117,7 @@ func validateProperty(name, value, element string) error {
 			return nil
 		}
 		return fmt.Errorf("NSGo does not implement SVG %s=%q", name, value)
-	case "stroke-miterlimit", "paint-order", "vector-effect", "stroke-alignment", "textLength", "lengthAdjust", "writing-mode", "unicode-bidi":
+	case "stroke-miterlimit", "paint-order", "vector-effect", "stroke-alignment", "textLength", "lengthAdjust", "writing-mode", "unicode-bidi", "transform-origin", "transform-box":
 		return fmt.Errorf("NSGo does not implement SVG %s", name)
 	case "stroke-linejoin":
 		if lower == "arcs" || lower == "miter-clip" {
@@ -169,9 +178,17 @@ func validateDeclarations(source, element string) error {
 		if strings.Contains(strings.ToLower(value), "!important") {
 			return fmt.Errorf("NSGo does not implement !important in SVG CSS")
 		}
+		name = strings.ToLower(strings.TrimSpace(name))
+		// NSGo reads SVG transform lists, but ignores CSS's independent
+		// transform properties. These cannot be approved as inert metadata.
+		// Keep this CSS-only: rotate is also a supported SVG text attribute.
+		switch name {
+		case "translate", "rotate", "scale":
+			return fmt.Errorf("NSGo does not implement SVG CSS %s", name)
+		}
 		// CSS property names are case-insensitive. Match NSGo's normalization
 		// before applying the source checks; XML attribute names retain case.
-		if err := validateProperty(strings.ToLower(strings.TrimSpace(name)), value, element); err != nil {
+		if err := validateProperty(name, value, element); err != nil {
 			return err
 		}
 	}
@@ -182,7 +199,9 @@ var cssComments = regexp.MustCompile(`(?s)/\*.*?\*/`)
 var svgURLReferences = regexp.MustCompile(`(?i)url\(\s*([^)]*)\)`)
 
 func validateStylesheet(source string) error {
-	source = cssComments.ReplaceAllString(source, "")
+	// Match NSGo's whitespace replacement. Removing comments outright could
+	// approve a compound selector that NSGo reads as a skipped descendant rule.
+	source = cssComments.ReplaceAllString(source, " ")
 	for strings.TrimSpace(source) != "" {
 		selectors, rest, ok := strings.Cut(source, "{")
 		if !ok || strings.Contains(selectors, "@") {

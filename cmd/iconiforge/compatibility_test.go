@@ -18,6 +18,12 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<path style="/* effect */filter:url(#f)"/>`,
 		`<path style="FILTER:url(#f)"/>`,
 		`<path style="Stroke-Miterlimit:10"/>`,
+		`<path transform="rotate(90)" transform-origin="12 12" d="M0 0h24v12z"/>`,
+		`<path style="transform-box:fill-box;transform-origin:center;transform:rotate(90deg)" d="M0 0h24v12z"/>`,
+		`<path style="translate:10px 5px" d="M0 0h24v12z"/>`,
+		`<path style="rotate:90deg" d="M0 0h24v12z"/>`,
+		`<path style="scale:2" d="M0 0h24v12z"/>`,
+		`<style>path {RoTaTe:90deg}</style><path d="M0 0h24v12z"/>`,
 		`<path style="FiLl:var(--color)"/>`,
 		`<path style="fill:/* paint */red" d="M0 0h24v24z"/>`,
 		`<path fill="blue" style="/* paint */fill:red" d="M0 0h24v24z"/>`,
@@ -46,6 +52,7 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<path requiredExtensions="urn:fixture"/>`,
 		`<svg viewBox="0 0 10 10"><path/></svg>`,
 		`<style>.a > path {fill:red}</style><path class="a"/>`,
+		`<style>path/* comment */.a {fill:red}</style><path class="a" fill="blue" d="M0 0h24v24z"/>`,
 		`<style>@media screen {path{fill:red}}</style><path/>`,
 		`<style>path {fill:red!important}</style><path/>`,
 		`<style>path {mask:url(#m)}</style><path/>`,
@@ -100,6 +107,26 @@ func TestSVGSourceValidationBoundsNestingBeforeParsing(t *testing.T) {
 	}
 }
 
+func TestSVGMetadataCannotIntroduceActiveContent(t *testing.T) {
+	for _, wrapper := range []string{"metadata", "title", "desc"} {
+		for _, content := range []string{
+			`<style>path{filter:url(#f)}</style>`,
+			`<style>path{fill:red}</style>`,
+			`<path id="hidden" d="M0 0h24v24z" style="filter:url(#f)"/>`,
+			`<custom:record xmlns:custom="urn:fixture"><style>path{fill:red}</style></custom:record>`,
+		} {
+			body := "<" + wrapper + ">" + content + "</" + wrapper + `><path d="M0 0h12v12z"/><use href="#hidden"/>`
+			svg := makeSVG(resolvedIcon{Width: 24, Height: 24, Body: body})
+			if _, err := core.ParseSVG([]byte(svg)); err != nil {
+				t.Fatal(err)
+			}
+			if err := validateSVG(svg); err == nil {
+				t.Fatalf("metadata hid active SVG from validation: %s", body)
+			}
+		}
+	}
+}
+
 func TestSupportedLocalReferencesAndUnconditionalSwitch(t *testing.T) {
 	svg := makeSVG(resolvedIcon{Width: 24, Height: 24, Body: `
 		<defs>
@@ -127,7 +154,8 @@ func TestSupportedSVGGeometryPaintAndCSS(t *testing.T) {
 		<defs><linearGradient id="g"><stop stop-color="#ff0000"/><stop offset="1" stop-color="blue"/></linearGradient>
 		<clipPath id="c"><rect width="24" height="16"/></clipPath></defs>
 		<g clip-path="url(#c)" transform="translate(1 2)"><path class="a" d="M0 0h10v10z"/>
-		<circle cx="5" cy="5" r="2" fill="url(#g)"/><path id="p" d="M0 0h1"/></g>`})
+		<circle cx="5" cy="5" r="2" fill="url(#g)"/><path id="p" d="M0 0h1"/></g>
+		<text x="1" y="12" rotate="15">SVG</text>`})
 	if err := validateSVG(svg); err != nil {
 		t.Fatal(err)
 	}
