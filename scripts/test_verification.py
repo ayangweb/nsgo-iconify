@@ -118,6 +118,34 @@ class UpstreamTests(unittest.TestCase):
 
 
 class InstallationTests(unittest.TestCase):
+    @staticmethod
+    def versions_for(packs, *_):
+        return {f"{installation.MODULE}/icons/{pack['prefix']}": "v0.0.0-20261129120000-aaaaaaaaaaaa"
+                for pack in packs}
+
+    def test_hash_queries_resolve_known_modules_before_installing_exact_versions(self):
+        selected = [{"prefix": "first"}, {"prefix": "second"}]
+        versions = self.versions_for(selected)
+        output = "\n".join(json.dumps({"Path": path, "Version": version, "Origin": {"Hash": "a" * 40}})
+                           for path, version in reversed(list(versions.items())))
+        with patch.object(installation, "run", return_value=output) as run:
+            resolved = installation.resolve_versions(selected, "a" * 40, "/consumer", {}, 90)
+        self.assertEqual(resolved, versions)
+        self.assertEqual(run.call_args.args[:5], ("go", "list", "-m", "-json", f"{installation.MODULE}/icons/first@{'a' * 40}"))
+        self.assertEqual(run.call_args.args[5], f"{installation.MODULE}/icons/second@{'a' * 40}")
+        self.assertEqual(run.call_args.kwargs, {"cwd": "/consumer", "env": {}, "timeout": 90})
+
+    def test_module_resolution_rejects_missing_duplicate_replaced_and_wrong_revision_results(self):
+        path = f"{installation.MODULE}/icons/first"
+        valid = {"Path": path, "Version": "v0.0.0-20261129120000-aaaaaaaaaaaa"}
+        for rows in [[], [valid, valid], [{**valid, "Path": installation.MODULE}],
+                     [{**valid, "Version": ""}], [{**valid, "Replace": {"Path": "/local"}}],
+                     [{**valid, "Version": "v0.0.0-20261129120000-bbbbbbbbbbbb"}],
+                     [{**valid, "Origin": {"Hash": "b" * 40}}]]:
+            with self.subTest(rows=rows), patch.object(installation, "run", return_value="\n".join(map(json.dumps, rows))):
+                with self.assertRaises(RuntimeError):
+                    installation.resolve_versions([{"prefix": "first"}], "a" * 40, "/consumer", {}, 90)
+
     def test_manifest_cannot_redirect_installation_to_another_pack(self):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)
@@ -137,11 +165,14 @@ class InstallationTests(unittest.TestCase):
     def test_batches_preserve_every_requested_module_at_the_exact_revision(self):
         selected = [{"prefix": f"pack{index}"} for index in range(5)]
         with patch.object(installation, "run") as run, \
+                patch.object(installation, "resolve_versions", side_effect=self.versions_for) as resolve, \
                 contextlib.redirect_stdout(io.StringIO()) as output:
             installation.install_packs(selected, "a" * 40, "/consumer", {"GOWORK": "off"}, 2, 90)
         self.assertEqual([len(call.args) - 2 for call in run.call_args_list], [2, 2, 1])
         requested = [arg for call in run.call_args_list for arg in call.args[2:]]
-        self.assertEqual(requested, [f"{installation.MODULE}/icons/pack{i}@{'a' * 40}" for i in range(5)])
+        self.assertEqual(requested, [f"{installation.MODULE}/icons/pack{i}@v0.0.0-20261129120000-aaaaaaaaaaaa" for i in range(5)])
+        self.assertEqual([call.args[1] for call in resolve.call_args_list], ["a" * 40] * 3)
+        self.assertEqual([len(call.args[0]) for call in resolve.call_args_list], [2, 2, 1])
         for call in run.call_args_list:
             self.assertEqual(call.kwargs, {"cwd": "/consumer", "env": {"GOWORK": "off"}, "timeout": 90})
         self.assertIn("Installed 5/5 public pack modules", output.getvalue())
@@ -160,12 +191,24 @@ class InstallationTests(unittest.TestCase):
         selected = [{"prefix": "first"}, {"prefix": "second"}]
         failure = RuntimeError("404 Not Found: invalid version: Failed to connect to github.com: Could not connect to server")
         with patch.object(installation, "run", side_effect=[failure, "ok", "ok"]) as run, \
+                patch.object(installation, "resolve_versions", side_effect=self.versions_for), \
                 patch.object(installation.time, "sleep") as sleep, \
                 contextlib.redirect_stdout(io.StringIO()):
             installation.install_packs(selected, "a" * 40, "/consumer", {"GOWORK": "off"}, 1, 90)
         self.assertEqual(run.call_count, 3)
         self.assertEqual(run.call_args_list[0], run.call_args_list[1])
         self.assertIn("/second@", run.call_args_list[2].args[2])
+        sleep.assert_called_once_with(60)
+
+    def test_transient_module_resolution_failure_retries_before_installing(self):
+        selected = [{"prefix": "first"}]
+        with patch.object(installation, "resolve_versions", side_effect=[RuntimeError("503 Service Unavailable"), self.versions_for(selected)]) as resolve, \
+                patch.object(installation, "run") as run, \
+                patch.object(installation.time, "sleep") as sleep, \
+                contextlib.redirect_stdout(io.StringIO()):
+            installation.install_packs(selected, "a" * 40, "/consumer", {}, 1, 90)
+        self.assertEqual(resolve.call_count, 2)
+        self.assertEqual(run.call_count, 1)
         sleep.assert_called_once_with(60)
 
     def test_permanent_errors_and_exhausted_retries_fail_installation(self):
@@ -175,6 +218,7 @@ class InstallationTests(unittest.TestCase):
                                       (subprocess.TimeoutExpired("go get", 90), 3)]:
             with self.subTest(error=str(error)), \
                     patch.object(installation, "run", side_effect=error) as run, \
+                    patch.object(installation, "resolve_versions", side_effect=self.versions_for), \
                     patch.object(installation.time, "sleep") as sleep, \
                     contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaises(type(error)):
@@ -323,7 +367,7 @@ class PackTests(unittest.TestCase):
             stderr, stdout = io.StringIO(), io.StringIO()
             with patch.object(packs, "PACKS", root / "icons"), \
                     patch.object(packs, "check", return_value=("fixture", {"test": "ok", "vet": "vet failed"})), \
-                    patch.object(packs.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "go version test", "")), \
+                    patch.object(packs, "run_command", return_value=subprocess.CompletedProcess([], 0, "go version test", "")), \
                     patch("sys.argv", ["verify-packs.py", "--prefix", "fixture", "--output", str(root / "report.json")]), \
                     contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
                 with self.assertRaises(SystemExit) as error:

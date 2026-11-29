@@ -36,15 +36,47 @@ def transient_install_error(error):
     ))
 
 
+def resolve_versions(packs, revision, folder, env, timeout):
+    # A hash passed to `go get` is an ambiguous package query: Go may probe
+    # ancestor modules, including this very large repository's root. Resolve
+    # the known nested modules first, then install their exact versions.
+    paths = {f"{MODULE}/icons/{pack['prefix']}" for pack in packs}
+    output = run("go", "list", "-m", "-json",
+                 *[f"{MODULE}/icons/{pack['prefix']}@{revision}" for pack in packs],
+                 cwd=folder, env=env, timeout=timeout)
+    decoder = json.JSONDecoder()
+    versions = {}
+    while output.strip():
+        module, end = decoder.raw_decode(output.lstrip())
+        output = output.lstrip()[end:]
+        path, version = module.get("Path"), module.get("Version")
+        if path not in paths or path in versions or not isinstance(version, str) or not version:
+            raise RuntimeError(f"Unexpected resolved module: {module}")
+        if version.rsplit("-", 1)[-1].lower() != revision[:12].lower():
+            raise RuntimeError(f"{path} resolved to a version for a different Git revision: {version}")
+        if module.get("Replace"):
+            raise RuntimeError(f"{path} must resolve without a replacement")
+        origin = module.get("Origin") or {}
+        if origin.get("Hash") and origin["Hash"] != revision:
+            raise RuntimeError(f"{path} resolved to a different Git revision")
+        versions[path] = version
+    if versions.keys() != paths:
+        raise RuntimeError("Module resolution did not cover every requested pack")
+    return versions
+
+
 def install_packs(packs, revision, folder, env, batch_size, timeout, attempts=3):
     for start in range(0, len(packs), batch_size):
         batch = packs[start:start + batch_size]
         end = start + len(batch)
         print(f"Installing packs {start + 1}-{end}/{len(packs)}: " +
               ", ".join(pack["prefix"] for pack in batch), flush=True)
+        versions = None
         for attempt in range(1, attempts + 1):
             try:
-                run("go", "get", *[f"{MODULE}/icons/{p['prefix']}@{revision}" for p in batch],
+                if versions is None:
+                    versions = resolve_versions(batch, revision, folder, env, timeout)
+                run("go", "get", *[f"{path}@{version}" for path, version in versions.items()],
                     cwd=folder, env=env, timeout=timeout)
                 break
             except (RuntimeError, subprocess.TimeoutExpired) as error:
@@ -56,6 +88,8 @@ def install_packs(packs, revision, folder, env, batch_size, timeout, attempts=3)
                       "Retrying the same batch in 60 seconds with checksum verification enabled",
                       flush=True)
                 time.sleep(60)
+        for pack in batch:
+            pack["resolved_module_version"] = versions[f"{MODULE}/icons/{pack['prefix']}"]
         print(f"Installed {end}/{len(packs)} public pack modules", flush=True)
 
 
@@ -64,8 +98,9 @@ def main():
     parser.add_argument("--revision", default="HEAD", help="already pushed local Git revision (default: HEAD)")
     parser.add_argument("--prefix", default="", help="comma-separated prefixes to install (default: every pack)")
     parser.add_argument("--batch-size", type=int, default=16, help="pack modules per go get (default: 16)")
-    parser.add_argument("--timeout", type=int, default=1800, help="timeout in seconds for each installation batch (default: 1800)")
+    parser.add_argument("--timeout", type=int, default=1800, help="timeout in seconds per resolution or installation command (default: 1800)")
     parser.add_argument("--attempts", type=int, default=3, help="attempts per batch for transient network failures (default: 3)")
+    parser.add_argument("--output", default=str(ROOT / "docs/installation-results.json"), help="installation evidence JSON path")
     args = parser.parse_args()
     if args.batch_size < 1 or args.timeout < 1 or args.attempts < 1:
         parser.error("--batch-size, --timeout and --attempts must be positive")
@@ -91,6 +126,11 @@ def main():
 
     env = dict(os.environ, GOWORK="off")
     with tempfile.TemporaryDirectory(prefix="nsgo-iconify-installation-") as folder:
+        # A public-install check must not depend on modules populated by a
+        # previous direct/checksum-excluded run. In particular, cached ancestor
+        # metadata can change Go's package-query probes. Keep checksum policy
+        # unchanged and exercise a genuinely independent module cache.
+        env["GOMODCACHE"] = str(pathlib.Path(folder) / "modcache")
         run("go", "mod", "init", "example.org/iconify-consumer", cwd=folder, env=env)
         print(f"Installing {len(packs)} public packages at {revision}", flush=True)
         install_packs(packs, revision, folder, env, args.batch_size, args.timeout, args.attempts)
@@ -125,6 +165,8 @@ def main():
             installed = json.loads(run("go", "list", "-m", "-json", f"{MODULE}/icons/{pack['prefix']}", cwd=folder, env=env))
             if installed.get("Replace"):
                 raise RuntimeError(f"{pack['prefix']} must install without a local replacement")
+            if installed.get("Version") != pack["resolved_module_version"]:
+                raise RuntimeError(f"{pack['prefix']} installed a different module version")
             pack["module_version"] = installed["Version"]
         installed = json.loads(run("go", "list", "-m", "-json", f"{MODULE}/icons/{packs[0]['prefix']}", cwd=folder, env=env))
 
@@ -137,14 +179,15 @@ def main():
         "goarch": run("go", "env", "GOARCH"),
         "go_environment": json.loads(run("go", "env", "-json", "GOPROXY", "GOSUMDB",
                                          "GONOSUMDB", "GOPRIVATE", "GONOPROXY", env=env)),
-        "method": f"go get {'every bundled pack module path' if not wanted else 'the selected pack module paths'} at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
+        "method": f"go list -m -json resolves {'every bundled pack module path' if not wanted else 'the selected pack module paths'} at the pushed revision; go get installs those exact versions in a temporary independent module and fresh module cache with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack; installed versions must match resolution; inherited proxy and checksum policy is recorded unchanged",
         "limitations": "Covers the recorded revision and one accessor per installed pack under the recorded Go environment. A direct or checksum-excluded run does not establish availability through the default public proxy/checksum services. Does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
         "collections": packs,
     }
-    target = ROOT / "docs/installation-results.json"
+    target = pathlib.Path(args.output)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2) + "\n")
     print(output)
-    print(f"Installed {report['module']}@{report['version']}; wrote {target.relative_to(ROOT)}")
+    print(f"Installed {report['module']}@{report['version']}; wrote {target}")
 
 
 if __name__ == "__main__":
