@@ -16,6 +16,9 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<path><animate attributeName="opacity"/></path>`,
 		`<path style="filter:url(#f)"/>`,
 		`<path style="/* effect */filter:url(#f)"/>`,
+		`<path style="FILTER:url(#f)"/>`,
+		`<path style="Stroke-Miterlimit:10"/>`,
+		`<path style="FiLl:var(--color)"/>`,
 		`<path stroke="var(--color)"/>`,
 		`<path stroke-miterlimit="10"/>`,
 		`<clipPath clipPathUnits="objectBoundingBox"><rect width="1" height="1"/></clipPath>`,
@@ -36,6 +39,8 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<style>@media screen {path{fill:red}}</style><path/>`,
 		`<style>path {fill:red!important}</style><path/>`,
 		`<style>path {mask:url(#m)}</style><path/>`,
+		`<style>path {MaSk:url(#m)}</style><path/>`,
+		`<style>path {STROKE:url(other.svg#g)}</style><path/>`,
 	} {
 		t.Run(body, func(t *testing.T) {
 			svg := makeSVG(resolvedIcon{Width: 24, Height: 24, Body: body})

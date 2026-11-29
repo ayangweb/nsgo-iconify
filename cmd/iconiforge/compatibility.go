@@ -143,7 +143,9 @@ func validateDeclarations(source, element string) error {
 		if strings.Contains(strings.ToLower(value), "!important") {
 			return fmt.Errorf("NSGo does not implement !important in SVG CSS")
 		}
-		if err := validateProperty(strings.TrimSpace(name), value, element); err != nil {
+		// CSS property names are case-insensitive. Match NSGo's normalization
+		// before applying the source checks; XML attribute names retain case.
+		if err := validateProperty(strings.ToLower(strings.TrimSpace(name)), value, element); err != nil {
 			return err
 		}
 	}
