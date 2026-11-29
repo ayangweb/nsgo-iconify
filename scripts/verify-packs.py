@@ -8,6 +8,8 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from pack_inventory import pack_manifests
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKS = ROOT / "icons"
 
@@ -39,16 +41,12 @@ def main():
     if args.jobs < 1 or args.timeout <= 0:
         parser.error("--jobs and --timeout must be positive")
 
-    available = {
-        manifest.parent.name for manifest in PACKS.glob("*/upstream.json")
-    }
-    if not available:
-        parser.error("no bundled pack manifests found")
     wanted = {p.strip() for p in args.prefix.split(",") if p.strip()}
-    missing = wanted - available
-    if missing:
-        parser.error("unknown pack prefixes: " + ", ".join(sorted(missing)))
-    prefixes = sorted(wanted or available)
+    try:
+        manifests = pack_manifests(PACKS, wanted)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    prefixes = [manifest.parent.name for manifest in manifests]
     for prefix in prefixes:
         if not (PACKS / prefix / "go.mod").is_file():
             raise SystemExit(f"{prefix} is not a pack module")

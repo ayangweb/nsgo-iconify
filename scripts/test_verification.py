@@ -23,6 +23,46 @@ installation = load_script("verify-installation")
 upstream = load_script("check-upstream")
 
 
+class InventoryTests(unittest.TestCase):
+    def test_missing_manifest_cannot_silently_reduce_any_verification_scope(self):
+        for module, script in [(generation, "verify-generation"), (packs, "verify-packs"),
+                               (installation, "verify-installation")]:
+            with self.subTest(script=script), tempfile.TemporaryDirectory() as folder:
+                root = pathlib.Path(folder)
+                tree = root / "icons"
+                for prefix in ["valid", "damaged"]:
+                    pack = tree / prefix
+                    pack.mkdir(parents=True)
+                    (pack / "go.mod").write_text("module example.org/" + prefix + "\n", encoding="utf-8")
+                (tree / "valid" / "upstream.json").write_text("{}", encoding="utf-8")
+                with patch.object(module, "ROOT", root), \
+                        patch.object(module, "PACKS", tree, create=True), \
+                        patch.object(module.subprocess, "run") as run, \
+                        patch("sys.argv", [script + ".py"]), \
+                        contextlib.redirect_stderr(io.StringIO()) as errors:
+                    # Installation resolves its revision before inspecting packs.
+                    if module is installation:
+                        run.return_value = subprocess.CompletedProcess([], 0, "a" * 40, "")
+                    with self.assertRaises(SystemExit) as error:
+                        module.main()
+                self.assertEqual(error.exception.code, 2)
+                self.assertIn("damaged", errors.getvalue())
+                self.assertIn("manifest", errors.getvalue())
+                self.assertEqual(run.call_count, 1 if module is installation else 0)
+
+    def test_explicit_selection_is_sorted_and_missing_selected_manifest_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tree = pathlib.Path(folder)
+            for prefix in ["first", "second", "damaged"]:
+                (tree / prefix).mkdir()
+            for prefix in ["first", "second"]:
+                (tree / prefix / "upstream.json").write_text("{}", encoding="utf-8")
+            manifests = generation.pack_manifests(tree, {"second", "first"})
+            self.assertEqual([path.parent.name for path in manifests], ["first", "second"])
+            with self.assertRaisesRegex(ValueError, "damaged.*manifest"):
+                generation.pack_manifests(tree, {"damaged"})
+
+
 class UpstreamTests(unittest.TestCase):
     def test_license_and_author_changes_are_reported_with_old_values(self):
         before = {"same": {"total": 1}, "removed": {},

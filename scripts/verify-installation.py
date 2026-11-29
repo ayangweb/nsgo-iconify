@@ -9,6 +9,8 @@ import subprocess
 import tempfile
 import time
 
+from pack_inventory import pack_manifests
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODULE = "github.com/ayangweb/nsgo-iconify"
 
@@ -68,14 +70,12 @@ def main():
         parser.error("--batch-size, --timeout and --attempts must be positive")
     revision = run("git", "rev-parse", "--verify", args.revision + "^{commit}")
     wanted = [part.strip() for part in args.prefix.split(",") if part.strip()]
-    manifests = sorted((ROOT / "icons").glob("*/upstream.json"))
-    missing = set(wanted) - {path.parent.name for path in manifests}
-    if missing:
-        parser.error("unknown pack prefixes: " + ", ".join(sorted(missing)))
+    try:
+        manifests = pack_manifests(ROOT / "icons", wanted)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     packs = []
     for manifest in manifests:
-        if wanted and manifest.parent.name not in wanted:
-            continue
         meta = json.loads(manifest.read_text())
         if meta.get("prefix") != manifest.parent.name:
             raise RuntimeError(f"Manifest prefix {meta.get('prefix')!r} does not match directory {manifest.parent.name!r}")

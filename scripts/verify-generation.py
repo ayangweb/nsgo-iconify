@@ -14,6 +14,8 @@ import sys
 import tempfile
 import time
 
+from pack_inventory import pack_manifests
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKS = ROOT / "icons"
 
@@ -27,15 +29,11 @@ def main():
         parser.error("--timeout must be positive")
     binary = os.environ.get("ICONIFORGE", str(ROOT / ("iconiforge.exe" if os.name == "nt" else "iconiforge")))
     failures = []
-    manifests = sorted(PACKS.glob("*/upstream.json"))
-    if not manifests:
-        parser.error("no bundled pack manifests found")
     wanted = {p.strip() for p in args.prefix.split(",") if p.strip()}
-    if wanted:
-        missing = wanted - {p.parent.name for p in manifests}
-        if missing:
-            parser.error("unknown pack prefixes: " + ", ".join(sorted(missing)))
-        manifests = [p for p in manifests if p.parent.name in wanted]
+    try:
+        manifests = pack_manifests(PACKS, wanted)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     subsets = 0
     for index, manifest in enumerate(manifests, 1):
         data = json.loads(manifest.read_text())
