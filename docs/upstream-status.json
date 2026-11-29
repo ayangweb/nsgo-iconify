@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-11-29T04:29:58.543745+00:00",
+  "source_commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
+  "upstream_commit": "91cddda5881a81d7bb535b0a6b24f72ce966d486",
+  "source_update_available": true,
+  "nsgo": {
+    "pinned": "v0.3.4",
+    "latest": "v0.4.0",
+    "update_available": true
+  },
+  "catalog_changes": {
+    "added": [
+      "iconaut",
+      "noviair",
+      "noviair-light",
+      "pullo"
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "prefix": "cbi",
+        "fields": {
+          "total": {
+            "before": 1817,
+            "after": 1818
+          }
+        }
+      },
+      {
+        "prefix": "codicon",
+        "fields": {
+          "total": {
+            "before": 657,
+            "after": 661
+          }
+        }
+      },
+      {
+        "prefix": "healthicons",
+        "fields": {
+          "total": {
+            "before": 2128,
+            "after": 2126
+          }
+        }
+      },
+      {
+        "prefix": "keyline-icons",
+        "fields": {
+          "total": {
+            "before": 17352,
+            "after": 19040
+          }
+        }
+      },
+      {
+        "prefix": "lucide",
+        "fields": {
+          "total": {
+            "before": 2123,
+            "after": 2140
+          }
+        }
+      },
+      {
+        "prefix": "openmoji",
+        "fields": {
+          "total": {
+            "before": 4548,
+            "after": 4549
+          }
+        }
+      },
+      {
+        "prefix": "pinhead",
+        "fields": {
+          "total": {
+            "before": 2847,
+            "after": 2870
+          }
+        }
+      },
+      {
+        "prefix": "selfhst",
+        "fields": {
+          "total": {
+            "before": 7485,
+            "after": 7492
+          }
+        }
+      },
+      {
+        "prefix": "thesvg",
+        "fields": {
+          "total": {
+            "before": 3810,
+            "after": 3811
+          }
+        }
+      },
+      {
+        "prefix": "thesvg-color",
+        "fields": {
+          "total": {
+            "before": 5239,
+            "after": 5243
+          }
+        }
+      }
+    ]
+  },
+  "limitations": "Metadata comparison only. Icon bodies and upstream license text can change without catalog changes. No pins, license locks, dependencies or packs were updated.",
+  "review_guide": "docs/maintenance.md"
+}

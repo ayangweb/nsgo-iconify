@@ -62,8 +62,8 @@
 ### 许可证
 
 - [x] 完成 15 个全量通过但未入库集合的分发复核：保留 GPL、非商业、条款冲突和具体资产许可文本不足的排除决定；纠正 WPF 的目录 MIT 与实际 Good Boy License 冲突，未把 Raphaël 代码许可当成图标许可。逐项证据及重审条件见 `docs/license-review.md`。
-- [ ] 明确 Iconify 数据更新和许可证复核的维护节奏。目前已有手动 `update`、`catalog`、`licenses` 命令及 push / pull request CI，但没有周期性上游更新任务。
-- [ ] 每次更新后检查 pin 变化、图标新增/删除/重命名、许可证快照和生成 diff；更新 Tree Shaking 与兼容性报告，并审阅完整 Git diff。
+- [x] 确定月度维护节奏：新增只读的 `Review upstream updates` GitHub Actions（每月 1 日 03:00 UTC，可手动执行）及 `scripts/check-upstream.py`，比较 Iconify 上游元数据与 NSGo 版本，不自动修改 pin 或许可证。首份比较见 `docs/upstream-status.json`。
+- [x] 在 `docs/maintenance.md` 固化每次更新时的 pin、API 增删、许可证、完整生成 diff、全部模块检查、Tree Shaking、完整审计、公开安装和多模块发布标签流程；CI 已改为 `audit -all`，不再只审计 20 个集合。
 
 ### 原生渲染与发布
 

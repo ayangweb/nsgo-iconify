@@ -20,6 +20,21 @@ def load_script(name):
 generation = load_script("verify-generation")
 packs = load_script("verify-packs")
 installation = load_script("verify-installation")
+upstream = load_script("check-upstream")
+
+
+class UpstreamTests(unittest.TestCase):
+    def test_license_and_author_changes_are_reported_with_old_values(self):
+        before = {"same": {"total": 1}, "removed": {},
+                  "changed": {"license": {"spdx": "MIT"}, "author": {"name": "A"}}}
+        after = {"same": {"total": 1}, "added": {},
+                 "changed": {"license": {"spdx": "CC-BY-NC-4.0"}, "author": {"name": "B"}}}
+        report = upstream.compare_catalogs(before, after)
+        self.assertEqual(report["added"], ["added"])
+        self.assertEqual(report["removed"], ["removed"])
+        self.assertEqual([r["prefix"] for r in report["changed"]], ["changed"])
+        self.assertEqual(report["changed"][0]["fields"]["license"]["before"], {"spdx": "MIT"})
+        self.assertEqual(before["changed"]["author"], {"name": "A"})
 
 
 class InstallationTests(unittest.TestCase):

@@ -588,6 +588,17 @@ The generator validates all selected SVGs before writing a pack. `icons/lucide/u
 
 GitHub Actions runs the Go suite, vet, race checks, every bundled pack module, the Go example build and executable payload checks on Linux, macOS and Windows. Pack verification uses two workers, bounded Go build parallelism, per-command timeouts and live completion logs. A separate Linux job checks all pinned generated packs, verifies the additional collections and repeats the complete collection audit. Large subset selections are passed through `-icons-file` (a JSON array of names) to avoid platform command-line length limits. Measured reports are uploaded as workflow artifacts; binary sizes are measurements, not fixed cross-platform thresholds. Normal Go tests use local fixtures and dependency caches; source regeneration and collection verification require network access.
 
+## Maintenance
+
+The monthly **Review upstream updates** workflow compares the pinned Iconify
+catalog and NSGo dependency with upstream and uploads a report for review. Run
+`python3 scripts/check-upstream.py` for the same check locally. It does not change
+source pins, license snapshots or packs. See the [maintenance guide](docs/maintenance.md)
+for update review, complete validation, public installation checks and nested
+module release tagging. The [recorded comparison](docs/upstream-status.json) is
+a dated observation, not an automatic upgrade or a promise to track every new
+upstream revision in the current compatibility scope.
+
 ## Verified upstream references
 
 - [NSGo Icons architecture and `core.Icon`](https://github.com/nsgo-dev/nsgo/blob/main/docs/architecture/icons.md)
