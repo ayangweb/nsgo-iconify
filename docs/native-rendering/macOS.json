@@ -1,0 +1,374 @@
+{
+  "goos": "darwin",
+  "goarch": "arm64",
+  "go_version": "go1.27.3",
+  "nsgo_module": "github.com/nsgo-dev/nsgo v0.3.4",
+  "png": "macOS.png",
+  "pixel_size": [
+    1000,
+    642
+  ],
+  "samples": [
+    {
+      "name": "Monochrome",
+      "source": "lucide:search",
+      "svg_size": [
+        24,
+        24
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 128,
+          "Y": 96
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 20,
+          "Y": 85
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 136,
+          "Y": 104
+        },
+        "Max": {
+          "X": 216,
+          "Y": 184
+        }
+      },
+      "nonwhite_pixels": 1995,
+      "red_pixels": 0
+    },
+    {
+      "name": "Inherited currentColor",
+      "source": "lucide:search (parent color)",
+      "svg_size": [
+        24,
+        24
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 452,
+          "Y": 96
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 344,
+          "Y": 85
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 460,
+          "Y": 104
+        },
+        "Max": {
+          "X": 540,
+          "Y": 184
+        }
+      },
+      "nonwhite_pixels": 1995,
+      "red_pixels": 1716
+    },
+    {
+      "name": "Multicolor",
+      "source": "noto:grinning-face",
+      "svg_size": [
+        128,
+        128
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 776,
+          "Y": 96
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 668,
+          "Y": 85
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 780,
+          "Y": 102
+        },
+        "Max": {
+          "X": 868,
+          "Y": 186
+        }
+      },
+      "nonwhite_pixels": 5787,
+      "red_pixels": 0
+    },
+    {
+      "name": "Gradients",
+      "source": "logos:firefox",
+      "svg_size": [
+        256,
+        265
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 128,
+          "Y": 272
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 20,
+          "Y": 261
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 130,
+          "Y": 272
+        },
+        "Max": {
+          "X": 223,
+          "Y": 368
+        }
+      },
+      "nonwhite_pixels": 6225,
+      "red_pixels": 2444
+    },
+    {
+      "name": "Clip paths + offset viewBox",
+      "source": "logos:marko-icon",
+      "svg_size": [
+        256,
+        141
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 452,
+          "Y": 272
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 344,
+          "Y": 261
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 452,
+          "Y": 293
+        },
+        "Max": {
+          "X": 548,
+          "Y": 347
+        }
+      },
+      "nonwhite_pixels": 3083,
+      "red_pixels": 1180
+    },
+    {
+      "name": "Opacity",
+      "source": "struq:adjust",
+      "svg_size": [
+        24,
+        24
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 776,
+          "Y": 272
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 668,
+          "Y": 261
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 780,
+          "Y": 280
+        },
+        "Max": {
+          "X": 868,
+          "Y": 360
+        }
+      },
+      "nonwhite_pixels": 2666,
+      "red_pixels": 0
+    },
+    {
+      "name": "Non-square + use transforms",
+      "source": "flag:cn-4x3",
+      "svg_size": [
+        640,
+        480
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 128,
+          "Y": 448
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 20,
+          "Y": 437
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 128,
+          "Y": 460
+        },
+        "Max": {
+          "X": 224,
+          "Y": 532
+        }
+      },
+      "nonwhite_pixels": 6912,
+      "red_pixels": 6711
+    },
+    {
+      "name": "Alias fixture: source",
+      "source": "controlled 30x10 fixture",
+      "svg_size": [
+        30,
+        10
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 452,
+          "Y": 448
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 344,
+          "Y": 437
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 452,
+          "Y": 480
+        },
+        "Max": {
+          "X": 548,
+          "Y": 512
+        }
+      },
+      "nonwhite_pixels": 3072,
+      "red_pixels": 111
+    },
+    {
+      "name": "Alias fixture: flip + rotate",
+      "source": "generator regression wrapper",
+      "svg_size": [
+        10,
+        30
+      ],
+      "frame_points": {
+        "Origin": {
+          "X": 776,
+          "Y": 448
+        },
+        "Size": {
+          "Width": 96,
+          "Height": 96
+        }
+      },
+      "card_frame_points": {
+        "Origin": {
+          "X": 668,
+          "Y": 437
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
+      "nonwhite_pixel_bounds": {
+        "Min": {
+          "X": 808,
+          "Y": 448
+        },
+        "Max": {
+          "X": 840,
+          "Y": 544
+        }
+      },
+      "nonwhite_pixels": 3072,
+      "red_pixels": 111
+    }
+  ],
+  "limitations": "Real native backend capture. Checks nonempty drawing, inherited tint and selected aspect ratios; requires visual review for gradients, clipping, opacity and transform fidelity. Not a pixel-equivalence or all-icons guarantee."
+}

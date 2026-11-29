@@ -53,10 +53,31 @@ orange marker from the upper left to the lower right.
 - [macOS screenshot](native-rendering/darwin-arm64.png)
 - [macOS measurements](native-rendering/darwin-arm64.json)
 
-Linux and Windows use the same matrix in CI. Their artifacts must be reviewed
-before claiming those platforms' visual results; build/test success alone is
-insufficient. Cross-platform screenshot review is recorded here after the native
-CI runs finish.
+The fixed-layout captures from [CI run 46226256665](https://github.com/ayangweb/nsgo-iconify/actions/runs/46226256665),
+revision `42ce411c5f6e6d1bd3ab5e9626381754f5df256b`, were also inspected on
+2026-11-29. All three native capture jobs succeeded with NSGo v0.3.4 and Go
+1.27.3. The checked-in files below are their original PNG/JSON artifacts.
+
+| Backend / target | Captured pixels | Screenshot | Measurements |
+| --- | --- | --- | --- |
+| Linux GTK/Cairo under Xvfb, amd64 | 1000 × 660 | [Linux.png](native-rendering/Linux.png) | [Linux.json](native-rendering/Linux.json) |
+| macOS native, arm64 | 1000 × 642 | [macOS.png](native-rendering/macOS.png) | [macOS.json](native-rendering/macOS.json) |
+| Windows native, amd64 | 1000 × 660 | [Windows.png](native-rendering/Windows.png) | [Windows.json](native-rendering/Windows.json) |
+
+All nine drawings, labels and complete card borders fit the captured surfaces.
+The smaller macOS surface previously clipped the bottom cards; the reduced card
+height now fits, and the automated checks cover whole card bounds as well as
+icon bounds. On all three captures the parent tint is pink, the Firefox gradients
+blend, the Marko bands remain clipped, the translucent knobs are lighter than
+the rails, the flag retains its proportions and star positions, and the orange
+fixture marker moves from upper left to lower right after the transform.
+
+Observed differences are chiefly font metrics and text rasterization, edge
+antialiasing, and the available window height. Linux's labels are wider; Windows
+places the grid a few pixels lower; macOS provides a shorter surface with rounded
+bottom corners. These nine samples showed no missing drawing or misplaced
+geometry on any of the three backends. This is a visual sample review, not a
+pixel-by-pixel comparison or evidence for every icon.
 
 ## Interpretation limits
 
