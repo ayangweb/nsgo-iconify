@@ -659,8 +659,14 @@ func writeSet(commit, prefix string, info collection, set iconSet, source []byte
 		}
 	}()
 	target := filepath.Join(outDir, prefix)
-	_, statErr := os.Stat(target)
+	entry, statErr := os.Lstat(target)
 	if statErr == nil {
+		if entry.Mode()&os.ModeSymlink != 0 {
+			return fmt.Errorf("refuse output pack symlink %s", target)
+		}
+		if !entry.IsDir() {
+			return fmt.Errorf("output pack %s is not a directory", target)
+		}
 		if err := os.CopyFS(filepath.Join(stage, prefix), os.DirFS(target)); err != nil {
 			return fmt.Errorf("stage existing pack: %w", err)
 		}
@@ -732,12 +738,8 @@ func writeSetFiles(commit, prefix string, info collection, set iconSet, source [
 	if err := os.MkdirAll(packageDir, 0755); err != nil {
 		return err
 	}
-	var old provenance
-	if data, err := os.ReadFile(filepath.Join(packageDir, "upstream.json")); err == nil {
-		if err := json.Unmarshal(data, &old); err != nil {
-			return fmt.Errorf("invalid existing generated manifest: %w", err)
-		}
-	} else if !os.IsNotExist(err) {
+	old, err := validateOutputFiles(packageDir, prefix, outputs, assets, packModule)
+	if err != nil {
 		return err
 	}
 	if packModule {
