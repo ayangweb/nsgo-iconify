@@ -14,6 +14,16 @@ import (
 // even in a temporary directory, and can otherwise change the original tree.
 func validateOutputFiles(dir, prefix string, icons []generatedIcon, assets, packModule bool) (provenance, error) {
 	var old provenance
+	entry, err := os.Lstat(dir)
+	if err != nil {
+		return old, err
+	}
+	if entry.Mode()&os.ModeSymlink != 0 {
+		return old, fmt.Errorf("refuse output pack symlink %s", dir)
+	}
+	if !entry.IsDir() {
+		return old, fmt.Errorf("output pack %s is not a directory", dir)
+	}
 	// Generated files live directly in the pack or in its svg subdirectory.
 	// Reject the directory link even when assets are disabled (pruning uses it).
 	for _, name := range []string{"upstream.json", "svg"} {

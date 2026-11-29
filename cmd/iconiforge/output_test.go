@@ -55,6 +55,37 @@ func TestGenerationDoesNotFollowOutputSymlinks(t *testing.T) {
 	}
 }
 
+func TestReadOnlyCheckRejectsOutputSymlinks(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("creating symlinks requires Windows developer mode or administrator privileges")
+	}
+	for _, name := range []string{"first.go", "cache_gen.go", "upstream.json", "LICENSE", "svg", "."} {
+		t.Run(name, func(t *testing.T) {
+			commit, info, lic := fixtureSet(t, fixtureSource)
+			dir, outside := t.TempDir(), t.TempDir()
+			ctx := context.Background()
+			if err := generateSet(ctx, commit, "fixture", info, nil, dir, lic, true, false); err != nil {
+				t.Fatal(err)
+			}
+			path := filepath.Join(dir, "fixture", name)
+			target := filepath.Join(outside, "original")
+			if err := os.Rename(path, target); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Symlink(target, path); err != nil {
+				t.Fatal(err)
+			}
+			before := snapshotFiles(t, outside)
+			if err := checkSet(ctx, commit, "fixture", info, nil, dir, lic, true, false); err == nil || !strings.Contains(err.Error(), "symlink") {
+				t.Fatalf("read-only check accepted a linked output with identical bytes: %v", err)
+			}
+			if !reflect.DeepEqual(before, snapshotFiles(t, outside)) {
+				t.Fatal("read-only check changed the linked files")
+			}
+		})
+	}
+}
+
 func TestGenerationPreservesConflictingUnmanagedFiles(t *testing.T) {
 	for _, name := range []string{"first.go", "cache_gen.go", "icons_gen_test.go", "svg/first.svg", "LICENSE", "ATTRIBUTION.md", "go.mod"} {
 		t.Run(name, func(t *testing.T) {

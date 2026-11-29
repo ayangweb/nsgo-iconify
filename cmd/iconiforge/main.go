@@ -341,6 +341,11 @@ func checkSet(ctx context.Context, commit, prefix string, info collection, names
 	}
 	expectedRoot := filepath.Join(tmp, prefix)
 	actualRoot := filepath.Join(outDir, prefix)
+	// A byte match through a symlink is not a reproducible generated pack.
+	// Apply the same ownership and file-type checks as the writing path.
+	if _, err := validateOutputFiles(actualRoot, prefix, nil, assets, packModule); err != nil {
+		return err
+	}
 	files := map[string]bool{}
 	if err := filepath.Walk(expectedRoot, func(path string, entry os.FileInfo, walkErr error) error {
 		if walkErr != nil {
