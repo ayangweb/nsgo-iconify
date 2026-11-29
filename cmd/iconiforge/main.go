@@ -593,6 +593,10 @@ func renderIcon(name string, resolve func(string) (resolvedIcon, error)) (genera
 // See @iconify/utils icon/merge.ts and icon-set/get-icon.ts.
 func newResolver(set iconSet) func(string) (resolvedIcon, error) {
 	resolved := make(map[string]resolvedIcon, len(set.Icons)+len(set.Aliases))
+	// Like successful resolutions, structural failures are invariant for this
+	// source snapshot. Share their causes so auditing every node of one invalid
+	// chain does not repeat quadratic work or retain nested error strings.
+	failed := make(map[string]error)
 	return func(name string) (resolvedIcon, error) {
 		// Iterate rather than recursing through source-controlled alias depth.
 		// Wrapping an error once per parent also used quadratic memory and could
@@ -601,10 +605,20 @@ func newResolver(set iconSet) func(string) (resolvedIcon, error) {
 		seen := map[string]bool{}
 		current := name
 		var item resolvedIcon
+		fail := func(cause error) (resolvedIcon, error) {
+			failed[current] = cause
+			for _, alias := range chain {
+				failed[alias] = cause
+			}
+			return resolvedIcon{}, fmt.Errorf("resolving %q: %w", name, cause)
+		}
 		for {
 			if cached, ok := resolved[current]; ok {
 				item = cached
 				break
+			}
+			if cause, ok := failed[current]; ok {
+				return fail(cause)
 			}
 			if icon, ok := set.Icons[current]; ok {
 				item = mergeProperties(resolvedIcon{Body: icon.Body, Width: 16, Height: 16}, set.iconProperties)
@@ -613,11 +627,11 @@ func newResolver(set iconSet) func(string) (resolvedIcon, error) {
 				break
 			}
 			if seen[current] {
-				return resolvedIcon{}, fmt.Errorf("alias %q: alias cycle at %q", name, current)
+				return fail(fmt.Errorf("alias cycle at %q", current))
 			}
 			alias, ok := set.Aliases[current]
 			if !ok {
-				return resolvedIcon{}, fmt.Errorf("resolving %q: unknown icon %q", name, current)
+				return fail(fmt.Errorf("unknown icon %q", current))
 			}
 			seen[current] = true
 			chain = append(chain, current)

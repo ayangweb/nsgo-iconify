@@ -189,8 +189,10 @@ func TestDeepAliasChainsHaveBoundedErrorsAndRecover(t *testing.T) {
 			t.Fatalf("alias failure expanded to %d bytes", len(err.Error()))
 		}
 	}
-	// A failed traversal must not poison subsequent valid/cyclic traversals.
+	// Resolvers cache results for one immutable source snapshot. Refresh after
+	// changing that source, and ensure failures do not leak between snapshots.
 	set.Aliases["alias-2000"] = aliasData{Parent: "alias-1000"}
+	resolve = newResolver(set)
 	if _, err := resolve("alias-0"); err == nil || !strings.Contains(err.Error(), "cycle") {
 		t.Fatalf("cycle was not reported: %v", err)
 	}
@@ -201,5 +203,59 @@ func TestDeepAliasChainsHaveBoundedErrorsAndRecover(t *testing.T) {
 	resolve = newResolver(set)
 	if icon, err := resolve("alias-0"); err != nil || icon.Body != "<path/>" || icon.Width != 16 {
 		t.Fatalf("valid deep chain failed: %+v, %v", icon, err)
+	}
+}
+
+func TestAliasFailureCachePreservesCallerAndValidBranches(t *testing.T) {
+	zero, width := 0.0, 24.0
+	set := iconSet{
+		Icons: map[string]iconData{"base": {Body: "<path/>", iconProperties: iconProperties{Width: &zero}}},
+		Aliases: map[string]aliasData{
+			"missing": {Parent: "unknown"}, "branch": {Parent: "missing"},
+			"cycle-a": {Parent: "cycle-b"}, "cycle-b": {Parent: "cycle-a"},
+			"valid": {Parent: "base", iconProperties: iconProperties{Width: &width}},
+		},
+	}
+	resolve := newResolver(set)
+	for range 2 {
+		for _, name := range []string{"missing", "branch", "cycle-a", "cycle-b"} {
+			_, err := resolve(name)
+			if err == nil || !strings.HasPrefix(err.Error(), fmt.Sprintf("resolving %q:", name)) || len(err.Error()) > 256 {
+				t.Fatalf("failure for %s lost its caller or grew: %v", name, err)
+			}
+		}
+	}
+	// Invalid dimensions are not structural failures: a child can override them.
+	if _, err := resolve("base"); err == nil {
+		t.Fatal("zero-width base was accepted")
+	}
+	if item, err := resolve("valid"); err != nil || item.Width != 24 {
+		t.Fatalf("valid override was poisoned by another resolution: %+v, %v", item, err)
+	}
+}
+
+func BenchmarkResolveInvalidAliasCollection(b *testing.B) {
+	for _, cycle := range []bool{false, true} {
+		b.Run(fmt.Sprintf("cycle=%t", cycle), func(b *testing.B) {
+			const count = 2000
+			set := iconSet{Aliases: make(map[string]aliasData, count)}
+			names := make([]string, count)
+			for i := range count {
+				names[i] = fmt.Sprintf("alias-%d", i)
+				set.Aliases[names[i]] = aliasData{Parent: fmt.Sprintf("alias-%d", i+1)}
+			}
+			if cycle {
+				set.Aliases[names[count-1]] = aliasData{Parent: names[0]}
+			}
+			b.ResetTimer()
+			for b.Loop() {
+				resolve := newResolver(set)
+				for _, name := range names {
+					if _, err := resolve(name); err == nil {
+						b.Fatalf("invalid alias %q was accepted", name)
+					}
+				}
+			}
+		})
 	}
 }
