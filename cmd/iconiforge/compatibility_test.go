@@ -88,3 +88,22 @@ func TestSupportedSVGGeometryPaintAndCSS(t *testing.T) {
 		t.Fatal("source frame was lost")
 	}
 }
+
+func TestSVGValidationRequiresOneCompleteDocument(t *testing.T) {
+	for _, source := range []string{
+		"", " ", "<path/>", `<svg/><svg/>`, `<svg/>trailing text`, `leading text<svg/>`,
+		`<svg>`, `<svg></path>`,
+		// An untrusted body must not terminate the generated wrapper and hide
+		// the actual drawing in another document that NSGo never parses.
+		makeSVG(resolvedIcon{Width: 24, Height: 24, Body: `</svg><svg><path d="M0 0h24v24z"/></svg><svg>`}),
+	} {
+		t.Run(source, func(t *testing.T) {
+			if err := validateSVG(source); err == nil {
+				t.Fatal("accepted an incomplete or multiple-root SVG document")
+			}
+		})
+	}
+	if err := validateSVG(" \n<svg><path/></svg>\n "); err != nil {
+		t.Fatalf("valid document with surrounding whitespace rejected: %v", err)
+	}
+}

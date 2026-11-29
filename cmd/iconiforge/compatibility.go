@@ -17,9 +17,13 @@ func validateSVG(source string) error {
 	var stack []string
 	var css strings.Builder
 	metadataDepth := 0
+	rootSeen := false
 	for {
 		token, err := decoder.Token()
 		if err == io.EOF {
+			if !rootSeen {
+				return fmt.Errorf("SVG document has no root element")
+			}
 			return nil
 		}
 		if err != nil {
@@ -28,6 +32,12 @@ func validateSVG(source string) error {
 		switch token := token.(type) {
 		case xml.StartElement:
 			name := token.Name.Local
+			if len(stack) == 0 {
+				if rootSeen || name != "svg" {
+					return fmt.Errorf("SVG document must have exactly one <svg> root")
+				}
+				rootSeen = true
+			}
 			stack = append(stack, name)
 			if metadataDepth > 0 || name == "metadata" || name == "title" || name == "desc" {
 				metadataDepth++
@@ -55,6 +65,9 @@ func validateSVG(source string) error {
 				}
 			}
 		case xml.CharData:
+			if len(stack) == 0 && strings.TrimSpace(string(token)) != "" {
+				return fmt.Errorf("text outside SVG root element")
+			}
 			if metadataDepth == 0 && len(stack) > 0 && stack[len(stack)-1] == "style" {
 				css.Write(token)
 			}
