@@ -108,6 +108,17 @@ class InstallationTests(unittest.TestCase):
 
 
 class GenerationTests(unittest.TestCase):
+    def test_empty_pack_tree_cannot_pass_generation_verification(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(generation, "PACKS", pathlib.Path(folder)), \
+                patch.object(generation.subprocess, "run") as run, \
+                patch("sys.argv", ["verify-generation.py"]), \
+                contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                generation.main()
+        self.assertNotEqual(error.exception.code, 0)
+        run.assert_not_called()
+
     def run_check(self, subset, failure=None):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)
@@ -160,12 +171,36 @@ class GenerationTests(unittest.TestCase):
 
 
 class PackTests(unittest.TestCase):
+    def test_empty_pack_tree_and_unknown_prefix_fail_before_go_commands(self):
+        for selected in [[], ["--prefix", "../.."], ["--prefix", "known,typo"]]:
+            with self.subTest(selected=selected), tempfile.TemporaryDirectory() as folder:
+                root = pathlib.Path(folder)
+                (root / "go.mod").write_text("module example.org/not-a-pack\n", encoding="utf-8")
+                tree = root / "icons"
+                tree.mkdir()
+                if selected:
+                    known = tree / "known"
+                    known.mkdir()
+                    (known / "upstream.json").write_text("{}", encoding="utf-8")
+                    (known / "go.mod").write_text("module example.org/known\n", encoding="utf-8")
+                with patch.object(packs, "PACKS", tree), \
+                        patch.object(packs, "check") as check, \
+                        patch.object(packs.subprocess, "run") as run, \
+                        patch("sys.argv", ["verify-packs.py", *selected]), \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as error:
+                        packs.main()
+                self.assertNotEqual(error.exception.code, 0)
+                check.assert_not_called()
+                run.assert_not_called()
+
     def test_vet_diagnostic_is_not_hidden_by_successful_test(self):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)
             pack = root / "icons" / "fixture"
             pack.mkdir(parents=True)
             (pack / "go.mod").write_text("module example.org/fixture\n", encoding="utf-8")
+            (pack / "upstream.json").write_text("{}", encoding="utf-8")
             stderr, stdout = io.StringIO(), io.StringIO()
             with patch.object(packs, "PACKS", root / "icons"), \
                     patch.object(packs, "check", return_value=("fixture", {"test": "ok", "vet": "vet failed"})), \

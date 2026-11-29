@@ -39,9 +39,16 @@ def main():
     if args.jobs < 1 or args.timeout <= 0:
         parser.error("--jobs and --timeout must be positive")
 
-    prefixes = sorted({p.strip() for p in args.prefix.split(",") if p.strip()}) or sorted(
+    available = {
         manifest.parent.name for manifest in PACKS.glob("*/upstream.json")
-    )
+    }
+    if not available:
+        parser.error("no bundled pack manifests found")
+    wanted = {p.strip() for p in args.prefix.split(",") if p.strip()}
+    missing = wanted - available
+    if missing:
+        parser.error("unknown pack prefixes: " + ", ".join(sorted(missing)))
+    prefixes = sorted(wanted or available)
     for prefix in prefixes:
         if not (PACKS / prefix / "go.mod").is_file():
             raise SystemExit(f"{prefix} is not a pack module")

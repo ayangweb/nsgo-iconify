@@ -28,6 +28,8 @@ def main():
     binary = os.environ.get("ICONIFORGE", str(ROOT / ("iconiforge.exe" if os.name == "nt" else "iconiforge")))
     failures = []
     manifests = sorted(PACKS.glob("*/upstream.json"))
+    if not manifests:
+        parser.error("no bundled pack manifests found")
     wanted = {p.strip() for p in args.prefix.split(",") if p.strip()}
     if wanted:
         missing = wanted - {p.parent.name for p in manifests}
