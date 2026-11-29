@@ -239,7 +239,7 @@
         "spdx": "CC0-1.0",
         "url": "https://raw.githubusercontent.com/gilbarbara/logos/master/LICENSE.txt"
       },
-      "license_source_url": "https://raw.githubusercontent.com/gilbarbara/logos/875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/LICENSE.txt",
+      "license_source_url": "https://github.com/gilbarbara/logos/raw/main/LICENSE.txt",
       "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
       "license_terms_source_url": null,
       "license_terms_sha256": null
@@ -260,8 +260,8 @@
         "spdx": "Apache-2.0",
         "url": "https://github.com/googlefonts/noto-emoji/blob/main/svg/LICENSE"
       },
-      "license_source_url": "https://raw.githubusercontent.com/googlefonts/noto-emoji/99701e07d3d1fe1bdbcdb14964547f0fd592966f/2D/svg/LICENSE",
-      "license_sha256": "611ceab36dae96644ca84e8ace6873821790192bf6f73b0d0624a21b24b4b332",
+      "license_source_url": "https://github.com/googlefonts/noto-emoji/raw/main/LICENSE",
+      "license_sha256": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b",
       "license_terms_source_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
       "license_terms_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },

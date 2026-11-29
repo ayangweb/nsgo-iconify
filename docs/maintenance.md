@@ -69,6 +69,11 @@ After pushing the implementation revision, run
 modules. It uses an independent consumer, `GOWORK=off`, no local replacement,
 public `go get`, and one accessor per module. Commit the resulting installation
 report separately, so its recorded implementation commit is already public.
+Installation uses batches of 16 modules and prints each completed batch, with
+a 1,800-second timeout per batch. Use `--batch-size` or `--timeout` for a slower
+network; no single total timeout covers all modules. A failed run can be retried
+at the same revision using Go's completed download cache. A report is written
+only after the complete consumer and all module checks succeed.
 Confirm the report's module count matches the manifests, compare the current
 repository archive to Go's 500 MiB direct-download limit, and wait for every
 platform job on the final pushed revision. A report does not prove later commits
