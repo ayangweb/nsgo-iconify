@@ -17,7 +17,7 @@ example: ## Run the icon-set showcase window (every integrated collection)
 
 example-build: ## Build the showcase binary to examples/go/bin
 	@mkdir -p $(dir $(EXAMPLE_BIN))
-	@cd $(EXAMPLE_DIR) && $(GO) build -o $(CURDIR)/$(EXAMPLE_BIN) .
+	@cd $(EXAMPLE_DIR) && $(GO) build -o "$(CURDIR)/$(EXAMPLE_BIN)" .
 
 clean: ## Remove the built showcase binary
 	@rm -rf $(EXAMPLE_BIN)
