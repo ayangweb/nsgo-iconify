@@ -26,5 +26,22 @@
     "status": "failed",
     "environment": "new independent module, default public proxy/checksum settings, no exemptions",
     "error_excerpt": "github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: verifying module: github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: reading https://sum.golang.org/lookup/github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: 404 Not Found\n\tserver response:\n\tnot found: github.com/ayangweb/nsgo-iconify/icons/fontelico@v0.0.0-20261129094648-f26717b91c8f: invalid version: git ls-remote -q --end-of-options https://github.com/ayangweb/nsgo-iconify in /tmp/gopath/pkg/mod/cache/vcs/d818209069996e6c2a31ec2fd757c715aae20532a2d61a4dd2cda768bffe7563: exit status 128:\n\t\tfatal: unable to access 'https://github.com/ayangweb/nsgo-iconify/': Failed to connect to github.com port 443 after 7 ms: Could not connect to server"
+  },
+  "latest_revision_recheck": {
+    "revision": "cfcd399426a1ec9b077523659cb012de7a91cd73",
+    "date": "2026-11-29",
+    "command": "python3 scripts/verify-installation.py --revision HEAD --attempts 3 --timeout 1800",
+    "status": "failed",
+    "stage": "go get: first batch (packs 1-16 of 259)",
+    "completed_batches": 0,
+    "attempts": 3,
+    "single_pack_smoke": {
+      "prefix": "fontelico",
+      "status": "passed",
+      "version": "v0.0.0-20261129135933-cfcd399426a1"
+    },
+    "failure": "The first 16-module batch failed after three bounded attempts. sum.golang.org returned HTTP 404 for the module lookup; its response reports that git ls-remote could not connect to github.com:443. The independent public-service installation is therefore still unqualified; the successful fontelico smoke test does not establish all-pack availability.",
+    "error_excerpt": "github.com/ayangweb/nsgo-iconify/icons/brandico@v0.0.0-20261129135933-cfcd399426a1: verifying module: reading https://sum.golang.org/lookup/github.com/ayangweb/nsgo-iconify/icons/brandico@v0.0.0-20261129135933-cfcd399426a1: 404 Not Found; server response: invalid version because git ls-remote https://github.com/ayangweb/nsgo-iconify failed to connect to github.com:443",
+    "limitations": "Only the first 16 modules reached installation; consumer compilation and per-accessor execution did not run. The single-pack smoke covers fontelico only. CI and qualified direct-Git checks are separate from this default public proxy/checksum gate."
   }
 }

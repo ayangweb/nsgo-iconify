@@ -2,7 +2,7 @@
 
 An offline, generated Iconify icon library for NSGo. Each icon is an independent Go source file, each Iconify prefix is its own Go package, and the generated API returns the `*core.SVG` value NSGo already renders. The complete collections listed below are included as importable Go packages; the generator accepts additional prefixes from the pinned Iconify catalog and checks their SVG compatibility before emitting a pack.
 
-The [production-readiness audit](docs/production-readiness.md) records the November 29, 2026 NSGo v0.4.0 review, six follow-up fixes, verification and remaining limits. The fixed runtime/generator scope is conditionally ready for production adoption; default public proxy/checksum installation remains an unpassed external gate.
+The [production-readiness audit](docs/production-readiness.md) records the November 29, 2026 NSGo v0.4.0 review, seven follow-up fixes, verification and remaining limits. The fixed runtime/generator scope is conditionally ready for production adoption; default public proxy/checksum installation remains an unpassed external gate.
 
 Use the Go version and NSGo dependency declared in `go.mod` (currently Go 1.27.4 and NSGo v0.4.0). Install the included pack with:
 
