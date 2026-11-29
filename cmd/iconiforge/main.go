@@ -472,13 +472,10 @@ func saveCatalog(dataDir, commit string, collections map[string]collection) erro
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(dataDir, 0755); err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(dataDir, "collections.json"), append(b, '\n'), 0644); err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(dataDir, "source.json"), append(pinBytes, '\n'), 0644); err != nil {
+	if err := replaceInputs(dataDir, map[string][]byte{
+		"collections.json": append(b, '\n'),
+		"source.json":      append(pinBytes, '\n'),
+	}); err != nil {
 		return err
 	}
 	fmt.Printf("Updated %d collections at %s\n", len(collections), commit)

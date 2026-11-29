@@ -124,23 +124,15 @@ func prepareLicense(ctx context.Context, dataDir, prefix string, info license, c
 }
 
 func saveLicense(dataDir, prefix string, snapshot licenseSnapshot) error {
-	path := filepath.Join(dataDir, "licenses", prefix)
-	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
-		return err
-	}
 	data, err := json.MarshalIndent(snapshot, "", "  ")
 	if err != nil {
 		return err
 	}
-	if err := os.WriteFile(path+".txt", snapshot.Text, 0644); err != nil {
-		return err
-	}
-	if len(snapshot.Terms) > 0 {
-		if err := os.WriteFile(path+".terms.txt", snapshot.Terms, 0644); err != nil {
-			return err
-		}
-	}
-	return os.WriteFile(path+".json", append(data, '\n'), 0644)
+	return replaceInputs(filepath.Join(dataDir, "licenses"), map[string][]byte{
+		prefix + ".json":      append(data, '\n'),
+		prefix + ".txt":       snapshot.Text,
+		prefix + ".terms.txt": snapshot.Terms,
+	})
 }
 
 func fetchLicense(ctx context.Context, info license, sourceURL string) (licenseSnapshot, error) {
