@@ -67,7 +67,7 @@
 
 ### 原生渲染与发布
 
-- [ ] 在真实 NSGo 运行环境中补做代表性图标的视觉检查，覆盖单色、`currentColor`、多色、渐变、裁剪路径、透明度、非正方形比例和别名变换等类型。
+- [x] 新增 `examples/go/cmd/rendercheck`，在真实 NSGo macOS 后端捕获并目视检查九个样例，覆盖单色、父级 `currentColor`、多色、渐变、裁剪与偏移 viewBox、透明度、非正方形及受控别名变换；PNG/JSON 证据见 `docs/native-rendering.md`。CI 新增 Linux、macOS、Windows 原生截图作业。
 - [ ] 评估并记录不同目标平台原生后端的显示差异。当前解析器检查和 Go 编译测试不证明像素级视觉一致性。
 - [ ] 随 NSGo 版本更新重新核对 SVG 支持文档和解析器实现；升级 `go.mod` 中的 NSGo 依赖后，重新运行兼容性审计及代表性视觉验证。
 - [x] 删除每个包里重复存放的 `svg/` 资源（182 个包共约 1.6 GiB），`git archive` 从 590,082,669 字节降到 338,279,675 字节，通过 Go 的仓库下载上限。

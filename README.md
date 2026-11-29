@@ -547,6 +547,14 @@ Catalog license labels also need review against the actual terms. css.gg is labe
 
 Generation checks for known SVG features that NSGo silently ignores, then validates the document with the actual `core.ParseSVG`. Unsupported elements (including filters, masks, patterns, images and animation), unsupported paint/CSS features, external drawing references and nested SVG viewports fail with the icon name before any pack files are written. This conservative check protects source fidelity; it cannot prove identical pixels across native backends. To use a compatible subset of a collection, pass `-icons` explicitly. See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/v0.3.4/docs/architecture/icons.md#svg-documents).
 
+The [native rendering matrix](docs/native-rendering.md) provides a reproducible
+NSGo window for monochrome, inherited tint, multicolor, gradients, clipping,
+opacity, non-square artwork and controlled alias transforms. Run
+`cd examples/go && go run ./cmd/rendercheck` to inspect it, or add
+`-output /tmp/nsgo-iconify-native` to save PNG/JSON and exit after basic pixel
+checks. CI captures the same cases on macOS, Linux and Windows; these samples do
+not establish visual equivalence for every accessor.
+
 ## TSX use
 
 NSGo TSX can import local `.svg` files as `ImageAsset`s. Packs ship without standalone SVG files, so generate them into the TSX source tree on demand and import only what the app uses:
@@ -574,7 +582,7 @@ go vet ./...
 go test -race ./cmd/iconiforge
 # Each pack is its own module; tests and vet run inside all 259 of them:
 python3 scripts/verify-packs.py
-cd examples/go && go build -o bin/iconify-example ./... && cd ../..
+cd examples/go && go build -o bin/iconify-example . && cd ../..
 python3 scripts/verify-treeshaking.py
 # Downloads pinned collection JSON and tests temporary independent packs:
 python3 scripts/verify-collections.py
