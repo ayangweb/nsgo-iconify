@@ -74,7 +74,8 @@
 - [x] 生成器只在输出目录是本仓库 `icons` 树时才写 `go.mod`；`-out` 到其他模块仍产出普通 package，原有嵌入用法不受影响。
 - [x] 测试与 CI 改为按模块执行：`scripts/verify-packs.py`（全部 259 个模块并行 `go test`/`go vet`，报告 `docs/pack-module-results.json`）、`examples/go` 独立模块、tree-shaking 改为消费模块 + `replace`，CI 增加对应步骤。
 - [x] 归档体积复核：259 个包时 `git archive --format=zip 4db0a4c01e | wc -c` 为 499,853,531 字节（上限 524,288,000）；每个包是独立模块，子集包增长不会计入根模块 zip。余量约 24.43 MB，后续新增集合继续复核。
-- [x] [`docs/installation-results.json`](docs/installation-results.json) 已按 182 个独立模块在 `8c6a8aa874` 上重跑（`scripts/verify-installation.py --revision HEAD`）。
+- [x] [`docs/installation-results.json`](docs/installation-results.json) 已在公开提交 `f50d0a875a` 上覆盖全部 259 个独立模块，包含 77 个子集包；在独立消费模块中逐包 `go get` 并编译运行一个 accessor，未使用本地替换。公开校验服务持续返回 GitHub 连接失败，因此本次使用 `GOPROXY=direct`、仅本项目匹配的 `GONOSUMDB`；第三方依赖仍校验，报告记录实际环境，不宣称默认代理/校验服务已通过。
+- [x] 安装脚本为临时网络故障增加有限重试；未知版本与校验不匹配立即失败，12 项脚本回归测试通过。根模块 `go test ./...`、`go vet ./...` 与生成器 race 测试通过。提交 `f50d0a875a` 的七个 CI 作业全部通过，覆盖三平台模块测试、示例编译、Tree Shaking、原生渲染以及完整生成与审计。
 
 ## 条件性后续维护
 
@@ -83,6 +84,7 @@
 - 78 个部分兼容集合及六个整体拒绝集合仍有不受支持的 SVG。待 NSGo 支持相应特性（蒙版、滤镜、未处理的 stroke 属性等）后重新审计，再决定升级子集或新增完整包。
 - 月度检查已记录 NSGo v0.4.0 和 Iconify 新源候选；采用它们需要单独核对 SVG 文档、解析器、许可证及 API diff，重新执行全量验证和原生样例检查，不自动修改当前依赖。
 - 仅在获得新的具体资产许可证据或明确改变分发政策时，重审 `docs/license-review.md` 中的排除决定。
+- Go 公开代理/校验服务恢复后，按默认环境重跑全部模块安装验证；当前报告已覆盖公开 Git 源安装，但不替代默认服务可用性证据。
 
 ## 后续会话的建议顺序
 
