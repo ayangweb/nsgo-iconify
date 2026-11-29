@@ -4,7 +4,7 @@ An offline, generated Iconify icon library for NSGo. Each icon is an independent
 
 The [production-readiness audit](docs/production-readiness.md) records the November 29, 2026 fixes, verification and remaining limits. The fixed runtime/generator scope is conditionally ready for production adoption; default public proxy/checksum installation remains an unpassed external gate.
 
-Use the Go version and NSGo dependency declared in `go.mod` (currently Go 1.27.4 and NSGo v0.3.4). Install the included pack with:
+Use the Go version and NSGo dependency declared in `go.mod` (currently Go 1.27.4 and NSGo v0.4.0). Install the included pack with:
 
 ```sh
 go get github.com/ayangweb/nsgo-iconify/icons/lucide@latest
@@ -35,10 +35,10 @@ Measured with Go 1.27.4 on macOS arm64 using `-trimpath -buildvcs=false -ldflags
 
 | Accessors used | Executable bytes | Unique pack SVGs retained | Unique pack SVGs absent |
 | ---: | ---: | ---: | ---: |
-| 0 | 3,693,522 | 0 | 2,208 |
-| 1 | 3,693,522 | 1 | 2,207 |
-| 10 | 3,693,522 | 10 | 2,198 |
-| 100 | 3,759,570 | 90 | 2,118 |
+| 0 | 3,492,338 | 0 | 2,208 |
+| 1 | 3,492,338 | 1 | 2,207 |
+| 10 | 3,492,338 | 10 | 2,198 |
+| 100 | 3,558,386 | 90 | 2,118 |
 
 Some names share SVG data. Section alignment explains equal file sizes for small counts; inspecting the payloads establishes removal directly.
 
@@ -547,7 +547,7 @@ Catalog license labels also need review against the actual terms. css.gg is labe
 
 `update -all` refreshes and generates every collection in the catalog. That may create hundreds of thousands of files and consume substantial disk space. Iconify collections do not all share a license: generated packs record their own SPDX license, author, source URL and upstream commit. Review the pack's `ATTRIBUTION.md` and upstream terms before distributing or using it commercially; the library's Apache-2.0 license does not relicense icon data. This includes collections with non-commercial, share-alike or copyleft terms.
 
-Generation checks for known SVG features that NSGo silently ignores, then validates the document with the actual `core.ParseSVG`. Unsupported elements (including filters, masks, patterns, images and animation), unsupported paint/CSS features, external drawing references and nested SVG viewports fail with the icon name before any pack files are written. This conservative check protects source fidelity; it cannot prove identical pixels across native backends. To use a compatible subset of a collection, pass `-icons` explicitly. See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/v0.3.4/docs/architecture/icons.md#svg-documents).
+Generation checks for known SVG features that NSGo silently ignores, then validates the document with the actual `core.ParseSVG`. Unsupported elements (including filters, masks, patterns, images and animation), unsupported paint/CSS features, external drawing references and nested SVG viewports fail with the icon name before any pack files are written. This conservative check protects source fidelity; it cannot prove identical pixels across native backends. To use a compatible subset of a collection, pass `-icons` explicitly. See [NSGo's SVG support notes](https://github.com/nsgo-dev/nsgo/blob/v0.4.0/docs/architecture/icons.md#svg-documents).
 
 The [native rendering matrix](docs/native-rendering.md) provides a reproducible
 NSGo window for monochrome, inherited tint, multicolor, gradients, clipping,

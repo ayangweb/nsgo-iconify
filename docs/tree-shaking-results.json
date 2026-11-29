@@ -8,7 +8,7 @@
   "measurements": [
     {
       "icons_used": 0,
-      "binary_bytes": 3693522,
+      "binary_bytes": 3492338,
       "unique_svg_payloads_present": 0,
       "unique_svg_payloads_absent": 2208,
       "icon_names_sharing_payloads": 226,
@@ -17,7 +17,7 @@
     },
     {
       "icons_used": 1,
-      "binary_bytes": 3693522,
+      "binary_bytes": 3492338,
       "unique_svg_payloads_present": 1,
       "unique_svg_payloads_absent": 2207,
       "icon_names_sharing_payloads": 226,
@@ -28,7 +28,7 @@
     },
     {
       "icons_used": 10,
-      "binary_bytes": 3693522,
+      "binary_bytes": 3492338,
       "unique_svg_payloads_present": 10,
       "unique_svg_payloads_absent": 2198,
       "icon_names_sharing_payloads": 226,
@@ -48,7 +48,7 @@
     },
     {
       "icons_used": 100,
-      "binary_bytes": 3759570,
+      "binary_bytes": 3558386,
       "unique_svg_payloads_present": 90,
       "unique_svg_payloads_absent": 2118,
       "icon_names_sharing_payloads": 226,

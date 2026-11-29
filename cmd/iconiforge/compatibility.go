@@ -9,7 +9,7 @@ import (
 )
 
 // core.ParseSVG deliberately ignores unknown SVG elements and some paint data.
-// Check the documented v0.3.4 gaps before parsing so those gaps cannot silently
+// Check the documented v0.4.0 gaps before parsing so those gaps cannot silently
 // turn into incomplete generated icons. This is a conservative source check,
 // not a claim of pixel equivalence on every NSGo backend.
 func validateSVG(source string) error {

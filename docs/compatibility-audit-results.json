@@ -1,6 +1,6 @@
 {
   "source_commit": "2f52b4c291f69e6a5de6515a6188f1a5f63ff576",
-  "nsgo_module": "github.com/nsgo-dev/nsgo@v0.3.4",
+  "nsgo_module": "github.com/nsgo-dev/nsgo@v0.4.0",
   "go_version": "go1.27.4",
   "limitations": "Source checks and NSGo ParseSVG only; no native visual equivalence or legal suitability assessment. A missing license snapshot is reported without acquisition. Compatible subsets still require generation and compilation checks.",
   "collections": [

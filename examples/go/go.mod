@@ -262,10 +262,11 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/xero-emoji v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/zmdi v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/zondicons v0.0.0
-	github.com/nsgo-dev/nsgo v0.3.4
+	github.com/nsgo-dev/nsgo v0.4.0
 )
 
 require (
+	github.com/caelyreth/untie v0.5.1 // indirect
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/ebitengine/purego v0.11.3 // indirect
@@ -275,11 +276,11 @@ require (
 	github.com/makiuchi-d/gozxing v0.1.1 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/image v0.48.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/term v0.48.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
-	golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1 // indirect
+	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
 )
 
 replace (

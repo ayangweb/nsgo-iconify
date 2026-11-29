@@ -2,9 +2,10 @@ module github.com/ayangweb/nsgo-iconify/icons/withicons-halloween
 
 go 1.27.4
 
-require github.com/nsgo-dev/nsgo v0.3.4
+require github.com/nsgo-dev/nsgo v0.4.0
 
 require (
-	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
 )
