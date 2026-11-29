@@ -42,7 +42,7 @@ Some names share SVG data. Section alignment explains equal file sizes for small
 
 ## Included collections
 
-These complete packs are checked in and need no generation step. Each `icons/<prefix>` is its own Go module (`module github.com/ayangweb/nsgo-iconify/icons/<prefix>`, requiring NSGo), so `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest` fetches only that pack instead of the whole repository. Packs also no longer carry a second copy of every SVG, which keeps `git archive` at HEAD to 338,279,675 bytes, inside Go's 500 MiB limit for a repository fetched directly. The first fetch of a revision still slices that archive, so installing one pack takes roughly a minute; later packs reuse the cached clone. Counts include canonical entries and aliases, including hidden upstream entries.
+These complete packs are checked in and need no generation step. Each `icons/<prefix>` is its own Go module (`module github.com/ayangweb/nsgo-iconify/icons/<prefix>`, requiring NSGo), so `go get github.com/ayangweb/nsgo-iconify/icons/<prefix>@latest` fetches only that pack instead of the whole repository. Packs also no longer carry a second copy of every SVG. The repository zip measured 499,853,531 bytes at `4db0a4c01e`, below Go's 524,288,000-byte (500 MiB) repository download limit; new packs must be checked against the remaining headroom. A first fetch can still require downloading and slicing the repository archive; duration depends on the network and cache. Counts include canonical entries and aliases, including hidden upstream entries.
 
 | Collection | Import path suffix | Accessors | Icon-data license |
 | --- | --- | ---: | --- |

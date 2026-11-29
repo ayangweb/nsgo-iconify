@@ -34,8 +34,8 @@
 
 - [x] 对全部 281 个集合执行全量 SVG 源特性和 NSGo 解析审计，共 607,924 个条目（含别名），报告见 [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json)。
 - [x] 结果：**197 个集合全部通过**，其中 182 个已作为完整包入库；78 个集合存在被拒绝条目，其中 77 个已按兼容子集入库（其余 1 个因许可来源仍待核实而跳过）；`circle-flags`、`icon-park-twotone`、`line-md`、`streamline-cyber`、`svg-spinners`、`uix-sharp` 六个集合被整体拒绝。
-- [x] 15 个全量通过的集合因许可证原因未入库，原因已写入 README：`gg` 上游条款与目录 MIT 标注冲突；`icomoon-free`、`wordpress`、`dashicons`、`gridicons`、`et`、`gala` 为 GPL 强 copyleft；`cbi`、`ps` 仅限非商业使用；`marketeq`、`wpf`、`foundation`、`raphael`、`weui`、`il` 找不到可锁定的上游许可证文本。
-- [x] 为全部 182 个入库包锁定许可证快照；CC BY 系列在目录只给 HTML 页面时锁定规范纯文本 legal code，OFL 1.1 与 Apache-2.0 使用官方纯文本，GitHub 分支无法通过 API 解析时改用 `git ls-remote` 取得提交号后以不可变 raw URL 锁定。
+- [x] 15 个全量通过的集合因分发许可决定未入库：`gg` 条款与目录 MIT 冲突；`icomoon-free`、`wordpress`、`dashicons`、`gridicons`、`et`、`gala` 按 GPL 分发政策排除；`cbi`、`ps` 限非商业用途；`wpf` 实际为 Good Boy License；`marketeq`、`foundation`、`raphael`、`weui`、`il` 的具体图标资产许可证据不足。逐项来源见 `docs/license-review.md`。
+- [x] 全量审计已核验全部 259 个入库模块的许可证快照；CC BY 系列在目录只给 HTML 页面时锁定规范纯文本 legal code，OFL 1.1 与 Apache-2.0 使用官方纯文本，GitHub 分支无法通过 API 解析时改用 `git ls-remote` 取得提交号后以不可变 raw URL 锁定。
 
 ### 按需编译与验证
 
@@ -43,11 +43,11 @@
 - [x] 已验证记录环境（Go 1.27.4、macOS arm64）下，0、1、10 个图标构建分别保留 0、1、10 个唯一 SVG 数据；100 个 accessor 对应 90 个唯一 SVG 数据。其余未使用的唯一 SVG 数据未出现在对应程序中。
 - [x] 记录二进制大小及其边界：0、1、10 个图标均为 3,693,522 字节；100 个图标为 3,759,570 字节。小数量时文件尺寸相同不代表 SVG 数据未裁剪，报告同时检查了 payload。
 - [x] 用独立模块验证 Ant Design Icons、Bootstrap Icons、Charm、Feather、Heroicons、Tabler、MDI、Octicons、Phosphor、Prime Icons、Remix Icon、Simple Icons 的完整包及 Logos、Noto、Flag 的指定样例；报告见 [`docs/collection-compatibility-results.json`](docs/collection-compatibility-results.json)。
-- [x] 259 个入库模块的 `go test ./...` 与 `go vet ./...` 均通过（`docs/pack-module-results.json` 汇总原 255 个 CI 通过记录与新增四个包的逐包检查）；生成器 `-check` 已覆盖原 255 个包及新加入的 Flat Color Icons、IconOven、Teenyicons、Struq。
-- [x] 提供生成一致性、TSX 只打包导入 SVG 的测试，以及 Linux / macOS GitHub Actions 验证工作流。
+- [x] 对全部 259 个入库模块重新执行 `go test ./...` 与 `go vet ./...`，全部通过，最新完整记录见 `docs/pack-module-results.json`；CI 生成器 `-check` 也覆盖全部 259 个包。
+- [x] 提供生成一致性、TSX 只打包导入 SVG 的测试，以及 Linux / macOS / Windows GitHub Actions 验证工作流。
 - [x] 验证 TSX 可导入本地生成的独立 `.svg` 文件，并由 NSGo `Image` 使用；`TestTSXBundlesOnlyImportedSVGAssets` 覆盖未使用资源的省略行为。
 
-## 未完成 / 后续 To Do
+## 后续模块完成记录
 
 ### 兼容子集
 
@@ -57,7 +57,6 @@
 - [x] Teenyicons 的官方 `teenyicons@0.4.1` 发布包保留完整 MIT 文本及原作者版权；锁定版本化许可证并生成 1,198 个兼容 accessor（排除 2 个不支持图标）。
 - [x] Struq 的官方 `@struq/icons@1.2.1` 发布包包含对应的 347 个名称和 MIT 全文；锁定版本化文本并生成 207 个兼容 accessor，140 个不支持条目仍不分发。
 - [x] 复核 `unjs`：官方设计网站为 CC BY-NC-SA 4.0，部分标志源于 Noto，未建立目录 Apache-2.0 与具体美术资产的许可对应关系；决定暂不分发。证据见 `docs/license-review.md`。
-- [ ] 78 个集合仍有被拒绝图标，待 NSGo 支持相应 SVG 特性（蒙版、滤镜、未处理的 stroke 属性等）后重新审计，届时可把子集升级为完整包。
 
 ### 许可证
 
@@ -68,15 +67,22 @@
 ### 原生渲染与发布
 
 - [x] 新增 `examples/go/cmd/rendercheck`，在真实 NSGo macOS 后端捕获并目视检查九个样例，覆盖单色、父级 `currentColor`、多色、渐变、裁剪与偏移 viewBox、透明度、非正方形及受控别名变换；PNG/JSON 证据见 `docs/native-rendering.md`。CI 新增 Linux、macOS、Windows 原生截图作业。
-- [ ] 评估并记录不同目标平台原生后端的显示差异。当前解析器检查和 Go 编译测试不证明像素级视觉一致性。
-- [ ] 随 NSGo 版本更新重新核对 SVG 支持文档和解析器实现；升级 `go.mod` 中的 NSGo 依赖后，重新运行兼容性审计及代表性视觉验证。
+- [x] 复核修复布局后的 Linux GTK/Cairo、macOS、Windows 原生截图；九个样例及完整卡片均可见，已记录字体、抗锯齿与可用窗口高度差异。原始 PNG/JSON 和确切 CI 提交见 `docs/native-rendering.md`；结论不扩展为全部图标的像素一致性。
 - [x] 删除每个包里重复存放的 `svg/` 资源（182 个包共约 1.6 GiB），`git archive` 从 590,082,669 字节降到 338,279,675 字节，通过 Go 的仓库下载上限。
 - [x] 生成器新增 `-svg-assets`：默认只写 `.go`（accessor 里的 SVG 字面量是唯一真源），需要给 TSX 打包时才额外产出独立 `.svg`；`generate -check` 会把残留的 `svg/*.svg` 报为 stale，182 个包的 `icons_gen_test.go` 改为「有资源时顺便比对尺寸」。
 - [x] 每个 `icons/<prefix>` 现在是独立 Go 模块（自带 `go.mod`，require NSGo），`go get .../icons/<prefix>@<rev>` 只切该包，`module source tree too large` 已解决；182 个模块在 `8c6a8aa874` 上全部公开 `go get` 成功并逐个跑通一个 accessor（17m42）。
 - [x] 生成器只在输出目录是本仓库 `icons` 树时才写 `go.mod`；`-out` 到其他模块仍产出普通 package，原有嵌入用法不受影响。
-- [x] 测试与 CI 改为按模块执行：`scripts/verify-packs.py`（255 个模块并行 `go test`/`go vet`，报告 `docs/pack-module-results.json`）、`examples/go` 独立模块、tree-shaking 改为消费模块 + `replace`，CI 增加对应步骤。
-- [x] 归档体积复核：255 个包时 `git archive --format=zip HEAD | wc -c` 为 459,586,250 字节（上限 524,288,000）；每个包是独立模块，子集包增长不会计入根模块 zip。后续新增集合继续按此复核。
+- [x] 测试与 CI 改为按模块执行：`scripts/verify-packs.py`（全部 259 个模块并行 `go test`/`go vet`，报告 `docs/pack-module-results.json`）、`examples/go` 独立模块、tree-shaking 改为消费模块 + `replace`，CI 增加对应步骤。
+- [x] 归档体积复核：259 个包时 `git archive --format=zip 4db0a4c01e | wc -c` 为 499,853,531 字节（上限 524,288,000）；每个包是独立模块，子集包增长不会计入根模块 zip。余量约 24.43 MB，后续新增集合继续复核。
 - [x] [`docs/installation-results.json`](docs/installation-results.json) 已按 182 个独立模块在 `8c6a8aa874` 上重跑（`scripts/verify-installation.py --revision HEAD`）。
+
+## 条件性后续维护
+
+当前交付范围固定为 Iconify `2f52b4c291f69e6a5de6515a6188f1a5f63ff576` 与 NSGo v0.3.4。以下事项由上游支持或后续版本迁移触发，不属于当前固定版本尚未完成的实现：
+
+- 78 个部分兼容集合及六个整体拒绝集合仍有不受支持的 SVG。待 NSGo 支持相应特性（蒙版、滤镜、未处理的 stroke 属性等）后重新审计，再决定升级子集或新增完整包。
+- 月度检查已记录 NSGo v0.4.0 和 Iconify 新源候选；采用它们需要单独核对 SVG 文档、解析器、许可证及 API diff，重新执行全量验证和原生样例检查，不自动修改当前依赖。
+- 仅在获得新的具体资产许可证据或明确改变分发政策时，重审 `docs/license-review.md` 中的排除决定。
 
 ## 后续会话的建议顺序
 
