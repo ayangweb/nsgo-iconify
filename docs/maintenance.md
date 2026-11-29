@@ -78,6 +78,11 @@ Transient network failures retry the same batch up to three times, with a
 60-second pause for proxy/checksum-service error caches; `--attempts` changes
 that bound. Unknown revisions and checksum mismatches fail immediately. Retries
 keep the configured checksum verification enabled.
+The installation report records the effective Go proxy and checksum settings.
+When a public service outage requires `GOPROXY=direct` and a project-scoped
+`GONOSUMDB`, record that qualification with the result: it checks installation
+from the public Git source, but does not prove default proxy/checksum-service
+availability. Keep third-party dependency verification enabled.
 Confirm the report's module count matches the manifests, compare the current
 repository archive to Go's 500 MiB direct-download limit, and wait for every
 platform job on the final pushed revision. A report does not prove later commits

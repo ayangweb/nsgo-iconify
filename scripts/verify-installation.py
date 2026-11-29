@@ -132,8 +132,10 @@ def main():
         "go_version": run("go", "version"),
         "goos": run("go", "env", "GOOS"),
         "goarch": run("go", "env", "GOARCH"),
+        "go_environment": json.loads(run("go", "env", "-json", "GOPROXY", "GOSUMDB",
+                                         "GONOSUMDB", "GOPRIVATE", "GONOPROXY", env=env)),
         "method": f"go get {'every bundled pack module path' if not wanted else 'the selected pack module paths'} at a pushed revision in a temporary independent module with GOWORK=off and no replace; go run -mod=readonly exercises one accessor per pack",
-        "limitations": "Covers the recorded revision and one accessor per installed pack. Does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
+        "limitations": "Covers the recorded revision and one accessor per installed pack under the recorded Go environment. A direct or checksum-excluded run does not establish availability through the default public proxy/checksum services. Does not create or verify a release tag, test every accessor, or establish native visual equivalence.",
         "collections": packs,
     }
     target = ROOT / "docs/installation-results.json"
