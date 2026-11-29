@@ -6,7 +6,7 @@
   "png": "darwin-arm64.png",
   "pixel_size": [
     2000,
-    1440
+    1320
   ],
   "samples": [
     {
@@ -19,21 +19,31 @@
       "frame_points": {
         "Origin": {
           "X": 128,
-          "Y": 105
+          "Y": 97
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 20,
+          "Y": 86
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 272,
-          "Y": 226
+          "Y": 210
         },
         "Max": {
           "X": 432,
-          "Y": 386
+          "Y": 370
         }
       },
       "nonwhite_pixels": 7555,
@@ -49,21 +59,31 @@
       "frame_points": {
         "Origin": {
           "X": 452,
-          "Y": 105
+          "Y": 97
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 344,
+          "Y": 86
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 920,
-          "Y": 226
+          "Y": 210
         },
         "Max": {
           "X": 1080,
-          "Y": 386
+          "Y": 370
         }
       },
       "nonwhite_pixels": 7539,
@@ -79,25 +99,35 @@
       "frame_points": {
         "Origin": {
           "X": 776,
-          "Y": 105
+          "Y": 97
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 668,
+          "Y": 86
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 1560,
-          "Y": 222
+          "Y": 206
         },
         "Max": {
           "X": 1736,
-          "Y": 390
+          "Y": 374
         }
       },
       "nonwhite_pixels": 22839,
-      "red_pixels": 37
+      "red_pixels": 28
     },
     {
       "name": "Gradients",
@@ -109,25 +139,35 @@
       "frame_points": {
         "Origin": {
           "X": 128,
-          "Y": 297
+          "Y": 273
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 20,
+          "Y": 262
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 260,
-          "Y": 594
+          "Y": 546
         },
         "Max": {
           "X": 446,
-          "Y": 786
+          "Y": 738
         }
       },
-      "nonwhite_pixels": 24560,
-      "red_pixels": 9680
+      "nonwhite_pixels": 24561,
+      "red_pixels": 9682
     },
     {
       "name": "Clip paths + offset viewBox",
@@ -139,24 +179,34 @@
       "frame_points": {
         "Origin": {
           "X": 452,
-          "Y": 297
+          "Y": 273
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 344,
+          "Y": 262
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 904,
-          "Y": 637
+          "Y": 589
         },
         "Max": {
           "X": 1096,
-          "Y": 743
+          "Y": 695
         }
       },
-      "nonwhite_pixels": 11745,
+      "nonwhite_pixels": 11746,
       "red_pixels": 4803
     },
     {
@@ -169,21 +219,31 @@
       "frame_points": {
         "Origin": {
           "X": 776,
-          "Y": 297
+          "Y": 273
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 668,
+          "Y": 262
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 1560,
-          "Y": 611
+          "Y": 563
         },
         "Max": {
           "X": 1736,
-          "Y": 769
+          "Y": 721
         }
       },
       "nonwhite_pixels": 10180,
@@ -199,21 +259,31 @@
       "frame_points": {
         "Origin": {
           "X": 128,
-          "Y": 489
+          "Y": 449
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 20,
+          "Y": 438
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 256,
-          "Y": 1002
+          "Y": 922
         },
         "Max": {
           "X": 448,
-          "Y": 1146
+          "Y": 1066
         }
       },
       "nonwhite_pixels": 27648,
@@ -229,25 +299,35 @@
       "frame_points": {
         "Origin": {
           "X": 452,
-          "Y": 489
+          "Y": 449
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 344,
+          "Y": 438
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 904,
-          "Y": 1042
+          "Y": 962
         },
         "Max": {
           "X": 1096,
-          "Y": 1106
+          "Y": 1026
         }
       },
       "nonwhite_pixels": 12288,
-      "red_pixels": 485
+      "red_pixels": 486
     },
     {
       "name": "Alias fixture: flip + rotate",
@@ -259,25 +339,35 @@
       "frame_points": {
         "Origin": {
           "X": 776,
-          "Y": 489
+          "Y": 449
         },
         "Size": {
           "Width": 96,
           "Height": 96
         }
       },
+      "card_frame_points": {
+        "Origin": {
+          "X": 668,
+          "Y": 438
+        },
+        "Size": {
+          "Width": 312,
+          "Height": 164
+        }
+      },
       "nonwhite_pixel_bounds": {
         "Min": {
           "X": 1616,
-          "Y": 978
+          "Y": 898
         },
         "Max": {
           "X": 1680,
-          "Y": 1170
+          "Y": 1090
         }
       },
       "nonwhite_pixels": 12288,
-      "red_pixels": 486
+      "red_pixels": 487
     }
   ],
   "limitations": "Real native backend capture. Checks nonempty drawing, inherited tint and selected aspect ratios; requires visual review for gradients, clipping, opacity and transform fidelity. Not a pixel-equivalence or all-icons guarantee."

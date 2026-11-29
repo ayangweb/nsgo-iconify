@@ -32,6 +32,7 @@ type sample struct {
 	SVG    *core.SVG  `json:"-"`
 	Color  core.Color `json:"-"`
 	Ref    core.Ref   `json:"-"`
+	Card   core.Ref   `json:"-"`
 }
 
 type measurement struct {
@@ -39,6 +40,7 @@ type measurement struct {
 	Source    string          `json:"source"`
 	SVGSize   [2]float32      `json:"svg_size"`
 	Frame     core.Bounds     `json:"frame_points"`
+	CardFrame core.Bounds     `json:"card_frame_points"`
 	InkBounds image.Rectangle `json:"nonwhite_pixel_bounds"`
 	InkPixels int             `json:"nonwhite_pixels"`
 	RedPixels int             `json:"red_pixels"`
@@ -89,8 +91,9 @@ func main() {
 				color = core.RGB(0x182033)
 			}
 			cards = append(cards, core.View{
+				Ref: &s.Card,
 				Style: core.Style{Direction: core.Column, AlignItems: core.AlignCenter,
-					JustifyContent: core.JustifyCenter, Gap: 8, Height: core.Pt(180),
+					JustifyContent: core.JustifyCenter, Gap: 8, Height: core.Pt(164),
 					Background: core.RGB(0xffffff), Color: color, BorderWidth: 1,
 					BorderColor: core.RGB(0xdce2eb), CornerRadius: 8},
 				Children: []core.Node{
@@ -119,7 +122,7 @@ func main() {
 			core.Text{Content: runtime.GOOS + "/" + runtime.GOARCH + " · source/parser checks do not prove identical native pixels", Style: core.Style{FontSize: 12}},
 			core.View{Style: core.Style{Display: core.DisplayGrid, GridTemplateColumns: "repeat(3, 1fr)", Gap: 12, Width: core.Pct(100)}, Children: cards},
 		}}
-	}, nsgo.WindowSize(1000, 720), nsgo.Appearance(core.AppearanceLight))
+	}, nsgo.WindowSize(1000, 660), nsgo.Appearance(core.AppearanceLight))
 	if captureError != nil {
 		fmt.Fprintln(os.Stderr, captureError)
 		os.Exit(1)
@@ -152,6 +155,12 @@ func saveCapture(prefix string, data []byte, root *core.Ref, cases []sample) err
 		if !mounted {
 			return fmt.Errorf("%s is not mounted", s.Name)
 		}
+		card, mounted := s.Card.Bounds()
+		if !mounted || card.Origin.X < frame.Origin.X || card.Origin.Y < frame.Origin.Y ||
+			card.Origin.X+card.Size.Width > frame.Origin.X+frame.Size.Width ||
+			card.Origin.Y+card.Size.Height > frame.Origin.Y+frame.Size.Height {
+			return fmt.Errorf("%s card is clipped by the native surface: %+v", s.Name, card)
+		}
 		x := float64(bounds.Origin.X - frame.Origin.X)
 		y := float64(bounds.Origin.Y - frame.Origin.Y)
 		area := image.Rect(int(math.Round(x*scaleX)), int(math.Round(y*scaleY)),
@@ -161,7 +170,7 @@ func saveCapture(prefix string, data []byte, root *core.Ref, cases []sample) err
 			return fmt.Errorf("%s is clipped by the native surface: %v", s.Name, area)
 		}
 		w, h := s.SVG.Size()
-		row := measurement{Name: s.Name, Source: s.Source, SVGSize: [2]float32{float32(w), float32(h)}, Frame: bounds}
+		row := measurement{Name: s.Name, Source: s.Source, SVGSize: [2]float32{float32(w), float32(h)}, Frame: bounds, CardFrame: card}
 		for py := area.Min.Y; py < area.Max.Y; py++ {
 			for px := area.Min.X; px < area.Max.X; px++ {
 				r, g, b, a := picture.At(px, py).RGBA()
