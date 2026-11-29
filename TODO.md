@@ -73,10 +73,19 @@
 - [x] 每个 `icons/<prefix>` 现在是独立 Go 模块（自带 `go.mod`，require NSGo），`go get .../icons/<prefix>@<rev>` 只切该包，`module source tree too large` 已解决；182 个模块在 `8c6a8aa874` 上全部公开 `go get` 成功并逐个跑通一个 accessor（17m42）。
 - [x] 生成器只在输出目录是本仓库 `icons` 树时才写 `go.mod`；`-out` 到其他模块仍产出普通 package，原有嵌入用法不受影响。
 - [x] 测试与 CI 改为按模块执行：`scripts/verify-packs.py`（全部 259 个模块并行 `go test`/`go vet`，报告 `docs/pack-module-results.json`）、`examples/go` 独立模块、tree-shaking 改为消费模块 + `replace`，CI 增加对应步骤。
-- [x] 归档体积复核：259 个包时 `git archive --format=zip 4db0a4c01e | wc -c` 为 499,853,531 字节（上限 524,288,000）；每个包是独立模块，子集包增长不会计入根模块 zip。余量约 24.43 MB，后续新增集合继续复核。
-- [x] [`docs/installation-results.json`](docs/installation-results.json) 已在公开提交 `1fe4e96783` 上重新覆盖全部 259 个独立模块，包含 77 个子集包；在独立消费模块中逐包 `go get` 并编译运行一个 accessor，未使用本地替换。本次仍使用 `GOPROXY=direct`、仅本项目匹配的 `GONOSUMDB`；第三方依赖仍校验，报告记录实际环境，不宣称默认代理/校验服务已通过。
+- [x] 归档体积复核：259 个包时 `git archive --format=zip cbbbc6d2cb | wc -c` 为 499,860,300 字节（上限 524,288,000）；每个包是独立模块，子集包增长不会计入根模块 zip。余量约 24.43 MB，后续新增集合继续复核。
+- [x] [`docs/installation-results.json`](docs/installation-results.json) 已在公开提交 `cbbbc6d2cb` 上重新覆盖全部 259 个独立模块，包含 77 个子集包；在独立消费模块中逐包 `go get` 并编译运行一个 accessor，未使用本地替换。本次仍使用 `GOPROXY=direct`、仅本项目匹配的 `GONOSUMDB`；第三方依赖仍校验，报告记录实际环境，不宣称默认代理/校验服务已通过。
 - [x] 安装脚本为临时网络故障增加有限重试；未知版本与校验不匹配立即失败，12 项脚本回归测试通过。根模块 `go test ./...`、`go vet ./...` 与生成器 race 测试通过。提交 `f50d0a875a` 的七个 CI 作业全部通过，覆盖三平台模块测试、示例编译、Tree Shaking、原生渲染以及完整生成与审计。
 - [x] 收尾复核：提交 `1fe4e96783` 的七个 CI 作业全部通过（[运行记录](https://github.com/ayangweb/nsgo-iconify/actions/runs/46231072811)），12 项脚本回归再次通过；安装报告中的 259 个 prefix 与入库清单一致。2026-11-29 默认服务重验 `f50d0a875a` 时，Go 在安装嵌套模块过程中查询根模块 pseudo-version，`sum.golang.org` 返回 404；保留该外部服务限制，未扩大 checksum 豁免范围。两个验证提交间的图标包、示例和生成器内容一致。
+
+### 生产可用性审计（本轮）
+
+- [x] 完成代码、架构、异常、并发、资源、安全、性能与边界检查，11 个独立修复均逐项测试、提交、推送；确切提交与验证见 [`docs/production-readiness.md`](docs/production-readiness.md)。
+- [x] Go 最低版本统一为 1.27.4；根模块、示例的 Staticcheck 与含测试代码的 govulncheck 通过，加入持续 CI 门禁；两个工作流 Actions 升级到 Node.js 24 并锁定完整 SHA。
+- [x] `cbbbc6d2cb` 的八个 CI 作业全部通过（[运行记录](https://github.com/ayangweb/nsgo-iconify/actions/runs/46241789168)）；本地 259 模块 test/vet、全部生成检查、完整目录审计、独立集合检查、Tree Shaking、代表性缓存 race、14 项 Python 回归通过。
+- [x] 三平台原生截图证据更新为 Go 1.27.4；全部 259 模块已从公开 Git 安装并逐包调用一个 accessor，报告固定到 `cbbbc6d2cb`。
+- [x] 同一 revision 默认服务重验三次仍失败：checksum 服务返回 404，响应报告连接 GitHub 失败。原始环境及失败范围单列于 [`docs/installation-default-service-results.json`](docs/installation-default-service-results.json)，不将 direct/项目范围 checksum 豁免结果算作默认服务通过。
+- [x] 结论：固定依赖与受支持图标范围具备有条件生产基础；默认公共分发链路尚不能无条件判定就绪。无已知尚可本地修复的可复现运行时故障；保留外部服务、SVG/平台视觉、许可、归档余量与未来发布边界。
 
 ## 条件性后续维护
 
@@ -85,7 +94,7 @@
 - 78 个部分兼容集合及六个整体拒绝集合仍有不受支持的 SVG。待 NSGo 支持相应特性（蒙版、滤镜、未处理的 stroke 属性等）后重新审计，再决定升级子集或新增完整包。
 - 月度检查已记录 NSGo v0.4.0 和 Iconify 新源候选；采用它们需要单独核对 SVG 文档、解析器、许可证及 API diff，重新执行全量验证和原生样例检查，不自动修改当前依赖。
 - 仅在获得新的具体资产许可证据或明确改变分发政策时，重审 `docs/license-review.md` 中的排除决定。
-- Go 公开代理/校验服务能完成对应版本查询后，按默认环境重跑全部模块安装验证；2026-11-29 重试仍因根模块 checksum 查询 404 失败，当前报告已覆盖公开 Git 源安装，但不替代默认服务可用性证据。
+- Go 公开代理/校验服务能完成对应版本查询后，按默认环境重跑全部模块安装验证；2026-11-29 对 `cbbbc6d2cb` 的三次重试仍因 checksum 服务连接 GitHub 失败并返回 404，当前报告已覆盖公开 Git 源安装，但不替代默认服务可用性证据。
 
 ## 后续会话的建议顺序
 

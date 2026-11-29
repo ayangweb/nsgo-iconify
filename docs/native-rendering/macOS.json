@@ -1,7 +1,7 @@
 {
   "goos": "darwin",
   "goarch": "arm64",
-  "go_version": "go1.27.3",
+  "go_version": "go1.27.4",
   "nsgo_module": "github.com/nsgo-dev/nsgo v0.3.4",
   "png": "macOS.png",
   "pixel_size": [

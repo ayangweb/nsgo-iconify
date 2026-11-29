@@ -1,0 +1,19 @@
+{
+  "revision": "cbbbc6d2cb620cadece46c73686a0c8a97884b00",
+  "date": "2026-11-29",
+  "command": "python3 scripts/verify-installation.py --revision cbbbc6d2cb",
+  "go_version": "go version go1.27.4 darwin/arm64",
+  "go_environment": {
+    "GOPROXY": "https://proxy.golang.org,direct",
+    "GOSUMDB": "sum.golang.org",
+    "GONOSUMDB": "",
+    "GOPRIVATE": "",
+    "GONOPROXY": ""
+  },
+  "status": "failed",
+  "stage": "go get: first batch (packs 1-16 of 259)",
+  "attempts": 3,
+  "completed_batches": 0,
+  "failure": "Go checksum service returned HTTP 404 for requested bitcoin-icons and brandico module versions; its response reports that its git ls-remote could not connect to github.com:443. Three bounded attempts failed in the first 16-pack batch. No default-service success report was produced.",
+  "limitations": "This records a failed external-service attempt, not a failing generated accessor or a successful default-service installation. Successful direct-Git evidence is recorded separately and does not replace this gate."
+}

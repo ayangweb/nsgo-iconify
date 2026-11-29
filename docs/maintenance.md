@@ -3,7 +3,8 @@
 ## Cadence
 
 Every push and pull request runs generator tests, race checks, tests and vet for
-every bundled pack, independent regeneration, the complete pinned catalog audit,
+every bundled pack, Staticcheck and test-inclusive govulncheck for the root and
+native example modules, independent regeneration, the complete pinned catalog audit,
 the Go example and linked-payload checks. Linux, macOS and Windows each run the
 pack and build checks; the network generation/audit job runs on Linux.
 
@@ -53,6 +54,10 @@ python3 -m unittest discover -s scripts -p 'test_*.py' -v
 go test ./...
 go vet ./...
 go test -race ./cmd/iconiforge
+go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -test ./...
+(cd examples/go && go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...)
+(cd examples/go && go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -test ./...)
 python3 scripts/verify-packs.py
 go build -o /tmp/iconiforge ./cmd/iconiforge
 ICONIFORGE=/tmp/iconiforge python3 scripts/verify-generation.py
