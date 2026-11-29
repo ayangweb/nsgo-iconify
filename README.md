@@ -120,3 +120,5 @@ python3 scripts/verify-packs.py
 ```
 
 Root-module tests do not cover the independent icon modules; `verify-packs.py` runs tests and vet in each module. See the [maintenance guide](docs/maintenance.md) for full validation after source, generator or dependency updates, the [rendering checks](docs/native-rendering.md) for native samples, and the [verification report](docs/tree-shaking-results.json) for the linked-payload experiment.
+
+See the [contribution guide](CONTRIBUTING.md) for development conventions, adding collections and submitting changes.

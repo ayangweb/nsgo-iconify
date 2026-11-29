@@ -120,3 +120,5 @@ python3 scripts/verify-packs.py
 ```
 
 根模块的测试不覆盖独立图标模块；`verify-packs.py` 逐模块执行测试和 vet。更新源数据、生成器或依赖后的完整验证流程见[维护指南](docs/maintenance.md)，原生渲染样例见[渲染检查](docs/native-rendering.md)，链接器载荷实验见[验证报告](docs/tree-shaking-results.json)。
+
+开发约定、图标集接入与提交要求见[贡献指南](CONTRIBUTING.zh-CN.md)。
