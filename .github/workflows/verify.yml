@@ -59,8 +59,8 @@ jobs:
         if: runner.os == 'Windows'
         run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Clear checked-in measurement snapshots
-        run: rm -f docs/tree-shaking-results.json docs/pack-module-results.json
+      - name: Prepare report directory
+        run: mkdir -p reports
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -95,8 +95,8 @@ jobs:
         with:
           name: verification-${{ runner.os }}
           path: |
-            docs/tree-shaking-results.json
-            docs/pack-module-results.json
+            reports/tree-shaking-results.json
+            reports/pack-module-results.json
 
   render:
     name: Native SVG samples (${{ matrix.os }})
@@ -141,8 +141,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Clear checked-in collection snapshots
-        run: rm -f docs/collection-compatibility-results.json docs/compatibility-audit-results.json
+      - name: Prepare report directory
+        run: mkdir -p reports
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -160,16 +160,16 @@ jobs:
         run: python3 scripts/verify-collections.py
       - name: Audit every pinned collection without generating packs
         timeout-minutes: 30
-        run: go run ./cmd/iconiforge audit -all > docs/compatibility-audit-results.json
+        run: go run ./cmd/iconiforge audit -all > reports/compatibility-audit-results.json
       - name: Upload additional collection report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: collection-verification-${{ runner.os }}
-          path: docs/collection-compatibility-results.json
+          path: reports/collection-compatibility-results.json
       - name: Upload complete collection compatibility findings
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: compatibility-audit-${{ runner.os }}
-          path: docs/compatibility-audit-results.json
+          path: reports/compatibility-audit-results.json

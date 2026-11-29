@@ -37,7 +37,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=2, help="parallel pack builds (default: 2)")
     parser.add_argument("--timeout", type=float, default=600, help="seconds per Go command (default: 600)")
     parser.add_argument("--prefix", default="", help="comma-separated prefixes (default: all)")
-    parser.add_argument("--output", default=str(ROOT / "docs" / "pack-module-results.json"))
+    parser.add_argument("--output", default=str(ROOT / "reports" / "pack-module-results.json"))
     args = parser.parse_args()
     if args.jobs < 1 or args.timeout <= 0:
         parser.error("--jobs and --timeout must be positive")

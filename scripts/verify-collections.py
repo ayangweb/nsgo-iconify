@@ -92,7 +92,8 @@ def main():
         "limitations": "Selected samples do not establish whole-collection coverage. Parser checks and compiled tests do not prove pixel-identical native rendering.",
         "collections": results,
     }
-    target = ROOT / "docs/collection-compatibility-results.json"
+    target = ROOT / "reports/collection-compatibility-results.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(f"Verified {sum(row['generated_accessors'] for row in results):,} accessors; wrote {target.relative_to(ROOT)}")
 

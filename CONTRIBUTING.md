@@ -29,7 +29,6 @@ make example
 | `icons/<prefix>` | Generated packs, each with its own Go module |
 | `examples/go` / `examples/tsx` | Native showcase and static SVG example |
 | `scripts` | Generation, module, installation and linked-payload verification |
-| `docs` | Collection inventory, compatibility notes and verification reports |
 
 ## Code and generated packs
 
@@ -39,17 +38,17 @@ make example
 - Add focused regression tests when changing name conversion, alias transforms, SVG generation or file pruning. Keep output deterministic for a fixed source pin and format Go changes with `gofmt`.
 - Update source pins and provenance through the generator. `generate` uses the current pin; `catalog` refreshes the catalog and pin; `update` refreshes them before generating. Avoid `update -all` for routine work.
 
-See [README](README.md#generate-icons) for generation commands and [design notes](docs/design-and-limitations.md) for implementation details.
+See [README](README.md#generate-icons) for generation commands.
 
 ## Adding or updating a collection
 
-1. Review its author, license and upstream terms against `data/collections.json` and the [license review](docs/license-review.md). Catalog license labels alone do not establish redistribution rights.
+1. Review its author, license and upstream terms against `data/collections.json` and the actual upstream license text. Catalog license labels alone do not establish redistribution rights.
 2. Generate from the pinned source. First generation locks the upstream license; refresh an existing snapshot explicitly with `go run ./cmd/iconiforge licenses -set PREFIX`. Preserve attribution, provenance and any required `LICENSE-TERMS`.
 3. For a partially compatible collection, use `audit -set PREFIX -list-compatible` and select the compatible names explicitly with `-icons` or `-icons-file`. Keep its subset scope visible in generated metadata and documentation.
 4. For every new pack, add its import and a representative icon to `showcases` in `examples/go/main.go`, plus matching `require` and `replace` entries in `examples/go/go.mod`.
-5. Review the complete generated diff, including accessor additions, removals and renames. Update [docs/collections.md](docs/collections.md) and both READMEs when collection totals or documented behavior change.
+5. Review the complete generated diff, including accessor additions, removals and renames. Update both READMEs when collection totals or documented behavior change.
 
-The project’s [Apache-2.0 license](LICENSE) does not replace icon-data licenses. Dependency and source migrations follow the [maintenance guide](docs/maintenance.md#source-or-dependency-update).
+The project’s [Apache-2.0 license](LICENSE) does not replace icon-data licenses. Review source metadata, license changes and SVG compatibility when updating Iconify or NSGo, then run the relevant checks below.
 
 ## Verification
 
@@ -73,7 +72,9 @@ Root-module tests do not cover the nested icon modules. Run additional checks ac
 | TSX example or asset handling | `go test ./...`, including the SVG asset bundling tests |
 | Documentation only | Check both languages, commands, relative links and anchors |
 
-Generation and collection checks download pinned source data. Scripts may update reports under `docs`; review those diffs with the implementation. Native rendering checks cover selected samples, not every icon or identical pixels across platforms. See the [rendering guide](docs/native-rendering.md) for the sample app and the [maintenance guide](docs/maintenance.md) for full validation, public installation and release checks.
+Generation and collection checks download pinned source data. Scripts write reports to the ignored `reports/` directory; CI uploads reports as artifacts. Native rendering checks cover selected samples, not every icon or identical pixels across platforms. Run `go run ./cmd/rendercheck -output /tmp/nsgo-iconify-native` from `examples/go` to capture native samples.
+
+After pushing changes to pack contents or dependencies, run `python3 scripts/verify-installation.py --revision REVISION` to check public installation of every bundled module. The report records its proxy/checksum policy and does not establish availability under a different policy. Each nested pack needs its own `icons/PREFIX/vX.Y.Z` tag for a versioned release; a root tag alone does not version all packs.
 
 ## Issues and pull requests
 

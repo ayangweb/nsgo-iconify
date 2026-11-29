@@ -100,7 +100,7 @@ def main():
     parser.add_argument("--batch-size", type=int, default=16, help="pack modules per go get (default: 16)")
     parser.add_argument("--timeout", type=int, default=1800, help="timeout in seconds per resolution or installation command (default: 1800)")
     parser.add_argument("--attempts", type=int, default=3, help="attempts per batch for transient network failures (default: 3)")
-    parser.add_argument("--output", default=str(ROOT / "docs/installation-results.json"), help="installation evidence JSON path")
+    parser.add_argument("--output", default=str(ROOT / "reports/installation-results.json"), help="installation evidence JSON path")
     args = parser.parse_args()
     if args.batch_size < 1 or args.timeout < 1 or args.attempts < 1:
         parser.error("--batch-size, --timeout and --attempts must be positive")

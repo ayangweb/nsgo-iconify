@@ -33,7 +33,7 @@ def compare_catalogs(before, after):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", default=str(ROOT / "docs/upstream-status.json"))
+    parser.add_argument("--output", default=str(ROOT / "reports/upstream-status.json"))
     args = parser.parse_args()
     pin = json.loads((ROOT / "data/source.json").read_text(encoding="utf-8"))
     catalog = json.loads((ROOT / "data/collections.json").read_text(encoding="utf-8"))
@@ -55,7 +55,7 @@ def main():
         "catalog_changes": compare_catalogs(catalog, current),
         "limitations": "Metadata comparison only. Icon bodies and upstream license text can change "
                         "without catalog changes. No pins, license locks, dependencies or packs were updated.",
-        "review_guide": "docs/maintenance.md",
+        "review_guide": "CONTRIBUTING.md",
     }
     target = pathlib.Path(args.output)
     target.parent.mkdir(parents=True, exist_ok=True)

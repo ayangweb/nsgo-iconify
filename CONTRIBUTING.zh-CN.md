@@ -29,7 +29,6 @@ make example
 | `icons/<prefix>` | 生成的图标包，每个包都是独立 Go 模块 |
 | `examples/go` / `examples/tsx` | 原生展示窗口与静态 SVG 示例 |
 | `scripts` | 生成、模块、安装与链接载荷验证 |
-| `docs` | 图标集清单、兼容性说明与验证报告 |
 
 ## 代码与生成包
 
@@ -39,17 +38,17 @@ make example
 - 修改名称转换、别名变换、SVG 生成或文件清理逻辑时，添加针对性的回归测试。固定源提交下的输出应保持确定性，Go 修改使用 `gofmt` 格式化。
 - 通过生成器更新源 pin 与来源记录。`generate` 使用当前固定提交；`catalog` 刷新目录与源提交；`update` 刷新后再生成。日常修改避免使用 `update -all`。
 
-生成命令见 [README](README.zh-CN.md#生成图标)，实现细节见[设计说明](docs/design-and-limitations.md)。
+生成命令见 [README](README.zh-CN.md#生成图标)。
 
 ## 新增或更新图标集
 
-1. 对照 `data/collections.json` 和[许可证审查](docs/license-review.md)，核对作者、许可证与上游实际条款。目录中的许可证标签本身不能证明可再分发。
+1. 对照 `data/collections.json` 和上游实际许可证文本，核对作者、许可证与适用条款。目录中的许可证标签本身不能证明可再分发。
 2. 从固定源提交生成。首次生成会锁定上游许可证；刷新已有快照时显式运行 `go run ./cmd/iconiforge licenses -set PREFIX`。保留署名、来源记录及需要的 `LICENSE-TERMS`。
 3. 对部分兼容的图标集，运行 `audit -set PREFIX -list-compatible`，通过 `-icons` 或 `-icons-file` 显式选择兼容名称。在生成元数据与文档中明确标注子集范围。
 4. 每个新包都需在 `examples/go/main.go` 中添加导入和 `showcases` 代表图标，并在 `examples/go/go.mod` 中添加对应的 `require` 与 `replace` 条目。
-5. 检查完整生成差异，包括访问函数的新增、删除和重命名。图标集总数或已记录行为变化时，同步更新 [docs/collections.md](docs/collections.md) 与两种语言的 README。
+5. 检查完整生成差异，包括访问函数的新增、删除和重命名。图标集总数或已记录行为变化时，同步更新两种语言的 README。
 
-项目的 [Apache-2.0 许可证](LICENSE) 不替代图标数据的许可证。依赖与源数据迁移遵循[维护指南](docs/maintenance.md#source-or-dependency-update)。
+项目的 [Apache-2.0 许可证](LICENSE) 不替代图标数据的许可证。更新 Iconify 或 NSGo 时，核对源元数据、许可证变化与 SVG 兼容性，再执行下列相关检查。
 
 ## 验证
 
@@ -73,7 +72,9 @@ go test -race ./cmd/iconiforge
 | TSX 示例或资源处理 | `go test ./...`，包含 SVG 资源打包测试 |
 | 仅文档 | 检查双语内容、命令、相对链接与锚点 |
 
-生成与图标集检查会下载固定的源数据。脚本可能更新 `docs` 下的报告，应与实现一起审查这些差异。原生渲染检查仅覆盖选定样例，不代表所有图标或跨平台像素完全一致。样例程序见[渲染指南](docs/native-rendering.md)，完整验证、公开安装与发布检查见[维护指南](docs/maintenance.md)。
+生成与图标集检查会下载固定的源数据。脚本将报告写入已忽略的 `reports/` 目录，CI 将报告上传为 artifacts。原生渲染检查仅覆盖选定样例，不代表所有图标或跨平台像素完全一致。在 `examples/go` 中运行 `go run ./cmd/rendercheck -output /tmp/nsgo-iconify-native` 可捕获原生样例。
+
+推送图标包内容或依赖变更后，运行 `python3 scripts/verify-installation.py --revision REVISION` 检查全部模块的公开安装。报告记录其代理/checksum 策略，不代表其他策略下的可用性。正式版本发布时，每个嵌套包需单独使用 `icons/PREFIX/vX.Y.Z` 标签，根标签不会自动发布所有包。
 
 ## Issue 与 Pull Request
 

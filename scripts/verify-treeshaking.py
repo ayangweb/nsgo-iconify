@@ -171,7 +171,8 @@ def main():
     baseline_bytes = measurements[0]["binary_bytes"]
     for row in measurements:
         row["bytes_above_baseline"] = row["binary_bytes"] - baseline_bytes
-    output = ROOT / "docs" / "tree-shaking-results.json"
+    output = ROOT / "reports" / "tree-shaking-results.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n")
     for row in measurements:
         print(f"{row['icons_used']:>3} icons  {row['binary_bytes']:>10,} bytes  "

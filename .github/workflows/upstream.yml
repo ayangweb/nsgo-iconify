@@ -31,7 +31,7 @@ jobs:
           print(f"NSGo pinned: `{r['nsgo']['pinned']}`; latest: `{r['nsgo']['latest']}`.")
           c = r['catalog_changes']
           print(f"Catalog: {len(c['added'])} added, {len(c['removed'])} removed, {len(c['changed'])} changed.")
-          print('Download the report artifact and follow docs/maintenance.md before updating. No source or license changes are applied automatically.')
+          print('Download the report artifact and follow CONTRIBUTING.md before updating. No source or license changes are applied automatically.')
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

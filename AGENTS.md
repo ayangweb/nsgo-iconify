@@ -25,9 +25,9 @@
 ## Verification
 
 - For Go code or generated-pack changes, run `go test ./...` and `go vet ./...`.
-- When changing per-icon layout or linker reachability, also run `python3 scripts/verify-treeshaking.py`. It rebuilds sample programs and updates `docs/tree-shaking-results.json`; review that generated report with the code change.
+- When changing per-icon layout or linker reachability, also run `python3 scripts/verify-treeshaking.py`. It rebuilds sample programs and updates `reports/tree-shaking-results.json`; review that generated report with the code change.
 - The TSX asset behavior is covered by `TestTSXBundlesOnlyImportedSVGAssets` in the root test package; run the Go test suite after changes to examples or asset handling.
-- `python3 scripts/verify-collections.py` downloads pinned data, generates representative packs in a temporary independent module, checks regeneration, and runs their tests and vet. It updates `docs/collection-compatibility-results.json` and requires the checked-in license snapshots. Run it when changing cross-collection generation or SVG compatibility rules.
+- `python3 scripts/verify-collections.py` downloads pinned data, generates representative packs in a temporary independent module, checks regeneration, and runs their tests and vet. It updates `reports/collection-compatibility-results.json` and requires the checked-in license snapshots. Run it when changing cross-collection generation or SVG compatibility rules.
 
 ## Commit messages
 

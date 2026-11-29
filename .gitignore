@@ -2,5 +2,4 @@
 /examples/go/go
 /examples/go/bin/
 # Ephemeral checks are regenerated locally and uploaded as CI artifacts.
-/docs/pack-module-results.json
-/docs/upstream-status.json
+/reports/

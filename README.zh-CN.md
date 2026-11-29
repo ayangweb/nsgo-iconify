@@ -12,7 +12,7 @@
 - **按需生成**：支持完整图标集、指定图标子集，以及供 NSGo TSX 导入的独立 SVG 文件。
 - **来源可追溯**：固定 Iconify 源提交，记录数据摘要，保留各图标集的许可证与署名。
 
-仓库包含 **259 个图标模块、552,192 个访问函数**，其中 182 个为完整包，77 个为明确标注的兼容子集。全部图标集、数量和许可证见[图标集清单](docs/collections.md)。
+仓库包含 **259 个图标模块、552,192 个访问函数**，其中 182 个为完整包，77 个为明确标注的兼容子集。可在 [icons](icons) 中查看已收录的图标包，各包记录自己的生成范围和许可证。
 
 ## 安装与使用
 
@@ -40,8 +40,6 @@ var search core.Node = core.Icon{
 `core.Icon` 中的 SVG `currentColor` 继承周围文字颜色，`Label` 提供无障碍说明。需要按 SVG 文档自身的尺寸和颜色展示时，使用 `core.SVGView`。
 
 其他图标集使用相同的导入方式：`github.com/ayangweb/nsgo-iconify/icons/<prefix>`。带连字符的前缀会移除连字符作为 Go 包名，例如 `ant-design` 对应 `antdesign`；可通过导入别名区分不同图标集的同名函数。
-
-安装验证记录：2026-11-29 的[全部模块安装报告](docs/installation-results.json)使用直接 Git 下载及项目范围的 checksum 排除配置；同一记录版本的[默认代理与 checksum 服务检查](docs/installation-default-service-results.json)未通过。因此，该报告不代表默认公共服务已可安装全部模块。排查方法见[维护指南](docs/maintenance.md#public-installation-and-releases)。
 
 ## 生成图标
 
@@ -99,9 +97,9 @@ NSGo TSX 将本地 SVG 作为 `ImageAsset` 打包，未使用的导入由 esbuil
 
 ## 兼容性与许可
 
-生成器先检查已知不受支持的 SVG 特性，再调用 `core.ParseSVG`。过滤器、蒙版、动画等不受支持的内容会导致生成失败；可通过 `audit` 检查并显式选择兼容子集。解析与构建通过不代表所有图标在各原生后端的像素完全一致。具体范围见[兼容性说明](docs/design-and-limitations.md)与[兼容性审计](docs/compatibility-audit-results.json)。
+生成器先检查已知不受支持的 SVG 特性，再调用 `core.ParseSVG`。过滤器、蒙版、动画等不受支持的内容会导致生成失败；可通过 `audit` 检查并显式选择兼容子集。解析与构建通过不代表所有图标在各原生后端的像素完全一致。
 
-项目代码采用 [Apache-2.0](LICENSE) 许可证，图标数据遵循各自的上游许可证。使用和分发前请阅读对应包的 `LICENSE`、`ATTRIBUTION.md` 及存在时的 `LICENSE-TERMS`；`upstream.json` 记录来源与生成范围。目录中的许可证标签不替代上游实际条款，未收录图标集的相关决定见[许可证审查](docs/license-review.md)。
+项目代码采用 [Apache-2.0](LICENSE) 许可证，图标数据遵循各自的上游许可证。使用和分发前请阅读对应包的 `LICENSE`、`ATTRIBUTION.md` 及存在时的 `LICENSE-TERMS`；`upstream.json` 记录来源与生成范围。目录中的许可证标签不替代上游实际条款。
 
 ## 示例与开发
 
@@ -119,6 +117,6 @@ go vet ./...
 python3 scripts/verify-packs.py
 ```
 
-根模块的测试不覆盖独立图标模块；`verify-packs.py` 逐模块执行测试和 vet。更新源数据、生成器或依赖后的完整验证流程见[维护指南](docs/maintenance.md)，原生渲染样例见[渲染检查](docs/native-rendering.md)，链接器载荷实验见[验证报告](docs/tree-shaking-results.json)。
+根模块的测试不覆盖独立图标模块；`verify-packs.py` 逐模块执行测试和 vet。验证脚本将本地报告写入已忽略的 `reports/` 目录，CI 将报告上传为 artifacts。
 
 开发约定、图标集接入与提交要求见[贡献指南](CONTRIBUTING.zh-CN.md)。
