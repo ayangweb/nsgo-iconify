@@ -157,3 +157,18 @@ func TestReadLimitedRejectsOversizedResponse(t *testing.T) {
 		t.Fatalf("small response rejected: %v", err)
 	}
 }
+
+func BenchmarkIdentifier(b *testing.B) {
+	for b.Loop() {
+		if _, err := identifier("arrow-down-left-24"); err != nil {
+			b.Fatal(err)
+		}
+	}
+}
+
+func BenchmarkTransformIcon(b *testing.B) {
+	icon := resolvedIcon{Width: 24, Height: 16, Body: `<defs><path id="p" d="M0 0h24v16z"/></defs><use href="#p"/>`}
+	for b.Loop() {
+		transformIcon(icon, true, false, 1)
+	}
+}

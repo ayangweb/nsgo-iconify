@@ -919,12 +919,18 @@ func readLimited(body io.Reader, limit int64) ([]byte, error) {
 	return data, nil
 }
 
+var (
+	iconNamePattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+	commitPattern   = regexp.MustCompile(`^[0-9a-f]{40}$`)
+	svgDefsPattern  = regexp.MustCompile(`(?s)<defs\b[^>]*>.*?</defs\s*>`)
+)
+
 func validIconName(name string) bool {
-	return regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`).MatchString(name)
+	return iconNamePattern.MatchString(name)
 }
 
 func validCommit(commit string) bool {
-	return regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(commit)
+	return commitPattern.MatchString(commit)
 }
 
 func identifier(name string) (string, error) {
@@ -1015,9 +1021,8 @@ func transformIcon(item resolvedIcon, hFlip, vFlip bool, rotate int) resolvedIco
 	}
 	if len(transforms) > 0 {
 		// Definitions remain outside the transformed group, as in Iconify.
-		defs := regexp.MustCompile(`(?s)<defs\b[^>]*>.*?</defs\s*>`)
-		definitions := strings.Join(defs.FindAllString(item.Body, -1), "")
-		body := defs.ReplaceAllString(item.Body, "")
+		definitions := strings.Join(svgDefsPattern.FindAllString(item.Body, -1), "")
+		body := svgDefsPattern.ReplaceAllString(item.Body, "")
 		item.Body = definitions + `<g transform="` + strings.Join(transforms, " ") + `">` + body + `</g>`
 	}
 	return item
