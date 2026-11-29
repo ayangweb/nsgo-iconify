@@ -208,6 +208,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/tabler v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/tabler-flags v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/tdesign v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/teenyicons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/temaki v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/thesvg v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/thesvg-color v0.0.0
@@ -486,6 +487,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/tabler => ../../icons/tabler
 	github.com/ayangweb/nsgo-iconify/icons/tabler-flags => ../../icons/tabler-flags
 	github.com/ayangweb/nsgo-iconify/icons/tdesign => ../../icons/tdesign
+	github.com/ayangweb/nsgo-iconify/icons/teenyicons => ../../icons/teenyicons
 	github.com/ayangweb/nsgo-iconify/icons/temaki => ../../icons/temaki
 	github.com/ayangweb/nsgo-iconify/icons/thesvg => ../../icons/thesvg
 	github.com/ayangweb/nsgo-iconify/icons/thesvg-color => ../../icons/thesvg-color

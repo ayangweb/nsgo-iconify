@@ -208,6 +208,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/tabler"
 	"github.com/ayangweb/nsgo-iconify/icons/tabler-flags"
 	"github.com/ayangweb/nsgo-iconify/icons/tdesign"
+	"github.com/ayangweb/nsgo-iconify/icons/teenyicons"
 	"github.com/ayangweb/nsgo-iconify/icons/temaki"
 	"github.com/ayangweb/nsgo-iconify/icons/thesvg"
 	"github.com/ayangweb/nsgo-iconify/icons/thesvg-color"
@@ -535,6 +536,7 @@ var showcases = []showcase{
 	{"with icons Valentine", "withicons-valentine", "search", withiconsvalentine.Search()},
 	{"Xero Emoji", "xero-emoji", "house", xeroemoji.House()},
 	{"Zondicons", "zondicons", "search", zondicons.Search()},
+	{"Teenyicons", "teenyicons", "search-outline", teenyicons.SearchOutline()},
 }
 
 func main() { nsgo.Run(Root, nsgo.WindowSize(1240, 860)) }

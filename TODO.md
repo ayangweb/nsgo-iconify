@@ -1,6 +1,6 @@
 # 项目进度与 To Do
 
-> 更新日期：2026-11-28
+> 更新日期：2026-11-29
 > 用途：在新会话中快速了解项目目标、已完成内容和后续工作。状态以当前仓库源码、README、生成数据及验证报告为依据；只有已有实现或验证证据的事项才标记完成。
 
 ## 项目目标
@@ -27,13 +27,13 @@
 - [x] 每个图标单独生成 Go 源码和 SVG 资源；每个 accessor 使用自己的零值缓存。测试访问器目录仅用于测试。
 - [x] 支持生成文件校验、重复生成校验和按生成清单清理旧文件；单个图标集通过临时目录准备和替换，降低失败时破坏旧包的风险。
 - [x] 提高下载上限到 256 MiB 并延长请求超时：Iconify 现有的 Fluent Emoji 源已接近 100 MiB，旧的 64 MiB 上限会让 `audit`/`generate` 在解析前就失败；超出上限仍显式报错而不是截断。
-- [x] 当前仓库包含 281 个图标集的元数据目录，以及 **182 个完整图标包和 75 个显式标注的兼容子集包，合计 257 个模块、550,787 个 accessor**（子集包共 144,526 个）；完整清单与许可证见 README 的 Included collections 表与 Compatible subset packs 表。
+- [x] 当前仓库包含 281 个图标集的元数据目录，以及 **182 个完整图标包和 76 个显式标注的兼容子集包，合计 258 个模块、551,985 个 accessor**（子集包共 145,724 个）；完整清单与许可证见 README 的 Included collections 表与 Compatible subset packs 表。
 - [x] 提供 Go 示例和 TSX 静态 SVG 示例，并在 README 及设计说明中记录使用方式、限制和已核实的上游参考。
 
 ### 全量兼容性与许可证审计
 
 - [x] 对全部 281 个集合执行全量 SVG 源特性和 NSGo 解析审计，共 607,924 个条目（含别名），报告见 [`docs/compatibility-audit-results.json`](docs/compatibility-audit-results.json)。
-- [x] 结果：**197 个集合全部通过**，其中 182 个已作为完整包入库；78 个集合存在被拒绝条目，其中 75 个已按兼容子集入库（其余 3 个因许可来源仍待核实而跳过）；`circle-flags`、`icon-park-twotone`、`line-md`、`streamline-cyber`、`svg-spinners`、`uix-sharp` 六个集合被整体拒绝。
+- [x] 结果：**197 个集合全部通过**，其中 182 个已作为完整包入库；78 个集合存在被拒绝条目，其中 76 个已按兼容子集入库（其余 2 个因许可来源仍待核实而跳过）；`circle-flags`、`icon-park-twotone`、`line-md`、`streamline-cyber`、`svg-spinners`、`uix-sharp` 六个集合被整体拒绝。
 - [x] 15 个全量通过的集合因许可证原因未入库，原因已写入 README：`gg` 上游条款与目录 MIT 标注冲突；`icomoon-free`、`wordpress`、`dashicons`、`gridicons`、`et`、`gala` 为 GPL 强 copyleft；`cbi`、`ps` 仅限非商业使用；`marketeq`、`wpf`、`foundation`、`raphael`、`weui`、`il` 找不到可锁定的上游许可证文本。
 - [x] 为全部 182 个入库包锁定许可证快照；CC BY 系列在目录只给 HTML 页面时锁定规范纯文本 legal code，OFL 1.1 与 Apache-2.0 使用官方纯文本，GitHub 分支无法通过 API 解析时改用 `git ls-remote` 取得提交号后以不可变 raw URL 锁定。
 
@@ -43,7 +43,7 @@
 - [x] 已验证记录环境（Go 1.27.4、macOS arm64）下，0、1、10 个图标构建分别保留 0、1、10 个唯一 SVG 数据；100 个 accessor 对应 90 个唯一 SVG 数据。其余未使用的唯一 SVG 数据未出现在对应程序中。
 - [x] 记录二进制大小及其边界：0、1、10 个图标均为 3,693,522 字节；100 个图标为 3,759,570 字节。小数量时文件尺寸相同不代表 SVG 数据未裁剪，报告同时检查了 payload。
 - [x] 用独立模块验证 Ant Design Icons、Bootstrap Icons、Charm、Feather、Heroicons、Tabler、MDI、Octicons、Phosphor、Prime Icons、Remix Icon、Simple Icons 的完整包及 Logos、Noto、Flag 的指定样例；报告见 [`docs/collection-compatibility-results.json`](docs/collection-compatibility-results.json)。
-- [x] 257 个入库模块的 `go test ./...` 与 `go vet ./...` 均通过（`docs/pack-module-results.json` 汇总原 255 个 CI 通过记录与新增两个包的逐包检查）；生成器 `-check` 已覆盖原 255 个包及新加入的 Flat Color Icons、IconOven。
+- [x] 258 个入库模块的 `go test ./...` 与 `go vet ./...` 均通过（`docs/pack-module-results.json` 汇总原 255 个 CI 通过记录与新增两个包的逐包检查）；生成器 `-check` 已覆盖原 255 个包及新加入的 Flat Color Icons、IconOven。
 - [x] 提供生成一致性、TSX 只打包导入 SVG 的测试，以及 Linux / macOS GitHub Actions 验证工作流。
 - [x] 验证 TSX 可导入本地生成的独立 `.svg` 文件，并由 NSGo `Image` 使用；`TestTSXBundlesOnlyImportedSVGAssets` 覆盖未使用资源的省略行为。
 
@@ -51,10 +51,11 @@
 
 ### 兼容子集
 
-- [x] 78 个部分兼容集合中，75 个已按 `audit -set PREFIX -list-compatible` 的兼容名单生成子集包并入库；每个包在 `upstream.json` 记录 `generation_scope=subset` 与源条目数，`ATTRIBUTION.md` 明确声明是子集，README 的 Compatible subset packs 表列出范围。被拒条目和原因保留在审计报告，未做丢弃后冒充完整包。
+- [x] 78 个部分兼容集合中，76 个已按 `audit -set PREFIX -list-compatible` 的兼容名单生成子集包并入库；每个包在 `upstream.json` 记录 `generation_scope=subset` 与源条目数，`ATTRIBUTION.md` 明确声明是子集，README 的 Compatible subset packs 表列出范围。被拒条目和原因保留在审计报告，未做丢弃后冒充完整包。
 - [x] `flat-color-icons` 的上游 `LICENSE.md` 明确允许 MIT 或 Good Boy License；按 Icons8 固定提交锁定完整双许可证文本，并以 MIT 许可生成 324 个通过兼容审计的图标。
 - [x] IconOven 官方 `@iconoven/svg@1.0.1` 包的 18,236 个 SVG 文件与固定 Iconify 集合条目数相同；其版本化 `LICENSE` 明确许可 Stroke 图标为 MIT，已锁定许可文本并生成通过兼容审计的子集。
-- [ ] 继续核实 `struq`、`teenyicons`、`unjs` 的权利人许可文本和对应源数据范围，再决定是否分发兼容子集。
+- [x] Teenyicons 的官方 `teenyicons@0.4.1` 发布包保留完整 MIT 文本及原作者版权；锁定版本化许可证并生成 1,198 个兼容 accessor（排除 2 个不支持图标）。
+- [ ] 继续核实 `struq`、`unjs` 的权利人许可文本和对应源数据范围，再决定是否分发兼容子集。
 - [ ] 78 个集合仍有被拒绝图标，待 NSGo 支持相应 SVG 特性（蒙版、滤镜、未处理的 stroke 属性等）后重新审计，届时可把子集升级为完整包。
 
 ### 许可证

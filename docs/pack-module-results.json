@@ -207,6 +207,7 @@
     "tabler",
     "tabler-flags",
     "tdesign",
+    "teenyicons",
     "temaki",
     "thesvg",
     "thesvg-color",
@@ -1283,6 +1284,11 @@
     },
     {
       "prefix": "tdesign",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "teenyicons",
       "test": "ok",
       "vet": "ok"
     },
