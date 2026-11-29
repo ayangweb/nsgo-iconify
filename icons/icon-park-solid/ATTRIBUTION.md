@@ -13,7 +13,7 @@ The complete upstream license and copyright notices are in [LICENSE](LICENSE).
 - License snapshot source: [https://github.com/bytedance/IconPark/raw/master/LICENSE](https://github.com/bytedance/IconPark/raw/master/LICENSE)
 - License SHA-256: `81268f00802b1a9cffae4df43f78c3a0809845e03fef3da68f26ad2e4c49681e`
 
-This package is a subset: 975 of the collection's 1970 canonical entries and aliases are included. The remaining 995 entries are not generated because NSGo's SVG parser does not implement the SVG features they use; the complete rejected-name and reason list is recorded in `docs/compatibility-audit-results.json` at this pinned source commit. The subset is labelled as a subset here and in `upstream.json` so it is never presented as the complete collection.
+This package is a subset: 975 of the collection's 1970 canonical entries and aliases are included; 995 entries are omitted by the explicit selection. Omission alone does not establish SVG incompatibility. The exact included names and pinned Iconify source are recorded in `upstream.json`. Run `iconiforge audit` against that source for compatibility findings before changing the selection.
 
 Full Apache 2.0 terms are included in [LICENSE-TERMS](LICENSE-TERMS).
 

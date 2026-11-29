@@ -13,4 +13,4 @@ The complete upstream license and copyright notices are in [LICENSE](LICENSE).
 - License snapshot source: [https://cdn.jsdelivr.net/npm/@struq/icons@1.2.1/LICENSE](https://cdn.jsdelivr.net/npm/@struq/icons@1.2.1/LICENSE)
 - License SHA-256: `690284948347974049d643a1810e2f380aecfe2489b4e415e7b63ee7f256ff05`
 
-This package is a subset: 207 of the collection's 347 canonical entries and aliases are included. The remaining 140 entries are not generated because NSGo's SVG parser does not implement the SVG features they use; the complete rejected-name and reason list is recorded in `docs/compatibility-audit-results.json` at this pinned source commit. The subset is labelled as a subset here and in `upstream.json` so it is never presented as the complete collection.
+This package is a subset: 207 of the collection's 347 canonical entries and aliases are included; 140 entries are omitted by the explicit selection. Omission alone does not establish SVG incompatibility. The exact included names and pinned Iconify source are recorded in `upstream.json`. Run `iconiforge audit` against that source for compatibility findings before changing the selection.

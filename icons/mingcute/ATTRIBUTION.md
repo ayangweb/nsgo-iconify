@@ -13,7 +13,7 @@ The complete upstream license and copyright notices are in [LICENSE](LICENSE).
 - License snapshot source: [https://raw.githubusercontent.com/Richard9394/MingCute/9dc7d3ad074fb16477096a6a8109a6467d0e2fe3/LICENSE](https://raw.githubusercontent.com/Richard9394/MingCute/9dc7d3ad074fb16477096a6a8109a6467d0e2fe3/LICENSE)
 - License SHA-256: `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`
 
-This package is a subset: 4572 of the collection's 4574 canonical entries and aliases are included. The remaining 2 entries are not generated because NSGo's SVG parser does not implement the SVG features they use; the complete rejected-name and reason list is recorded in `docs/compatibility-audit-results.json` at this pinned source commit. The subset is labelled as a subset here and in `upstream.json` so it is never presented as the complete collection.
+This package is a subset: 4572 of the collection's 4574 canonical entries and aliases are included; 2 entries are omitted by the explicit selection. Omission alone does not establish SVG incompatibility. The exact included names and pinned Iconify source are recorded in `upstream.json`. Run `iconiforge audit` against that source for compatibility findings before changing the selection.
 
 Full Apache 2.0 terms are included in [LICENSE-TERMS](LICENSE-TERMS).
 

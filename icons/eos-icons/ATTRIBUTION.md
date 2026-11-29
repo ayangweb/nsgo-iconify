@@ -13,4 +13,4 @@ The complete upstream license and copyright notices are in [LICENSE](LICENSE).
 - License snapshot source: [https://gitlab.com/SUSE-UIUX/eos-icons/-/raw/master/LICENSE](https://gitlab.com/SUSE-UIUX/eos-icons/-/raw/master/LICENSE)
 - License SHA-256: `8a193941d284cd81e7264fda32127c4d0e3027d374da3a278edec054aaba3e75`
 
-This package is a subset: 243 of the collection's 253 canonical entries and aliases are included. The remaining 10 entries are not generated because NSGo's SVG parser does not implement the SVG features they use; the complete rejected-name and reason list is recorded in `docs/compatibility-audit-results.json` at this pinned source commit. The subset is labelled as a subset here and in `upstream.json` so it is never presented as the complete collection.
+This package is a subset: 243 of the collection's 253 canonical entries and aliases are included; 10 entries are omitted by the explicit selection. Omission alone does not establish SVG incompatibility. The exact included names and pinned Iconify source are recorded in `upstream.json`. Run `iconiforge audit` against that source for compatibility findings before changing the selection.

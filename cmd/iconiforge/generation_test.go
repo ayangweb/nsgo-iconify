@@ -279,6 +279,9 @@ func TestGenerationRecordsSubsetScope(t *testing.T) {
 	if !strings.Contains(string(attribution), "This package is a subset") {
 		t.Fatal("subset attribution must say the package is a subset")
 	}
+	if strings.Contains(string(attribution), "not generated because NSGo") {
+		t.Fatal("an arbitrary selection must not claim all omitted icons are incompatible")
+	}
 	if err := checkSet(ctx, commit, "fixture", info, names, dir, lic, false, false); err != nil {
 		t.Fatal(err)
 	}

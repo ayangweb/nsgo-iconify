@@ -13,7 +13,7 @@ The complete upstream license and copyright notices are in [LICENSE](LICENSE).
 - License snapshot source: [https://raw.githubusercontent.com/Mage-Icons/mage-icons/eef3df3c9690256e0c4a2170c335c83f004e236c/License.txt](https://raw.githubusercontent.com/Mage-Icons/mage-icons/eef3df3c9690256e0c4a2170c335c83f004e236c/License.txt)
 - License SHA-256: `58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd`
 
-This package is a subset: 883 of the collection's 1042 canonical entries and aliases are included. The remaining 159 entries are not generated because NSGo's SVG parser does not implement the SVG features they use; the complete rejected-name and reason list is recorded in `docs/compatibility-audit-results.json` at this pinned source commit. The subset is labelled as a subset here and in `upstream.json` so it is never presented as the complete collection.
+This package is a subset: 883 of the collection's 1042 canonical entries and aliases are included; 159 entries are omitted by the explicit selection. Omission alone does not establish SVG incompatibility. The exact included names and pinned Iconify source are recorded in `upstream.json`. Run `iconiforge audit` against that source for compatibility findings before changing the selection.
 
 Full Apache 2.0 terms are included in [LICENSE-TERMS](LICENSE-TERMS).
 
