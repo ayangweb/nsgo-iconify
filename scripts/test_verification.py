@@ -38,6 +38,22 @@ class UpstreamTests(unittest.TestCase):
 
 
 class InstallationTests(unittest.TestCase):
+    def test_manifest_cannot_redirect_installation_to_another_pack(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            pack = root / "icons" / "first"
+            pack.mkdir(parents=True)
+            (pack / "upstream.json").write_text(json.dumps({
+                "prefix": "second", "generated_files": ["example"],
+            }), encoding="utf-8")
+            (pack / "example.go").write_text("func Example() *core.SVG {}\n", encoding="utf-8")
+            with patch.object(installation, "ROOT", root), \
+                    patch.object(installation, "run", return_value="a" * 40) as run, \
+                    patch("sys.argv", ["verify-installation.py"]):
+                with self.assertRaisesRegex(RuntimeError, "prefix.*first"):
+                    installation.main()
+            self.assertEqual(run.call_count, 1)  # Git revision only; no installation.
+
     def test_batches_preserve_every_requested_module_at_the_exact_revision(self):
         selected = [{"prefix": f"pack{index}"} for index in range(5)]
         with patch.object(installation, "run") as run, \
@@ -108,6 +124,29 @@ class InstallationTests(unittest.TestCase):
 
 
 class GenerationTests(unittest.TestCase):
+    def test_manifest_cannot_redirect_verification_to_another_pack(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            for directory, prefix in [("first", "second"), ("second", "second")]:
+                pack = root / "icons" / directory
+                pack.mkdir(parents=True)
+                (pack / "upstream.json").write_text(json.dumps({
+                    "prefix": prefix, "canonical_icon_count": 1,
+                    "generated_files": ["example"],
+                }), encoding="utf-8")
+            with patch.object(generation, "ROOT", root), \
+                    patch.object(generation, "PACKS", root / "icons"), \
+                    patch.object(generation.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")) as run, \
+                    patch("sys.argv", ["verify-generation.py"]), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as errors:
+                with self.assertRaises(SystemExit) as error:
+                    generation.main()
+            self.assertEqual(error.exception.code, 1)
+            self.assertIn("first", errors.getvalue())
+            self.assertIn("prefix", errors.getvalue())
+            # The valid second pack is still checked, exactly once.
+            self.assertEqual(run.call_count, 1)
+
     def test_empty_pack_tree_cannot_pass_generation_verification(self):
         with tempfile.TemporaryDirectory() as folder, \
                 patch.object(generation, "PACKS", pathlib.Path(folder)), \

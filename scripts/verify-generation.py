@@ -39,7 +39,11 @@ def main():
     subsets = 0
     for index, manifest in enumerate(manifests, 1):
         data = json.loads(manifest.read_text())
-        prefix = data.get("prefix") or manifest.parent.name
+        prefix = manifest.parent.name
+        if data.get("prefix") != prefix:
+            failures.append((prefix, f"manifest prefix {data.get('prefix')!r} does not match directory {prefix!r}"))
+            print(f"FAIL {prefix}: {failures[-1][1]}", file=sys.stderr, flush=True)
+            continue
         files = data.get("generated_files") or []
         total = int(data.get("canonical_icon_count", 0)) + int(data.get("alias_count", 0))
         subset = data.get("generation_scope") == "subset"

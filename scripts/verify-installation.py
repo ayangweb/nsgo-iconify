@@ -77,6 +77,8 @@ def main():
         if wanted and manifest.parent.name not in wanted:
             continue
         meta = json.loads(manifest.read_text())
+        if meta.get("prefix") != manifest.parent.name:
+            raise RuntimeError(f"Manifest prefix {meta.get('prefix')!r} does not match directory {manifest.parent.name!r}")
         name = meta["generated_files"][0]
         source = (manifest.parent / (name + ".go")).read_text()
         symbol = re.search(r"func ([A-Za-z0-9_]+)\(\) \*core\.SVG", source)
