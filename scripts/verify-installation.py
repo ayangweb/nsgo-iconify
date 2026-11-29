@@ -7,6 +7,7 @@ import pathlib
 import re
 import subprocess
 import tempfile
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODULE = "github.com/ayangweb/nsgo-iconify"
@@ -19,14 +20,39 @@ def run(*args, cwd=ROOT, env=None, timeout=1800):
     return result.stdout.strip()
 
 
-def install_packs(packs, revision, folder, env, batch_size, timeout):
+def transient_install_error(error):
+    if isinstance(error, subprocess.TimeoutExpired):
+        return True
+    message = str(error).lower()
+    return any(marker in message for marker in (
+        "could not connect to server", "failed to connect", "connection reset",
+        "connection refused", "connection timed out", "i/o timeout",
+        "tls handshake timeout", "temporary failure in name resolution",
+        "429 too many requests", "500 internal server error", "502 bad gateway",
+        "503 service unavailable", "504 gateway timeout",
+    ))
+
+
+def install_packs(packs, revision, folder, env, batch_size, timeout, attempts=3):
     for start in range(0, len(packs), batch_size):
         batch = packs[start:start + batch_size]
         end = start + len(batch)
         print(f"Installing packs {start + 1}-{end}/{len(packs)}: " +
               ", ".join(pack["prefix"] for pack in batch), flush=True)
-        run("go", "get", *[f"{MODULE}/icons/{p['prefix']}@{revision}" for p in batch],
-            cwd=folder, env=env, timeout=timeout)
+        for attempt in range(1, attempts + 1):
+            try:
+                run("go", "get", *[f"{MODULE}/icons/{p['prefix']}@{revision}" for p in batch],
+                    cwd=folder, env=env, timeout=timeout)
+                break
+            except (RuntimeError, subprocess.TimeoutExpired) as error:
+                if attempt == attempts or not transient_install_error(error):
+                    raise
+                # The public proxy/checksum service can cache a transient 404
+                # containing an upstream connection failure for one minute.
+                print(f"Temporary installation failure ({attempt}/{attempts}): {error}\n"
+                      "Retrying the same batch in 60 seconds with checksum verification enabled",
+                      flush=True)
+                time.sleep(60)
         print(f"Installed {end}/{len(packs)} public pack modules", flush=True)
 
 
@@ -36,9 +62,10 @@ def main():
     parser.add_argument("--prefix", default="", help="comma-separated prefixes to install (default: every pack)")
     parser.add_argument("--batch-size", type=int, default=16, help="pack modules per go get (default: 16)")
     parser.add_argument("--timeout", type=int, default=1800, help="timeout in seconds for each installation batch (default: 1800)")
+    parser.add_argument("--attempts", type=int, default=3, help="attempts per batch for transient network failures (default: 3)")
     args = parser.parse_args()
-    if args.batch_size < 1 or args.timeout < 1:
-        parser.error("--batch-size and --timeout must be positive")
+    if args.batch_size < 1 or args.timeout < 1 or args.attempts < 1:
+        parser.error("--batch-size, --timeout and --attempts must be positive")
     revision = run("git", "rev-parse", "--verify", args.revision + "^{commit}")
     wanted = [part.strip() for part in args.prefix.split(",") if part.strip()]
     manifests = sorted((ROOT / "icons").glob("*/upstream.json"))
@@ -63,7 +90,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="nsgo-iconify-installation-") as folder:
         run("go", "mod", "init", "example.org/iconify-consumer", cwd=folder, env=env)
         print(f"Installing {len(packs)} public packages at {revision}", flush=True)
-        install_packs(packs, revision, folder, env, args.batch_size, args.timeout)
+        install_packs(packs, revision, folder, env, args.batch_size, args.timeout, args.attempts)
         imports = ['"fmt"', '"github.com/nsgo-dev/nsgo/core"']
         calls = []
         for index, pack in enumerate(packs):

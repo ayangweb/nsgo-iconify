@@ -51,7 +51,7 @@ class InstallationTests(unittest.TestCase):
         self.assertIn("Installed 5/5 public pack modules", output.getvalue())
 
     def test_invalid_batch_limits_fail_before_running_commands(self):
-        for flag in ["--batch-size", "--timeout"]:
+        for flag in ["--batch-size", "--timeout", "--attempts"]:
             with self.subTest(flag=flag), patch.object(installation, "run") as run, \
                     patch("sys.argv", ["verify-installation.py", flag, "0"]), \
                     contextlib.redirect_stderr(io.StringIO()):
@@ -59,6 +59,32 @@ class InstallationTests(unittest.TestCase):
                     installation.main()
             self.assertEqual(error.exception.code, 2)
             run.assert_not_called()
+
+    def test_transient_checksum_service_failure_retries_without_skipping_a_batch(self):
+        selected = [{"prefix": "first"}, {"prefix": "second"}]
+        failure = RuntimeError("404 Not Found: invalid version: Failed to connect to github.com: Could not connect to server")
+        with patch.object(installation, "run", side_effect=[failure, "ok", "ok"]) as run, \
+                patch.object(installation.time, "sleep") as sleep, \
+                contextlib.redirect_stdout(io.StringIO()):
+            installation.install_packs(selected, "a" * 40, "/consumer", {"GOWORK": "off"}, 1, 90)
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(run.call_args_list[0], run.call_args_list[1])
+        self.assertIn("/second@", run.call_args_list[2].args[2])
+        sleep.assert_called_once_with(60)
+
+    def test_permanent_errors_and_exhausted_retries_fail_installation(self):
+        for error, expected_calls in [(RuntimeError("404 Not Found: unknown revision"), 1),
+                                      (RuntimeError("SECURITY ERROR: checksum mismatch"), 1),
+                                      (RuntimeError("503 Service Unavailable"), 3),
+                                      (subprocess.TimeoutExpired("go get", 90), 3)]:
+            with self.subTest(error=str(error)), \
+                    patch.object(installation, "run", side_effect=error) as run, \
+                    patch.object(installation.time, "sleep") as sleep, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(type(error)):
+                    installation.install_packs([{"prefix": "first"}], "a" * 40, "/consumer", {}, 1, 90)
+                self.assertEqual(run.call_count, expected_calls)
+                self.assertEqual(sleep.call_count, expected_calls - 1)
 
     def test_unknown_prefix_cannot_silently_reduce_requested_coverage(self):
         with tempfile.TemporaryDirectory() as folder:
