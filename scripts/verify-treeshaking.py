@@ -8,6 +8,8 @@ import re
 import subprocess
 import tempfile
 
+from verification_process import run_command
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACK = ROOT / "icons" / "lucide"
 
@@ -74,7 +76,10 @@ def load_payloads():
 
 
 def run(*args, cwd=ROOT):
-    return subprocess.run(args, cwd=cwd, check=True, text=True, capture_output=True).stdout.strip()
+    result = run_command(args, cwd=cwd, timeout=600)
+    if result.returncode:
+        raise subprocess.CalledProcessError(result.returncode, args, result.stdout, result.stderr)
+    return result.stdout.strip()
 
 
 def main():

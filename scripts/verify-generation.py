@@ -15,6 +15,7 @@ import tempfile
 import time
 
 from pack_inventory import pack_manifests
+from verification_process import run_command
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKS = ROOT / "icons"
@@ -65,9 +66,7 @@ def main():
                 selection.write_text(json.dumps(files), encoding="utf-8")
                 command.extend(["-icons-file", str(selection)])
             try:
-                result = subprocess.run(
-                    command, cwd=ROOT, text=True, capture_output=True, timeout=args.timeout,
-                )
+                result = run_command(command, cwd=ROOT, timeout=args.timeout)
                 error = ""
                 if result.returncode:
                     error = (result.stdout + result.stderr).strip() or f"exit status {result.returncode}"

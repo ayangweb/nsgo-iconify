@@ -9,6 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from pack_inventory import pack_manifests
+from verification_process import run_command
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKS = ROOT / "icons"
@@ -22,7 +23,7 @@ def check(prefix, timeout=600):
         ("vet", ("go", "vet", "-mod=readonly", "./...")),
     ):
         try:
-            result = subprocess.run(command, cwd=directory, text=True, capture_output=True, timeout=timeout)
+            result = run_command(command, cwd=directory, timeout=timeout)
             status[name] = "ok" if result.returncode == 0 else (
                 (result.stdout + result.stderr).strip() or f"exit status {result.returncode}"
             )
@@ -69,10 +70,10 @@ def main():
 
     results.sort(key=lambda row: row["prefix"])
 
+    version = run_command(["go", "version"], cwd=ROOT, timeout=30)
+    version.check_returncode()
     report = {
-        "go_version": subprocess.run(
-            ["go", "version"], cwd=ROOT, text=True, capture_output=True, check=True
-        ).stdout.strip(),
+        "go_version": version.stdout.strip(),
         "method": "go test ./... and go vet ./... inside every icons/<prefix> module in read-only module mode",
         "pack_modules": [row["prefix"] for row in results],
         "results": results,

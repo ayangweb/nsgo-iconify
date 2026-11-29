@@ -10,13 +10,14 @@ import tempfile
 import time
 
 from pack_inventory import pack_manifests
+from verification_process import run_command
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MODULE = "github.com/ayangweb/nsgo-iconify"
 
 
 def run(*args, cwd=ROOT, env=None, timeout=1800):
-    result = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout)
+    result = run_command(args, cwd=cwd, env=env, timeout=timeout)
     if result.returncode:
         raise RuntimeError(result.stdout + result.stderr)
     return result.stdout.strip()

@@ -5,7 +5,9 @@ import io
 import json
 import pathlib
 import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +23,44 @@ generation = load_script("verify-generation")
 packs = load_script("verify-packs")
 installation = load_script("verify-installation")
 upstream = load_script("check-upstream")
+collections = load_script("verify-collections")
+treeshaking = load_script("verify-treeshaking")
+
+
+class ProcessTests(unittest.TestCase):
+    def test_verification_wrappers_always_use_a_finite_command_timeout(self):
+        for module in [installation, collections, treeshaking]:
+            with self.subTest(module=module.__name__), \
+                    patch.object(module, "run_command", return_value=subprocess.CompletedProcess([], 0, "ok", "")) as run:
+                self.assertEqual(module.run("go", "version"), "ok")
+                self.assertGreater(run.call_args.kwargs["timeout"], 0)
+
+    def test_command_preserves_output_and_exit_status(self):
+        result = installation.run_command([sys.executable, "-c",
+                                           'import sys; print("out"); print("err", file=sys.stderr); sys.exit(7)'],
+                                          timeout=10)
+        self.assertEqual(result.returncode, 7)
+        self.assertEqual(result.stdout.strip(), "out")
+        self.assertEqual(result.stderr.strip(), "err")
+
+    def test_missing_command_reports_launch_error(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(OSError):
+                installation.run_command([str(pathlib.Path(folder) / "missing-command")], timeout=1)
+
+    def test_timeout_stops_descendants_instead_of_leaving_them_running(self):
+        with tempfile.TemporaryDirectory() as folder:
+            started, escaped = pathlib.Path(folder) / "started", pathlib.Path(folder) / "escaped"
+            child = (f"import pathlib,time; pathlib.Path({str(started)!r}).write_text(str(time.monotonic())); "
+                     f"time.sleep(3); pathlib.Path({str(escaped)!r}).write_text('escaped')")
+            parent = (f"import subprocess,sys,time; subprocess.Popen([sys.executable,'-c',{child!r}]); "
+                      "print('ready', flush=True); time.sleep(30)")
+            with self.assertRaises(subprocess.TimeoutExpired) as error:
+                installation.run_command([sys.executable, "-c", parent], timeout=2)
+            self.assertTrue(started.is_file(), "fixture descendant did not start before the timeout")
+            self.assertIn("ready", error.exception.output)
+            time.sleep(max(0, float(started.read_text()) + 3.5 - time.monotonic()))
+            self.assertFalse(escaped.exists(), "a descendant survived the verifier timeout")
 
 
 class InventoryTests(unittest.TestCase):
@@ -37,7 +77,7 @@ class InventoryTests(unittest.TestCase):
                 (tree / "valid" / "upstream.json").write_text("{}", encoding="utf-8")
                 with patch.object(module, "ROOT", root), \
                         patch.object(module, "PACKS", tree, create=True), \
-                        patch.object(module.subprocess, "run") as run, \
+                        patch.object(module, "run_command") as run, \
                         patch("sys.argv", [script + ".py"]), \
                         contextlib.redirect_stderr(io.StringIO()) as errors:
                     # Installation resolves its revision before inspecting packs.
@@ -158,7 +198,7 @@ class InstallationTests(unittest.TestCase):
             self.assertEqual(run.call_count, 1)  # Git revision only; no installation.
 
     def test_public_network_commands_have_a_finite_timeout(self):
-        with patch.object(installation.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "ok", "")) as run:
+        with patch.object(installation, "run_command", return_value=subprocess.CompletedProcess([], 0, "ok", "")) as run:
             self.assertEqual(installation.run("go", "get", "example.org/pack"), "ok")
         self.assertGreater(run.call_args.kwargs["timeout"], 0)
 
@@ -176,7 +216,7 @@ class GenerationTests(unittest.TestCase):
                 }), encoding="utf-8")
             with patch.object(generation, "ROOT", root), \
                     patch.object(generation, "PACKS", root / "icons"), \
-                    patch.object(generation.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")) as run, \
+                    patch.object(generation, "run_command", return_value=subprocess.CompletedProcess([], 0, "", "")) as run, \
                     patch("sys.argv", ["verify-generation.py"]), \
                     contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as errors:
                 with self.assertRaises(SystemExit) as error:
@@ -190,7 +230,7 @@ class GenerationTests(unittest.TestCase):
     def test_empty_pack_tree_cannot_pass_generation_verification(self):
         with tempfile.TemporaryDirectory() as folder, \
                 patch.object(generation, "PACKS", pathlib.Path(folder)), \
-                patch.object(generation.subprocess, "run") as run, \
+                patch.object(generation, "run_command") as run, \
                 patch("sys.argv", ["verify-generation.py"]), \
                 contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as error:
@@ -226,7 +266,7 @@ class GenerationTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, "", "")
 
             with patch.object(generation, "ROOT", root), patch.object(generation, "PACKS", root / "icons"), \
-                    patch.object(generation.subprocess, "run", side_effect=run), \
+                    patch.object(generation, "run_command", side_effect=run), \
                     patch("sys.argv", ["verify-generation.py"]), \
                     contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 if failure:
@@ -295,7 +335,7 @@ class PackTests(unittest.TestCase):
     def test_timeout_is_recorded_and_vet_still_runs(self):
         results = [subprocess.TimeoutExpired("go test", 1),
                    subprocess.CompletedProcess([], 0, "", "")]
-        with patch.object(packs.subprocess, "run", side_effect=results):
+        with patch.object(packs, "run_command", side_effect=results):
             _, status = packs.check("fixture", timeout=1)
         self.assertIn("timed out", status["test"])
         self.assertEqual(status["vet"], "ok")

@@ -4,8 +4,9 @@ import json
 import os
 import pathlib
 import shutil
-import subprocess
 import tempfile
+
+from verification_process import run_command
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Full path/stroke sets plus explicitly scoped color/gradient/clip-path samples.
@@ -29,7 +30,7 @@ CASES = [
 
 
 def run(*args, cwd=ROOT, env=None):
-    result = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True)
+    result = run_command(args, cwd=cwd, env=env, timeout=600)
     if result.returncode:
         raise RuntimeError(result.stdout + result.stderr)
     return result.stdout.strip()
