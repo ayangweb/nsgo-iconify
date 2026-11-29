@@ -5,6 +5,9 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -365,5 +368,24 @@ func TestUnknownUpdatedCollectionPreservesCatalog(t *testing.T) {
 	}
 	if !reflect.DeepEqual(before, snapshotFiles(t, dir)) {
 		t.Fatal("unknown collection changed the pinned catalog")
+	}
+}
+
+func TestCollectionNameCannotInjectGoDeclarations(t *testing.T) {
+	commit, info, lic := fixtureSet(t, fixtureSource)
+	info.Name = "Fixture\nfunc init() { panic(\"injected metadata\") } //"
+	dir := t.TempDir()
+	if err := generateSet(context.Background(), commit, "fixture", info, []string{"first"}, dir, lic, false, false); err != nil {
+		t.Fatal(err)
+	}
+	source := filepath.Join(dir, "fixture", "first.go")
+	file, err := parser.ParseFile(token.NewFileSet(), source, nil, parser.ParseComments)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, decl := range file.Decls {
+		if fn, ok := decl.(*ast.FuncDecl); ok && fn.Name.Name != "First" {
+			t.Fatalf("collection metadata injected function %s", fn.Name.Name)
+		}
 	}
 }

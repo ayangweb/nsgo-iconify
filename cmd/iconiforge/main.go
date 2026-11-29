@@ -759,7 +759,7 @@ var cache%s iconCache
 
 // %s returns the %s icon from the %s collection.
 func %s() *core.SVG { return cache%s.get(%s) }
-`, prefix, icon.name, packageName, icon.symbol, icon.symbol, icon.name, info.Name, icon.symbol, icon.symbol, strconv.Quote(icon.svg))
+`, prefix, icon.name, packageName, icon.symbol, icon.symbol, icon.name, strings.Join(strings.Fields(info.Name), " "), icon.symbol, icon.symbol, strconv.Quote(icon.svg))
 		formatted, err := format.Source([]byte(code))
 		if err != nil {
 			return fmt.Errorf("format %q: %w", icon.name, err)
