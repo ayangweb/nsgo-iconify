@@ -229,6 +229,34 @@ func TestPackageIdentifierAvoidsGoKeywords(t *testing.T) {
 	}
 }
 
+func TestAccessorCannotCollideWithGeneratedTests(t *testing.T) {
+	for _, name := range []string{"test-generated-icons-parse-and-cache", "test-generated-cache-concurrent-first-use"} {
+		t.Run(name, func(t *testing.T) {
+			commit, info, lic := fixtureSet(t, fixtureSource)
+			dir := t.TempDir()
+			if err := generateSet(t.Context(), commit, "fixture", info, nil, dir, lic, false, false); err != nil {
+				t.Fatal(err)
+			}
+			before := snapshotFiles(t, dir)
+			source := `{"prefix":"fixture","icons":{"` + name + `":{"body":"<path/>"}}}`
+			fixtureSet(t, source)
+			if err := generateSet(t.Context(), commit, "fixture", info, nil, dir, lic, false, false); err == nil || !strings.Contains(err.Error(), "reserved") {
+				t.Fatalf("an accessor conflicting with generated tests must fail before writing: %v", err)
+			}
+			if !reflect.DeepEqual(before, snapshotFiles(t, dir)) {
+				t.Fatal("name collision replaced the existing pack")
+			}
+			var set iconSet
+			if err := json.Unmarshal([]byte(source), &set); err != nil {
+				t.Fatal(err)
+			}
+			if row := inspectSet(set, nil, true); row.CompatibleCount != 0 || len(row.Incompatible) != 1 || !strings.Contains(row.Incompatible[0].Reason, "reserved") {
+				t.Fatalf("audit approved an accessor that cannot compile with the generated tests: %+v", row)
+			}
+		})
+	}
+}
+
 func TestInvalidUpdateArgumentsDoNotFetchOrWrite(t *testing.T) {
 	fixtureHTTP(t, nil)
 	for _, args := range [][]string{

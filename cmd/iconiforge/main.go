@@ -592,6 +592,13 @@ func renderIcon(name string, resolve func(string) (resolvedIcon, error)) (genera
 	if err != nil {
 		return generatedIcon{}, err
 	}
+	// The generated tests share the pack's namespace to exercise its private
+	// cache. An accessor with either name would make an otherwise valid pack
+	// fail to compile under go test; audit and generation must both reject it.
+	switch symbol {
+	case "TestGeneratedIconsParseAndCache", "TestGeneratedCacheConcurrentFirstUse":
+		return generatedIcon{}, fmt.Errorf("icon %q uses reserved generated test name %s", name, symbol)
+	}
 	item, err := resolve(name)
 	if err != nil {
 		return generatedIcon{}, err
