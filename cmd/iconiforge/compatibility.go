@@ -32,6 +32,11 @@ func validateSVG(source string) error {
 		switch token := token.(type) {
 		case xml.StartElement:
 			name := token.Name.Local
+			// Match NSGo's 256-element tree limit before accumulating our own
+			// stack, including ignored metadata. Deep input must fail here too.
+			if len(stack) >= 256 {
+				return fmt.Errorf("SVG elements nested too deeply (maximum 256)")
+			}
 			if len(stack) == 0 {
 				if rootSeen || name != "svg" {
 					return fmt.Errorf("SVG document must have exactly one <svg> root")
@@ -105,6 +110,10 @@ func validateProperty(name, value, element string) error {
 		return fmt.Errorf("NSGo does not implement SVG %s=%q", name, value)
 	case "stroke-miterlimit", "paint-order", "vector-effect", "stroke-alignment", "textLength", "lengthAdjust", "writing-mode", "unicode-bidi":
 		return fmt.Errorf("NSGo does not implement SVG %s", name)
+	case "stroke-linejoin":
+		if lower == "arcs" || lower == "miter-clip" {
+			return fmt.Errorf("NSGo approximates SVG stroke-linejoin=%q with miter", value)
+		}
 	case "clipPathUnits":
 		if value == "objectBoundingBox" {
 			return fmt.Errorf("NSGo does not implement objectBoundingBox clip paths")
@@ -125,7 +134,7 @@ func validateProperty(name, value, element string) error {
 		}
 	}
 	switch name {
-	case "fill", "stroke", "clip-path", "marker", "marker-start", "marker-mid", "marker-end":
+	case "fill", "stroke", "color", "stop-color", "clip-path", "marker", "marker-start", "marker-mid", "marker-end":
 		if strings.Contains(value, `\`) {
 			return fmt.Errorf("NSGo does not implement CSS escapes in SVG %s", name)
 		}
@@ -143,7 +152,12 @@ func validateProperty(name, value, element string) error {
 }
 
 func validateDeclarations(source, element string) error {
-	source = cssComments.ReplaceAllString(source, "")
+	// NSGo strips comments from style sheets, but not style attributes. Do
+	// not approve a cleaned declaration while sending the unchanged attribute
+	// to a parser that will ignore it. Sheets are cleaned by validateStylesheet.
+	if strings.Contains(source, "/*") {
+		return fmt.Errorf("NSGo does not implement comments in SVG style attributes")
+	}
 	if strings.Contains(source, `\`) {
 		return fmt.Errorf("NSGo does not implement CSS escapes in SVG declarations")
 	}

@@ -19,6 +19,12 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 		`<path style="FILTER:url(#f)"/>`,
 		`<path style="Stroke-Miterlimit:10"/>`,
 		`<path style="FiLl:var(--color)"/>`,
+		`<path style="fill:/* paint */red" d="M0 0h24v24z"/>`,
+		`<path fill="blue" style="/* paint */fill:red" d="M0 0h24v24z"/>`,
+		`<g color="r\65d"><path fill="currentColor" d="M0 0h24v24z"/></g>`,
+		`<linearGradient id="g"><stop stop-color="r\65d"/></linearGradient><path fill="url(#g)" d="M0 0h24v24z"/>`,
+		`<path stroke="red" stroke-linejoin="miter-clip" d="M0 0l10 10l10 -10"/>`,
+		`<path style="stroke-linejoin:arcs" stroke="red" d="M0 0l10 10l10 -10"/>`,
 		`<path fill="NONE" d="M0 0h24v24z"/>`,
 		`<path fill="URL(#g)" d="M0 0h24v24z"/>`,
 		`<path fill="u\72l(#g)" d="M0 0h24v24z"/>`,
@@ -57,6 +63,40 @@ func TestRejectFeaturesThatNSGoSilentlyIgnores(t *testing.T) {
 				t.Fatal("unsupported SVG passed compatibility validation")
 			}
 		})
+	}
+}
+
+func TestInlineStyleCommentsCannotChangeTheDeclaredPaintSilently(t *testing.T) {
+	source := makeSVG(resolvedIcon{Width: 24, Height: 24,
+		Body: `<path fill="blue" style="/* comment */fill:red" d="M0 0h24v24z"/>`})
+	parsed, err := core.ParseSVG([]byte(source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var drawing core.Drawing
+	parsed.Draw(&drawing, core.Size{Width: 24, Height: 24}, core.RGB(0x000000))
+	blue := false
+	for _, op := range drawing.Ops {
+		if op.Kind == core.DrawFillColor && op.Color == core.RGB(0x0000ff) {
+			blue = true
+		}
+	}
+	if !blue {
+		t.Fatal("recheck the compatibility rule: this NSGo version no longer ignores the commented declaration")
+	}
+	if err := validateSVG(source); err == nil {
+		t.Fatal("source validator approved a red drawing that NSGo paints blue")
+	}
+}
+
+func TestSVGSourceValidationBoundsNestingBeforeParsing(t *testing.T) {
+	for _, depth := range []int{255, 256, 10000} {
+		source := `<svg viewBox="0 0 24 24">` + strings.Repeat("<g>", depth) + strings.Repeat("</g>", depth) + "</svg>"
+		err := validateSVG(source)
+		_, parseErr := core.ParseSVG([]byte(source))
+		if (err == nil) != (parseErr == nil) {
+			t.Fatalf("depth %d: source check = %v, NSGo = %v", depth, err, parseErr)
+		}
 	}
 }
 
