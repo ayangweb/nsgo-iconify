@@ -914,8 +914,22 @@ func getData(ctx context.Context, url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if request.URL.Scheme != "https" {
+		return nil, fmt.Errorf("source downloads require HTTPS: %s", url)
+	}
 	request.Header.Set("User-Agent", "nsgo-iconify-iconiforge/0.1")
-	client := &http.Client{Timeout: 2 * time.Minute}
+	client := &http.Client{
+		Timeout: 2 * time.Minute,
+		CheckRedirect: func(request *http.Request, via []*http.Request) error {
+			if request.URL.Scheme != "https" {
+				return errors.New("source redirects must preserve HTTPS")
+			}
+			if len(via) >= 10 {
+				return errors.New("stopped after 10 redirects")
+			}
+			return nil
+		},
+	}
 	response, err := client.Do(request)
 	if err != nil {
 		return nil, err
