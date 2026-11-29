@@ -203,6 +203,7 @@ require (
 	github.com/ayangweb/nsgo-iconify/icons/streamline-stickies-color v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate-color v0.0.0
+	github.com/ayangweb/nsgo-iconify/icons/struq v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/subway v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/system-uicons v0.0.0
 	github.com/ayangweb/nsgo-iconify/icons/tabler v0.0.0
@@ -482,6 +483,7 @@ replace (
 	github.com/ayangweb/nsgo-iconify/icons/streamline-stickies-color => ../../icons/streamline-stickies-color
 	github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate => ../../icons/streamline-ultimate
 	github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate-color => ../../icons/streamline-ultimate-color
+	github.com/ayangweb/nsgo-iconify/icons/struq => ../../icons/struq
 	github.com/ayangweb/nsgo-iconify/icons/subway => ../../icons/subway
 	github.com/ayangweb/nsgo-iconify/icons/system-uicons => ../../icons/system-uicons
 	github.com/ayangweb/nsgo-iconify/icons/tabler => ../../icons/tabler

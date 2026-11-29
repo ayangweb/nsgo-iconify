@@ -203,6 +203,7 @@ import (
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-stickies-color"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate"
 	"github.com/ayangweb/nsgo-iconify/icons/streamline-ultimate-color"
+	"github.com/ayangweb/nsgo-iconify/icons/struq"
 	"github.com/ayangweb/nsgo-iconify/icons/subway"
 	"github.com/ayangweb/nsgo-iconify/icons/system-uicons"
 	"github.com/ayangweb/nsgo-iconify/icons/tabler"
@@ -537,6 +538,7 @@ var showcases = []showcase{
 	{"Xero Emoji", "xero-emoji", "house", xeroemoji.House()},
 	{"Zondicons", "zondicons", "search", zondicons.Search()},
 	{"Teenyicons", "teenyicons", "search-outline", teenyicons.SearchOutline()},
+	{"Struq Icons", "struq", "search", struq.Search()},
 }
 
 func main() { nsgo.Run(Root, nsgo.WindowSize(1240, 860)) }

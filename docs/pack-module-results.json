@@ -202,6 +202,7 @@
     "streamline-stickies-color",
     "streamline-ultimate",
     "streamline-ultimate-color",
+    "struq",
     "subway",
     "system-uicons",
     "tabler",
@@ -1259,6 +1260,11 @@
     },
     {
       "prefix": "streamline-ultimate-color",
+      "test": "ok",
+      "vet": "ok"
+    },
+    {
+      "prefix": "struq",
       "test": "ok",
       "vet": "ok"
     },
