@@ -31,7 +31,7 @@
 
 生成数据均来自检出的本地源文件，不需要构建时下载 Iconify 图标。SVG 与搜索索引不会打进首页 JavaScript：搜索索引渐进加载，SVG 按可见区域分块请求。内容哈希资源设置长期不可变缓存，manifest 要求重新验证。
 
-首页预渲染，SEO 标题、说明、Open Graph 图片、`robots.txt` 和 sitemap 由 App Router 提供，不需要额外数据库或应用后端。生产运行使用 Next.js / Vercel 原生部署方式。
+首页由 Next.js 在服务端按语言 Cookie 渲染，避免刷新后先显示默认中文；SEO 标题、说明与 `html.lang` 使用同一请求语言。Open Graph 图片、`robots.txt` 和 sitemap 仍由 App Router 提供，不需要额外数据库。生产运行使用 Next.js / Vercel 原生部署方式；不能使用纯静态导出，也不要在 CDN 上将带语言偏好的首页强制缓存为公共 HTML。
 
 ## 域名与环境变量
 
@@ -68,4 +68,4 @@ pnpm dlx vercel link
 - **canonical 或 sitemap 域名不正确**：检查正式域名绑定、`NEXT_PUBLIC_SITE_URL` 的完整 HTTPS 地址，以及环境变量变更后是否已重新部署。
 - **复制按钮失败**：使用 HTTPS 部署地址，并允许浏览器访问剪贴板。
 
-每次推送后，使用 Vercel 的真实部署日志及预览地址验收。至少验证英文 `search`、中文 `搜索`、拼写错误 `serach`、图标集筛选、收藏后刷新，以及 Go / TSX / SVG 三种格式复制。
+每次推送后，使用 Vercel 的真实部署日志及预览地址验收。至少验证英文 `search`、中文 `搜索`、拼写错误 `serach`、图标集筛选、收藏后刷新，以及 Go / TSX / SVG 三种格式复制。切换英文后刷新和重新打开网站，确认首屏及 404 页面直接显示英文；切换语言应保留当前搜索、筛选和滚动位置。

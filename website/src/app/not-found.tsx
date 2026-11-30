@@ -1,14 +1,16 @@
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations("NotFound");
   return (
     <main className="error-page">
-      <span className="eyebrow">404 · ICON NOT FOUND</span>
-      <h1>这个页面暂时没有图标</h1>
-      <p>回到工作台，换个关键词继续探索。</p>
+      <span className="eyebrow">{t("eyebrow")}</span>
+      <h1>{t("title")}</h1>
+      <p>{t("description")}</p>
       <Button asChild>
-        <Link href="/">探索全部图标</Link>
+        <Link href="/">{t("explore")}</Link>
       </Button>
     </main>
   );

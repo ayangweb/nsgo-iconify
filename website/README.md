@@ -60,10 +60,24 @@ make website-start
 | 交互动画   | Motion 14，仅补充收藏反馈与内容过渡                                      |
 | 大列表     | TanStack Virtual 虚拟网格                                                |
 | 搜索       | Web Worker、倒排索引、中文语义映射、有界 Damerau–Levenshtein 模糊匹配    |
-| 偏好与收藏 | `localStorage` 保存语言与收藏，next-themes 保存主题                      |
+| 国际化     | next-intl 4.16.2；服务端按持久 Cookie 确定语言，统一中英文消息目录         |
+| 偏好与收藏 | Cookie 保存语言、`localStorage` 保存收藏，next-themes 保存主题             |
 | 质量检查   | ESLint、Vitest、Playwright                                               |
 
 组件来源、使用规范与相关许可见 [COMPONENTS.md](./COMPONENTS.md)。按钮、输入框、选择器、弹层、提示与代码预览统一复用 shadcn/ui **Luma**；新增或更新组件必须使用 `radix-luma`，不要混用其他 Style。
+
+## 国际化与首屏语言
+
+使用 Next.js 官方国际化指南列出的 [next-intl](https://next-intl.dev/docs/getting-started/app-router)；采用其无语言路由模式，保留现有 `/` 地址和搜索参数。消息文件为 `messages/zh-CN.json` 与 `messages/en-US.json`，类型声明会检查消息键；动态数量与占位内容使用 ICU 消息格式。
+
+- `src/i18n/request.ts` 在渲染前读取 `nsgo-iconify-locale` Cookie，加载对应消息。无偏好或值无效时默认 `zh-CN`。服务端 HTML、`html.lang`、客户端 Provider 和 SEO 元信息使用同一语言；不再挂载后从 localStorage 切换语言。
+- 选择语言时通过 Server Action 写入有效期一年的 Cookie（`Path=/; SameSite=Lax`），由 Next.js 一次往返更新界面。工作台不更换 key、不整页导航；保留搜索、筛选、收藏、代码格式、滚动和搜索 Worker。
+- 旧版 `nsgo-iconify:locale` 的 `zh` / `en` 值由 `<head>` 中独立的同步迁移脚本一次性转入 Cookie。旧英文用户仅在首次迁移时额外请求一次页面，迁移期间不展示中文正文；已有有效 Cookie 始终优先。迁移完成后不再使用 localStorage 管理语言。
+- 导航、卡片、详情、移动端抽屉、提示、错误页、404 和元信息共享消息目录。Worker 与收藏存储返回错误代码或数量，由 UI 按当前语言翻译；图标名、作者、许可证原文与中文搜索语义属于源数据，保留原文。
+- 网站需要 Next.js 服务端运行时，首页按请求渲染；图标索引与 SVG 仍按内容哈希作为静态资源缓存。不要将个性化首页配置成公共静态 HTML 缓存或 `output: "export"`。
+- 语言持久化不依赖 localStorage。禁用 Cookie、清除站点数据或更换域名会影响偏好保存；检测到 Cookie 未保存或请求失败时会显示提示。
+
+新增翻译时同时更新两个消息文件，并运行类型、单元与浏览器测试。`tests/i18n.test.tsx` 检查双语消息覆盖、ICU 格式、Cookie 校验与旧偏好迁移；`tests/i18n.spec.ts` 验证无 JavaScript 首屏、刷新无语言闪烁、重新打开、切换状态保留、移动端、存储受限与失败路径。
 
 ## 图标数据与加载方式
 
@@ -79,7 +93,7 @@ public/data/<prefix>-index.<hash>.json
 public/data/<prefix>-svg-<chunk>.<hash>.json
 public/data/<prefix>-license* / attribution*
              ↓
-静态首页 → 搜索 Worker 渐进加载索引 → 虚拟网格按需加载 SVG
+按语言服务端渲染首页 → 搜索 Worker 渐进加载索引 → 虚拟网格按需加载 SVG
 ```
 
 - 从实际 Go 文件读取导出函数名、包名和内嵌 SVG，不重新下载或手工维护另一套图标源文件。

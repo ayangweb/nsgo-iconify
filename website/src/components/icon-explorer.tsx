@@ -1,7 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useLocale, useTranslations, useFormatter } from "next-intl";
+
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { useTheme } from "next-themes";
+import { setLocale } from "@/i18n/actions";
+import { isLocale, localeCookie } from "@/i18n/config";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -74,121 +78,6 @@ import {
   type SearchShard,
 } from "@/lib/types";
 
-const nf = new Intl.NumberFormat("en-US");
-type Locale = "zh" | "en";
-const LOCALE_KEY = "nsgo-iconify:locale";
-const messages = {
-  zh: {
-    skip: "跳到内容",
-    home: "NSGo Iconify 首页",
-    all: "全部图标",
-    favorites: "我的收藏",
-    navigation: "图标导航",
-    collections: "图标集",
-    filterCollections: "图标集筛选",
-    noCollections: "没有匹配的图标集",
-    closeMenu: "关闭菜单",
-    openMenu: "打开图标集筛选",
-    docs: "文档",
-    github: "GitHub 仓库",
-    language: "界面语言",
-    theme: "主题",
-    themeLight: "浅色",
-    themeDark: "深色",
-    themeSystem: "跟随系统",
-    icons: "图标",
-    searchResults: "搜索结果",
-    searchType: "搜索结果类型",
-    exitSearch: "退出搜索",
-    collectionHint: "试试图标集名称或前缀。",
-    browseCollection: "浏览图标集",
-    search: "搜索图标和图标集",
-    searchPlaceholder: "搜索图标或图标集，支持中文、英文…",
-    clearSearch: "清空搜索",
-    searching: "搜索中",
-    copyAs: "复制为",
-    format: "默认复制格式",
-    clear: "清空筛选",
-    clearCollection: "清除图标集筛选",
-    subset: "当前展示经 NSGo 验证的兼容子集，不代表上游完整图标集。",
-    source: "查看来源",
-    retry: "重试加载",
-    previewError: "部分图标预览加载失败。",
-    retryPreview: "重试预览",
-    results: "图标结果列表",
-    loading: "正在载入图标",
-    emptyFavorites: "还没有收藏图标",
-    empty: "还没有找到合适的图标",
-    favoriteHint: "点击图标上的爱心，保存常用图标。",
-    emptyHint: "试试更简短的关键词，或清除图标集筛选。",
-    explore: "浏览全部图标",
-    more: "继续加载图标",
-    indexing: "索引加载中",
-    ready: "索引就绪",
-    temporaryFavorites: "收藏保存在当前浏览器",
-    usage: "点击预览 · 悬停复制",
-    clipboardError: "复制失败，请打开详情后选中代码手动复制。",
-    searchError: "部分搜索索引加载失败，请重试。",
-    storageError: "本地存储不可用，收藏仅保留在当前页面。",
-  },
-  en: {
-    skip: "Skip to content",
-    home: "NSGo Iconify home",
-    all: "All icons",
-    favorites: "Favorites",
-    navigation: "Icon navigation",
-    collections: "Collections",
-    filterCollections: "Filter collections",
-    noCollections: "No matching collections",
-    closeMenu: "Close menu",
-    openMenu: "Open collection filters",
-    docs: "Docs",
-    github: "GitHub repository",
-    language: "Language",
-    theme: "Theme",
-    themeLight: "Light",
-    themeDark: "Dark",
-    themeSystem: "System",
-    icons: "Icons",
-    searchResults: "Search results",
-    searchType: "Search result type",
-    exitSearch: "Exit search",
-    collectionHint: "Try a collection name or prefix.",
-    browseCollection: "Browse collection",
-    search: "Search icons and collections",
-    searchPlaceholder: "Search icons or collections…",
-    clearSearch: "Clear search",
-    searching: "Searching",
-    copyAs: "Copy as",
-    format: "Default copy format",
-    clear: "Reset filters",
-    clearCollection: "Clear collection filter",
-    subset:
-      "This is an NSGo-verified compatible subset of the upstream collection.",
-    source: "View source",
-    retry: "Retry loading",
-    previewError: "Some icon previews failed to load.",
-    retryPreview: "Retry previews",
-    results: "Icon results",
-    loading: "Loading icons",
-    emptyFavorites: "No favorites yet",
-    empty: "No icons found",
-    favoriteHint: "Use the heart on an icon to save it here.",
-    emptyHint:
-      "Try a shorter keyword or reset your collection filter.",
-    explore: "Browse all icons",
-    more: "Load more icons",
-    indexing: "Loading index",
-    ready: "Index ready",
-    temporaryFavorites: "Favorites stay in this browser",
-    usage: "Click to preview · Hover to copy",
-    clipboardError:
-      "Copy failed. Open the icon details to copy the code manually.",
-    searchError: "Some search indexes failed to load. Please retry.",
-    storageError:
-      "Local storage is unavailable. Favorites will only last for this session.",
-  },
-} as const;
 
 function Brand() {
   return (
@@ -257,7 +146,8 @@ function SettingsDropdown({
   );
 }
 
-function ThemeDropdown({ labels }: { labels: (typeof messages)[Locale] }) {
+function ThemeDropdown() {
+  const t = useTranslations("Explorer");
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -269,30 +159,30 @@ function ThemeDropdown({ labels }: { labels: (typeof messages)[Locale] }) {
   const Icon = value === "light" ? Sun : value === "dark" ? Moon : Monitor;
   const label =
     value === "light"
-      ? labels.themeLight
+      ? t("themeLight")
       : value === "dark"
-        ? labels.themeDark
-        : labels.themeSystem;
+        ? t("themeDark")
+        : t("themeSystem");
 
   return (
     <SettingsDropdown
-      label={labels.theme}
-      hint={`${labels.theme}：${label}`}
+      label={t("theme")}
+      hint={t("themeHint", { label: t("theme"), theme: label })}
       icon={<Icon />}
       disabled={!mounted}
     >
       <DropdownMenuRadioGroup value={value} onValueChange={setTheme}>
         <DropdownMenuRadioItem value="light">
           <Sun />
-          {labels.themeLight}
+          {t("themeLight")}
         </DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="dark">
           <Moon />
-          {labels.themeDark}
+          {t("themeDark")}
         </DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="system">
           <Monitor />
-          {labels.themeSystem}
+          {t("themeSystem")}
         </DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>
     </SettingsDropdown>
@@ -300,14 +190,19 @@ function ThemeDropdown({ labels }: { labels: (typeof messages)[Locale] }) {
 }
 
 export function IconExplorer({
-  manifest,
+  manifest: initialManifest,
   githubSvg,
 }: {
   manifest: Manifest;
   githubSvg: string;
 }) {
-  const [locale, setLocale] = useState<Locale>("zh");
-  const t = messages[locale];
+  // A locale Server Action refreshes the RSC tree. Keep immutable build data
+  // stable so it does not restart the search worker or restore the URL again.
+  const [manifest] = useState(initialManifest);
+  const locale = useLocale();
+  const t = useTranslations("Explorer");
+  const nf = useFormatter();
+  const [localePending, startLocaleTransition] = useTransition();
   const [query, setQuery] = useState("");
   const [searchType, setSearchType] = useState<"icons" | "collections">("icons");
   const isSearching = !!query.trim();
@@ -413,14 +308,9 @@ export function IconExplorer({
 
   useEffect(() => {
     let active = true;
-    try {
-      // Restore browser-only preferences after hydration.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (localStorage.getItem(LOCALE_KEY) === "en") setLocale("en");
-    } catch {
-      // Language switching still works when storage is unavailable.
-    }
+    // Restore browser-only workspace state; locale already came from SSR.
     const params = new URLSearchParams(window.location.search);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setQuery((params.get("q") || "").slice(0, 160));
     if (params.get("type") === "collections") setSearchType("collections");
     const initialPrefix = params.get("set") || "";
@@ -489,22 +379,22 @@ export function IconExplorer({
     setSidebarOpen(false);
   }, []);
   const title = isSearching
-    ? t.searchResults
-    : view === "favorites" ? t.favorites : currentCollection?.name || t.all;
+    ? t("searchResults")
+    : view === "favorites" ? t("favorites") : currentCollection?.name || t("all");
   const filtered = !!query || !!prefix;
 
-  useEffect(() => {
-    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
-  }, [locale]);
-
   function changeLocale(next: string) {
-    if (next !== "zh" && next !== "en") return;
-    setLocale(next);
-    try {
-      localStorage.setItem(LOCALE_KEY, next);
-    } catch {
-      // Persistence is optional; keep the current page usable.
-    }
+    if (!isLocale(next) || next === locale || localePending) return;
+    startLocaleTransition(async () => {
+      try {
+        await setLocale(next);
+        if (!document.cookie.split("; ").includes(`${localeCookie}=${next}`)) {
+          toast.error(t("persistenceError"));
+        }
+      } catch {
+        toast.error(t("localeError"));
+      }
+    });
   }
 
   const selectIcon = useCallback((icon: IconRecord, trigger: HTMLButtonElement) => {
@@ -519,10 +409,10 @@ export function IconExplorer({
       await navigator.clipboard.writeText(generateCode(icon, format, svg));
       return true;
     } catch {
-      toast.error(t.clipboardError);
+      toast.error(t("clipboardError"));
       return false;
     }
-  }, [format, t.clipboardError]);
+  }, [format, t]);
 
   const emptyState = useMemo(() => (
     <Empty className="h-full min-h-56">
@@ -532,13 +422,13 @@ export function IconExplorer({
         </EmptyMedia>
         <EmptyTitle>
           {!isSearching && view === "favorites" && favorites.size === 0
-            ? t.emptyFavorites
-            : t.empty}
+            ? t("emptyFavorites")
+            : t("empty")}
         </EmptyTitle>
         <EmptyDescription>
           {!isSearching && view === "favorites" && favorites.size === 0
-            ? t.favoriteHint
-            : t.emptyHint}
+            ? t("favoriteHint")
+            : t("emptyHint")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
@@ -552,9 +442,9 @@ export function IconExplorer({
             }
           }}
         >
-          {isSearching ? t.exitSearch : view === "favorites" && !favorites.size
-            ? t.explore
-            : t.clear}
+          {isSearching ? t("exitSearch") : view === "favorites" && !favorites.size
+            ? t("explore")
+            : t("clear")}
           <ArrowRight />
         </Button>
       </EmptyContent>
@@ -568,8 +458,6 @@ export function IconExplorer({
       view={view}
       favoritesCount={favorites.size}
       favoritesReady={favoritesReady}
-      locale={locale}
-      labels={t}
       onViewChange={changeView}
       onChooseCollection={chooseCollection}
     />
@@ -579,7 +467,7 @@ export function IconExplorer({
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
       <div className="app-shell">
         <a className="skip-link" href="#main-content">
-          {t.skip}
+          {t("skip")}
         </a>
         <header className="site-header">
           <div className="header-brand">
@@ -588,7 +476,7 @@ export function IconExplorer({
                 variant="ghost"
                 size="icon-sm"
                 className="mobile-menu"
-                aria-label={t.openMenu}
+                aria-label={t("openMenu")}
               >
                 <Menu />
               </Button>
@@ -596,7 +484,7 @@ export function IconExplorer({
             <Link
               href="/"
               className="brand-link"
-              aria-label={t.home}
+              aria-label={t("home")}
               onClick={() => {
                 resetFilters();
                 setView("all");
@@ -608,13 +496,13 @@ export function IconExplorer({
           <InputGroup
             className="primary-search"
             role="search"
-            aria-label={t.search}
+            aria-label={t("search")}
           >
             <InputGroupInput
               ref={searchInput}
               type="search"
-              aria-label={t.search}
-              placeholder={t.searchPlaceholder}
+              aria-label={t("search")}
+              placeholder={t("searchPlaceholder")}
               maxLength={160}
               value={query}
               onChange={(event) => {
@@ -631,13 +519,13 @@ export function IconExplorer({
               {results.loading && (
                 <LoaderCircle
                   className="animate-spin"
-                  aria-label={t.searching}
+                  aria-label={t("searching")}
                 />
               )}
               {query ? (
                 <InputGroupButton
                   size="icon-xs"
-                  aria-label={t.clearSearch}
+                  aria-label={t("clearSearch")}
                   onClick={clearSearch}
                 >
                   <X />
@@ -654,17 +542,17 @@ export function IconExplorer({
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="sm" asChild>
                   <a
-                    aria-label={t.docs}
+                    aria-label={t("docs")}
                     href="https://github.com/ayangweb/nsgo-iconify#installation-and-usage"
                     target="_blank"
                     rel="noreferrer"
                   >
                     <BookOpen />
-                    <span className="hidden sm:inline">{t.docs}</span>
+                    <span className="hidden sm:inline">{t("docs")}</span>
                   </a>
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>{t.docs}</TooltipContent>
+              <TooltipContent>{t("docs")}</TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -673,7 +561,7 @@ export function IconExplorer({
                     href="https://github.com/ayangweb/nsgo-iconify"
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={t.github}
+                    aria-label={t("github")}
                   >
                     <span
                       aria-hidden="true"
@@ -682,26 +570,27 @@ export function IconExplorer({
                   </a>
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>{t.github}</TooltipContent>
+              <TooltipContent>{t("github")}</TooltipContent>
             </Tooltip>
             <SettingsDropdown
-              label={t.language}
-              hint={`${t.language}：${locale === "zh" ? "简体中文" : "English"}`}
+              label={t("language")}
+              hint={t("languageHint", { label: t("language"), language: locale === "zh-CN" ? "简体中文" : "English" })}
+              disabled={localePending}
               icon={<Languages />}
             >
               <DropdownMenuRadioGroup value={locale} onValueChange={changeLocale}>
-                <DropdownMenuRadioItem value="zh">简体中文</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="zh-CN">简体中文</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="en-US">English</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </SettingsDropdown>
-            <ThemeDropdown labels={t} />
+            <ThemeDropdown />
           </div>
         </header>
 
         <div className="workspace">
           <aside
             className="sidebar desktop-sidebar"
-            aria-label={t.filterCollections}
+            aria-label={t("filterCollections")}
           >
             {sidebarContent}
           </aside>
@@ -721,18 +610,18 @@ export function IconExplorer({
                   </h1>
                   <TabsList
                     className={cn(!isSearching && "hidden")}
-                    aria-label={t.searchType}
+                    aria-label={t("searchType")}
                   >
-                    <TabsTrigger value="icons" aria-label={t.icons}>
-                      {t.icons}
+                    <TabsTrigger value="icons" aria-label={t("icons")}>
+                      {t("icons")}
                       <span className="result-number" aria-hidden="true">
-                        {results.loading ? "…" : nf.format(results.total)}
+                        {results.loading ? "…" : nf.number(results.total)}
                       </span>
                     </TabsTrigger>
-                    <TabsTrigger value="collections" aria-label={t.collections}>
-                      {t.collections}
+                    <TabsTrigger value="collections" aria-label={t("collections")}>
+                      {t("collections")}
                       <span className="result-number" aria-hidden="true">
-                        {nf.format(collections.length)}
+                        {nf.number(collections.length)}
                       </span>
                     </TabsTrigger>
                   </TabsList>
@@ -743,16 +632,16 @@ export function IconExplorer({
                     aria-live="polite"
                     aria-atomic="true"
                     aria-busy={!showCollections && (results.loading || results.pending)}
-                    aria-label={`${nf.format(showCollections ? collections.length : results.total)} ${showCollections ? t.collections : t.icons}`}
+                    aria-label={t(showCollections ? "collectionCount" : "iconCount", { count: showCollections ? collections.length : results.total })}
                   >
-                    {nf.format(showCollections ? collections.length : results.total)}
+                    {nf.number(showCollections ? collections.length : results.total)}
                   </span>
                   {!isSearching && view === "favorites" && currentCollection && (
                     <Button
                       variant="secondary"
                       size="xs"
                       className="max-w-36 text-muted-foreground"
-                      aria-label={`${t.clearCollection}: ${currentCollection.name}`}
+                      aria-label={t("clearCollection", { name: currentCollection.name })}
                       onClick={() => setPrefix("")}
                     >
                       <span className="truncate">{currentCollection.name}</span>
@@ -768,13 +657,13 @@ export function IconExplorer({
                       className="clear-filters text-muted-foreground"
                       onClick={isSearching ? clearSearch : resetFilters}
                     >
-                      {isSearching ? t.exitSearch : t.clear}
+                      {isSearching ? t("exitSearch") : t("clear")}
                       <X />
                     </Button>
                   )}
                   <div className={cn("copy-format", showCollections && "invisible")}>
 
-                    <span>{t.copyAs}</span>
+                    <span>{t("copyAs")}</span>
                     <ToggleGroup
                       type="single"
                       size="sm"
@@ -783,7 +672,7 @@ export function IconExplorer({
                         if (value) setFormat(value as CodeFormat);
                       }}
                       className="format-switch"
-                      aria-label={t.format}
+                      aria-label={t("format")}
                     >
                       {(["go", "tsx", "svg"] as const).map((item) => (
                         <ToggleGroupItem
@@ -802,14 +691,14 @@ export function IconExplorer({
               {!isSearching && currentCollection?.subset && (
                 <Alert className="inline-notice mb-2.5" role="status">
                   <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
-                    {t.subset}
+                    {t("subset")}
                     <Button variant="link" size="xs" asChild>
                       <a
                         href={currentCollection.attribution}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        {t.source}
+                        {t("source")}
                         <ArrowUpRight />
                       </a>
                     </Button>
@@ -819,16 +708,18 @@ export function IconExplorer({
               {favoritesError && (
                 <Alert className="inline-notice mb-2.5" role="status">
                   <AlertDescription className="text-xs">
-                    {locale === "zh" ? favoritesError : t.storageError}
+                    {t(favoritesError === "read" ? "storageReadError" : "storageWriteError")}
                   </AlertDescription>
                 </Alert>
               )}
               {!showCollections && results.error && (
                 <Alert variant="destructive" className="inline-notice mb-2.5">
                   <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
-                    {locale === "zh" ? results.error : t.searchError}
+                    {results.error.kind === "indexes"
+                      ? t("searchIndexError", { count: results.error.count })
+                      : t(results.error.kind === "worker" ? "searchWorkerError" : "searchError")}
                     <Button variant="outline" size="xs" onClick={results.retry}>
-                      {t.retry}
+                      {t("retry")}
                     </Button>
                   </AlertDescription>
                 </Alert>
@@ -852,10 +743,8 @@ export function IconExplorer({
                   onSelect={selectIcon}
                   onCopy={copyIcon}
                   query={query}
-                  locale={locale}
                   showCollection={isSearching || !prefix}
                   format={format}
-                  labels={t}
                   emptyState={emptyState}
                 />
               </TabsContent>
@@ -865,19 +754,19 @@ export function IconExplorer({
                 className="grid-scroll data-[state=inactive]:hidden"
               >
                 {collections.length > 0 ? (
-                  <ul className="grid content-start gap-2 p-1 sm:grid-cols-2 xl:grid-cols-3" aria-label={t.collections}>
+                  <ul className="grid content-start gap-2 p-1 sm:grid-cols-2 xl:grid-cols-3" aria-label={t("collections")}>
                     {collections.map((collection) => (
                       <li key={collection.prefix}>
                         <Button
                           variant="ghost"
                           className="collection-result h-auto w-full justify-between gap-3 py-4 text-left"
-                          aria-label={`${t.browseCollection} ${collection.name}`}
+                          aria-label={t("browseCollection", { name: collection.name })}
                           onClick={() => chooseCollection(collection.prefix)}
                         >
                           <span className="min-w-0">
                             <span className="block truncate">{collection.name}</span>
                             <span className="mt-1 block truncate text-xs font-normal text-muted-foreground">
-                              {collection.prefix} · {nf.format(collection.count)} {t.icons}
+                              {collection.prefix} · {t("iconCount", { count: collection.count })}
                             </span>
                           </span>
                           <ArrowRight />
@@ -889,11 +778,11 @@ export function IconExplorer({
                   <Empty className="h-full min-h-56">
                     <EmptyHeader>
                       <EmptyMedia variant="icon"><Search /></EmptyMedia>
-                      <EmptyTitle>{t.noCollections}</EmptyTitle>
-                      <EmptyDescription>{t.collectionHint}</EmptyDescription>
+                      <EmptyTitle>{t("noCollections")}</EmptyTitle>
+                      <EmptyDescription>{t("collectionHint")}</EmptyDescription>
                     </EmptyHeader>
                     <EmptyContent>
-                      <Button variant="outline" onClick={clearSearch}>{t.exitSearch}<ArrowRight /></Button>
+                      <Button variant="outline" onClick={clearSearch}>{t("exitSearch")}<ArrowRight /></Button>
                     </EmptyContent>
                   </Empty>
                 )}
@@ -903,17 +792,17 @@ export function IconExplorer({
                   {results.indexing ? (
                     <>
                       <LoaderCircle size={11} className="animate-spin" />
-                      {t.indexing} {Math.round(results.progress * 100)}%
+                      {t("progress", { progress: Math.round(results.progress * 100) })}
                     </>
                   ) : (
                     <>
                       <Check size={11} />
-                      {t.ready}
+                      {t("ready")}
                     </>
                   )}
                 </span>
                 <span className="footer-tip">
-                  {showCollections ? t.collectionHint : !isSearching && view === "favorites" ? t.temporaryFavorites : t.usage}
+                  {showCollections ? t("collectionHint") : !isSearching && view === "favorites" ? t("temporaryFavorites") : t("usage")}
                 </span>
               </footer>
             </Tabs>
@@ -936,7 +825,6 @@ export function IconExplorer({
           }}
           format={format}
           onFormatChange={setFormat}
-          locale={locale}
         />
       </div>
       <SheetContent
@@ -945,14 +833,14 @@ export function IconExplorer({
         className="mobile-sidebar gap-0 bg-background px-3 pb-3 pt-12 data-[side=left]:w-[min(290px,85vw)]"
         aria-describedby={undefined}
       >
-        <SheetTitle className="sr-only">{t.filterCollections}</SheetTitle>
+        <SheetTitle className="sr-only">{t("filterCollections")}</SheetTitle>
         {sidebarContent}
         <SheetClose asChild>
           <Button
             variant="ghost"
             size="icon-sm"
             className="absolute right-4 top-4 bg-secondary"
-            aria-label={t.closeMenu}
+            aria-label={t("closeMenu")}
           >
             <X />
           </Button>

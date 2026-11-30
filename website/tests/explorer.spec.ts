@@ -333,7 +333,7 @@ test("details show and copy runnable Go, NSGo TSX and original SVG", async ({
   expect(copiedSvg).toContain("<svg");
   expect(copiedSvg).toContain('viewBox="0 0 24 24"');
   const downloadPromise = page.waitForEvent("download");
-  await dialog.getByRole("button", { name: "SVG", exact: true }).click();
+  await dialog.getByRole("button", { name: "下载 SVG", exact: true }).click();
   expect((await downloadPromise).suggestedFilename()).toBe("lucide-search.svg");
 
   await dialog.getByRole("slider", { name: "预览尺寸" }).focus();

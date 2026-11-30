@@ -1,13 +1,12 @@
 "use client";
 
 import { memo } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import { Check, Grid2X2, Heart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Collection } from "@/lib/types";
-
-const nf = new Intl.NumberFormat("en-US");
 
 export const CollectionNavigation = memo(function CollectionNavigation({
   collections,
@@ -15,8 +14,6 @@ export const CollectionNavigation = memo(function CollectionNavigation({
   view,
   favoritesCount,
   favoritesReady,
-  locale,
-  labels,
   onViewChange,
   onChooseCollection,
 }: {
@@ -25,14 +22,14 @@ export const CollectionNavigation = memo(function CollectionNavigation({
   view: "all" | "favorites";
   favoritesCount: number;
   favoritesReady: boolean;
-  locale: "zh" | "en";
-  labels: { navigation: string; all: string; favorites: string; collections: string };
   onViewChange: (view: "all" | "favorites") => void;
   onChooseCollection: (prefix: string) => void;
 }) {
+  const t = useTranslations("Explorer");
+  const nf = useFormatter();
   return (
     <>
-      <nav aria-label={labels.navigation} className="workspace-nav">
+      <nav aria-label={t("navigation")} className="workspace-nav">
         <Button
           variant="ghost"
           className="justify-start text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
@@ -40,7 +37,7 @@ export const CollectionNavigation = memo(function CollectionNavigation({
           onClick={() => onViewChange("all")}
         >
           <Grid2X2 />
-          <span>{labels.all}</span>
+          <span>{t("all")}</span>
         </Button>
         <Button
           variant="ghost"
@@ -49,16 +46,16 @@ export const CollectionNavigation = memo(function CollectionNavigation({
           onClick={() => onViewChange("favorites")}
         >
           <Heart />
-          <span>{labels.favorites}</span>
+          <span>{t("favorites")}</span>
           {favoritesReady && favoritesCount > 0 && (
             <Badge variant="secondary" className="ml-auto tabular-nums">
-              {nf.format(favoritesCount)}
+              {nf.number(favoritesCount)}
             </Badge>
           )}
         </Button>
       </nav>
       <div className="collection-heading">
-        <span>{labels.collections}</span>
+        <span>{t("collections")}</span>
         <span>{collections.length}</span>
       </div>
       <div className="collection-list">
@@ -73,14 +70,14 @@ export const CollectionNavigation = memo(function CollectionNavigation({
               >
                 <span className="truncate">{collection.name}</span>
                 <span className="ml-auto text-[10px] tabular-nums opacity-75">
-                  {nf.format(collection.count)}
+                  {nf.number(collection.count)}
                 </span>
                 {prefix === collection.prefix && <Check className="size-3" />}
               </Button>
             </TooltipTrigger>
             <TooltipContent side="right">
-              {collection.name} · {nf.format(collection.count)} {locale === "zh" ? "个图标" : "icons"}
-              {collection.subset ? locale === "zh" ? " · 兼容子集" : " · compatible subset" : ""}
+              {collection.name} · {t("iconCount", { count: collection.count })}
+              {collection.subset && <> · {t("subsetLabel")}</>}
             </TooltipContent>
           </Tooltip>
         ))}

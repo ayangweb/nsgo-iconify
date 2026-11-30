@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { legacyLocaleScript } from "@/i18n/legacy-locale";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -8,38 +11,30 @@ const domain =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : undefined);
 
-export const metadata: Metadata = {
-  metadataBase: new URL(domain || "http://localhost:3000"),
-  ...(domain ? { alternates: { canonical: "/" } } : {}),
-  title: "NSGo Iconify — 为下一个灵感，找到图标",
-  description:
-    "探索 NSGo Iconify 已集成的全部开源图标。中文语义搜索、英文与模糊匹配、本地收藏，一键复制真实可用的 Go、NSGo TSX 与 SVG 代码。",
-  applicationName: "NSGo Iconify",
-  keywords: [
-    "NSGo",
-    "Iconify",
-    "图标",
-    "中文图标搜索",
-    "Go",
-    "TSX",
-    "SVG",
-    "开源图标",
-  ],
-  openGraph: {
-    title: "NSGo Iconify · Small icons. Big possibilities.",
-    description:
-      "为开发者准备的图标工作台。用中文或英文寻找灵感，收藏常用图标，直接带走代码。",
-    type: "website",
-    locale: "zh_CN",
-    siteName: "NSGo Iconify",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "NSGo Iconify",
-    description: "搜索、收藏与使用开源图标，为下一个灵感找到图标。",
-  },
-  icons: { icon: "/favicon.svg" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Metadata")]);
+  return {
+    metadataBase: new URL(domain || "http://localhost:3000"),
+    ...(domain ? { alternates: { canonical: "/" } } : {}),
+    title: t("title"),
+    description: t("description"),
+    applicationName: "NSGo Iconify",
+    keywords: t("keywords").split(","),
+    openGraph: {
+      title: t("title"),
+      description: t("socialDescription"),
+      type: "website",
+      locale: locale === "zh-CN" ? "zh_CN" : "en_US",
+      siteName: "NSGo Iconify",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("socialDescription"),
+    },
+    icons: { icon: "/favicon.svg" },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -50,13 +45,19 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: legacyLocaleScript }} />
+      </head>
       <body>
-        <Providers>{children}</Providers>
+        <NextIntlClientProvider>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

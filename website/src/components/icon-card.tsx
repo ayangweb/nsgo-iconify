@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { CodeFormat, IconRecord } from "@/lib/types";
 import { FavoriteButton } from "@/components/favorite-button";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,6 @@ interface IconCardProps {
   onFavorite: (id: string) => void;
   onSelect: (icon: IconRecord, trigger: HTMLButtonElement) => void;
   query?: string;
-  locale?: "zh" | "en";
   showCollection?: boolean;
   format?: CodeFormat;
   onCopy?: (icon: IconRecord, svg?: string) => Promise<boolean>;
@@ -58,11 +58,11 @@ export const IconCard = memo(function IconCard({
   onFavorite,
   onSelect,
   query,
-  locale = "zh",
   showCollection = true,
   format = "go",
   onCopy,
 }: IconCardProps) {
+  const t = useTranslations("Card");
   const instance = useId();
   const preview = useMemo(
     () => (svg ? svgForPreview(svg, instance) : undefined),
@@ -80,10 +80,8 @@ export const IconCard = memo(function IconCard({
   const isCopied = copied?.id === icon.id && copied.format === format;
   const formatLabel = format === "go" ? "Go" : format.toUpperCase();
   const copyLabel = isCopied
-    ? `${locale === "zh" ? "已复制" : "Copied"} ${icon.id}`
-    : locale === "zh"
-      ? `复制 ${formatLabel} 代码 ${icon.id}`
-      : `Copy ${formatLabel} code for ${icon.id}`;
+    ? t("copied", { id: icon.id })
+    : t("copy", { id: icon.id, format: formatLabel });
 
   useEffect(() => {
     if (!copied) return;
@@ -108,7 +106,7 @@ export const IconCard = memo(function IconCard({
           <Button
             type="button"
             variant="ghost"
-            aria-label={`${locale === "zh" ? "查看" : "View"} ${icon.id}`}
+            aria-label={t("view", { id: icon.id })}
             onClick={(event) => onSelect(icon, event.currentTarget)}
             className="size-full flex-col justify-end gap-2 px-2 pb-2 pt-7 text-center hover:bg-transparent focus-visible:ring-inset"
           >
@@ -170,7 +168,7 @@ export const IconCard = memo(function IconCard({
         size="icon-xs"
         active={favorite}
         onToggle={() => onFavorite(icon.id)}
-        label={`${locale === "zh" ? (favorite ? "取消收藏" : "收藏") : favorite ? "Unfavorite" : "Favorite"} ${icon.id}`}
+        label={t(favorite ? "unfavorite" : "favorite", { id: icon.id })}
         className={cn(
           "absolute right-1 top-1",
           !favorite &&

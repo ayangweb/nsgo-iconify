@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
@@ -92,8 +93,8 @@ function CodeBlockCopyButton({
   onClick,
   onCopy,
   onCopyError,
-  copyLabel = "Copy",
-  copiedLabel = "Copied",
+  copyLabel,
+  copiedLabel,
   ...props
 }: Omit<React.ComponentProps<typeof Button>, "onCopy"> & {
   value: string;
@@ -102,6 +103,7 @@ function CodeBlockCopyButton({
   copyLabel?: string;
   copiedLabel?: string;
 }) {
+  const t = useTranslations("Common");
   const [copiedValue, setCopiedValue] = React.useState<string | null>(null);
   const copied = copiedValue === value;
 
@@ -121,7 +123,7 @@ function CodeBlockCopyButton({
         data-copied={copied || undefined}
         variant={variant}
         size={size}
-        aria-label={copied ? copiedLabel : copyLabel}
+        aria-label={copied ? (copiedLabel ?? t("copied")) : (copyLabel ?? t("copy"))}
         className={cn(
           "hover:bg-foreground/5 dark:hover:bg-foreground/10",
           className,
@@ -142,7 +144,7 @@ function CodeBlockCopyButton({
         {copied ? <CheckIcon /> : <CopyIcon />}
       </Button>
       <span aria-live="polite" className="sr-only">
-        {copied ? copiedLabel : ""}
+        {copied ? (copiedLabel ?? t("copied")) : ""}
       </span>
     </>
   );

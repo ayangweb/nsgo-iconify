@@ -17,7 +17,7 @@ export function parseFavorites(raw: string | null): Set<string> {
 type FavoritesSnapshot = {
   favorites: Set<string>;
   ready: boolean;
-  error: string | null;
+  error: "read" | "write" | null;
 };
 const serverSnapshot: FavoritesSnapshot = {
   favorites: new Set(),
@@ -35,7 +35,7 @@ function getSnapshot(): FavoritesSnapshot {
     cachedRaw = raw;
     snapshot = { favorites: parseFavorites(raw), ready: true, error: null };
   } catch {
-    const message = "无法读取本地收藏。你仍可在当前页面收藏图标。";
+    const message = "read";
     if (!snapshot.ready || snapshot.error !== message)
       snapshot = { favorites: snapshot.favorites, ready: true, error: message };
   }
@@ -74,7 +74,7 @@ export function useFavorites() {
       snapshot = {
         favorites: next,
         ready: true,
-        error: "本地存储不可用，当前收藏将在关闭页面后丢失。",
+        error: "write",
       };
     }
     for (const listener of listeners) listener();

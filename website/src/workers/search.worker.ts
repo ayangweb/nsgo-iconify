@@ -49,7 +49,7 @@ function status(): void {
     loaded: index.size,
     total: manifest.totalIcons,
     indexing: active > 0 || pending.length > 0,
-    error: failed.size ? `${failed.size} 个图标集索引加载失败，请重试。` : null,
+    failedCount: failed.size,
   });
 }
 
@@ -99,11 +99,10 @@ function runSearch(force = false): void {
       sentTotal = next.total;
       sentPending = pendingForQuery;
     }
-  } catch (error) {
+  } catch {
     worker.postMessage({
       type: "error",
       requestId: latest.requestId,
-      message: error instanceof Error ? error.message : "搜索索引暂时不可用。",
     });
   }
 }

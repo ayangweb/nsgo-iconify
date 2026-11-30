@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { useTranslations } from "next-intl";
 import { ArrowDown } from "lucide-react";
 import { IconCard } from "@/components/icon-card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -31,16 +32,8 @@ interface IconGridProps {
   onSelect: (icon: IconRecord, trigger: HTMLButtonElement) => void;
   onCopy: (icon: IconRecord, svg?: string) => Promise<boolean>;
   query: string;
-  locale: "zh" | "en";
   showCollection: boolean;
   format: CodeFormat;
-  labels: {
-    results: string;
-    loading: string;
-    more: string;
-    previewError: string;
-    retryPreview: string;
-  };
   emptyState: ReactNode;
 }
 
@@ -59,12 +52,11 @@ export const IconGrid = memo(function IconGrid({
   onSelect,
   onCopy,
   query,
-  locale,
   showCollection,
   format,
-  labels,
   emptyState,
 }: IconGridProps) {
+  const t = useTranslations("Explorer");
   const scrollElement = useRef<HTMLDivElement>(null);
   const [columns, setColumns] = useState(7);
   const rowCount = Math.ceil(icons.length / columns);
@@ -116,9 +108,9 @@ export const IconGrid = memo(function IconGrid({
       {error && active && (
         <Alert variant="destructive" className="inline-notice mb-2.5">
           <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
-            {labels.previewError}
+            {t("previewError")}
             <Button variant="outline" size="xs" onClick={retry}>
-              {labels.retryPreview}
+              {t("retryPreview")}
             </Button>
           </AlertDescription>
         </Alert>
@@ -128,7 +120,7 @@ export const IconGrid = memo(function IconGrid({
         ref={scrollElement}
         id="icon-results"
         tabIndex={0}
-        aria-label={labels.results}
+        aria-label={t("results")}
         aria-busy={loading || pending}
       >
         {icons.length > 0 ? (
@@ -157,7 +149,6 @@ export const IconGrid = memo(function IconGrid({
                       onSelect={onSelect}
                       onCopy={onCopy}
                       query={query}
-                      locale={locale}
                       showCollection={showCollection}
                       format={format}
                     />
@@ -171,7 +162,7 @@ export const IconGrid = memo(function IconGrid({
             style={{
               gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
             }}
-            aria-label={labels.loading}
+            aria-label={t("loading")}
           >
             {Array.from({ length: columns * 5 }, (_, index) => (
               <div
@@ -190,7 +181,7 @@ export const IconGrid = memo(function IconGrid({
             className="mx-auto my-4 flex"
             onClick={loadMore}
           >
-            {labels.more}
+            {t("more")}
             <ArrowDown />
           </Button>
         )}

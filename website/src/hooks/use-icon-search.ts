@@ -5,6 +5,7 @@ import { applySearchPatch } from "../lib/search-results";
 import type { IconRecord, Manifest } from "../lib/types";
 
 const PAGE_SIZE = 600;
+type SearchError = { kind: "indexes"; count: number } | { kind: "worker" | "search" };
 type Results = { icons: IconRecord[]; total: number; requestId: number };
 const INITIAL_RESULTS: Results = { icons: [], total: 0, requestId: 0 };
 
@@ -24,7 +25,7 @@ export function useIconSearch(
   const [indexing, setIndexing] = useState(true);
   const [pending, setPending] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<SearchError | null>(null);
   const [workerVersion, setWorkerVersion] = useState(0);
   const favoriteKey = favoritesOnly ? [...favorites].sort().join("\u0000") : "";
 
@@ -74,19 +75,19 @@ export function useIconSearch(
         setProgress(
           message.total ? Math.min(1, message.loaded / message.total) : 0,
         );
-        setError(message.error);
+        setError(message.failedCount ? { kind: "indexes", count: message.failedCount } : null);
       } else if (
         message.type === "error" &&
         message.requestId === requestRef.current
       ) {
-        setError(message.message);
+        setError({ kind: "search" });
         pagingRef.current = false;
         setLoading(false);
         setPending(false);
       }
     };
     worker.onerror = () => {
-      setError("搜索服务加载失败，请重试或刷新页面。");
+      setError({ kind: "worker" });
       pagingRef.current = false;
       setLoading(false);
       setIndexing(false);
