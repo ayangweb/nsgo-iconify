@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import {
@@ -44,12 +44,12 @@ import {
 } from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Sheet,
   SheetClose,
@@ -206,7 +206,58 @@ function Brand() {
   );
 }
 
-function ThemeSelect({ labels }: { labels: (typeof messages)[Locale] }) {
+function SettingsDropdown({
+  label,
+  hint,
+  icon,
+  disabled,
+  children,
+}: {
+  label: string;
+  hint: string;
+  icon: ReactNode;
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  const keyboardInteraction = useRef(false);
+
+  return (
+    <DropdownMenu>
+      <Tooltip disableHoverableContent>
+        <TooltipTrigger asChild onFocus={(event) => event.preventDefault()}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={label}
+              disabled={disabled}
+              onKeyDown={() => { keyboardInteraction.current = true; }}
+              onPointerDown={() => { keyboardInteraction.current = false; }}
+            >
+              {icon}
+            </Button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent>{hint}</TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent
+        align="end"
+        onKeyDownCapture={() => { keyboardInteraction.current = true; }}
+        onPointerDownCapture={() => { keyboardInteraction.current = false; }}
+        onPointerDownOutside={() => { keyboardInteraction.current = false; }}
+        onCloseAutoFocus={(event) => {
+          // Pointer selection should not focus the trigger and leave a focus ring.
+          // Keyboard dismissal still returns focus for continued navigation.
+          if (!keyboardInteraction.current) event.preventDefault();
+        }}
+      >
+        {children}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function ThemeDropdown({ labels }: { labels: (typeof messages)[Locale] }) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -224,32 +275,27 @@ function ThemeSelect({ labels }: { labels: (typeof messages)[Locale] }) {
         : labels.themeSystem;
 
   return (
-    <Select value={value} onValueChange={setTheme} disabled={!mounted}>
-      <SelectTrigger
-        size="sm"
-        aria-label={labels.theme}
-        className="text-xs max-sm:px-2"
-      >
-        <SelectValue>
-          <Icon />
-          <span className="hidden sm:inline">{label}</span>
-        </SelectValue>
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="light">
+    <SettingsDropdown
+      label={labels.theme}
+      hint={`${labels.theme}：${label}`}
+      icon={<Icon />}
+      disabled={!mounted}
+    >
+      <DropdownMenuRadioGroup value={value} onValueChange={setTheme}>
+        <DropdownMenuRadioItem value="light">
           <Sun />
           {labels.themeLight}
-        </SelectItem>
-        <SelectItem value="dark">
+        </DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="dark">
           <Moon />
           {labels.themeDark}
-        </SelectItem>
-        <SelectItem value="system">
+        </DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="system">
           <Monitor />
           {labels.themeSystem}
-        </SelectItem>
-      </SelectContent>
-    </Select>
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
+    </SettingsDropdown>
   );
 }
 
@@ -334,7 +380,7 @@ export function IconExplorer({
         event.key === "Escape" &&
         isSearching &&
         !document.querySelector(
-          '[role="listbox"][data-state="open"], [role="dialog"][data-state="open"], [role="tooltip"]:not([data-state="closed"])',
+          '[role="menu"][data-state="open"], [role="listbox"][data-state="open"], [role="dialog"][data-state="open"], [role="tooltip"]:not([data-state="closed"])',
         )
       ) {
         event.preventDefault();
@@ -638,25 +684,17 @@ export function IconExplorer({
               </TooltipTrigger>
               <TooltipContent>{t.github}</TooltipContent>
             </Tooltip>
-            <Select value={locale} onValueChange={changeLocale}>
-              <SelectTrigger
-                size="sm"
-                aria-label={t.language}
-                className="text-xs max-sm:px-2"
-              >
-                <Languages />
-                <SelectValue>
-                  <span className="hidden sm:inline">
-                    {locale === "zh" ? "简体中文" : "English"}
-                  </span>
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="zh">简体中文</SelectItem>
-                <SelectItem value="en">English</SelectItem>
-              </SelectContent>
-            </Select>
-            <ThemeSelect labels={t} />
+            <SettingsDropdown
+              label={t.language}
+              hint={`${t.language}：${locale === "zh" ? "简体中文" : "English"}`}
+              icon={<Languages />}
+            >
+              <DropdownMenuRadioGroup value={locale} onValueChange={changeLocale}>
+                <DropdownMenuRadioItem value="zh">简体中文</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+            </SettingsDropdown>
+            <ThemeDropdown labels={t} />
           </div>
         </header>
 

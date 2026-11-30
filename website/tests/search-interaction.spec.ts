@@ -161,13 +161,15 @@ test("Escape closes details and settings before it exits search", async ({ page 
   await expect(page.getByRole("tooltip")).toHaveCount(0);
   await expect(searchInput(page)).toHaveValue("lucide:search");
 
-  const theme = page.getByRole("combobox", { name: "主题", exact: true });
+  const theme = page.getByRole("button", { name: "主题", exact: true });
   await theme.click();
-  await expect(page.getByRole("listbox")).toBeVisible();
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.getByRole("menuitemradio", { name: "浅色", exact: true }).hover();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(theme).toBeFocused();
   await expect(searchInput(page)).toHaveValue("lucide:search");
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expectBrowsing(page, "Tabler Icons", "tabler");
 });

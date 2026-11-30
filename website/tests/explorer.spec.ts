@@ -528,8 +528,8 @@ test("language switching updates the workspace and survives reload", async ({
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("全部图标");
-  await page.getByRole("combobox", { name: "界面语言", exact: true }).click();
-  await page.getByRole("option", { name: "English", exact: true }).click();
+  await page.getByRole("button", { name: "界面语言", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "English", exact: true }).click();
   const englishSearch = page.getByRole("searchbox", {
     name: "Search icons and collections",
     exact: true,
@@ -571,8 +571,8 @@ test("language switching updates the workspace and survives reload", async ({
     .getByRole("button", { name: "Close details", exact: true })
     .click();
   await expect(dialog).not.toBeVisible();
-  await page.getByRole("combobox", { name: "Language", exact: true }).click();
-  await page.getByRole("option", { name: "简体中文", exact: true }).click();
+  await page.getByRole("button", { name: "Language", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "简体中文", exact: true }).click();
   await expect(
     page.getByRole("searchbox", { name: "搜索图标和图标集", exact: true }),
   ).toHaveValue("lucide:search");
@@ -588,6 +588,35 @@ test("language switching updates the workspace and survives reload", async ({
     dialog.getByRole("link", { name: "许可证", exact: true }),
   ).toBeVisible();
   await dialog.getByRole("button", { name: "关闭详情", exact: true }).click();
+});
+
+test("pointer settings selections leave no tooltip or focus ring", async ({ page }) => {
+  await page.goto("/?set=lucide&q=search");
+  await expect(searchIcon(page)).toBeVisible();
+
+  for (const choice of [
+    { label: "主题", option: "深色", nextLabel: "主题" },
+    { label: "主题", option: "浅色", nextLabel: "主题" },
+    { label: "界面语言", option: "English", nextLabel: "Language" },
+    { label: "Language", option: "简体中文", nextLabel: "界面语言" },
+  ]) {
+    const trigger = page.getByRole("button", { name: choice.label, exact: true });
+    await trigger.hover();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await trigger.click();
+    await page.getByRole("menuitemradio", { name: choice.option, exact: true }).click();
+    await expect(page.getByRole("menu")).toHaveCount(0);
+    const nextTrigger = page.getByRole("button", { name: choice.nextLabel, exact: true });
+    await expect(nextTrigger).not.toBeFocused();
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    expect(await nextTrigger.evaluate((element) => element.matches(":focus-visible"))).toBe(false);
+    await expect(nextTrigger).toHaveCSS("border-color", "rgba(0, 0, 0, 0)");
+    await expect(nextTrigger).toHaveCSS("box-shadow", "none");
+    await nextTrigger.hover();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await page.mouse.move(0, 120);
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+  }
 });
 
 test("keyboard search and a persistent dark theme work", async ({
@@ -607,8 +636,8 @@ test("keyboard search and a persistent dark theme work", async ({
   const lightBackground = await searchGroup.evaluate(
     (element) => getComputedStyle(element).backgroundColor,
   );
-  await page.getByRole("combobox", { name: "主题", exact: true }).click();
-  await page.getByRole("option", { name: "深色", exact: true }).click();
+  await page.getByRole("button", { name: "主题", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "深色", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(searchGroup).not.toHaveCSS("background-color", lightBackground);
   const darkBackground = await searchGroup.evaluate(
@@ -626,44 +655,47 @@ test("theme choices follow the system live and preserve explicit choices", async
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("/?set=lucide&q=search");
   await expect(searchIcon(page)).toBeVisible();
-  const theme = page.getByRole("combobox", { name: "主题", exact: true });
-  await expect(theme).toContainText("跟随系统");
+  const theme = page.getByRole("button", { name: "主题", exact: true });
+  await expect(theme.locator("svg")).toHaveClass(/lucide-monitor/);
+  await expect(theme).toHaveText("");
   await expect(page.locator("html")).toHaveClass(/light/);
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveClass(/dark/);
   await theme.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("option")).toHaveCount(3);
+  await expect(page.getByRole("menuitemradio")).toHaveCount(3);
   await expect(
-    page.getByRole("option", { name: "跟随系统", exact: true }),
-  ).toBeFocused();
+    page.getByRole("menuitemradio", { name: "跟随系统", exact: true }),
+  ).toHaveAttribute("aria-checked", "true");
   await page.keyboard.press("Home");
   await expect(
-    page.getByRole("option", { name: "浅色", exact: true }),
+    page.getByRole("menuitemradio", { name: "浅色", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(theme).toBeFocused();
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
   await expect(page.locator("html")).toHaveClass(/light/);
   await page.emulateMedia({ colorScheme: "light" });
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveClass(/light/);
   await theme.click();
-  await page.getByRole("option", { name: "深色", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "深色", exact: true }).click();
   await page.emulateMedia({ colorScheme: "light" });
   await expect(page.locator("html")).toHaveClass(/dark/);
   await theme.click();
-  await page.getByRole("option", { name: "跟随系统", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "跟随系统", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/light/);
   await page.reload();
-  await expect(theme).toContainText("跟随系统");
+  await expect(theme.locator("svg")).toHaveClass(/lucide-monitor/);
+  await expect(theme).toHaveText("");
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("nsgo-iconify:theme")))
     .toBe("system");
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(
-    page.getByRole("combobox", { name: "界面语言", exact: true }),
-  ).toContainText("简体中文");
+    page.getByRole("button", { name: "界面语言", exact: true }),
+  ).toHaveText("");
 });
 
 test("mobile collection navigation and detail fit without horizontal overflow", async ({
@@ -776,15 +808,15 @@ test("desktop, dark and mobile visual QA captures", async ({
   await page.screenshot({ path: desktop, fullPage: true });
   await testInfo.attach("desktop", { path: desktop, contentType: "image/png" });
 
-  await page.getByRole("combobox", { name: "主题", exact: true }).click();
-  await page.getByRole("option", { name: "深色", exact: true }).click();
+  await page.getByRole("button", { name: "主题", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "深色", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   const dark = testInfo.outputPath("dark.png");
   await page.screenshot({ path: dark, fullPage: true });
   await testInfo.attach("dark", { path: dark, contentType: "image/png" });
 
-  await page.getByRole("combobox", { name: "主题", exact: true }).click();
-  await page.getByRole("option", { name: "浅色", exact: true }).click();
+  await page.getByRole("button", { name: "主题", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "浅色", exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
     cards(page).first().locator(".icon-preview > svg"),

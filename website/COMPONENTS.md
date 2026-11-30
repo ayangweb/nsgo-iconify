@@ -6,6 +6,7 @@ The website uses shadcn/ui as its component foundation. `components.json` select
 | ---------------------------------- | ---------------------------------- |
 | Actions and links                  | Button; `asChild` for links        |
 | Search and shortcuts               | Input Group, Input, Kbd            |
+| Language and theme menus | Dropdown Menu, Button, Tooltip     |
 | Settings and copy format | Select, Toggle Group               |
 | Mobile collection navigation       | Sheet                              |
 | Icon details and format panels     | Dialog, Tabs, Tabs Content         |
@@ -29,7 +30,7 @@ Interface icons use the installed Lucide library. The repository link uses the e
 - Keep static `className` values as plain strings. Use `cn(...)` for conditional class composition instead of template strings. ESLint disallows template strings inside `className` across `src/`.
 - Compose existing components directly. Add a wrapper only when it removes repeated application behavior; avoid a parallel set of button, menu, dialog, tooltip or code-preview implementations.
 - Keep component variants, focus indicators and disabled states in `src/components/ui/`. Application classes should primarily handle layout and domain-specific presentation, such as SVG size and color swatches.
-- Use Tabs with matching Tabs Content for panels, Select for settings, and a single-selection Toggle Group for persistent format and color choices. Preserve their keyboard navigation and accessible labels.
+- Use Dropdown Menu radio groups for language and theme icon buttons, Tabs with matching Tabs Content for panels, Select for other settings, and a single-selection Toggle Group for persistent format and color choices. Preserve their keyboard navigation and accessible labels.
 - Use Dialog and Sheet for focus containment, Escape dismissal and focus return. Controlled dialogs opened from virtualized cards must still restore focus to the opening control when it remains mounted.
 - Use Tooltip for contextual hints and keep an accessible name on icon-only controls. Place a shared Tooltip Provider at the application boundary.
 - Restrict Motion to transitions and interaction feedback. Honor reduced-motion preferences; leave focus management, selection, dismissal and clipboard behavior to the shared components.
