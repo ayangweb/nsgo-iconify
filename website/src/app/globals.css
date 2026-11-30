@@ -174,13 +174,6 @@
   margin-left: auto;
   color: var(--muted-foreground);
 }
-.theme-moon,
-.dark .theme-sun {
-  display: none;
-}
-.dark .theme-moon {
-  display: block;
-}
 .primary-search {
   flex: 1;
   max-width: 760px;
@@ -222,11 +215,6 @@
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
-.collection-empty {
-  color: var(--muted-foreground);
-  font-size: 12px;
-  padding: 10px;
-}
 .main-content {
   flex: 1;
   min-width: 0;
@@ -251,8 +239,9 @@
 }
 .results-heading {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   min-width: 0;
+  min-height: 36px;
   gap: 10px;
 }
 .results-heading h1 {

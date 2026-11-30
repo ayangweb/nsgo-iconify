@@ -1,4 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { parseAccessor } from "../scripts/export-data.mjs";
 
 const FAVORITES_KEY = "nsgo-iconify:favorites:v1";
 const searchIcon = (page: Page) =>
@@ -24,7 +26,7 @@ async function waitForCompleteIndex(page: Page) {
 
 async function enterQuery(page: Page, value: string) {
   await page
-    .getByRole("searchbox", { name: "搜索图标", exact: true })
+    .getByRole("searchbox", { name: "搜索图标和图标集", exact: true })
     .fill(value);
   // URL synchronization follows the input debounce; then wait for the worker reply.
   await expect
@@ -32,6 +34,51 @@ async function enterQuery(page: Page, value: string) {
     .toBe(value || null);
   await expect(page.locator('[aria-label="搜索中"]')).toHaveCount(0);
 }
+
+test("category controls and legacy category filters are removed", async ({
+  page,
+}) => {
+  await page.goto("/?set=lucide&q=search&category=Logos");
+  await expect(searchIcon(page)).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "图标分类" })).toHaveCount(0);
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("category"))
+    .toBeNull();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("搜索结果");
+});
+
+test("repository link renders the existing Simple Icons GitHub brand mark", async ({
+  page,
+}) => {
+  const source = await readFile(
+    new URL("../../icons/simple-icons/github.go", import.meta.url),
+    "utf8",
+  );
+  const { id, svg } = parseAccessor(source, "github");
+  expect(id).toBe("simple-icons:github");
+  const path = svg.match(/ d="([^"]+)"/)?.[1];
+  expect(path).toBeTruthy();
+  await page.goto("/?set=lucide&q=search");
+  const repository = page.getByRole("link", { name: "GitHub 仓库", exact: true });
+  await expect(repository).toHaveAttribute(
+    "href",
+    "https://github.com/ayangweb/nsgo-iconify",
+  );
+  await expect(repository).toHaveAttribute("target", "_blank");
+  await expect(repository.locator("svg")).toHaveCount(1);
+  await expect(repository.locator("svg")).toHaveAttribute("viewBox", "0 0 24 24");
+  await expect(repository.locator("svg path")).toHaveAttribute("d", path!);
+  await expect(repository.locator("svg path")).toHaveAttribute(
+    "fill",
+    "currentColor",
+  );
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expect(repository.locator("svg")).toBeVisible();
+    await expect(repository.locator("svg")).toHaveCSS("width", "16px");
+    await expect(repository.locator("svg")).toHaveCSS("height", "16px");
+  }
+});
 
 test("real collection data renders in a bounded virtual grid", async ({
   page,
@@ -97,11 +144,14 @@ test("real collection data renders in a bounded virtual grid", async ({
   expect(errors).toEqual([]);
 });
 
-test("English, Chinese, typos, collection names and category filters compose", async ({
+test("English, Chinese, typos and collection names compose", async ({
   page,
 }) => {
   await openSearch(page);
-  const search = page.getByRole("searchbox", { name: "搜索图标", exact: true });
+  const search = page.getByRole("searchbox", {
+    name: "搜索图标和图标集",
+    exact: true,
+  });
 
   await enterQuery(page, "Search");
   await expect(searchIcon(page)).toBeVisible();
@@ -123,35 +173,33 @@ test("English, Chinese, typos, collection names and category filters compose", a
       ),
   ).toBe(true);
 
-  await page
-    .getByRole("textbox", { name: "搜索图标集", exact: true })
-    .fill("Lucide");
-  await expect(lucideCollection(page)).toBeVisible();
-  expect(
-    await page.locator(".collection-list .collection-item").count(),
-  ).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "清空图标集搜索" }).click();
-
-  await page.getByRole("combobox", { name: "图标分类" }).click();
-  await page.getByRole("option", { name: "品牌标志", exact: true }).click();
-  await enterQuery(page, "github");
-  await expect(cards(page).first()).toBeVisible();
-  await waitForCompleteIndex(page);
-  const manifest = await (await page.request.get("/data/manifest.json")).json();
-  const logoPrefixes = manifest.collections
-    .filter(
-      (collection: { category: string }) => collection.category === "Logos",
-    )
-    .map((collection: { prefix: string }) => collection.prefix);
-  const prefixes = await page
-    .locator('.icon-card [aria-label^="查看 "]')
-    .evaluateAll((buttons) =>
-      buttons.map(
-        (button) => button.getAttribute("aria-label")?.slice(3).split(":")[0],
+  await expect(page.getByRole("searchbox")).toHaveCount(1);
+  await expect(page.getByRole("textbox")).toHaveCount(0);
+  for (const query of ["Lucide", "Ｌｕｃｉｄｅ", "lucide:search", "lucide 搜索"]) {
+    await enterQuery(page, query);
+    await expect(cards(page).first()).toBeVisible();
+  }
+  for (const query of ["Lucide Lab", "lucide-lab"]) {
+    await enterQuery(page, query);
+    await page.getByRole("tab", { name: "图标集", exact: true }).click();
+    const lab = page.getByRole("button", { name: "浏览图标集 Lucide Lab", exact: true });
+    await expect(lab).toBeVisible();
+    await lab.click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lucide Lab");
+    await expect(search).toHaveValue("");
+    await expect(cards(page).first()).toBeVisible();
+    expect(
+      await page.locator('.icon-card [aria-label^="查看 "]').evaluateAll((buttons) =>
+        buttons.every((button) => button.getAttribute("aria-label")?.startsWith("查看 lucide-lab:")),
       ),
-    );
-  expect(prefixes.length).toBeGreaterThan(0);
-  expect(prefixes.every((prefix) => logoPrefixes.includes(prefix))).toBe(true);
+    ).toBe(true);
+  }
+  await enterQuery(page, "Tabler Icons");
+  await page.getByRole("tab", { name: "图标集", exact: true }).click();
+  await page.getByRole("button", { name: "浏览图标集 Tabler Icons", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tabler Icons");
+  await expect(cards(page).first()).toBeVisible();
+  await expect(page).toHaveURL(/set=tabler/);
 
   await enterQuery(page, "zxqv9876-no-such-icon");
   await expect(
@@ -186,7 +234,7 @@ test("favorites survive search, view changes and reload, and support quick remov
   await expect(
     page.getByRole("heading", { name: "我的收藏", exact: true }),
   ).toBeVisible();
-  await expect(page.getByTestId("result-count")).toHaveText("1");
+  await expect(page.getByTestId("result-count")).toHaveText("2");
   await enterQuery(page, "search");
   await expect(searchIcon(page)).toBeVisible();
   await expect
@@ -200,9 +248,7 @@ test("favorites survive search, view changes and reload, and support quick remov
   await expect(page).toHaveURL(/view=favorites/);
 
   await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "我的收藏", exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("搜索结果");
   await expect(searchIcon(page)).toBeVisible();
   await expect(
     page.getByRole("button", { name: "取消收藏 lucide:search", exact: true }),
@@ -210,9 +256,8 @@ test("favorites survive search, view changes and reload, and support quick remov
   await page
     .getByRole("button", { name: "取消收藏 lucide:search", exact: true })
     .click();
-  await expect(
-    page.getByText("还没有找到合适的图标", { exact: true }),
-  ).toBeVisible();
+  await expect(searchIcon(page)).toBeVisible();
+  await expect(page.getByRole("button", { name: "收藏 lucide:search", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "清空搜索", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "查看 lucide:heart", exact: true }),
@@ -438,41 +483,10 @@ test("failed detail copies report an error and keep the copy action available", 
   await expect(codePreview(dialog)).toContainText("iconpack.Search()");
 });
 
-test("shared filters, format choices and tooltips work with the keyboard", async ({
+test("format choices and tooltips work with the keyboard", async ({
   page,
 }) => {
   await openSearch(page);
-  const category = page.getByRole("combobox", {
-    name: "图标分类",
-    exact: true,
-  });
-  await category.focus();
-  await page.keyboard.press("Enter");
-  const options = page.getByRole("listbox");
-  await expect(options).toBeVisible();
-  await expect(
-    options.getByRole("option", { name: "全部分类", exact: true }),
-  ).toBeFocused();
-  await page.keyboard.press("ArrowDown");
-  const nextOption = options.getByRole("option").nth(1);
-  await expect(nextOption).toBeFocused();
-  const nextCategory = await nextOption.innerText();
-  await page.keyboard.press("Enter");
-  await expect(options).not.toBeVisible();
-  await expect(category).toContainText(nextCategory);
-  await expect(category).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(options).toBeVisible();
-  await expect(nextOption).toBeFocused();
-  await page.keyboard.press("Home");
-  await expect(
-    options.getByRole("option", { name: "全部分类", exact: true }),
-  ).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(options).not.toBeVisible();
-  await expect(category).toContainText("全部分类");
-  await expect(category).toBeFocused();
-
   const format = page.getByRole("radiogroup", {
     name: "默认复制格式",
     exact: true,
@@ -489,29 +503,24 @@ test("shared filters, format choices and tooltips work with the keyboard", async
   await page.keyboard.press("Space");
   await expect(tsx).toHaveAttribute("aria-checked", "true");
 
-  await page.getByRole("button", { name: "切换明暗主题", exact: true }).focus();
+  await page.getByRole("link", { name: "GitHub 仓库", exact: true }).focus();
   const tooltip = page.getByRole("tooltip");
-  await expect(tooltip).toHaveText("切换明暗主题");
+  await expect(tooltip).toHaveText("GitHub 仓库");
   await page.keyboard.press("Escape");
   await expect(tooltip).not.toBeVisible();
 });
 
-test("single collection browsing omits repeated collection labels", async ({
-  page,
-}) => {
-  await openSearch(page);
+test("single collection browsing omits labels and global search shows their origin", async ({ page }) => {
+  await page.goto("/?set=lucide");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lucide");
+  await expect(cards(page).first()).toBeVisible();
+  await expect(cards(page).first().getByText("lucide", { exact: true })).toHaveCount(0);
+  await enterQuery(page, "lucide:search");
   const searchCard = cards(page).filter({ has: searchIcon(page) });
-  await expect(searchCard.getByText("lucide", { exact: true })).toHaveCount(0);
-
-  await page
-    .locator(".workspace-nav")
-    .getByRole("button", { name: /^全部图标/ })
-    .click();
-  await expect
-    .poll(() => new URL(page.url()).searchParams.get("set"))
-    .toBeNull();
   await expect(searchCard.getByText("lucide", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "清空搜索", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lucide");
+  await expect(cards(page).first().getByText("lucide", { exact: true })).toHaveCount(0);
 });
 
 test("language switching updates the workspace and survives reload", async ({
@@ -519,9 +528,10 @@ test("language switching updates the workspace and survives reload", async ({
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("全部图标");
-  await page.getByRole("button", { name: "切换为英文", exact: true }).click();
+  await page.getByRole("combobox", { name: "界面语言", exact: true }).click();
+  await page.getByRole("option", { name: "English", exact: true }).click();
   const englishSearch = page.getByRole("searchbox", {
-    name: "Search icons",
+    name: "Search icons and collections",
     exact: true,
   });
   await expect(englishSearch).toBeVisible();
@@ -536,7 +546,7 @@ test("language switching updates the workspace and survives reload", async ({
 
   await page.reload();
   await expect(englishSearch).toHaveValue("lucide:search");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("All icons");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Search results");
   await page
     .getByRole("button", { name: "View lucide:search", exact: true })
     .click();
@@ -561,11 +571,10 @@ test("language switching updates the workspace and survives reload", async ({
     .getByRole("button", { name: "Close details", exact: true })
     .click();
   await expect(dialog).not.toBeVisible();
-  await page
-    .getByRole("button", { name: "Switch to Chinese", exact: true })
-    .click();
+  await page.getByRole("combobox", { name: "Language", exact: true }).click();
+  await page.getByRole("option", { name: "简体中文", exact: true }).click();
   await expect(
-    page.getByRole("searchbox", { name: "搜索图标", exact: true }),
+    page.getByRole("searchbox", { name: "搜索图标和图标集", exact: true }),
   ).toHaveValue("lucide:search");
   await expect(searchIcon(page)).toBeVisible();
   await searchIcon(page).click();
@@ -581,13 +590,15 @@ test("language switching updates the workspace and survives reload", async ({
   await dialog.getByRole("button", { name: "关闭详情", exact: true }).click();
 });
 
-test("keyboard search and a persistent dark theme work", async ({ page }) => {
+test("keyboard search and a persistent dark theme work", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(cards(page).first()).toBeVisible();
   await page.keyboard.press("Control+k");
   await expect(
-    page.getByRole("searchbox", { name: "搜索图标", exact: true }),
+    page.getByRole("searchbox", { name: "搜索图标和图标集", exact: true }),
   ).toBeFocused();
   await page.keyboard.type("lucide:search");
   await expect(searchIcon(page)).toBeVisible();
@@ -596,20 +607,63 @@ test("keyboard search and a persistent dark theme work", async ({ page }) => {
   const lightBackground = await searchGroup.evaluate(
     (element) => getComputedStyle(element).backgroundColor,
   );
-  await page.getByRole("button", { name: "切换明暗主题", exact: true }).click();
+  await page.getByRole("combobox", { name: "主题", exact: true }).click();
+  await page.getByRole("option", { name: "深色", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(searchGroup).not.toHaveCSS("background-color", lightBackground);
   const darkBackground = await searchGroup.evaluate(
     (element) => getComputedStyle(element).backgroundColor,
   );
-  await expect(page.locator(".collection-search")).toHaveCSS(
-    "background-color",
-    darkBackground,
-  );
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(searchGroup).toHaveCSS("background-color", darkBackground);
   await expect(searchIcon(page)).toBeVisible();
+});
+
+test("theme choices follow the system live and preserve explicit choices", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/?set=lucide&q=search");
+  await expect(searchIcon(page)).toBeVisible();
+  const theme = page.getByRole("combobox", { name: "主题", exact: true });
+  await expect(theme).toContainText("跟随系统");
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await theme.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("option")).toHaveCount(3);
+  await expect(
+    page.getByRole("option", { name: "跟随系统", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(
+    page.getByRole("option", { name: "浅色", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(theme).toBeFocused();
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await theme.click();
+  await page.getByRole("option", { name: "深色", exact: true }).click();
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await theme.click();
+  await page.getByRole("option", { name: "跟随系统", exact: true }).click();
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await page.reload();
+  await expect(theme).toContainText("跟随系统");
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("nsgo-iconify:theme")))
+    .toBe("system");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(
+    page.getByRole("combobox", { name: "界面语言", exact: true }),
+  ).toContainText("简体中文");
 });
 
 test("mobile collection navigation and detail fit without horizontal overflow", async ({
@@ -637,19 +691,14 @@ test("mobile collection navigation and detail fit without horizontal overflow", 
   await expect(closeMenu).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(firstNavigation).toBeFocused();
-  await expect(
-    drawer.getByRole("textbox", { name: "搜索图标集", exact: true }),
-  ).toBeVisible();
+  await expect(drawer.getByRole("textbox")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(drawer).not.toBeVisible();
   await expect(collectionMenu).toBeFocused();
+  await enterQuery(page, "Lucide");
   await collectionMenu.click();
-  await expect(
-    drawer.getByRole("textbox", { name: "搜索图标集", exact: true }),
-  ).toBeVisible();
-  await drawer
-    .getByRole("textbox", { name: "搜索图标集", exact: true })
-    .fill("Lucide");
+  await expect(lucideCollection(drawer)).toBeVisible();
+  expect(await drawer.locator(".collection-item").count()).toBeGreaterThan(1);
   await lucideCollection(drawer).click();
   await expect(drawer).not.toBeVisible();
   await enterQuery(page, "搜索");
@@ -678,7 +727,9 @@ test("mobile collection navigation and detail fit without horizontal overflow", 
   await expect(dialog).not.toBeVisible();
 });
 
-test("failed lazy previews expose a working retry action", async ({ page }) => {
+test("failed lazy previews expose a working retry action", async ({
+  page,
+}) => {
   let failPreviews = true;
   await page.route("**/data/*-svg-*.json", async (route) => {
     if (failPreviews)
@@ -725,13 +776,15 @@ test("desktop, dark and mobile visual QA captures", async ({
   await page.screenshot({ path: desktop, fullPage: true });
   await testInfo.attach("desktop", { path: desktop, contentType: "image/png" });
 
-  await page.getByRole("button", { name: "切换明暗主题", exact: true }).click();
+  await page.getByRole("combobox", { name: "主题", exact: true }).click();
+  await page.getByRole("option", { name: "深色", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   const dark = testInfo.outputPath("dark.png");
   await page.screenshot({ path: dark, fullPage: true });
   await testInfo.attach("dark", { path: dark, contentType: "image/png" });
 
-  await page.getByRole("button", { name: "切换明暗主题", exact: true }).click();
+  await page.getByRole("combobox", { name: "主题", exact: true }).click();
+  await page.getByRole("option", { name: "浅色", exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
     cards(page).first().locator(".icon-preview > svg"),

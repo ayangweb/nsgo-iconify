@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 import {
   IconSearchIndex,
+  normalize,
   POPULAR_COLLECTIONS,
   type SearchRequest,
 } from "../lib/search";
@@ -21,6 +22,22 @@ let latest: (SearchRequest & { requestId: number }) | null = null;
 let updateTimer: ReturnType<typeof setTimeout> | null = null;
 let generation = 0;
 
+function queryPrefixes(query: string): Set<string> {
+  const normalized = normalize(query).replace(/\s+/g, " ");
+  const exact = manifest.collections.filter(
+    (collection) =>
+      normalize(collection.prefix) === normalized ||
+      normalize(collection.name) === normalized,
+  );
+  if (exact.length) return new Set(exact.map((collection) => collection.prefix));
+  const tokens = normalized.split(/[\s:/]+/);
+  return new Set(
+    manifest.collections
+      .filter((collection) => tokens.includes(collection.prefix))
+      .map((collection) => collection.prefix),
+  );
+}
+
 function status(): void {
   worker.postMessage({
     type: "status",
@@ -38,22 +55,14 @@ function runSearch(): void {
     const favoritePrefixes = new Set(
       request.favorites.map((id) => id.split(":")[0]),
     );
-    const queryTokens = request.query.toLowerCase().split(/[\s:/]+/);
-    const queryPrefixes = new Set(
-      manifest.collections
-        .filter((collection) => queryTokens.includes(collection.prefix))
-        .map((collection) => collection.prefix),
-    );
+    const prefixes = queryPrefixes(request.query);
     const needed = manifest.collections.filter(
       (collection) =>
         (!request.prefix ||
           request.prefix === "all" ||
           collection.prefix === request.prefix) &&
-        (!request.category ||
-          request.category === "all" ||
-          collection.category === request.category) &&
         (!request.favoritesOnly || favoritePrefixes.has(collection.prefix)) &&
-        (!queryPrefixes.size || queryPrefixes.has(collection.prefix)),
+        (!prefixes.size || prefixes.has(collection.prefix)),
     );
     const pendingForQuery =
       (active > 0 || pending.length > 0) &&
@@ -153,11 +162,8 @@ worker.onmessage = (event: MessageEvent<Incoming>) => {
       ];
       for (const prefix of prefixes.reverse()) prioritize(prefix);
     }
-    const queryTokens = message.query.toLowerCase().split(/[\s:/]+/);
-    for (const collection of [...manifest.collections].reverse()) {
-      if (queryTokens.includes(collection.prefix))
-        prioritize(collection.prefix);
-    }
+    for (const prefix of [...queryPrefixes(message.query)].reverse())
+      prioritize(prefix);
     prioritize(message.prefix);
     runSearch();
   } else if (message.type === "retry" && index) {

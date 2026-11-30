@@ -12,7 +12,6 @@ export function useIconSearch(
   prefix: string,
   favoritesOnly: boolean,
   favorites: Set<string>,
-  category = "",
 ) {
   const workerRef = useRef<Worker | null>(null);
   const requestRef = useRef(0);
@@ -25,7 +24,7 @@ export function useIconSearch(
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [workerVersion, setWorkerVersion] = useState(0);
   const favoriteKey = favoritesOnly ? [...favorites].sort().join("\u0000") : "";
-  const filterKey = `${query}\u0000${prefix}\u0000${favoritesOnly}\u0000${category}\u0000${favoriteKey}`;
+  const filterKey = `${query}\u0000${prefix}\u0000${favoritesOnly}\u0000${favoriteKey}`;
   const previousFilter = useRef(filterKey);
 
   useEffect(() => {
@@ -93,7 +92,6 @@ export function useIconSearch(
           favoritesOnly,
           favorites: favoriteKey ? favoriteKey.split("\u0000") : [],
           limit,
-          category,
         });
       },
       query ? 100 : 0,
@@ -108,7 +106,6 @@ export function useIconSearch(
     limit,
     workerVersion,
     filterKey,
-    category,
   ]);
 
   const retry = useCallback(() => {

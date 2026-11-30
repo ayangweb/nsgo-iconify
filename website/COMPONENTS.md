@@ -6,7 +6,7 @@ The website uses shadcn/ui as its component foundation. `components.json` select
 | ---------------------------------- | ---------------------------------- |
 | Actions and links                  | Button; `asChild` for links        |
 | Search and shortcuts               | Input Group, Input, Kbd            |
-| Collection filters and copy format | Select, Toggle Group               |
+| Settings and copy format | Select, Toggle Group               |
 | Mobile collection navigation       | Sheet                              |
 | Icon details and format panels     | Dialog, Tabs, Tabs Content         |
 | Preview settings                   | Slider, Toggle Group               |
@@ -20,6 +20,8 @@ Keep local changes to registry components small when updating them: Code Block C
 
 Component sources: [shadcn/ui documentation](https://ui.shadcn.com/docs/components), [official Luma registry](https://ui.shadcn.com/r/styles/radix-luma/), and [Radix Primitives](https://www.radix-ui.com/primitives). shadcn/ui source is distributed under its [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
 
+Interface icons use the installed Lucide library. The repository link uses the existing `simple-icons:github` brand SVG from `icons/simple-icons/github.go`, read through the same validated accessor parser during static page generation. Its geometry and CC0-1.0 provenance remain in the original pack; no duplicate SVG path or extra icon dependency is maintained.
+
 ## Component conventions
 
 - Reuse installed shadcn/ui components first. Add a component from the official registry when the site needs an existing capability. Keep Radix imports inside the shared UI components so application code uses one API.
@@ -27,13 +29,13 @@ Component sources: [shadcn/ui documentation](https://ui.shadcn.com/docs/componen
 - Keep static `className` values as plain strings. Use `cn(...)` for conditional class composition instead of template strings. ESLint disallows template strings inside `className` across `src/`.
 - Compose existing components directly. Add a wrapper only when it removes repeated application behavior; avoid a parallel set of button, menu, dialog, tooltip or code-preview implementations.
 - Keep component variants, focus indicators and disabled states in `src/components/ui/`. Application classes should primarily handle layout and domain-specific presentation, such as SVG size and color swatches.
-- Use Tabs with matching Tabs Content for panels, Select for category choices, and a single-selection Toggle Group for persistent format and color choices. Preserve their keyboard navigation and accessible labels.
+- Use Tabs with matching Tabs Content for panels, Select for settings, and a single-selection Toggle Group for persistent format and color choices. Preserve their keyboard navigation and accessible labels.
 - Use Dialog and Sheet for focus containment, Escape dismissal and focus return. Controlled dialogs opened from virtualized cards must still restore focus to the opening control when it remains mounted.
 - Use Tooltip for contextual hints and keep an accessible name on icon-only controls. Place a shared Tooltip Provider at the application boundary.
 - Restrict Motion to transitions and interaction feedback. Honor reduced-motion preferences; leave focus management, selection, dismissal and clipboard behavior to the shared components.
 
 ## Interface conventions
 
-The explorer uses a compact persistent search bar, a single collection/navigation sidebar, and a dense virtual grid. Cards have no persistent border; hover, focus, favorite, and copy states provide feedback. Collection labels are omitted when the collection is already selected. Interface language is independent of search language and is stored locally.
+The explorer uses a compact persistent search bar, a fixed collection/navigation sidebar, and a dense virtual grid. The sidebar always keeps the complete manifest order, count, and scroll position. A nonempty query temporarily shows global results on the right, using the existing Tabs for icons and collections in the same toolbar space. Switching result types keeps the query; clearing or Escape restores the prior collection or favorites context. Navigation or a collection result ends search and opens the target. Cards have no persistent border; hover, focus, favorite, and copy states provide feedback. Collection labels are omitted during single-collection browsing and shown for global results. Interface language is independent of search language and is stored locally.
 
 Layout references are [Lucide's official icon browser](https://lucide.dev/icons/) and the open-source [Icônes project](https://github.com/antfu-collective/icones). These inform search and browsing interactions; they are not additional component dependencies. Icon data retains each collection's generated license and attribution independently of these UI sources.

@@ -11,22 +11,23 @@ import {
   BookOpen,
   Check,
   Command,
-  GitFork,
   Grid2X2,
   Heart,
   Languages,
   LoaderCircle,
   Menu,
+  Monitor,
   Moon,
   Search,
-  SlidersHorizontal,
   Sun,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { cn } from "cn";
 import { IconCard } from "@/components/icon-card";
 import { IconDetail } from "@/components/icon-detail";
 import { generateCode } from "@/lib/codegen";
+import { normalize } from "@/lib/search";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -60,6 +61,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Tooltip,
@@ -82,28 +84,33 @@ type Locale = "zh" | "en";
 const LOCALE_KEY = "nsgo-iconify:locale";
 const messages = {
   zh: {
-    skip: "跳到图标结果",
+    skip: "跳到内容",
     home: "NSGo Iconify 首页",
     all: "全部图标",
     favorites: "我的收藏",
     navigation: "图标导航",
     collections: "图标集",
     filterCollections: "图标集筛选",
-    searchCollections: "搜索图标集",
-    collectionPlaceholder: "查找图标集…",
-    clearCollections: "清空图标集搜索",
     noCollections: "没有匹配的图标集",
     closeMenu: "关闭菜单",
     openMenu: "打开图标集筛选",
     docs: "文档",
     github: "GitHub 仓库",
-    theme: "切换明暗主题",
-    search: "搜索图标",
-    searchPlaceholder: "搜索图标，支持中文、英文与图标名称…",
+    language: "界面语言",
+    theme: "主题",
+    themeLight: "浅色",
+    themeDark: "深色",
+    themeSystem: "跟随系统",
+    icons: "图标",
+    searchResults: "搜索结果",
+    searchType: "搜索结果类型",
+    exitSearch: "退出搜索",
+    collectionHint: "试试图标集名称或前缀。",
+    browseCollection: "浏览图标集",
+    search: "搜索图标和图标集",
+    searchPlaceholder: "搜索图标或图标集，支持中文、英文…",
     clearSearch: "清空搜索",
     searching: "搜索中",
-    category: "图标分类",
-    allCategories: "全部分类",
     copyAs: "复制为",
     format: "默认复制格式",
     clear: "清空筛选",
@@ -118,7 +125,7 @@ const messages = {
     emptyFavorites: "还没有收藏图标",
     empty: "还没有找到合适的图标",
     favoriteHint: "点击图标上的爱心，保存常用图标。",
-    emptyHint: "试试更简短的关键词，或清除图标集与分类筛选。",
+    emptyHint: "试试更简短的关键词，或清除图标集筛选。",
     explore: "浏览全部图标",
     more: "继续加载图标",
     indexing: "索引加载中",
@@ -130,28 +137,33 @@ const messages = {
     storageError: "本地存储不可用，收藏仅保留在当前页面。",
   },
   en: {
-    skip: "Skip to icons",
+    skip: "Skip to content",
     home: "NSGo Iconify home",
     all: "All icons",
     favorites: "Favorites",
     navigation: "Icon navigation",
     collections: "Collections",
     filterCollections: "Filter collections",
-    searchCollections: "Search collections",
-    collectionPlaceholder: "Find a collection…",
-    clearCollections: "Clear collection search",
     noCollections: "No matching collections",
     closeMenu: "Close menu",
     openMenu: "Open collection filters",
     docs: "Docs",
     github: "GitHub repository",
-    theme: "Toggle color theme",
-    search: "Search icons",
-    searchPlaceholder: "Search icons by name or keyword…",
+    language: "Language",
+    theme: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeSystem: "System",
+    icons: "Icons",
+    searchResults: "Search results",
+    searchType: "Search result type",
+    exitSearch: "Exit search",
+    collectionHint: "Try a collection name or prefix.",
+    browseCollection: "Browse collection",
+    search: "Search icons and collections",
+    searchPlaceholder: "Search icons or collections…",
     clearSearch: "Clear search",
     searching: "Searching",
-    category: "Icon category",
-    allCategories: "All categories",
     copyAs: "Copy as",
     format: "Default copy format",
     clear: "Reset filters",
@@ -168,7 +180,7 @@ const messages = {
     empty: "No icons found",
     favoriteHint: "Use the heart on an icon to save it here.",
     emptyHint:
-      "Try a shorter keyword or reset your collection and category filters.",
+      "Try a shorter keyword or reset your collection filter.",
     explore: "Browse all icons",
     more: "Load more icons",
     indexing: "Loading index",
@@ -182,23 +194,6 @@ const messages = {
       "Local storage is unavailable. Favorites will only last for this session.",
   },
 } as const;
-const categoryLabels: Record<string, string> = {
-  "UI 16px / 32px": "界面 · 16/32px",
-  "UI 16px": "界面 · 16px",
-  "UI 20px": "界面 · 20px",
-  "UI 24px": "界面 · 24px",
-  "UI 32px": "界面 · 32px",
-  "UI 48px": "界面 · 48px",
-  "UI 64px": "界面 · 64px",
-  "UI 96px": "界面 · 96px",
-  General: "通用图标",
-  Logos: "品牌标志",
-  Emoji: "表情符号",
-  Flags: "旗帜",
-  Thematic: "主题图标",
-  Material: "Material",
-  Other: "其他图标",
-};
 
 function Brand() {
   return (
@@ -216,33 +211,67 @@ function Brand() {
   );
 }
 
-function ThemeToggle({ label }: { label: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
+function ThemeSelect({ labels }: { labels: (typeof messages)[Locale] }) {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    // next-themes reads stored preferences in the browser; keep hydration stable.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+  const value = mounted ? theme : "system";
+  const Icon = value === "light" ? Sun : value === "dark" ? Moon : Monitor;
+  const label =
+    value === "light"
+      ? labels.themeLight
+      : value === "dark"
+        ? labels.themeDark
+        : labels.themeSystem;
+
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={label}
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-        >
-          <Sun className="theme-sun" />
-          <Moon className="theme-moon" />
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+    <Select value={value} onValueChange={setTheme} disabled={!mounted}>
+      <SelectTrigger
+        size="sm"
+        aria-label={labels.theme}
+        className="text-xs max-sm:px-2"
+      >
+        <SelectValue>
+          <Icon />
+          <span className="hidden sm:inline">{label}</span>
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="light">
+          <Sun />
+          {labels.themeLight}
+        </SelectItem>
+        <SelectItem value="dark">
+          <Moon />
+          {labels.themeDark}
+        </SelectItem>
+        <SelectItem value="system">
+          <Monitor />
+          {labels.themeSystem}
+        </SelectItem>
+      </SelectContent>
+    </Select>
   );
 }
 
-export function IconExplorer({ manifest }: { manifest: Manifest }) {
+export function IconExplorer({
+  manifest,
+  githubSvg,
+}: {
+  manifest: Manifest;
+  githubSvg: string;
+}) {
   const [locale, setLocale] = useState<Locale>("zh");
   const t = messages[locale];
   const [query, setQuery] = useState("");
+  const [searchType, setSearchType] = useState<"icons" | "collections">("icons");
+  const isSearching = !!query.trim();
+  const showCollections = isSearching && searchType === "collections";
   const [prefix, setPrefix] = useState("");
-  const [category, setCategory] = useState("");
-  const [collectionQuery, setCollectionQuery] = useState("");
   const [view, setView] = useState<"all" | "favorites">("all");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selected, setSelected] = useState<IconRecord | null>(null);
@@ -260,11 +289,10 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
   } = useFavorites();
   const results = useIconSearch(
     manifest,
-    query,
-    prefix,
-    view === "favorites",
+    isSearching ? query : "",
+    isSearching ? "" : prefix,
+    !isSearching && view === "favorites",
     favorites,
-    category,
   );
   const collectionMap = useMemo(
     () =>
@@ -277,26 +305,19 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     [manifest],
   );
   const currentCollection = collectionMap.get(prefix);
-  const categories = useMemo(
-    () =>
-      [
-        ...new Set(
-          manifest.collections.map((collection) => collection.category),
-        ),
-      ].sort(),
-    [manifest],
-  );
-  const collections = useMemo(
-    () =>
-      manifest.collections.filter(
-        (collection) =>
-          (!category || collection.category === category) &&
-          `${collection.name} ${collection.prefix}`
-            .toLowerCase()
-            .includes(collectionQuery.toLowerCase()),
+  const collections = useMemo(() => {
+    const normalizedQuery = normalize(query).replace(/\s+/g, " ");
+    const matches = manifest.collections.filter((collection) =>
+      normalize(`${collection.name} ${collection.prefix}`).includes(
+        normalizedQuery,
       ),
-    [manifest, category, collectionQuery],
-  );
+    );
+    if (matches.length) return matches;
+    const queryPrefix = normalizedQuery.split(/[\s:/]+/)[0];
+    return manifest.collections.filter(
+      (collection) => collection.prefix === queryPrefix,
+    );
+  }, [manifest, query]);
 
   // TanStack Virtual deliberately exposes mutable measurement methods.
   // eslint-disable-next-line react-hooks/incompatible-library
@@ -309,11 +330,11 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
   });
   const virtualRows = virtualizer.getVirtualItems();
   const visibleIcons = useMemo(() => {
-    const visible = virtualRows.flatMap((row) =>
+    const visible = showCollections ? [] : virtualRows.flatMap((row) =>
       results.icons.slice(row.index * columns, (row.index + 1) * columns),
     );
     return selected ? [...visible, selected] : visible;
-  }, [virtualRows, results.icons, columns, selected]);
+  }, [virtualRows, results.icons, columns, selected, showCollections]);
   const { svgs, error: svgError, retry: retrySvg } = useSvgData(visibleIcons);
 
   useEffect(() => {
@@ -344,16 +365,17 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     virtualizer.measure();
     // Resize measurement only; query resets happen below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [columns]);
+  }, [columns, showCollections]);
 
   useEffect(() => {
     scrollElement.current?.scrollTo({ top: 0 });
-  }, [query, prefix, category, view]);
+  }, [query, prefix, view]);
 
   const lastRow = virtualRows.at(-1)?.index ?? 0;
   const { hasMore, loading: searchLoading, loadMore } = results;
   useEffect(() => {
     if (
+      !showCollections &&
       hasMore &&
       !searchLoading &&
       lastRow >= Math.ceil(results.icons.length / columns) - 4
@@ -361,6 +383,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
       loadMore();
   }, [
     lastRow,
+    showCollections,
     hasMore,
     searchLoading,
     results.icons.length,
@@ -368,9 +391,24 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     columns,
   ]);
 
+  const clearSearch = useCallback(() => {
+    setQuery("");
+    setSearchType("icons");
+    searchInput.current?.focus({ preventScroll: true });
+  }, []);
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (selected || sidebarOpen) return;
+      if (event.defaultPrevented || selected || sidebarOpen) return;
+      if (
+        event.key === "Escape" &&
+        isSearching &&
+        !document.querySelector('[role="listbox"][data-state="open"], [role="dialog"][data-state="open"]')
+      ) {
+        event.preventDefault();
+        clearSearch();
+        return;
+      }
       const target = event.target as HTMLElement;
       const editing =
         target.isContentEditable ||
@@ -385,7 +423,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected, sidebarOpen]);
+  }, [selected, sidebarOpen, isSearching, clearSearch]);
 
   useEffect(() => {
     let active = true;
@@ -396,11 +434,10 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     }
     const params = new URLSearchParams(window.location.search);
     setQuery((params.get("q") || "").slice(0, 160));
+    if (params.get("type") === "collections") setSearchType("collections");
     const initialPrefix = params.get("set") || "";
     if (collectionMap.has(initialPrefix)) setPrefix(initialPrefix);
     if (params.get("view") === "favorites") setView("favorites");
-    const initialCategory = params.get("category") || "";
-    if (categories.includes(initialCategory)) setCategory(initialCategory);
     const id = params.get("icon");
     if (id) {
       const collection = collectionMap.get(id.split(":")[0]);
@@ -421,15 +458,17 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     return () => {
       active = false;
     };
-  }, [collectionMap, categories, manifest.concepts]);
+  }, [collectionMap, manifest.concepts]);
 
   useEffect(() => {
     if (!locationReady) return;
     const timeout = setTimeout(() => {
       const params = new URLSearchParams();
-      if (query) params.set("q", query);
+      if (isSearching) {
+        params.set("q", query);
+        if (searchType === "collections") params.set("type", "collections");
+      }
       if (prefix) params.set("set", prefix);
-      if (category) params.set("category", category);
       if (view === "favorites") params.set("view", "favorites");
       if (selected) params.set("icon", selected.id);
       const search = params.toString();
@@ -440,34 +479,37 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
       );
     }, 180);
     return () => clearTimeout(timeout);
-  }, [locationReady, query, prefix, category, view, selected]);
+  }, [locationReady, query, prefix, view, selected, isSearching, searchType]);
 
   const chooseCollection = useCallback((next: string) => {
     setPrefix(next);
+    setView("all");
+    setQuery("");
+    setSearchType("icons");
     setSidebarOpen(false);
   }, []);
   const resetFilters = () => {
     setQuery("");
     setPrefix("");
-    setCategory("");
-    setCollectionQuery("");
+    setSearchType("icons");
   };
   const changeView = (next: "all" | "favorites") => {
     setView(next);
+    setQuery("");
+    setSearchType("icons");
     setSidebarOpen(false);
   };
-  const title =
-    view === "favorites" ? t.favorites : currentCollection?.name || t.all;
-  const filtered = !!query || !!prefix || !!category;
-  const categoryLabel = (value: string) =>
-    locale === "zh" ? categoryLabels[value] || value : value;
+  const title = isSearching
+    ? t.searchResults
+    : view === "favorites" ? t.favorites : currentCollection?.name || t.all;
+  const filtered = !!query || !!prefix;
 
   useEffect(() => {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
   }, [locale]);
 
-  function toggleLocale() {
-    const next = locale === "zh" ? "en" : "zh";
+  function changeLocale(next: string) {
+    if (next !== "zh" && next !== "en") return;
     setLocale(next);
     try {
       localStorage.setItem(LOCALE_KEY, next);
@@ -499,7 +541,6 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
           onClick={() => {
             changeView("all");
             setPrefix("");
-            setCategory("");
           }}
         >
           <Grid2X2 />
@@ -524,65 +565,32 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
         <span>{t.collections}</span>
         <span>{manifest.collections.length}</span>
       </div>
-      <InputGroup className="collection-search mb-2.5 shrink-0">
-        <InputGroupInput
-          aria-label={t.searchCollections}
-          placeholder={t.collectionPlaceholder}
-          value={collectionQuery}
-          onChange={(event) => setCollectionQuery(event.target.value)}
-          className="text-xs"
-        />
-        <InputGroupAddon>
-          <Search />
-        </InputGroupAddon>
-        {collectionQuery && (
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton
-              size="icon-xs"
-              aria-label={t.clearCollections}
-              onClick={() => setCollectionQuery("")}
-            >
-              <X />
-            </InputGroupButton>
-          </InputGroupAddon>
-        )}
-      </InputGroup>
       <div className="collection-list">
-        {collections.length === 0 ? (
-          <p className="collection-empty">{t.noCollections}</p>
-        ) : (
-          collections.map((collection) => (
-            <Tooltip key={collection.prefix}>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="collection-item w-full justify-start gap-2 text-xs font-normal text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
-                  aria-pressed={prefix === collection.prefix}
-                  onClick={() =>
-                    chooseCollection(
-                      prefix === collection.prefix ? "" : collection.prefix,
-                    )
-                  }
-                >
-                  <span className="truncate">{collection.name}</span>
-                  <span className="ml-auto text-[10px] tabular-nums opacity-75">
-                    {nf.format(collection.count)}
-                  </span>
-                  {prefix === collection.prefix && <Check className="size-3" />}
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="right">
-                {collection.name} · {nf.format(collection.count)}{" "}
-                {locale === "zh" ? "个图标" : "icons"}
-                {collection.subset
-                  ? locale === "zh"
-                    ? " · 兼容子集"
-                    : " · compatible subset"
-                  : ""}
-              </TooltipContent>
-            </Tooltip>
-          ))
-        )}
+        {manifest.collections.map((collection) => (
+          <Tooltip key={collection.prefix}>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                className="collection-item w-full justify-start gap-2 text-xs font-normal text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+                aria-pressed={prefix === collection.prefix}
+                onClick={() => chooseCollection(collection.prefix)}
+              >
+                <span className="truncate">{collection.name}</span>
+                <span className="ml-auto text-[10px] tabular-nums opacity-75">
+                  {nf.format(collection.count)}
+                </span>
+                {prefix === collection.prefix && <Check className="size-3" />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              {collection.name} · {nf.format(collection.count)}{" "}
+              {locale === "zh" ? "个图标" : "icons"}
+              {collection.subset
+                ? locale === "zh" ? " · 兼容子集" : " · compatible subset"
+                : ""}
+            </TooltipContent>
+          </Tooltip>
+        ))}
       </div>
     </>
   );
@@ -590,7 +598,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
   return (
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
       <div className="app-shell">
-        <a className="skip-link" href="#icon-results">
+        <a className="skip-link" href="#main-content">
           {t.skip}
         </a>
         <header className="site-header">
@@ -629,7 +637,10 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
               placeholder={t.searchPlaceholder}
               maxLength={160}
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                if (!isSearching) setSearchType("icons");
+                setQuery(event.target.value);
+              }}
               autoComplete="off"
               spellCheck={false}
             />
@@ -647,10 +658,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                 <InputGroupButton
                   size="icon-xs"
                   aria-label={t.clearSearch}
-                  onClick={() => {
-                    setQuery("");
-                    searchInput.current?.focus();
-                  }}
+                  onClick={clearSearch}
                 >
                   <X />
                 </InputGroupButton>
@@ -687,31 +695,34 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                     rel="noreferrer"
                     aria-label={t.github}
                   >
-                    <GitFork />
+                    <span
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: githubSvg }}
+                    />
                   </a>
                 </Button>
               </TooltipTrigger>
               <TooltipContent>{t.github}</TooltipContent>
             </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={toggleLocale}
-                  aria-label={
-                    locale === "zh" ? "切换为英文" : "Switch to Chinese"
-                  }
-                >
-                  <Languages className="hidden sm:inline" />
-                  <span>{locale === "zh" ? "EN" : "中"}</span>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                {locale === "zh" ? "English" : "简体中文"}
-              </TooltipContent>
-            </Tooltip>
-            <ThemeToggle label={t.theme} />
+            <Select value={locale} onValueChange={changeLocale}>
+              <SelectTrigger
+                size="sm"
+                aria-label={t.language}
+                className="text-xs max-sm:px-2"
+              >
+                <Languages />
+                <SelectValue>
+                  <span className="hidden sm:inline">
+                    {locale === "zh" ? "简体中文" : "English"}
+                  </span>
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="zh">简体中文</SelectItem>
+                <SelectItem value="en">English</SelectItem>
+              </SelectContent>
+            </Select>
+            <ThemeSelect labels={t} />
           </div>
         </header>
 
@@ -722,28 +733,49 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
           >
             {sidebarContent}
           </aside>
-          <main className="main-content">
-            <section
-              className="results-section"
+          <main className="main-content" id="main-content" tabIndex={-1}>
+            <Tabs
+              value={showCollections ? "collections" : "icons"}
+              onValueChange={(value) => {
+                if (value === "icons" || value === "collections") setSearchType(value);
+              }}
+              className="results-section gap-0"
               aria-labelledby="results-title"
             >
               <div className="results-toolbar">
                 <div className="results-heading">
-                  <h1 id="results-title" title={title}>
+                  <h1 id="results-title" title={title} className={cn(isSearching && "sr-only")}>
                     {title}
                   </h1>
+                  <TabsList
+                    className={cn(!isSearching && "hidden")}
+                    aria-label={t.searchType}
+                  >
+                    <TabsTrigger value="icons" aria-label={t.icons}>
+                      {t.icons}
+                      <span className="result-number" aria-hidden="true">
+                        {results.loading ? "…" : nf.format(results.total)}
+                      </span>
+                    </TabsTrigger>
+                    <TabsTrigger value="collections" aria-label={t.collections}>
+                      {t.collections}
+                      <span className="result-number" aria-hidden="true">
+                        {nf.format(collections.length)}
+                      </span>
+                    </TabsTrigger>
+                  </TabsList>
                   <span
-                    className="result-number"
+                    className={cn("result-number", isSearching && "sr-only")}
                     data-testid="result-count"
                     role="status"
                     aria-live="polite"
                     aria-atomic="true"
-                    aria-busy={results.loading || results.indexing}
-                    aria-label={`${nf.format(results.total)} ${locale === "zh" ? "个图标" : "icons"}`}
+                    aria-busy={!showCollections && (results.loading || results.pending)}
+                    aria-label={`${nf.format(showCollections ? collections.length : results.total)} ${showCollections ? t.collections : t.icons}`}
                   >
-                    {nf.format(results.total)}
+                    {nf.format(showCollections ? collections.length : results.total)}
                   </span>
-                  {view === "favorites" && currentCollection && (
+                  {!isSearching && view === "favorites" && currentCollection && (
                     <Button
                       variant="secondary"
                       size="xs"
@@ -762,37 +794,14 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                       variant="ghost"
                       size="xs"
                       className="clear-filters text-muted-foreground"
-                      onClick={resetFilters}
+                      onClick={isSearching ? clearSearch : resetFilters}
                     >
-                      {t.clear}
+                      {isSearching ? t.exitSearch : t.clear}
                       <X />
                     </Button>
                   )}
-                  <Select
-                    value={category || "all"}
-                    onValueChange={(value) => {
-                      setCategory(value === "all" ? "" : value);
-                      setPrefix("");
-                    }}
-                  >
-                    <SelectTrigger
-                      size="sm"
-                      className="category-select max-w-44 text-xs"
-                      aria-label={t.category}
-                    >
-                      <SlidersHorizontal className="size-3.5 text-muted-foreground" />
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">{t.allCategories}</SelectItem>
-                      {categories.map((item) => (
-                        <SelectItem key={item} value={item}>
-                          {categoryLabel(item)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <div className="copy-format">
+                  <div className={cn("copy-format", showCollections && "invisible")}>
+
                     <span>{t.copyAs}</span>
                     <ToggleGroup
                       type="single"
@@ -818,7 +827,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                 </div>
               </div>
 
-              {currentCollection?.subset && (
+              {!isSearching && currentCollection?.subset && (
                 <Alert className="inline-notice mb-2.5" role="status">
                   <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
                     {t.subset}
@@ -842,7 +851,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                   </AlertDescription>
                 </Alert>
               )}
-              {results.error && (
+              {!showCollections && results.error && (
                 <Alert variant="destructive" className="inline-notice mb-2.5">
                   <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
                     {locale === "zh" ? results.error : t.searchError}
@@ -852,7 +861,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                   </AlertDescription>
                 </Alert>
               )}
-              {svgError && (
+              {!showCollections && svgError && (
                 <Alert variant="destructive" className="inline-notice mb-2.5">
                   <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
                     {t.previewError}
@@ -863,13 +872,18 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                 </Alert>
               )}
 
+              <TabsContent
+                value="icons"
+                forceMount
+                className="flex min-h-0 flex-col data-[state=inactive]:hidden"
+              >
               <div
                 className="grid-scroll"
                 ref={scrollElement}
                 id="icon-results"
                 tabIndex={0}
                 aria-label={t.results}
-                aria-busy={results.loading && results.icons.length === 0}
+                aria-busy={results.loading || results.pending}
               >
                 {results.icons.length > 0 ? (
                   <div
@@ -901,7 +915,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                               onCopy={() => copyIcon(icon)}
                               query={query}
                               locale={locale}
-                              showCollection={!prefix}
+                              showCollection={isSearching || !prefix}
                               format={format}
                             />
                           ))}
@@ -930,15 +944,15 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                   <Empty className="h-full min-h-56">
                     <EmptyHeader>
                       <EmptyMedia variant="icon">
-                        {view === "favorites" ? <Heart /> : <Search />}
+                        {!isSearching && view === "favorites" ? <Heart /> : <Search />}
                       </EmptyMedia>
                       <EmptyTitle>
-                        {view === "favorites" && favorites.size === 0
+                        {!isSearching && view === "favorites" && favorites.size === 0
                           ? t.emptyFavorites
                           : t.empty}
                       </EmptyTitle>
                       <EmptyDescription>
-                        {view === "favorites" && favorites.size === 0
+                        {!isSearching && view === "favorites" && favorites.size === 0
                           ? t.favoriteHint
                           : t.emptyHint}
                       </EmptyDescription>
@@ -947,11 +961,14 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                       <Button
                         variant="outline"
                         onClick={() => {
-                          resetFilters();
-                          if (!favorites.size) setView("all");
+                          if (isSearching) clearSearch();
+                          else {
+                            resetFilters();
+                            if (!favorites.size) setView("all");
+                          }
                         }}
                       >
-                        {view === "favorites" && !favorites.size
+                        {isSearching ? t.exitSearch : view === "favorites" && !favorites.size
                           ? t.explore
                           : t.clear}
                         <ArrowRight />
@@ -970,6 +987,46 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                   </Button>
                 )}
               </div>
+              </TabsContent>
+              <TabsContent
+                value="collections"
+                forceMount
+                className="grid-scroll data-[state=inactive]:hidden"
+              >
+                {collections.length > 0 ? (
+                  <ul className="grid content-start gap-2 p-1 sm:grid-cols-2 xl:grid-cols-3" aria-label={t.collections}>
+                    {collections.map((collection) => (
+                      <li key={collection.prefix}>
+                        <Button
+                          variant="ghost"
+                          className="collection-result h-auto w-full justify-between gap-3 py-4 text-left"
+                          aria-label={`${t.browseCollection} ${collection.name}`}
+                          onClick={() => chooseCollection(collection.prefix)}
+                        >
+                          <span className="min-w-0">
+                            <span className="block truncate">{collection.name}</span>
+                            <span className="mt-1 block truncate text-xs font-normal text-muted-foreground">
+                              {collection.prefix} · {nf.format(collection.count)} {t.icons}
+                            </span>
+                          </span>
+                          <ArrowRight />
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <Empty className="h-full min-h-56">
+                    <EmptyHeader>
+                      <EmptyMedia variant="icon"><Search /></EmptyMedia>
+                      <EmptyTitle>{t.noCollections}</EmptyTitle>
+                      <EmptyDescription>{t.collectionHint}</EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
+                      <Button variant="outline" onClick={clearSearch}>{t.exitSearch}<ArrowRight /></Button>
+                    </EmptyContent>
+                  </Empty>
+                )}
+              </TabsContent>
               <footer className="results-footer">
                 <span className="index-status" role="status">
                   {results.indexing ? (
@@ -985,10 +1042,10 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                   )}
                 </span>
                 <span className="footer-tip">
-                  {view === "favorites" ? t.temporaryFavorites : t.usage}
+                  {showCollections ? t.collectionHint : !isSearching && view === "favorites" ? t.temporaryFavorites : t.usage}
                 </span>
               </footer>
-            </section>
+            </Tabs>
           </main>
         </div>
         <IconDetail

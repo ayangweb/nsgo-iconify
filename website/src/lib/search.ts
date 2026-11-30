@@ -13,7 +13,6 @@ export type SearchRequest = {
   favoritesOnly: boolean;
   favorites: string[];
   limit: number;
-  category?: string;
 };
 
 export type SearchResponse = { icons: IconRecord[]; total: number };
@@ -265,7 +264,21 @@ export class IconSearchIndex {
   }
 
   private queryTokens(query: string): string[] {
-    return words(query).flatMap((token) => {
+    const normalizedQuery = normalize(query).replace(/\s+/g, " ");
+    if (
+      this.manifest.collections.some(
+        (collection) =>
+          normalize(collection.prefix) === normalizedQuery ||
+          normalize(collection.name) === normalizedQuery,
+      )
+    )
+      return [normalizedQuery];
+    const tokens = normalizedQuery.split(/[\s:/]+/).flatMap((part) =>
+      this.manifest.collections.some((collection) => collection.prefix === part)
+        ? [part]
+        : words(part),
+    );
+    return tokens.flatMap((token) => {
       if (!/^\p{Script=Han}+$/u.test(token)) return [token];
       // Greedy longest semantic segmentation turns 用户设置 into 用户 AND 设置.
       // Unknown text remains literal, so it cannot silently broaden a search.
@@ -287,11 +300,7 @@ export class IconSearchIndex {
     });
   }
 
-  private candidates(
-    part: QueryPart,
-    prefix: string,
-    category: string,
-  ): Map<number, number> {
+  private candidates(part: QueryPart, prefix: string): Map<number, number> {
     const candidates = new Map<number, number>();
     const initialOnly = /^[a-z0-9]$/.test(part.token) && !part.collections.size;
     const put = (index: number, score: number) => {
@@ -302,8 +311,6 @@ export class IconSearchIndex {
       )
         return;
       if (prefix && this.getSlice(index).collection.prefix !== prefix) return;
-      if (category && this.getSlice(index).collection.category !== category)
-        return;
       const previous = candidates.get(index);
       if (previous === undefined || score < previous)
         candidates.set(index, score);
@@ -332,14 +339,13 @@ export class IconSearchIndex {
 
   search(request: SearchRequest): SearchResponse {
     const prefix = request.prefix === "all" ? "" : request.prefix;
-    const category = request.category === "all" ? "" : (request.category ?? "");
     const favorites = request.favoritesOnly ? new Set(request.favorites) : null;
     if (favorites && !favorites.size) return { icons: [], total: 0 };
     const tokens = this.queryTokens(request.query);
     const limit = Math.max(1, request.limit);
     let candidates: Map<number, number> | null = null;
     for (const token of tokens) {
-      const next = this.candidates(this.parsePart(token), prefix, category);
+      const next = this.candidates(this.parsePart(token), prefix);
       if (candidates === null) candidates = next;
       else {
         for (const [index, score] of candidates) {
@@ -401,7 +407,6 @@ export class IconSearchIndex {
       const tuple = this.tuples[index];
       const slice = this.getSlice(index);
       if (prefix && slice.collection.prefix !== prefix) return;
-      if (category && slice.collection.category !== category) return;
       if (favorites && !favorites.has(`${slice.collection.prefix}:${tuple[0]}`))
         return;
       total++;
@@ -430,7 +435,6 @@ export class IconSearchIndex {
       );
       for (const slice of slices) {
         if (prefix && slice.collection.prefix !== prefix) continue;
-        if (category && slice.collection.category !== category) continue;
         if (!favorites) {
           total += slice.length;
           for (

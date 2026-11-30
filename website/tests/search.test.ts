@@ -170,16 +170,26 @@ describe("compact icon search", () => {
     ).toBe(0);
   });
 
-  it("applies category filters to browsing and query counts", () => {
-    const index = createIndex();
-    expect(index.search(request("", { category: "UI" })).total).toBe(14);
-    expect(
-      index.search(request("search", { category: "UI" })).total,
-    ).toBeGreaterThan(0);
-    expect(index.search(request("", { category: "Brands" })).total).toBe(0);
-    expect(index.search(request("search", { category: "Brands" })).total).toBe(
-      0,
-    );
+  it("recognizes full collection names and hyphenated prefixes before icon terms", () => {
+    const lab = collection("lucide-lab", "Lucide Lab");
+    const index = new IconSearchIndex({
+      ...manifest,
+      collections: [...manifest.collections, lab],
+    });
+    index.add("lucide", icons);
+    index.add(lab.prefix, icons);
+    for (const query of ["Lucide Lab", "lucide-lab", "  Lucide   Lab  "]) {
+      expect(index.search(request(query)).total).toBe(icons.length);
+      expect(
+        index.search(request(query)).icons.every((icon) => icon.prefix === lab.prefix),
+      ).toBe(true);
+      expect(index.search(request(query, { prefix: lab.prefix })).total).toBe(
+        icons.length,
+      );
+    }
+    const combined = index.search(request("lucide-lab 搜索"));
+    expect(combined.total).toBeGreaterThan(0);
+    expect(combined.icons.every((icon) => icon.prefix === lab.prefix)).toBe(true);
   });
 
   it("returns exact counts with limited transfer and handles zero results", () => {
