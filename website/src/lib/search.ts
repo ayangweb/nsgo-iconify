@@ -13,9 +13,11 @@ export type SearchRequest = {
   favoritesOnly: boolean;
   favorites: string[];
   limit: number;
+  offset?: number;
 };
 
 export type SearchResponse = { icons: IconRecord[]; total: number };
+export type SearchSelection = { indices: number[]; total: number };
 
 export function normalize(value: string): string {
   return value
@@ -93,6 +95,7 @@ export class IconSearchIndex {
   private conceptTokens: string[][];
   private chineseKeywords: string[];
   private collectionOrder = new Map<string, number>();
+  private ranking: (SearchSelection & { key: string }) | null = null;
 
   constructor(private manifest: Manifest) {
     this.conceptTokens = manifest.concepts.map((concept) =>
@@ -173,6 +176,7 @@ export class IconSearchIndex {
     this.slices.push({ collection, offset, length: icons.length });
     this.loaded.add(prefix);
     this.partCache.clear();
+    this.ranking = null;
   }
 
   private getSlice(index: number): Slice {
@@ -337,12 +341,33 @@ export class IconSearchIndex {
     return candidates;
   }
 
-  search(request: SearchRequest): SearchResponse {
+  /** Select compact tuple positions without decoding or cloning prior pages. */
+  select(request: SearchRequest): SearchSelection {
     const prefix = request.prefix === "all" ? "" : request.prefix;
     const favorites = request.favoritesOnly ? new Set(request.favorites) : null;
-    if (favorites && !favorites.size) return { icons: [], total: 0 };
+    if (favorites && !favorites.size) return { indices: [], total: 0 };
     const tokens = this.queryTokens(request.query);
-    const limit = Math.max(1, request.limit);
+    const offset = Math.max(0, Math.floor(request.offset ?? 0));
+    const pageSize = Math.max(1, Math.floor(request.limit));
+    const requested = offset + pageSize;
+    const rankingKey = JSON.stringify([
+      request.query,
+      prefix,
+      favorites ? [...favorites].sort() : null,
+    ]);
+    const previous = this.ranking?.key === rankingKey ? this.ranking : null;
+    if (
+      previous &&
+      (requested <= previous.indices.length ||
+        previous.indices.length === previous.total)
+    )
+      return {
+        indices: previous.indices.slice(offset, requested),
+        total: previous.total,
+      };
+    // Cache only the active ranking. Grow geometrically so several consecutive
+    // pages can reuse one scan; a new query or shard releases the old ranking.
+    const limit = Math.max(requested, (previous?.indices.length ?? 0) * 2);
     let candidates: Map<number, number> | null = null;
     for (const token of tokens) {
       const next = this.candidates(this.parsePart(token), prefix);
@@ -354,7 +379,7 @@ export class IconSearchIndex {
           else candidates.set(index, score + nextScore);
         }
       }
-      if (!candidates.size) return { icons: [], total: 0 };
+      if (!candidates.size) return { indices: [], total: 0 };
     }
     const queryCompact = compact(request.query);
     const results: { index: number; score: number }[] = [];
@@ -454,18 +479,24 @@ export class IconSearchIndex {
       }
     }
     if (tokens.length) results.sort(compare);
-    return {
-      total,
-      icons: results
-        .slice(0, limit)
-        .map(({ index }) =>
-          decodeIcon(
-            this.tuples[index],
-            this.getSlice(index).collection,
-            this.manifest.concepts,
-          ),
-        ),
-    };
+    const indices = results.map(({ index }) => index);
+    this.ranking = { key: rankingKey, indices, total };
+    return { total, indices: indices.slice(offset, requested) };
+  }
+
+  decode(indices: number[]): IconRecord[] {
+    return indices.map((index) =>
+      decodeIcon(
+        this.tuples[index],
+        this.getSlice(index).collection,
+        this.manifest.concepts,
+      ),
+    );
+  }
+
+  search(request: SearchRequest): SearchResponse {
+    const selection = this.select(request);
+    return { total: selection.total, icons: this.decode(selection.indices) };
   }
 }
 

@@ -1,74 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import type { IconRecord } from "@/lib/types";
+import { createSvgSelection, SvgDataCache } from "@/lib/svg-data";
 
-type Chunk = Record<string, string>;
-const chunks = new Map<string, Promise<Chunk>>();
-const MAX_CACHED_CHUNKS = 48;
-
-function getChunk(url: string): Promise<Chunk> {
-  const cached = chunks.get(url);
-  if (cached) {
-    chunks.delete(url);
-    chunks.set(url, cached);
-    return cached;
-  }
-  const request = fetch(url)
-    .then(async (response) => {
-      if (!response.ok)
-        throw new Error(`预览资源请求失败 (${response.status})`);
-      return response.json() as Promise<Chunk>;
-    })
-    .catch((error: unknown) => {
-      chunks.delete(url);
-      throw error;
-    });
-  chunks.set(url, request);
-  while (chunks.size > MAX_CACHED_CHUNKS) {
-    const oldest = chunks.keys().next().value;
-    if (oldest) chunks.delete(oldest);
-    else break;
-  }
-  return request;
-}
+const cache = new SvgDataCache();
 
 /** Only request SVG chunks intersecting the virtual viewport or open detail. */
 export function useSvgData(icons: IconRecord[]) {
-  const urls = useMemo(
-    () => [...new Set(icons.map((icon) => icon.chunk))].sort(),
-    [icons],
+  // Use IDs as well as URLs: scrolling within an already cached chunk must
+  // immediately expose the new icons without copying its other SVG payloads.
+  const key = JSON.stringify(icons.map((icon) => [icon.id, icon.chunk]));
+  const selection = useMemo(
+    () => createSvgSelection(cache, JSON.parse(key) as [string, string][]),
+    [key],
   );
-  const key = urls.join("|");
-  const [state, setState] = useState<{
-    key: string;
-    svgs: Chunk;
-    error: boolean;
-  }>({ key: "", svgs: {}, error: false });
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    let active = true;
-    // Retain only the current viewport; chunk reuse is bounded in the LRU above.
-    Promise.allSettled(urls.map(getChunk)).then((results) => {
-      if (!active) return;
-      const svgs: Chunk = {};
-      let error = false;
-      for (const result of results) {
-        if (result.status === "fulfilled") Object.assign(svgs, result.value);
-        else error = true;
-      }
-      setState({ key, svgs, error });
-    });
-    return () => {
-      active = false;
-    };
-    // The URL signature describes all inputs, independent of viewport ordering.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, attempt]);
-  return {
-    svgs: state.svgs,
-    loading: state.key !== key,
-    error: state.key === key && state.error,
-    retry: () => setAttempt((value) => value + 1),
-  };
+  const snapshot = useSyncExternalStore(
+    selection.subscribe,
+    selection.getSnapshot,
+    selection.getServerSnapshot,
+  );
+  return { ...snapshot, retry: selection.retry };
 }

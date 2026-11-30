@@ -1,17 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useVirtualizer } from "@tanstack/react-virtual";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
   Command,
-  Grid2X2,
   Heart,
   Languages,
   LoaderCircle,
@@ -24,12 +21,12 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
-import { IconCard } from "@/components/icon-card";
+import { CollectionNavigation } from "@/components/collection-navigation";
+import { IconGrid } from "@/components/icon-grid";
 import { IconDetail } from "@/components/icon-detail";
 import { generateCode } from "@/lib/codegen";
 import { normalize } from "@/lib/search";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Empty,
@@ -60,7 +57,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
@@ -70,7 +66,6 @@ import {
 } from "@/components/ui/tooltip";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useIconSearch } from "@/hooks/use-icon-search";
-import { useSvgData } from "@/hooks/use-svg-data";
 import {
   decodeIcon,
   type CodeFormat,
@@ -277,10 +272,8 @@ export function IconExplorer({
   const [selected, setSelected] = useState<IconRecord | null>(null);
   const [format, setFormat] = useState<CodeFormat>("go");
   const [locationReady, setLocationReady] = useState(false);
-  const [columns, setColumns] = useState(7);
   const searchInput = useRef<HTMLInputElement>(null);
   const selectedTrigger = useRef<HTMLButtonElement | null>(null);
-  const scrollElement = useRef<HTMLDivElement>(null);
   const {
     favorites,
     toggle,
@@ -319,39 +312,6 @@ export function IconExplorer({
     );
   }, [manifest, query]);
 
-  // TanStack Virtual deliberately exposes mutable measurement methods.
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const virtualizer = useVirtualizer({
-    count: Math.ceil(results.icons.length / columns),
-    getScrollElement: () => scrollElement.current,
-    estimateSize: () => 116,
-    overscan: 3,
-    initialRect: { width: 1000, height: 500 },
-  });
-  const virtualRows = virtualizer.getVirtualItems();
-  const visibleIcons = useMemo(() => {
-    const visible = showCollections ? [] : virtualRows.flatMap((row) =>
-      results.icons.slice(row.index * columns, (row.index + 1) * columns),
-    );
-    return selected ? [...visible, selected] : visible;
-  }, [virtualRows, results.icons, columns, selected, showCollections]);
-  const { svgs, error: svgError, retry: retrySvg } = useSvgData(visibleIcons);
-
-  useEffect(() => {
-    const element = scrollElement.current;
-    if (!element) return;
-    const observer = new ResizeObserver(([entry]) =>
-      setColumns(
-        Math.max(
-          2,
-          Math.min(16, Math.floor((entry.contentRect.width + 8) / 112)),
-        ),
-      ),
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 821px)");
     const onChange = () => {
@@ -361,36 +321,6 @@ export function IconExplorer({
     return () => desktop.removeEventListener("change", onChange);
   }, []);
 
-  useEffect(() => {
-    virtualizer.measure();
-    // Resize measurement only; query resets happen below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [columns, showCollections]);
-
-  useEffect(() => {
-    scrollElement.current?.scrollTo({ top: 0 });
-  }, [query, prefix, view]);
-
-  const lastRow = virtualRows.at(-1)?.index ?? 0;
-  const { hasMore, loading: searchLoading, loadMore } = results;
-  useEffect(() => {
-    if (
-      !showCollections &&
-      hasMore &&
-      !searchLoading &&
-      lastRow >= Math.ceil(results.icons.length / columns) - 4
-    )
-      loadMore();
-  }, [
-    lastRow,
-    showCollections,
-    hasMore,
-    searchLoading,
-    results.icons.length,
-    loadMore,
-    columns,
-  ]);
-
   const clearSearch = useCallback(() => {
     setQuery("");
     setSearchType("icons");
@@ -398,17 +328,21 @@ export function IconExplorer({
   }, []);
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || selected || sidebarOpen) return;
+    function onEscape(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.isComposing || selected || sidebarOpen) return;
       if (
         event.key === "Escape" &&
         isSearching &&
-        !document.querySelector('[role="listbox"][data-state="open"], [role="dialog"][data-state="open"]')
+        !document.querySelector(
+          '[role="listbox"][data-state="open"], [role="dialog"][data-state="open"], [role="tooltip"]:not([data-state="closed"])',
+        )
       ) {
         event.preventDefault();
         clearSearch();
-        return;
       }
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || selected || sidebarOpen) return;
       const target = event.target as HTMLElement;
       const editing =
         target.isContentEditable ||
@@ -421,13 +355,21 @@ export function IconExplorer({
         searchInput.current?.focus();
       }
     }
+    // Inspect open overlays before Radix's document listener. A just-dismissed
+    // layer can retain that listener until its closing effects finish.
+    window.addEventListener("keydown", onEscape, true);
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onEscape, true);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [selected, sidebarOpen, isSearching, clearSearch]);
 
   useEffect(() => {
     let active = true;
     try {
+      // Restore browser-only preferences after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (localStorage.getItem(LOCALE_KEY) === "en") setLocale("en");
     } catch {
       // Language switching still works when storage is unavailable.
@@ -488,17 +430,18 @@ export function IconExplorer({
     setSearchType("icons");
     setSidebarOpen(false);
   }, []);
-  const resetFilters = () => {
+  const resetFilters = useCallback(() => {
     setQuery("");
     setPrefix("");
     setSearchType("icons");
-  };
-  const changeView = (next: "all" | "favorites") => {
+  }, []);
+  const changeView = useCallback((next: "all" | "favorites") => {
     setView(next);
+    if (next === "all") setPrefix("");
     setQuery("");
     setSearchType("icons");
     setSidebarOpen(false);
-  };
+  }, []);
   const title = isSearching
     ? t.searchResults
     : view === "favorites" ? t.favorites : currentCollection?.name || t.all;
@@ -518,10 +461,14 @@ export function IconExplorer({
     }
   }
 
-  async function copyIcon(icon: IconRecord): Promise<boolean> {
+  const selectIcon = useCallback((icon: IconRecord, trigger: HTMLButtonElement) => {
+    selectedTrigger.current = trigger;
+    setSelected(icon);
+  }, []);
+
+  const copyIcon = useCallback(async (icon: IconRecord, svg?: string): Promise<boolean> => {
     try {
       if (!navigator.clipboard) throw new Error("Clipboard unavailable");
-      const svg = svgs[icon.id];
       if (format === "svg" && !svg) return false;
       await navigator.clipboard.writeText(generateCode(icon, format, svg));
       return true;
@@ -529,70 +476,57 @@ export function IconExplorer({
       toast.error(t.clipboardError);
       return false;
     }
-  }
+  }, [format, t.clipboardError]);
 
-  const sidebarContent = (
-    <>
-      <nav aria-label={t.navigation} className="workspace-nav">
+  const emptyState = useMemo(() => (
+    <Empty className="h-full min-h-56">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          {!isSearching && view === "favorites" ? <Heart /> : <Search />}
+        </EmptyMedia>
+        <EmptyTitle>
+          {!isSearching && view === "favorites" && favorites.size === 0
+            ? t.emptyFavorites
+            : t.empty}
+        </EmptyTitle>
+        <EmptyDescription>
+          {!isSearching && view === "favorites" && favorites.size === 0
+            ? t.favoriteHint
+            : t.emptyHint}
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
         <Button
-          variant="ghost"
-          className="justify-start text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
-          aria-current={view === "all" ? "page" : undefined}
+          variant="outline"
           onClick={() => {
-            changeView("all");
-            setPrefix("");
+            if (isSearching) clearSearch();
+            else {
+              resetFilters();
+              if (!favorites.size) setView("all");
+            }
           }}
         >
-          <Grid2X2 />
-          <span>{t.all}</span>
+          {isSearching ? t.exitSearch : view === "favorites" && !favorites.size
+            ? t.explore
+            : t.clear}
+          <ArrowRight />
         </Button>
-        <Button
-          variant="ghost"
-          className="justify-start text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
-          aria-current={view === "favorites" ? "page" : undefined}
-          onClick={() => changeView("favorites")}
-        >
-          <Heart />
-          <span>{t.favorites}</span>
-          {favoritesReady && favorites.size > 0 && (
-            <Badge variant="secondary" className="ml-auto tabular-nums">
-              {nf.format(favorites.size)}
-            </Badge>
-          )}
-        </Button>
-      </nav>
-      <div className="collection-heading">
-        <span>{t.collections}</span>
-        <span>{manifest.collections.length}</span>
-      </div>
-      <div className="collection-list">
-        {manifest.collections.map((collection) => (
-          <Tooltip key={collection.prefix}>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                className="collection-item w-full justify-start gap-2 text-xs font-normal text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
-                aria-pressed={prefix === collection.prefix}
-                onClick={() => chooseCollection(collection.prefix)}
-              >
-                <span className="truncate">{collection.name}</span>
-                <span className="ml-auto text-[10px] tabular-nums opacity-75">
-                  {nf.format(collection.count)}
-                </span>
-                {prefix === collection.prefix && <Check className="size-3" />}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="right">
-              {collection.name} · {nf.format(collection.count)}{" "}
-              {locale === "zh" ? "个图标" : "icons"}
-              {collection.subset
-                ? locale === "zh" ? " · 兼容子集" : " · compatible subset"
-                : ""}
-            </TooltipContent>
-          </Tooltip>
-        ))}
-      </div>
-    </>
+      </EmptyContent>
+    </Empty>
+  ), [isSearching, view, favorites.size, t, clearSearch, resetFilters]);
+
+  const sidebarContent = (
+    <CollectionNavigation
+      collections={manifest.collections}
+      prefix={prefix}
+      view={view}
+      favoritesCount={favorites.size}
+      favoritesReady={favoritesReady}
+      locale={locale}
+      labels={t}
+      onViewChange={changeView}
+      onChooseCollection={chooseCollection}
+    />
   );
 
   return (
@@ -861,132 +795,31 @@ export function IconExplorer({
                   </AlertDescription>
                 </Alert>
               )}
-              {!showCollections && svgError && (
-                <Alert variant="destructive" className="inline-notice mb-2.5">
-                  <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
-                    {t.previewError}
-                    <Button variant="outline" size="xs" onClick={retrySvg}>
-                      {t.retryPreview}
-                    </Button>
-                  </AlertDescription>
-                </Alert>
-              )}
 
               <TabsContent
                 value="icons"
                 forceMount
                 className="flex min-h-0 flex-col data-[state=inactive]:hidden"
               >
-              <div
-                className="grid-scroll"
-                ref={scrollElement}
-                id="icon-results"
-                tabIndex={0}
-                aria-label={t.results}
-                aria-busy={results.loading || results.pending}
-              >
-                {results.icons.length > 0 ? (
-                  <div
-                    className="virtual-grid"
-                    style={{ height: virtualizer.getTotalSize() }}
-                  >
-                    {virtualRows.map((row) => (
-                      <div
-                        key={row.key}
-                        className="virtual-row"
-                        style={{
-                          transform: `translateY(${row.start}px)`,
-                          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-                        }}
-                      >
-                        {results.icons
-                          .slice(row.index * columns, (row.index + 1) * columns)
-                          .map((icon) => (
-                            <IconCard
-                              key={icon.id}
-                              icon={icon}
-                              svg={svgs[icon.id]}
-                              favorite={favorites.has(icon.id)}
-                              onFavorite={() => toggle(icon.id)}
-                              onSelect={(event) => {
-                                selectedTrigger.current = event.currentTarget;
-                                setSelected(icon);
-                              }}
-                              onCopy={() => copyIcon(icon)}
-                              query={query}
-                              locale={locale}
-                              showCollection={isSearching || !prefix}
-                              format={format}
-                            />
-                          ))}
-                      </div>
-                    ))}
-                  </div>
-                ) : results.loading || results.pending ? (
-                  <div
-                    className="skeleton-grid"
-                    style={{
-                      gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-                    }}
-                    aria-label={t.loading}
-                  >
-                    {Array.from({ length: columns * 5 }, (_, i) => (
-                      <div
-                        className="flex h-[108px] flex-col items-center justify-center gap-3.5"
-                        key={i}
-                      >
-                        <Skeleton className="size-7" />
-                        <Skeleton className="h-2 w-3/5" />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <Empty className="h-full min-h-56">
-                    <EmptyHeader>
-                      <EmptyMedia variant="icon">
-                        {!isSearching && view === "favorites" ? <Heart /> : <Search />}
-                      </EmptyMedia>
-                      <EmptyTitle>
-                        {!isSearching && view === "favorites" && favorites.size === 0
-                          ? t.emptyFavorites
-                          : t.empty}
-                      </EmptyTitle>
-                      <EmptyDescription>
-                        {!isSearching && view === "favorites" && favorites.size === 0
-                          ? t.favoriteHint
-                          : t.emptyHint}
-                      </EmptyDescription>
-                    </EmptyHeader>
-                    <EmptyContent>
-                      <Button
-                        variant="outline"
-                        onClick={() => {
-                          if (isSearching) clearSearch();
-                          else {
-                            resetFilters();
-                            if (!favorites.size) setView("all");
-                          }
-                        }}
-                      >
-                        {isSearching ? t.exitSearch : view === "favorites" && !favorites.size
-                          ? t.explore
-                          : t.clear}
-                        <ArrowRight />
-                      </Button>
-                    </EmptyContent>
-                  </Empty>
-                )}
-                {results.hasMore && !results.loading && (
-                  <Button
-                    variant="secondary"
-                    className="mx-auto my-4 flex"
-                    onClick={results.loadMore}
-                  >
-                    {t.more}
-                    <ArrowDown />
-                  </Button>
-                )}
-              </div>
+                <IconGrid
+                  icons={results.icons}
+                  active={!showCollections}
+                  loading={results.loading}
+                  pending={results.pending}
+                  hasMore={results.hasMore}
+                  loadMore={results.loadMore}
+                  resetKey={`${query}\u0000${prefix}\u0000${view}`}
+                  favorites={favorites}
+                  onFavorite={toggle}
+                  onSelect={selectIcon}
+                  onCopy={copyIcon}
+                  query={query}
+                  locale={locale}
+                  showCollection={isSearching || !prefix}
+                  format={format}
+                  labels={t}
+                  emptyState={emptyState}
+                />
               </TabsContent>
               <TabsContent
                 value="collections"
@@ -1051,7 +884,6 @@ export function IconExplorer({
         <IconDetail
           icon={selected}
           collection={selected ? collectionMap.get(selected.prefix) : undefined}
-          svg={selected ? svgs[selected.id] : undefined}
           favorite={!!selected && favorites.has(selected.id)}
           onFavorite={() => {
             if (selected) toggle(selected.id);

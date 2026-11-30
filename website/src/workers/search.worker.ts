@@ -5,11 +5,13 @@ import {
   POPULAR_COLLECTIONS,
   type SearchRequest,
 } from "../lib/search";
+import { selectionPatch } from "../lib/search-results";
 import type { IconTuple, Manifest } from "../lib/types";
 
 type Incoming =
   | { type: "init"; manifest: Manifest }
   | ({ type: "search"; requestId: number } & SearchRequest)
+  | { type: "page"; requestId: number; offset: number; limit: number }
   | { type: "retry" };
 
 const worker = self as unknown as DedicatedWorkerGlobalScope;
@@ -19,6 +21,9 @@ let pending: string[] = [];
 let active = 0;
 let failed = new Set<string>();
 let latest: (SearchRequest & { requestId: number }) | null = null;
+let selection: number[] = [];
+let sentTotal = -1;
+let sentPending: boolean | null = null;
 let updateTimer: ReturnType<typeof setTimeout> | null = null;
 let generation = 0;
 
@@ -48,7 +53,7 @@ function status(): void {
   });
 }
 
-function runSearch(): void {
+function runSearch(force = false): void {
   if (!latest) return;
   try {
     const request = latest;
@@ -71,12 +76,29 @@ function runSearch(): void {
           !index.hasCollection(collection.prefix) &&
           !failed.has(collection.index),
       );
-    worker.postMessage({
-      type: "results",
-      requestId: request.requestId,
-      pending: pendingForQuery,
-      ...index.search(request),
-    });
+    const next = index.select(request);
+    const patch = selectionPatch(selection, next.indices);
+    selection = next.indices;
+    if (
+      force ||
+      patch.deleteCount ||
+      patch.indices.length ||
+      next.total !== sentTotal ||
+      pendingForQuery !== sentPending
+    ) {
+      worker.postMessage({
+        type: "results",
+        requestId: request.requestId,
+        page: force,
+        pending: pendingForQuery,
+        total: next.total,
+        offset: patch.offset,
+        deleteCount: patch.deleteCount,
+        icons: index.decode(patch.indices),
+      });
+      sentTotal = next.total;
+      sentPending = pendingForQuery;
+    }
   } catch (error) {
     worker.postMessage({
       type: "error",
@@ -90,6 +112,7 @@ function scheduleSearch(): void {
   if (updateTimer) return;
   updateTimer = setTimeout(() => {
     updateTimer = null;
+    status();
     runSearch();
   }, 220);
 }
@@ -118,11 +141,12 @@ async function loadNext(): Promise<void> {
   } finally {
     if (currentGeneration === generation) {
       active--;
-      status();
+      scheduleSearch();
       if (pending.length) void loadNext();
       else if (!active) {
         if (updateTimer) clearTimeout(updateTimer);
         updateTimer = null;
+        status();
         runSearch();
       }
     }
@@ -147,6 +171,12 @@ worker.onmessage = (event: MessageEvent<Incoming>) => {
     generation++;
     manifest = message.manifest;
     index = new IconSearchIndex(manifest);
+    latest = null;
+    selection = [];
+    sentTotal = -1;
+    sentPending = null;
+    if (updateTimer) clearTimeout(updateTimer);
+    updateTimer = null;
     active = 0;
     failed = new Set();
     pending = [...manifest.searchShards];
@@ -156,6 +186,9 @@ worker.onmessage = (event: MessageEvent<Incoming>) => {
       void loadNext();
   } else if (message.type === "search" && index) {
     latest = message;
+    selection = [];
+    sentTotal = -1;
+    sentPending = null;
     if (message.favoritesOnly) {
       const prefixes = [
         ...new Set(message.favorites.map((id) => id.split(":")[0])),
@@ -166,6 +199,15 @@ worker.onmessage = (event: MessageEvent<Incoming>) => {
       prioritize(prefix);
     prioritize(message.prefix);
     runSearch();
+  } else if (
+    message.type === "page" &&
+    latest &&
+    message.requestId === latest.requestId
+  ) {
+    // Reuse the current ranked prefix and send only the newly appended page.
+    // A concurrent shard refresh is handled by the same splice protocol.
+    latest = { ...latest, limit: message.offset + message.limit };
+    runSearch(true);
   } else if (message.type === "retry" && index) {
     for (const url of failed) if (!pending.includes(url)) pending.push(url);
     failed.clear();

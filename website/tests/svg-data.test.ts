@@ -1,0 +1,167 @@
+import { describe, expect, it, vi } from "vitest";
+import { createSvgSelection, SvgDataCache, type SvgChunk } from "../src/lib/svg-data";
+
+function requests() {
+  const pending = new Map<string, ((response: Response) => void)[]>();
+  const fetcher = vi.fn((input: string | URL | Request) => {
+    const url = String(input);
+    return new Promise<Response>((resolve) => {
+      const responses = pending.get(url) ?? [];
+      responses.push(resolve);
+      pending.set(url, responses);
+    });
+  });
+  return {
+    fetcher,
+    finish(url: string, value: SvgChunk = {}, ok = true) {
+      const resolve = pending.get(url)?.shift();
+      if (!resolve) throw new Error(`No request for ${url}`);
+      resolve({ ok, status: ok ? 200 : 500, json: async () => value } as Response);
+    },
+  };
+}
+
+async function flush() {
+  for (let turn = 0; turn < 8; turn++) await Promise.resolve();
+}
+
+describe("viewport SVG data", () => {
+  it("publishes each completed chunk and projects only requested icon IDs", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const selection = createSvgSelection(cache, [["a:first", "/a"], ["b:second", "/b"]]);
+    const listener = vi.fn();
+    const unsubscribe = selection.subscribe(listener);
+    expect(selection.getSnapshot().loading).toBe(true);
+
+    const chunk = { "a:first": "<svg id='first'/>" };
+    // A chunk can contain thousands of unrelated payloads. They must not even
+    // be enumerated when a viewport selects one icon from it.
+    Object.defineProperty(chunk, "a:unused", {
+      enumerable: true,
+      get: () => { throw new Error("Unrelated SVG was read"); },
+    });
+    network.finish("/a", chunk);
+    await flush();
+    expect(selection.getSnapshot()).toEqual({
+      svgs: { "a:first": "<svg id='first'/>" }, loading: true, error: false,
+    });
+    expect(listener).toHaveBeenCalledTimes(1);
+
+    network.finish("/b", { "b:second": "<svg id='second'/>" });
+    await flush();
+    expect(selection.getSnapshot()).toEqual({
+      svgs: { "a:first": "<svg id='first'/>", "b:second": "<svg id='second'/>" },
+      loading: false, error: false,
+    });
+    unsubscribe();
+  });
+
+  it("deduplicates grid/detail requests and exposes cached icons synchronously", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const first = createSvgSelection(cache, [["a:first", "/a"]]);
+    const second = createSvgSelection(cache, [["a:second", "/a"]]);
+    const stopFirst = first.subscribe(vi.fn());
+    const stopSecond = second.subscribe(vi.fn());
+    expect(network.fetcher).toHaveBeenCalledTimes(1);
+    network.finish("/a", { "a:first": "one", "a:second": "two" });
+    await flush();
+    const snapshot = first.getSnapshot();
+    expect(first.getSnapshot()).toBe(snapshot);
+    expect(second.getSnapshot().svgs).toEqual({ "a:second": "two" });
+    expect(createSvgSelection(cache, [["a:second", "/a"]]).getSnapshot()).toEqual({
+      svgs: { "a:second": "two" }, loading: false, error: false,
+    });
+    stopFirst();
+    stopSecond();
+  });
+
+  it("retries failed chunks without refetching or removing successful previews", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const selection = createSvgSelection(cache, [["a:one", "/a"], ["b:two", "/b"]]);
+    const unsubscribe = selection.subscribe(vi.fn());
+    network.finish("/a", { "a:one": "one" });
+    network.finish("/b", {}, false);
+    await flush();
+    expect(selection.getSnapshot()).toEqual({
+      svgs: { "a:one": "one" }, loading: false, error: true,
+    });
+    selection.retry();
+    expect(network.fetcher.mock.calls.map(([url]) => url)).toEqual(["/a", "/b", "/b"]);
+    expect(selection.getSnapshot()).toEqual({
+      svgs: { "a:one": "one" }, loading: true, error: false,
+    });
+    network.finish("/b", { "b:two": "two" });
+    await flush();
+    expect(selection.getSnapshot().error).toBe(false);
+    expect(selection.getSnapshot().svgs).toEqual({ "a:one": "one", "b:two": "two" });
+    unsubscribe();
+  });
+
+  it("bounds active requests and discards queued chunks after scrolling away", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 1, network.fetcher);
+    const oldSelection = createSvgSelection(cache, [["a:one", "/a"], ["b:two", "/b"]]);
+    const oldListener = vi.fn();
+    const stopOld = oldSelection.subscribe(oldListener);
+    expect(network.fetcher).toHaveBeenCalledTimes(1);
+    stopOld();
+    const current = createSvgSelection(cache, [["c:three", "/c"]]);
+    const stopCurrent = current.subscribe(vi.fn());
+    network.finish("/a", { "a:one": "one" });
+    await flush();
+    expect(network.fetcher.mock.calls.map(([url]) => url)).toEqual(["/a", "/c"]);
+    expect(oldListener).not.toHaveBeenCalled();
+    expect(current.getSnapshot().svgs).toEqual({});
+    network.finish("/c", { "c:three": "three" });
+    await flush();
+    expect(current.getSnapshot().svgs).toEqual({ "c:three": "three" });
+    stopCurrent();
+  });
+
+  it("evicts settled chunks while retaining mounted previews and in-flight deduplication", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(1, 4, network.fetcher);
+    const first = createSvgSelection(cache, [["a:one", "/a"]]);
+    const second = createSvgSelection(cache, [["b:two", "/b"]]);
+    const slow = createSvgSelection(cache, [["c:three", "/c"]]);
+    const stops = [first, second, slow].map((selection) => selection.subscribe(vi.fn()));
+    network.finish("/a", { "a:one": "one" });
+    await flush();
+    const firstSnapshot = first.getSnapshot();
+    network.finish("/b", { "b:two": "two" });
+    await flush();
+    expect(cache.get("/a")).toBeUndefined();
+    expect(first.getSnapshot()).toBe(firstSnapshot);
+    const stopSlowAgain = slow.subscribe(vi.fn());
+    expect(network.fetcher.mock.calls.map(([url]) => url)).toEqual(["/a", "/b", "/c"]);
+    network.finish("/c", { "c:three": "three" });
+    await flush();
+    for (const stop of stops) stop();
+    stopSlowAgain();
+  });
+
+  it("reports missing icon payloads and needs no requests for an empty viewport", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const empty = createSvgSelection(cache, []);
+    const stopEmpty = empty.subscribe(vi.fn());
+    expect(empty.getSnapshot()).toEqual({ svgs: {}, loading: false, error: false });
+    expect(network.fetcher).not.toHaveBeenCalled();
+    const missing = createSvgSelection(cache, [["a:missing", "/a"]]);
+    const stopMissing = missing.subscribe(vi.fn());
+    network.finish("/a");
+    await flush();
+    expect(missing.getSnapshot()).toEqual({ svgs: {}, loading: false, error: true });
+    missing.retry();
+    network.finish("/a", { "a:missing": "restored" });
+    await flush();
+    expect(missing.getSnapshot()).toEqual({
+      svgs: { "a:missing": "restored" }, loading: false, error: false,
+    });
+    stopEmpty();
+    stopMissing();
+  });
+});

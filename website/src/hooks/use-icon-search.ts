@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { applySearchPatch } from "../lib/search-results";
 import type { IconRecord, Manifest } from "../lib/types";
 
 const PAGE_SIZE = 600;
-type Results = { icons: IconRecord[]; total: number };
+type Results = { icons: IconRecord[]; total: number; requestId: number };
+const INITIAL_RESULTS: Results = { icons: [], total: 0, requestId: 0 };
 
 export function useIconSearch(
   manifest: Manifest | null,
@@ -15,17 +17,23 @@ export function useIconSearch(
 ) {
   const workerRef = useRef<Worker | null>(null);
   const requestRef = useRef(0);
-  const [results, setResults] = useState<Results>({ icons: [], total: 0 });
+  const pagingRef = useRef(false);
+  const resultsRef = useRef<Results>(INITIAL_RESULTS);
+  const [results, setResults] = useState<Results>(INITIAL_RESULTS);
   const [loading, setLoading] = useState(true);
   const [indexing, setIndexing] = useState(true);
   const [pending, setPending] = useState(true);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [limit, setLimit] = useState(PAGE_SIZE);
   const [workerVersion, setWorkerVersion] = useState(0);
   const favoriteKey = favoritesOnly ? [...favorites].sort().join("\u0000") : "";
-  const filterKey = `${query}\u0000${prefix}\u0000${favoritesOnly}\u0000${favoriteKey}`;
-  const previousFilter = useRef(filterKey);
+
+  useLayoutEffect(() => {
+    // Invalidate before paint, including the debounce window and any queued
+    // reply from the previous worker. Worker creation stays in the effect below.
+    requestRef.current++;
+    pagingRef.current = false;
+  }, [manifest, query, prefix, favoritesOnly, favoriteKey, workerVersion]);
 
   useEffect(() => {
     if (!manifest) return;
@@ -40,9 +48,27 @@ export function useIconSearch(
         message.type === "results" &&
         message.requestId === requestRef.current
       ) {
-        setResults({ icons: message.icons, total: message.total });
+        const previous = resultsRef.current;
+        const icons = applySearchPatch(
+          previous.requestId === message.requestId ? previous.icons : [],
+          message,
+        );
+        if (
+          icons !== previous.icons ||
+          message.total !== previous.total ||
+          message.requestId !== previous.requestId
+        ) {
+          const next = {
+            icons,
+            total: message.total,
+            requestId: message.requestId,
+          };
+          resultsRef.current = next;
+          setResults(next);
+        }
         setPending(message.pending);
-        setLoading(false);
+        if (message.page) pagingRef.current = false;
+        if (!pagingRef.current) setLoading(false);
       } else if (message.type === "status") {
         setIndexing(message.indexing);
         setProgress(
@@ -54,12 +80,14 @@ export function useIconSearch(
         message.requestId === requestRef.current
       ) {
         setError(message.message);
+        pagingRef.current = false;
         setLoading(false);
         setPending(false);
       }
     };
     worker.onerror = () => {
       setError("搜索服务加载失败，请重试或刷新页面。");
+      pagingRef.current = false;
       setLoading(false);
       setIndexing(false);
       setPending(false);
@@ -73,14 +101,7 @@ export function useIconSearch(
 
   useEffect(() => {
     if (!manifest || !workerRef.current) return;
-    const changed = previousFilter.current !== filterKey;
-    previousFilter.current = filterKey;
-    // Invalidate the old query immediately, including during the debounce window.
-    const requestId = ++requestRef.current;
-    if (changed && limit !== PAGE_SIZE) {
-      setLimit(PAGE_SIZE);
-      return;
-    }
+    const requestId = requestRef.current;
     setLoading(true);
     const timer = setTimeout(
       () => {
@@ -91,7 +112,7 @@ export function useIconSearch(
           prefix,
           favoritesOnly,
           favorites: favoriteKey ? favoriteKey.split("\u0000") : [],
-          limit,
+          limit: PAGE_SIZE,
         });
       },
       query ? 100 : 0,
@@ -103,9 +124,7 @@ export function useIconSearch(
     prefix,
     favoritesOnly,
     favoriteKey,
-    limit,
     workerVersion,
-    filterKey,
   ]);
 
   const retry = useCallback(() => {
@@ -119,10 +138,25 @@ export function useIconSearch(
       setWorkerVersion((value) => value + 1);
     }
   }, [indexing]);
-  const loadMore = useCallback(
-    () => setLimit((value) => value + PAGE_SIZE),
-    [],
-  );
+  const loadMore = useCallback(() => {
+    const worker = workerRef.current;
+    const current = resultsRef.current;
+    if (
+      !worker ||
+      pagingRef.current ||
+      current.requestId !== requestRef.current ||
+      current.icons.length >= current.total
+    )
+      return;
+    pagingRef.current = true;
+    setLoading(true);
+    worker.postMessage({
+      type: "page",
+      requestId: requestRef.current,
+      offset: current.icons.length,
+      limit: PAGE_SIZE,
+    });
+  }, []);
 
   return {
     ...results,

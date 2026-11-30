@@ -284,6 +284,7 @@
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   outline-offset: -2px;
+  overflow-anchor: none;
 }
 .virtual-grid {
   position: relative;
@@ -297,6 +298,7 @@
   width: 100%;
   gap: 8px;
   height: 108px;
+  contain: layout style;
 }
 .skeleton-grid {
   display: grid;

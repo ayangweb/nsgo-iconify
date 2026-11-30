@@ -41,11 +41,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useHighlightedCode } from "@/hooks/use-highlighted-code";
+import { useSvgData } from "@/hooks/use-svg-data";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface IconDetailProps {
   icon: IconRecord | null;
   collection?: Collection;
-  svg?: string;
   favorite: boolean;
   onFavorite: () => void;
   onClose: () => void;
@@ -76,6 +77,8 @@ const messages = {
     copyFull: "复制完整代码",
     copied: "已复制",
     loading: "图标加载中…",
+    previewError: "图标预览加载失败。",
+    retryPreview: "重试预览",
     install: "在你的 NSGo 项目中安装",
     generate: "在本仓库根目录生成 SVG 资源",
     copyCommand: "复制安装命令",
@@ -110,6 +113,8 @@ const messages = {
     copyFull: "Copy full code",
     copied: "Copied",
     loading: "Loading icon…",
+    previewError: "The icon preview failed to load.",
+    retryPreview: "Retry preview",
     install: "Install in your NSGo project",
     generate: "Generate SVG assets from this repository root",
     copyCommand: "Copy installation command",
@@ -143,7 +148,6 @@ function externalUrl(url?: string) {
 export function IconDetail({
   icon,
   collection,
-  svg,
   favorite,
   onFavorite,
   onClose,
@@ -153,6 +157,9 @@ export function IconDetail({
   locale = "zh",
 }: IconDetailProps) {
   const t = messages[locale];
+  const icons = useMemo(() => icon ? [icon] : [], [icon]);
+  const { svgs, error, retry } = useSvgData(icons);
+  const svg = icon ? svgs[icon.id] : undefined;
   const instance = useId();
   const preview = useMemo(
     () => (svg ? svgForPreview(svg, instance) : undefined),
@@ -209,6 +216,17 @@ export function IconDetail({
                 {locale === "zh" && icon.label ? ` · ${icon.label}` : ""}
               </DialogDescription>
             </DialogHeader>
+
+            {error && (
+              <Alert variant="destructive" className="mx-5 mt-4 w-auto sm:mx-6">
+                <AlertDescription className="flex items-center gap-2 text-xs">
+                  {t.previewError}
+                  <Button variant="outline" size="xs" onClick={retry}>
+                    {t.retryPreview}
+                  </Button>
+                </AlertDescription>
+              </Alert>
+            )}
 
             <div className="grid sm:grid-cols-[224px_minmax(0,1fr)]">
               <section

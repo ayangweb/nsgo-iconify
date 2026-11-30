@@ -90,6 +90,32 @@ describe("compact icon search", () => {
     expect(result.icons[0].id).toBe("lucide:arrow-right");
   });
 
+  it("returns only the requested page while retaining exact counts and ranking", () => {
+    const index = createIndex();
+    for (const query of ["", "search", "用户", "lucide"]) {
+      const all = index.search(request(query));
+      for (let offset = 0; offset < all.total + 2; offset += 2) {
+        const page = index.search(request(query, { offset, limit: 2 }));
+        expect(page.total).toBe(all.total);
+        expect(page.icons).toEqual(all.icons.slice(offset, offset + 2));
+      }
+    }
+  });
+
+  it("invalidates cached rankings when a shard or active favorite filter changes", () => {
+    const index = new IconSearchIndex(manifest);
+    index.add("tabler", icons);
+    expect(index.search(request("search", { limit: 1 })).icons[0].prefix).toBe("tabler");
+    index.add("lucide", icons);
+    expect(index.search(request("search", { limit: 1 })).icons[0].prefix).toBe("lucide");
+    const favoriteRequest = request("", {
+      favoritesOnly: true,
+      favorites: ["lucide:search"],
+    });
+    expect(index.search(favoriteRequest).icons[0].name).toBe("search");
+    expect(index.search({ ...favoriteRequest, favorites: ["lucide:house"] }).icons[0].name).toBe("house");
+  });
+
   it("finds names, Go identifiers, incomplete names and transposed typos", () => {
     const index = createIndex();
     expect(index.search(request("Search")).icons[0].name).toBe("search");

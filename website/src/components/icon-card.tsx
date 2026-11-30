@@ -6,7 +6,6 @@ import {
   useId,
   useMemo,
   useState,
-  type MouseEventHandler,
 } from "react";
 import { Check, Copy } from "lucide-react";
 import type { CodeFormat, IconRecord } from "@/lib/types";
@@ -26,13 +25,13 @@ interface IconCardProps {
   icon: IconRecord;
   svg?: string;
   favorite: boolean;
-  onFavorite: () => void;
-  onSelect: MouseEventHandler<HTMLButtonElement>;
+  onFavorite: (id: string) => void;
+  onSelect: (icon: IconRecord, trigger: HTMLButtonElement) => void;
   query?: string;
   locale?: "zh" | "en";
   showCollection?: boolean;
   format?: CodeFormat;
-  onCopy?: () => Promise<boolean>;
+  onCopy?: (icon: IconRecord, svg?: string) => Promise<boolean>;
 }
 
 function HighlightName({ text, query }: { text: string; query?: string }) {
@@ -96,7 +95,7 @@ export const IconCard = memo(function IconCard({
     if (!onCopy || copying) return;
     setCopying(true);
     try {
-      if (await onCopy()) setCopied({ id: icon.id, format });
+      if (await onCopy(icon, svg)) setCopied({ id: icon.id, format });
     } finally {
       setCopying(false);
     }
@@ -110,7 +109,7 @@ export const IconCard = memo(function IconCard({
             type="button"
             variant="ghost"
             aria-label={`${locale === "zh" ? "查看" : "View"} ${icon.id}`}
-            onClick={onSelect}
+            onClick={(event) => onSelect(icon, event.currentTarget)}
             className="size-full flex-col justify-end gap-2 px-2 pb-2 pt-7 text-center hover:bg-transparent focus-visible:ring-inset"
           >
             <span
@@ -170,7 +169,7 @@ export const IconCard = memo(function IconCard({
       <FavoriteButton
         size="icon-xs"
         active={favorite}
-        onToggle={onFavorite}
+        onToggle={() => onFavorite(icon.id)}
         label={`${locale === "zh" ? (favorite ? "取消收藏" : "收藏") : favorite ? "Unfavorite" : "Favorite"} ${icon.id}`}
         className={cn(
           "absolute right-1 top-1",
