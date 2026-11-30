@@ -1,0 +1,893 @@
+[
+  {
+    "label": "搜索",
+    "keywords": "查找 检索 放大镜 搜寻",
+    "english": ["search", "magnify", "magnifier", "lookup", "find"]
+  },
+  {
+    "label": "首页",
+    "keywords": "主页 房子 住宅 家",
+    "english": ["home", "house", "homepage"]
+  },
+  {
+    "label": "用户",
+    "keywords": "个人 人物 账号 帐户 账户 头像 成员",
+    "english": ["user", "person", "account", "avatar", "profile", "contact"]
+  },
+  {
+    "label": "团队",
+    "keywords": "多人 用户组 群组 社区 人群",
+    "english": ["users", "people", "team", "group", "community"]
+  },
+  {
+    "label": "设置",
+    "keywords": "配置 齿轮 选项 偏好 调整",
+    "english": [
+      "settings",
+      "setting",
+      "cog",
+      "gear",
+      "config",
+      "adjustments",
+      "sliders",
+      "tune"
+    ]
+  },
+  {
+    "label": "收藏",
+    "keywords": "星星 评分 喜爱 标星",
+    "english": ["star", "stars", "favorite", "favourite"]
+  },
+  {
+    "label": "爱心",
+    "keywords": "喜欢 心脏 关爱 点赞",
+    "english": ["heart", "hearts", "love"]
+  },
+  {
+    "label": "书签",
+    "keywords": "标记 收藏夹 阅读",
+    "english": ["bookmark", "bookmarks"]
+  },
+  {
+    "label": "删除",
+    "keywords": "垃圾桶 移除 丢弃 回收站",
+    "english": ["trash", "delete", "bin", "garbage", "remove"]
+  },
+  {
+    "label": "关闭",
+    "keywords": "取消 叉号 退出 关掉",
+    "english": ["close", "cancel", "dismiss", "x", "times"]
+  },
+  {
+    "label": "确认",
+    "keywords": "完成 成功 勾选 对勾 正确 检查",
+    "english": ["check", "checkmark", "done", "success", "tick", "verified"]
+  },
+  {
+    "label": "添加",
+    "keywords": "新增 新建 加号 增加",
+    "english": ["add", "plus", "new"]
+  },
+  {
+    "label": "减少",
+    "keywords": "减号 缩减",
+    "english": ["minus", "subtract"]
+  },
+  {
+    "label": "编辑",
+    "keywords": "修改 铅笔 写作 撰写",
+    "english": ["edit", "pencil", "pen", "write", "compose"]
+  },
+  {
+    "label": "复制",
+    "keywords": "拷贝 副本 重复",
+    "english": ["copy", "duplicate", "clone"]
+  },
+  {
+    "label": "剪贴板",
+    "keywords": "粘贴 剪贴 笔记板",
+    "english": ["clipboard", "paste"]
+  },
+  {
+    "label": "下载",
+    "keywords": "保存 下载到本地",
+    "english": ["download", "downloads"]
+  },
+  {
+    "label": "上传",
+    "keywords": "上载 提交到云端",
+    "english": ["upload", "uploads"]
+  },
+  {
+    "label": "分享",
+    "keywords": "转发 共享 发送给",
+    "english": ["share", "forward"]
+  },
+  {
+    "label": "发送",
+    "keywords": "提交 纸飞机 邮寄",
+    "english": ["send", "submit", "paper-plane"]
+  },
+  {
+    "label": "链接",
+    "keywords": "网址 连接 超链接 外链",
+    "english": ["link", "url", "hyperlink", "external-link"]
+  },
+  {
+    "label": "锁定",
+    "keywords": "密码 安全 加密 锁头",
+    "english": ["lock", "locked", "keyhole", "password"]
+  },
+  {
+    "label": "解锁",
+    "keywords": "开锁 解除锁定",
+    "english": ["unlock", "unlocked"]
+  },
+  {
+    "label": "钥匙",
+    "keywords": "密钥 凭证 访问令牌",
+    "english": ["key", "keys"]
+  },
+  {
+    "label": "安全",
+    "keywords": "保护 盾牌 隐私 防护",
+    "english": ["shield", "security", "privacy", "protect"]
+  },
+  {
+    "label": "通知",
+    "keywords": "提醒 铃铛 消息提醒",
+    "english": ["bell", "notification", "alarm"]
+  },
+  {
+    "label": "消息",
+    "keywords": "聊天 对话 气泡 短信 评论",
+    "english": ["message", "chat", "comment", "conversation", "bubble"]
+  },
+  {
+    "label": "邮件",
+    "keywords": "信封 电子邮箱 邮箱 信件",
+    "english": ["mail", "email", "envelope", "inbox"]
+  },
+  {
+    "label": "电话",
+    "keywords": "通话 手机号码 听筒 呼叫",
+    "english": ["phone", "telephone", "call"]
+  },
+  {
+    "label": "视频",
+    "keywords": "摄像 录制 影片 录像",
+    "english": ["video", "film", "movie", "videotape"]
+  },
+  {
+    "label": "相机",
+    "keywords": "拍照 摄影 照相机 摄像头",
+    "english": ["camera", "webcam", "cctv"]
+  },
+  {
+    "label": "图片",
+    "keywords": "图像 照片 相册 摄影",
+    "english": ["image", "photo", "picture", "gallery", "album"]
+  },
+  {
+    "label": "音乐",
+    "keywords": "音符 歌曲 旋律 乐曲",
+    "english": ["music", "musical", "note", "notes", "melody"]
+  },
+  {
+    "label": "声音",
+    "keywords": "音量 喇叭 音频 扬声器",
+    "english": ["volume", "audio", "speaker", "sound"]
+  },
+  {
+    "label": "麦克风",
+    "keywords": "录音 话筒 语音",
+    "english": ["mic", "microphone", "recording"]
+  },
+  {
+    "label": "耳机",
+    "keywords": "耳麦 收听 监听",
+    "english": ["headphones", "headphone", "headset", "earbuds"]
+  },
+  {
+    "label": "播放",
+    "keywords": "开始 视频播放",
+    "english": ["play", "player"]
+  },
+  { "label": "暂停", "keywords": "停止播放 暂停播放", "english": ["pause"] },
+  { "label": "停止", "keywords": "终止 中止", "english": ["stop"] },
+  {
+    "label": "刷新",
+    "keywords": "重载 同步 重新加载 更新",
+    "english": ["refresh", "reload", "sync", "synchronize"]
+  },
+  {
+    "label": "返回",
+    "keywords": "撤销 后退 上一步",
+    "english": ["undo", "back", "reply", "return"]
+  },
+  {
+    "label": "重做",
+    "keywords": "重试 下一步 前进",
+    "english": ["redo", "retry"]
+  },
+  {
+    "label": "箭头",
+    "keywords": "方向 指向",
+    "english": ["arrow", "arrows", "chevron", "chevrons", "caret", "carets"]
+  },
+  {
+    "label": "向上",
+    "keywords": "上移 顶部 朝上",
+    "english": ["up", "top", "north"]
+  },
+  {
+    "label": "向下",
+    "keywords": "下移 底部 朝下",
+    "english": ["down", "bottom", "south"]
+  },
+  { "label": "向左", "keywords": "左移 朝左", "english": ["left", "west"] },
+  { "label": "向右", "keywords": "右移 朝右", "english": ["right", "east"] },
+  {
+    "label": "菜单",
+    "keywords": "导航 汉堡菜单",
+    "english": ["menu", "navigation", "hamburger"]
+  },
+  {
+    "label": "更多",
+    "keywords": "省略号 更多选项 三点",
+    "english": ["more", "ellipsis", "dots", "kebab"]
+  },
+  {
+    "label": "网格",
+    "keywords": "九宫格 宫格 卡片布局 应用列表",
+    "english": ["grid", "grip", "apps", "dashboard", "layout-grid"]
+  },
+  {
+    "label": "列表",
+    "keywords": "清单 目录 条目",
+    "english": ["list", "listings", "listbox"]
+  },
+  {
+    "label": "筛选",
+    "keywords": "过滤 漏斗 过滤器",
+    "english": ["filter", "funnel"]
+  },
+  {
+    "label": "排序",
+    "keywords": "排列 升序 降序",
+    "english": ["sort", "sorting", "ascending", "descending"]
+  },
+  {
+    "label": "日历",
+    "keywords": "日期 日程 安排",
+    "english": ["calendar", "date", "calendars"]
+  },
+  {
+    "label": "时间",
+    "keywords": "时钟 钟表 计时 历史 过去",
+    "english": ["clock", "time", "timer", "hourglass", "history", "stopwatch"]
+  },
+  {
+    "label": "文件",
+    "keywords": "文档 资料 纸张",
+    "english": ["file", "document", "paper", "files"]
+  },
+  {
+    "label": "文件夹",
+    "keywords": "目录 文件包 档案夹",
+    "english": ["folder", "folders", "directory"]
+  },
+  {
+    "label": "归档",
+    "keywords": "存档 资料库 压缩包",
+    "english": ["archive", "archives", "package"]
+  },
+  {
+    "label": "云端",
+    "keywords": "云朵 云存储 云计算",
+    "english": ["cloud", "clouds"]
+  },
+  {
+    "label": "保存",
+    "keywords": "软盘 存储 保留",
+    "english": ["save", "floppy", "diskette"]
+  },
+  {
+    "label": "打印",
+    "keywords": "打印机 输出 印刷",
+    "english": ["print", "printer"]
+  },
+  {
+    "label": "代码",
+    "keywords": "开发 编程 源码 程序",
+    "english": ["code", "coding", "braces", "brackets", "script", "programming"]
+  },
+  {
+    "label": "终端",
+    "keywords": "命令行 控制台 命令",
+    "english": ["terminal", "console", "command", "powershell"]
+  },
+  {
+    "label": "数据库",
+    "keywords": "数据 存储 后端",
+    "english": ["database", "db", "datastore"]
+  },
+  {
+    "label": "服务器",
+    "keywords": "主机 运维 服务端",
+    "english": ["server", "servers", "hosting"]
+  },
+  {
+    "label": "网络",
+    "keywords": "互联网 连接 联网",
+    "english": ["network", "ethernet", "lan", "router"]
+  },
+  {
+    "label": "无线网络",
+    "keywords": "无线 信号 联网 网络",
+    "english": ["wifi", "wi-fi", "wlan"]
+  },
+  {
+    "label": "蓝牙",
+    "keywords": "无线连接 蓝牙连接",
+    "english": ["bluetooth"]
+  },
+  {
+    "label": "地球",
+    "keywords": "全球 世界 国际 语言 网站",
+    "english": ["globe", "earth", "world", "planet"]
+  },
+  {
+    "label": "浏览器",
+    "keywords": "网页 页面 上网",
+    "english": ["browser", "chrome", "safari", "firefox", "edge"]
+  },
+  {
+    "label": "电脑",
+    "keywords": "计算机 台式机 显示器 桌面",
+    "english": ["computer", "desktop", "monitor", "display", "pc"]
+  },
+  {
+    "label": "笔记本电脑",
+    "keywords": "手提电脑 便携电脑",
+    "english": ["laptop", "notebook", "macbook"]
+  },
+  {
+    "label": "智能手机",
+    "keywords": "移动设备 手机 移动端",
+    "english": ["smartphone", "mobile", "iphone", "cellphone"]
+  },
+  {
+    "label": "平板电脑",
+    "keywords": "平板 触屏 iPad",
+    "english": ["tablet", "ipad"]
+  },
+  {
+    "label": "键盘",
+    "keywords": "输入 打字 按键",
+    "english": ["keyboard", "keyboards"]
+  },
+  {
+    "label": "鼠标",
+    "keywords": "光标 指针 点击",
+    "english": ["mouse", "cursor", "pointer", "click"]
+  },
+  {
+    "label": "电池",
+    "keywords": "电量 充电 能源",
+    "english": ["battery", "charging", "charger"]
+  },
+  {
+    "label": "电源",
+    "keywords": "开关 电力 通电",
+    "english": ["power", "plug", "electric", "electricity"]
+  },
+  {
+    "label": "芯片",
+    "keywords": "处理器 硬件 集成电路",
+    "english": ["cpu", "chip", "microchip", "processor"]
+  },
+  {
+    "label": "内存",
+    "keywords": "存储 硬盘 磁盘",
+    "english": ["memory", "ram", "hard-drive", "harddisk", "ssd"]
+  },
+  {
+    "label": "购物车",
+    "keywords": "购物 商城 购买 结算",
+    "english": ["cart", "shopping-cart", "basket", "shopping-basket"]
+  },
+  {
+    "label": "商店",
+    "keywords": "店铺 商城 市场 零售",
+    "english": ["store", "shop", "market", "storefront"]
+  },
+  {
+    "label": "购物袋",
+    "keywords": "购物 手提袋 购买",
+    "english": ["shopping-bag", "bag"]
+  },
+  {
+    "label": "钱包",
+    "keywords": "支付 钱包 资金",
+    "english": ["wallet", "purse"]
+  },
+  {
+    "label": "银行卡",
+    "keywords": "信用卡 付款 支付",
+    "english": ["credit-card", "bank-card", "card", "payment"]
+  },
+  {
+    "label": "金钱",
+    "keywords": "货币 钱 币 现金 财务 收入",
+    "english": [
+      "money",
+      "coin",
+      "coins",
+      "cash",
+      "dollar",
+      "currency",
+      "banknote"
+    ]
+  },
+  { "label": "银行", "keywords": "金融 存款", "english": ["bank", "landmark"] },
+  {
+    "label": "收据",
+    "keywords": "账单 发票 订单",
+    "english": ["receipt", "invoice", "bill"]
+  },
+  {
+    "label": "图表",
+    "keywords": "统计 分析 数据 可视化 报表",
+    "english": ["chart", "graph", "analytics", "statistics", "plot"]
+  },
+  {
+    "label": "增长",
+    "keywords": "趋势 上涨 提升",
+    "english": ["trending-up", "growth", "increase"]
+  },
+  {
+    "label": "下降",
+    "keywords": "下跌 减少 趋势",
+    "english": ["trending-down", "decrease", "decline"]
+  },
+  {
+    "label": "定位",
+    "keywords": "位置 地点 地理 坐标",
+    "english": ["location", "pin", "map-pin", "marker", "gps"]
+  },
+  {
+    "label": "地图",
+    "keywords": "导航 路线 地理",
+    "english": ["map", "maps", "route"]
+  },
+  { "label": "指南针", "keywords": "方向 罗盘 导航", "english": ["compass"] },
+  {
+    "label": "汽车",
+    "keywords": "车辆 轿车 开车 驾驶",
+    "english": ["car", "automobile", "vehicle", "taxi"]
+  },
+  { "label": "公交车", "keywords": "巴士 公共交通", "english": ["bus"] },
+  {
+    "label": "卡车",
+    "keywords": "货车 物流 运输 快递",
+    "english": ["truck", "delivery", "lorry"]
+  },
+  {
+    "label": "火车",
+    "keywords": "铁路 列车 高铁 地铁",
+    "english": ["train", "rail", "railway", "tram", "subway", "metro"]
+  },
+  {
+    "label": "飞机",
+    "keywords": "航空 飞行 航班 旅行",
+    "english": ["plane", "airplane", "aircraft", "flight"]
+  },
+  {
+    "label": "自行车",
+    "keywords": "单车 骑行 脚踏车",
+    "english": ["bike", "bicycle", "cycling"]
+  },
+  {
+    "label": "船",
+    "keywords": "轮船 帆船 航海 渡轮",
+    "english": ["ship", "boat", "sailboat", "ferry"]
+  },
+  {
+    "label": "火箭",
+    "keywords": "发射 启动 航天",
+    "english": ["rocket", "launch"]
+  },
+  {
+    "label": "行李",
+    "keywords": "旅行 箱子 旅游 出差",
+    "english": ["luggage", "suitcase", "baggage", "backpack"]
+  },
+  {
+    "label": "建筑",
+    "keywords": "大楼 城市 楼房 办公楼",
+    "english": ["building", "buildings", "city", "office", "skyscraper"]
+  },
+  {
+    "label": "学校",
+    "keywords": "教育 校园 大学 学习",
+    "english": ["school", "university", "college", "graduation"]
+  },
+  {
+    "label": "书籍",
+    "keywords": "书本 阅读 图书 知识",
+    "english": ["book", "books", "library", "reading"]
+  },
+  {
+    "label": "灯泡",
+    "keywords": "创意 想法 灵感 照明",
+    "english": ["lightbulb", "bulb", "idea", "lamp"]
+  },
+  {
+    "label": "太阳",
+    "keywords": "晴天 阳光 日间 浅色 明亮",
+    "english": ["sun", "sunny", "sunshine", "day"]
+  },
+  {
+    "label": "月亮",
+    "keywords": "夜晚 深色 暗色 夜间",
+    "english": ["moon", "night", "lunar"]
+  },
+  { "label": "天气", "keywords": "气象 天空", "english": ["weather"] },
+  {
+    "label": "下雨",
+    "keywords": "雨 雨滴 降雨 雨天",
+    "english": ["rain", "rainy", "rainfall", "drizzle"]
+  },
+  {
+    "label": "下雪",
+    "keywords": "雪花 冬天 雪天 寒冷",
+    "english": ["snow", "snowflake", "snowy", "winter"]
+  },
+  {
+    "label": "闪电",
+    "keywords": "雷电 快速 电力 能量",
+    "english": ["zap", "bolt", "lightning", "thunder", "flash"]
+  },
+  {
+    "label": "风",
+    "keywords": "吹风 风力 气流",
+    "english": ["wind", "windy", "air"]
+  },
+  {
+    "label": "温度",
+    "keywords": "温度计 冷热 气温",
+    "english": ["thermometer", "temperature"]
+  },
+  {
+    "label": "水滴",
+    "keywords": "水 液体 湿度 雨滴",
+    "english": ["drop", "droplet", "water", "humidity"]
+  },
+  {
+    "label": "火焰",
+    "keywords": "火 热门 燃烧 热度",
+    "english": ["flame", "fire", "hot"]
+  },
+  {
+    "label": "树木",
+    "keywords": "树 森林 木头 自然",
+    "english": ["tree", "trees", "forest", "pine", "palm"]
+  },
+  {
+    "label": "植物",
+    "keywords": "树叶 叶子 花草 环保 生态",
+    "english": ["leaf", "plant", "sprout", "seedling", "flower", "eco"]
+  },
+  {
+    "label": "山",
+    "keywords": "山峰 户外 自然 登山",
+    "english": ["mountain", "mountains", "hill", "peak"]
+  },
+  {
+    "label": "地形",
+    "keywords": "风景 景观 地势",
+    "english": ["landscape", "terrain"]
+  },
+  {
+    "label": "猫",
+    "keywords": "猫咪 小猫 宠物 动物",
+    "english": ["cat", "kitten"]
+  },
+  { "label": "狗", "keywords": "小狗 宠物 动物", "english": ["dog", "puppy"] },
+  {
+    "label": "鸟",
+    "keywords": "飞鸟 鸟类 动物",
+    "english": ["bird", "dove", "duck", "eagle", "owl"]
+  },
+  {
+    "label": "鱼",
+    "keywords": "水族 海洋 动物",
+    "english": ["fish", "fishing"]
+  },
+  {
+    "label": "昆虫",
+    "keywords": "虫子 甲虫 错误 漏洞",
+    "english": ["bug", "insect", "beetle", "ant"]
+  },
+  {
+    "label": "笑脸",
+    "keywords": "开心 微笑 表情 高兴",
+    "english": ["smile", "happy", "smiley", "grin", "laugh"]
+  },
+  {
+    "label": "难过",
+    "keywords": "伤心 哭泣 表情 沮丧",
+    "english": ["sad", "frown", "cry", "crying"]
+  },
+  {
+    "label": "生气",
+    "keywords": "愤怒 表情 恼怒",
+    "english": ["angry", "rage", "mad"]
+  },
+  {
+    "label": "礼物",
+    "keywords": "赠品 送礼 礼盒",
+    "english": ["gift", "present"]
+  },
+  {
+    "label": "奖杯",
+    "keywords": "胜利 成就 冠军 获奖",
+    "english": ["trophy", "award", "medal", "podium"]
+  },
+  {
+    "label": "目标",
+    "keywords": "靶子 精准 目的",
+    "english": ["target", "bullseye", "goal"]
+  },
+  {
+    "label": "旗帜",
+    "keywords": "旗子 国旗 标记",
+    "english": ["flag", "flags", "banner"]
+  },
+  {
+    "label": "咖啡",
+    "keywords": "咖啡杯 饮品 杯子",
+    "english": ["coffee", "mug", "cup", "cafe"]
+  },
+  {
+    "label": "食物",
+    "keywords": "食品 餐饮 吃饭 餐厅",
+    "english": ["food", "utensils", "restaurant", "dining", "meal"]
+  },
+  {
+    "label": "水果",
+    "keywords": "果实 健康 食物",
+    "english": [
+      "fruit",
+      "apple",
+      "banana",
+      "cherry",
+      "grape",
+      "orange",
+      "lemon",
+      "strawberry"
+    ]
+  },
+  {
+    "label": "蛋糕",
+    "keywords": "生日 甜点 庆祝",
+    "english": ["cake", "birthday", "cupcake"]
+  },
+  {
+    "label": "酒杯",
+    "keywords": "酒 饮酒 啤酒 红酒",
+    "english": ["wine", "beer", "cocktail", "glass"]
+  },
+  {
+    "label": "健康",
+    "keywords": "医疗 医院 诊疗",
+    "english": ["health", "medical", "hospital", "stethoscope"]
+  },
+  {
+    "label": "药品",
+    "keywords": "药物 胶囊 治疗",
+    "english": ["pill", "medicine", "capsule", "tablets"]
+  },
+  {
+    "label": "急救",
+    "keywords": "救护 医疗 急诊",
+    "english": ["ambulance", "first-aid", "bandage", "syringe"]
+  },
+  {
+    "label": "运动",
+    "keywords": "健身 体育 锻炼",
+    "english": ["fitness", "dumbbell", "sport", "gym", "exercise"]
+  },
+  {
+    "label": "足球",
+    "keywords": "球类 运动",
+    "english": ["football", "soccer"]
+  },
+  { "label": "篮球", "keywords": "球类 运动", "english": ["basketball"] },
+  {
+    "label": "游戏",
+    "keywords": "手柄 电子游戏 娱乐",
+    "english": ["game", "gamepad", "joystick", "controller", "gaming"]
+  },
+  {
+    "label": "工具",
+    "keywords": "维修 扳手 修理",
+    "english": ["wrench", "tool", "tools", "hammer", "screwdriver"]
+  },
+  {
+    "label": "画笔",
+    "keywords": "绘画 美术 设计",
+    "english": ["brush", "paintbrush", "paint", "palette", "art"]
+  },
+  {
+    "label": "裁剪",
+    "keywords": "裁切 剪刀 修剪",
+    "english": ["crop", "scissors", "cut"]
+  },
+  {
+    "label": "缩放",
+    "keywords": "放大 缩小 视图",
+    "english": ["zoom", "maximize", "minimize", "expand", "shrink"]
+  },
+  {
+    "label": "旋转",
+    "keywords": "转动 旋钮 方向",
+    "english": ["rotate", "rotation", "rotate-cw", "rotate-ccw"]
+  },
+  {
+    "label": "对齐",
+    "keywords": "排版 布局 对齐方式",
+    "english": ["align", "alignment", "justify"]
+  },
+  {
+    "label": "文字",
+    "keywords": "文本 字体 排版 文字输入",
+    "english": ["text", "type", "font", "typography"]
+  },
+  { "label": "粗体", "keywords": "加粗 字重", "english": ["bold"] },
+  { "label": "斜体", "keywords": "倾斜 文字格式", "english": ["italic"] },
+  { "label": "下划线", "keywords": "文字格式 下线", "english": ["underline"] },
+  {
+    "label": "表格",
+    "keywords": "电子表格 单元格 行列",
+    "english": ["table", "spreadsheet", "sheet", "cells"]
+  },
+  {
+    "label": "窗口",
+    "keywords": "应用 窗体 面板",
+    "english": ["window", "panel", "application"]
+  },
+  {
+    "label": "侧边栏",
+    "keywords": "侧栏 边栏 布局",
+    "english": ["sidebar", "panel-left", "panel-right"]
+  },
+  {
+    "label": "登入",
+    "keywords": "登录 进入 账号",
+    "english": ["login", "log-in", "sign-in", "signin"]
+  },
+  {
+    "label": "登出",
+    "keywords": "退出 注销 账号",
+    "english": ["logout", "log-out", "sign-out", "signout"]
+  },
+  {
+    "label": "帮助",
+    "keywords": "问号 疑问 支持",
+    "english": ["help", "question", "support", "lifebuoy"]
+  },
+  {
+    "label": "信息",
+    "keywords": "关于 提示 说明",
+    "english": ["info", "information"]
+  },
+  {
+    "label": "警告",
+    "keywords": "注意 提醒 感叹号",
+    "english": ["alert", "warning", "exclamation", "caution"]
+  },
+  {
+    "label": "错误",
+    "keywords": "失败 故障 异常",
+    "english": ["error", "failure", "failed"]
+  },
+  {
+    "label": "禁止",
+    "keywords": "禁用 不允许 拒绝",
+    "english": ["ban", "forbidden", "prohibited", "block", "disabled"]
+  },
+  {
+    "label": "加载",
+    "keywords": "等待 加载中 进度 旋转",
+    "english": ["loader", "loading", "spinner", "progress"]
+  },
+  {
+    "label": "标签",
+    "keywords": "标记 分类 标价",
+    "english": ["tag", "tags", "label", "labels"]
+  },
+  {
+    "label": "分支",
+    "keywords": "版本控制 代码分支 合并",
+    "english": ["branch", "git", "merge", "commit", "pull-request", "fork"]
+  },
+  {
+    "label": "机器人",
+    "keywords": "人工智能 自动化 机器 AI",
+    "english": ["robot", "bot", "ai", "brain", "sparkles"]
+  },
+  {
+    "label": "闪耀",
+    "keywords": "星光 魔法 特色 灵感",
+    "english": ["sparkle", "sparkles", "wand", "magic"]
+  },
+  {
+    "label": "二维码",
+    "keywords": "扫码 扫描 二维码识别",
+    "english": ["qr", "qrcode", "qr-code", "scan"]
+  },
+  { "label": "条形码", "keywords": "条码 扫码 编码", "english": ["barcode"] },
+  {
+    "label": "指纹",
+    "keywords": "生物识别 解锁 认证",
+    "english": ["fingerprint", "finger-print"]
+  },
+  {
+    "label": "眼睛",
+    "keywords": "可见 显示 查看 视图",
+    "english": ["eye", "view", "visibility", "visible"]
+  },
+  {
+    "label": "隐藏",
+    "keywords": "不可见 隐私 关闭",
+    "english": ["eye-off", "invisible", "visibility-off", "hidden"]
+  },
+  {
+    "label": "圆形",
+    "keywords": "圆圈 圆点",
+    "english": ["circle", "circular", "round", "dot"]
+  },
+  {
+    "label": "方形",
+    "keywords": "正方形 方框 矩形",
+    "english": ["square", "rectangle", "rectangular", "box"]
+  },
+  {
+    "label": "三角形",
+    "keywords": "三角 几何",
+    "english": ["triangle", "triangular"]
+  },
+  {
+    "label": "六边形",
+    "keywords": "六角形 几何",
+    "english": ["hexagon", "hexagonal"]
+  },
+  {
+    "label": "实心",
+    "keywords": "填充 填色",
+    "english": ["filled", "fill", "solid"]
+  },
+  {
+    "label": "轮廓",
+    "keywords": "线性 描边 空心",
+    "english": ["outline", "outlined", "line", "stroke"]
+  },
+  {
+    "label": "彩色",
+    "keywords": "多色 颜色 色彩",
+    "english": ["color", "colour", "colored", "multicolor"]
+  },
+  { "label": "关闭状态", "keywords": "禁用 不可用 关停", "english": ["off"] },
+  {
+    "label": "连接",
+    "keywords": "连接器 接口 线缆",
+    "english": ["connect", "connection", "cable", "connector"]
+  },
+  {
+    "label": "结构",
+    "keywords": "流程 工作流 组织 关系",
+    "english": ["workflow", "flow", "sitemap", "hierarchy", "organization"]
+  }
+]

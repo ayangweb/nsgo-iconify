@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+.env*.local
+dist/
+public/data/
+public/data.building/
+.vercel/
+playwright-report/
+test-results/
+*.tsbuildinfo

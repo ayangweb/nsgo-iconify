@@ -1,0 +1,143 @@
+# NSGo Iconify Explorer
+
+NSGo Iconify 的独立在线图标工作台。浏览仓库中已集成的全部图标集，通过英文名称、访问器、中文语义和模糊关键词搜索，收藏常用图标，并复制符合 NSGo 实际用法的 Go、TSX 和 SVG 代码。
+
+网站位于 `website/`，拥有独立的依赖、构建和部署配置，不参与 Go 图标模块的生成、测试或发布。图标数据直接取自仓库现有资源。
+
+## 本地运行
+
+需要 **Node.js 24.x** 和 **pnpm 12.23.0**。依赖版本以 `package.json` 和 `pnpm-lock.yaml` 为准；使用 pnpm 安装和运行本项目。
+
+在仓库根目录执行：
+
+```sh
+cd website
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开终端提示的本地地址，默认是 `http://127.0.0.1:3000`。
+
+`dev` 和 `build` 都会先从 `../icons` 与 `../data` 生成网站数据。当前完整导出在本地约需 **2–3 分钟**，实际耗时取决于磁盘和机器；看到导出进度时请等待。首次运行后，浏览器会渐进加载索引，已经加载的图标集可以立即搜索。
+
+生产构建与本地预览：
+
+```sh
+pnpm build
+pnpm start
+```
+
+## 功能
+
+- 浏览全部图标集、按图标集或分类筛选，查看实际 SVG 及来源信息。
+- 搜索英文名称、Go 访问器、`lucide:search` 等标识符、中文同义词和拼写近似词。
+- 组合图标集、分类、搜索词及收藏视图；匹配内容高亮，筛选状态同步到 URL。
+- 使用浏览器 `localStorage` 保存收藏，支持刷新恢复、多个标签页同步和快速取消收藏，无需账号。
+- 详情内切换 Go、NSGo TSX、原始 SVG，预览、复制完整代码或下载 SVG。
+- 明暗主题、移动端图标集导航、键盘搜索快捷键及可访问的详情对话框。
+- 轻量悬停、收藏、弹层和操作反馈动画，遵循 `prefers-reduced-motion`。
+
+试试 `搜索`、`用户设置`、`serach`、`SearchOutlined` 或 `lucide:search`。按 `⌘K` / `Ctrl+K` 聚焦搜索框。
+
+## 技术栈
+
+| 模块       | 实现                                                                     |
+| ---------- | ------------------------------------------------------------------------ |
+| 框架       | Next.js 16.4.6、App Router、React 19                                     |
+| 类型       | TypeScript 7 原生编译器；TypeScript 6 API 兼容层供 Next.js / ESLint 使用 |
+| 样式       | Tailwind CSS 4                                                           |
+| 基础组件   | 本地 shadcn/ui 风格源码、Radix UI 可访问性原语                           |
+| 交互动画   | 实际使用 `@animate-ui/react` 按钮原语、Motion 14                         |
+| 特色动画   | 按需改编 Magic UI Number Ticker                                          |
+| 大列表     | TanStack Virtual 虚拟网格                                                |
+| 搜索       | Web Worker、倒排索引、中文语义映射、有界 Damerau–Levenshtein 模糊匹配    |
+| 收藏与主题 | 本地存储、next-themes                                                    |
+| 质量检查   | ESLint、Vitest、Playwright                                               |
+
+组件来源与相关许可见 [COMPONENTS.md](./COMPONENTS.md)。没有同时引入多个职责重叠的完整动画组件库。
+
+## 图标数据与加载方式
+
+当前仓库导出基线为 **259 个图标集、552,192 个访问器**，包括 182 个完整图标集和 77 个明确标注的兼容子集。网站展示的是仓库实际已生成、可调用的图标；子集的范围可能小于上游原始图标集。
+
+```text
+../icons/<prefix>/*.go + upstream.json + LICENSE + ATTRIBUTION.md
+../data/collections.json
+scripts/semantic-concepts.json
+             ↓ scripts/export-data.mjs
+public/data/manifest.json
+public/data/<prefix>-index.<hash>.json
+public/data/<prefix>-svg-<chunk>.<hash>.json
+public/data/<prefix>-license* / attribution*
+             ↓
+静态首页 → 搜索 Worker 渐进加载索引 → 虚拟网格按需加载 SVG
+```
+
+- 从实际 Go 文件读取导出函数名、包名和内嵌 SVG，不重新下载或手工维护另一套图标源文件。
+- 保留原始 SVG 几何、变换和绘制数据；构建时拒绝脚本、事件属性、外部引用等不安全内容。
+- 中文搜索使用 **185 组人工整理的语义及同义词**。它们用于语义检索，没有声称为所有专业、品牌或小众图标提供逐一中文翻译。维护映射只需修改 `scripts/semantic-concepts.json` 并重新构建。
+- 索引采用紧凑元组，当前原始 JSON 合计约 **25 MiB**，在 Worker 中以有限并发渐进加载。输入有防抖；仅将当前结果页解码并传给主线程。
+- SVG 按内容哈希分块，单块最多约 4 MiB，仅请求可见区域及详情所需的分块，并使用有界缓存。
+- 当前全部网站生成数据约 **678 MiB / 3,086 个文件**；这是完整服务端部署资源体积，不会在首屏一次性下载。
+- `public/data/` 及中间目录均被 Git 忽略，每次 `dev` / `build` 重新生成。完整重建会检查真实源文件，避免仅依赖元信息缓存而漏掉源 SVG 的变化。
+
+如需单独生成数据：
+
+```sh
+pnpm data
+```
+
+请保留完整仓库目录结构。只复制 `website/` 而没有相邻的 `icons/` 和 `data/`，无法重新构建数据。正常构建使用已检出的本地文件，不需要访问 Iconify 上游。
+
+## 代码复制规范
+
+Go 代码来自真实包路径和访问器，使用明确的导入别名，再交给 `core.Icon`。TSX 代码采用仓库已验证的 **NSGo `Image` + 本地 SVG ImageAsset** 用法；详情同时提供生成所需静态 SVG 的命令及运行位置说明。TSX 命令应在 NSGo Iconify 仓库根目录运行，并按实际应用位置调整输出目录。
+
+`core.Icon` 的颜色继承与 TSX 静态图片渲染行为可能不同，具体用法见仓库 [Go / TSX 指南](../README.zh-CN.md)。剪贴板复制需要 HTTPS 或浏览器认可的本地安全上下文。
+
+## 检查与测试
+
+在 `website/` 内执行：
+
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+浏览器测试运行前需要生产构建；Playwright 会自动启动本地生产服务器，也可复用已运行的同端口服务。首次运行需安装 Chromium。
+
+测试覆盖源数据解析、SVG 安全边界、确定性导出、真实代码格式、中文及模糊搜索、组合筛选、收藏持久化、代码复制、虚拟网格、移动端、主题和失败重试。测试报告及截图位于被忽略的 `playwright-report/`、`test-results/`。
+
+完整数据集搜索基准测试为显式启用，先生成数据：
+
+```sh
+pnpm data
+ICONIFY_BENCHMARK=1 pnpm exec vitest run tests/search-benchmark.test.ts
+```
+
+基准结果写入 `test-results/search-benchmark.json`，以当前运行环境为准。
+
+## 目录
+
+```text
+src/app/                  App Router、元信息、SEO 与全局样式
+src/components/           工作台、图标卡片、详情与基础组件
+src/hooks/                搜索 Worker、收藏及 SVG 加载
+src/lib/                  类型、搜索引擎、代码生成与语义工具
+src/workers/              后台索引加载及搜索
+scripts/                  构建期数据导出和中文语义映射
+tests/                    单元、集成、浏览器及可选基准测试
+public/data/              自动生成，禁止手动维护或提交
+```
+
+## 部署与使用边界
+
+Vercel 的项目根目录设为 `website`，并允许构建时读取根目录外的图标源数据。完整步骤、Node.js 设置和域名配置见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
+
+浏览器首次访问仍需联网获取本站索引和 SVG；未实现 Service Worker 或完整离线下载。索引加载时结果会继续补全，失败的请求可重试。收藏保存在当前浏览器和站点域名下，不会跨设备同步；清除站点数据会移除收藏。浏览器禁用本地存储时会显示提示，当前页面仍可临时收藏。
+
+项目代码遵循仓库根目录许可证；**图标仍适用各自上游许可**。详情保留作者、许可、来源提交、许可正文、归属声明，以及适用时的附加条款链接。商业使用或重新分发前请阅读对应图标集的许可与条款。
