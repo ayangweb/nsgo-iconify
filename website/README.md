@@ -36,7 +36,7 @@ make website-start
 - 使用浏览器 `localStorage` 保存收藏，支持刷新恢复、多个标签页同步和快速取消收藏，无需账号。
 - 按当前 Go、NSGo TSX 或 SVG 格式从图标卡片快捷复制，或打开详情调整预览、复制完整代码、下载原始 SVG。
 - 中英文界面切换、明暗主题及刷新恢复；界面语言与搜索语言相互独立。
-- 移动端 Radix 图标集抽屉、键盘搜索快捷键及可访问的详情对话框。
+- 移动端 shadcn Sheet 图标集侧栏、键盘搜索快捷键及可访问的详情对话框。
 - 轻量悬停、收藏、弹层和操作反馈动画，遵循 `prefers-reduced-motion`。
 
 试试 `搜索`、`用户设置`、`serach`、`SearchOutlined` 或 `lucide:search`。按 `⌘K` / `Ctrl+K` 聚焦搜索框。
@@ -54,14 +54,15 @@ make website-start
 | 框架       | Next.js 16.4.6、App Router、React 19                                     |
 | 类型       | TypeScript 7 原生编译器；TypeScript 6 API 兼容层供 Next.js / ESLint 使用 |
 | 样式       | Tailwind CSS 4                                                           |
-| 基础组件   | 本地 shadcn/ui 风格源码、Radix UI 可访问性原语                           |
-| 交互动画   | 实际使用 `@animate-ui/react` 按钮原语、Motion 14                         |
+| 基础组件   | shadcn/ui 官方 `radix-nova` registry 源码、Radix UI 可访问性原语         |
+| 代码预览   | shadcn Code Block、官方 `useHighlightedCode` 与 Shiki                    |
+| 交互动画   | Motion 14，仅补充收藏反馈与内容过渡                                      |
 | 大列表     | TanStack Virtual 虚拟网格                                                |
 | 搜索       | Web Worker、倒排索引、中文语义映射、有界 Damerau–Levenshtein 模糊匹配    |
-| 偏好与收藏 | `localStorage` 保存语言与收藏，next-themes 保存主题                       |
+| 偏好与收藏 | `localStorage` 保存语言与收藏，next-themes 保存主题                      |
 | 质量检查   | ESLint、Vitest、Playwright                                               |
 
-组件来源与相关许可见 [COMPONENTS.md](./COMPONENTS.md)。没有同时引入多个职责重叠的完整动画组件库。
+组件来源、使用规范与相关许可见 [COMPONENTS.md](./COMPONENTS.md)。按钮、输入框、选择器、弹层、提示与代码预览统一复用 shadcn/ui；新增界面时先检查现有组件及官方 registry。
 
 ## 图标数据与加载方式
 

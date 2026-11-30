@@ -10,7 +10,6 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
-  ChevronDown,
   Command,
   GitFork,
   Grid2X2,
@@ -24,12 +23,49 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { Dialog as Drawer } from "radix-ui";
 import { toast } from "sonner";
 import { IconCard } from "@/components/icon-card";
 import { IconDetail } from "@/components/icon-detail";
 import { generateCode } from "@/lib/codegen";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { Kbd } from "@/components/ui/kbd";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useIconSearch } from "@/hooks/use-icon-search";
 import { useSvgData } from "@/hooks/use-svg-data";
@@ -183,16 +219,20 @@ function Brand() {
 function ThemeToggle({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label={label}
-      title={label}
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-    >
-      <Sun className="theme-sun size-[18px]" />
-      <Moon className="theme-moon size-[18px]" />
-    </Button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={label}
+          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+        >
+          <Sun className="theme-sun" />
+          <Moon className="theme-moon" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -210,7 +250,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
   const [locationReady, setLocationReady] = useState(false);
   const [columns, setColumns] = useState(7);
   const searchInput = useRef<HTMLInputElement>(null);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const selectedTrigger = useRef<HTMLButtonElement | null>(null);
   const scrollElement = useRef<HTMLDivElement>(null);
   const {
     favorites,
@@ -330,13 +370,14 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (selected || sidebarOpen) return;
       const target = event.target as HTMLElement;
       const editing =
         target.isContentEditable ||
         ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
       if (
         (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) ||
-        (event.key === "/" && !editing && !selected)
+        (event.key === "/" && !editing)
       ) {
         event.preventDefault();
         searchInput.current?.focus();
@@ -344,7 +385,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected]);
+  }, [selected, sidebarOpen]);
 
   useEffect(() => {
     let active = true;
@@ -450,79 +491,96 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
 
   const sidebarContent = (
     <>
-      <div className="sidebar-top">
-        <nav aria-label={t.navigation} className="workspace-nav">
-          <button
-            className={`sidebar-main-item ${view === "all" ? "selected" : ""}`}
-            aria-current={view === "all" ? "page" : undefined}
-            onClick={() => {
-              changeView("all");
-              setPrefix("");
-              setCategory("");
-            }}
-          >
-            <Grid2X2 size={16} />
-            <span>{t.all}</span>
-          </button>
-          <button
-            className={`sidebar-main-item ${view === "favorites" ? "selected" : ""}`}
-            aria-current={view === "favorites" ? "page" : undefined}
-            onClick={() => changeView("favorites")}
-          >
-            <Heart size={16} />
-            <span>{t.favorites}</span>
-            {favoritesReady && favorites.size > 0 && (
-              <span className="sidebar-badge">{nf.format(favorites.size)}</span>
-            )}
-          </button>
-        </nav>
-        <Drawer.Close className="mobile-close" aria-label={t.closeMenu}>
-          <X size={18} />
-        </Drawer.Close>
-      </div>
+      <nav aria-label={t.navigation} className="workspace-nav">
+        <Button
+          variant="ghost"
+          className="justify-start text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+          aria-current={view === "all" ? "page" : undefined}
+          onClick={() => {
+            changeView("all");
+            setPrefix("");
+            setCategory("");
+          }}
+        >
+          <Grid2X2 />
+          <span>{t.all}</span>
+        </Button>
+        <Button
+          variant="ghost"
+          className="justify-start text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+          aria-current={view === "favorites" ? "page" : undefined}
+          onClick={() => changeView("favorites")}
+        >
+          <Heart />
+          <span>{t.favorites}</span>
+          {favoritesReady && favorites.size > 0 && (
+            <Badge variant="secondary" className="ml-auto tabular-nums">
+              {nf.format(favorites.size)}
+            </Badge>
+          )}
+        </Button>
+      </nav>
       <div className="collection-heading">
         <span>{t.collections}</span>
         <span>{manifest.collections.length}</span>
       </div>
-      <label className="collection-search">
-        <Search size={14} />
-        <input
+      <InputGroup className="collection-search mb-2.5 h-8 shrink-0 bg-background">
+        <InputGroupInput
           aria-label={t.searchCollections}
           placeholder={t.collectionPlaceholder}
           value={collectionQuery}
           onChange={(event) => setCollectionQuery(event.target.value)}
+          className="text-xs"
         />
+        <InputGroupAddon>
+          <Search />
+        </InputGroupAddon>
         {collectionQuery && (
-          <button
-            aria-label={t.clearCollections}
-            onClick={() => setCollectionQuery("")}
-          >
-            <X size={13} />
-          </button>
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton
+              size="icon-xs"
+              aria-label={t.clearCollections}
+              onClick={() => setCollectionQuery("")}
+            >
+              <X />
+            </InputGroupButton>
+          </InputGroupAddon>
         )}
-      </label>
+      </InputGroup>
       <div className="collection-list">
         {collections.length === 0 ? (
           <p className="collection-empty">{t.noCollections}</p>
         ) : (
           collections.map((collection) => (
-            <button
-              key={collection.prefix}
-              title={`${collection.name} · ${nf.format(collection.count)} ${locale === "zh" ? "个图标" : "icons"}${collection.subset ? (locale === "zh" ? " · 兼容子集" : " · compatible subset") : ""}`}
-              className={`collection-item ${prefix === collection.prefix ? "selected" : ""}`}
-              aria-pressed={prefix === collection.prefix}
-              onClick={() =>
-                chooseCollection(
-                  prefix === collection.prefix ? "" : collection.prefix,
-                )
-              }
-            >
-              <span className="collection-name">{collection.name}</span>
-              <span className="collection-count">
-                {nf.format(collection.count)}
-              </span>
-              {prefix === collection.prefix && <Check size={13} />}
-            </button>
+            <Tooltip key={collection.prefix}>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="collection-item w-full justify-start gap-2 text-xs font-normal text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+                  aria-pressed={prefix === collection.prefix}
+                  onClick={() =>
+                    chooseCollection(
+                      prefix === collection.prefix ? "" : collection.prefix,
+                    )
+                  }
+                >
+                  <span className="truncate">{collection.name}</span>
+                  <span className="ml-auto text-[10px] tabular-nums opacity-75">
+                    {nf.format(collection.count)}
+                  </span>
+                  {prefix === collection.prefix && <Check className="size-3" />}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="right">
+                {collection.name} · {nf.format(collection.count)}{" "}
+                {locale === "zh" ? "个图标" : "icons"}
+                {collection.subset
+                  ? locale === "zh"
+                    ? " · 兼容子集"
+                    : " · compatible subset"
+                  : ""}
+              </TooltipContent>
+            </Tooltip>
           ))
         )}
       </div>
@@ -530,23 +588,23 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
   );
 
   return (
-    <Drawer.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
+    <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
       <div className="app-shell">
         <a className="skip-link" href="#icon-results">
           {t.skip}
         </a>
         <header className="site-header">
           <div className="header-brand">
-            <button
-              ref={menuButton}
-              type="button"
-              className="mobile-menu"
-              aria-label={t.openMenu}
-              aria-expanded={sidebarOpen}
-              onClick={() => setSidebarOpen(true)}
-            >
-              <Menu size={19} />
-            </button>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="mobile-menu"
+                aria-label={t.openMenu}
+              >
+                <Menu />
+              </Button>
+            </SheetTrigger>
             <Link
               href="/"
               className="brand-link"
@@ -559,9 +617,12 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
               <Brand />
             </Link>
           </div>
-          <div className="primary-search" role="search" aria-label={t.search}>
-            <Search size={19} strokeWidth={1.8} />
-            <input
+          <InputGroup
+            className="primary-search h-10 bg-muted dark:bg-muted focus-within:bg-background dark:focus-within:bg-background"
+            role="search"
+            aria-label={t.search}
+          >
+            <InputGroupInput
               ref={searchInput}
               type="search"
               aria-label={t.search}
@@ -572,61 +633,84 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
               autoComplete="off"
               spellCheck={false}
             />
-            {results.loading && (
-              <LoaderCircle
-                className="search-spinner"
-                size={16}
-                aria-label={t.searching}
-              />
-            )}
-            {query ? (
-              <button
-                aria-label={t.clearSearch}
-                onClick={() => {
-                  setQuery("");
-                  searchInput.current?.focus();
-                }}
-              >
-                <X size={16} />
-              </button>
-            ) : (
-              <kbd>
-                <Command size={11} />K
-              </kbd>
-            )}
-          </div>
+            <InputGroupAddon>
+              <Search />
+            </InputGroupAddon>
+            <InputGroupAddon align="inline-end">
+              {results.loading && (
+                <LoaderCircle
+                  className="animate-spin"
+                  aria-label={t.searching}
+                />
+              )}
+              {query ? (
+                <InputGroupButton
+                  size="icon-xs"
+                  aria-label={t.clearSearch}
+                  onClick={() => {
+                    setQuery("");
+                    searchInput.current?.focus();
+                  }}
+                >
+                  <X />
+                </InputGroupButton>
+              ) : (
+                <Kbd className="hidden sm:inline-flex">
+                  <Command />K
+                </Kbd>
+              )}
+            </InputGroupAddon>
+          </InputGroup>
           <div className="header-actions">
-            <a
-              className="docs-link"
-              aria-label={t.docs}
-              title={t.docs}
-              href="https://github.com/ayangweb/nsgo-iconify#installation-and-usage"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BookOpen size={15} />
-              <span>{t.docs}</span>
-            </a>
-            <a
-              href="https://github.com/ayangweb/nsgo-iconify"
-              target="_blank"
-              rel="noreferrer"
-              className="icon-link"
-              aria-label={t.github}
-              title={t.github}
-            >
-              <GitFork size={18} />
-            </a>
-            <button
-              type="button"
-              className="locale-toggle"
-              onClick={toggleLocale}
-              aria-label={locale === "zh" ? "切换为英文" : "Switch to Chinese"}
-              title={locale === "zh" ? "English" : "简体中文"}
-            >
-              <Languages size={16} />
-              <span>{locale === "zh" ? "EN" : "中"}</span>
-            </button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="sm" asChild>
+                  <a
+                    aria-label={t.docs}
+                    href="https://github.com/ayangweb/nsgo-iconify#installation-and-usage"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <BookOpen />
+                    <span className="hidden sm:inline">{t.docs}</span>
+                  </a>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>{t.docs}</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon" asChild>
+                  <a
+                    href="https://github.com/ayangweb/nsgo-iconify"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={t.github}
+                  >
+                    <GitFork />
+                  </a>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>{t.github}</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={toggleLocale}
+                  aria-label={
+                    locale === "zh" ? "切换为英文" : "Switch to Chinese"
+                  }
+                >
+                  <Languages className="hidden sm:inline" />
+                  <span>{locale === "zh" ? "EN" : "中"}</span>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {locale === "zh" ? "English" : "简体中文"}
+              </TooltipContent>
+            </Tooltip>
             <ThemeToggle label={t.theme} />
           </div>
         </header>
@@ -660,88 +744,123 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                     {nf.format(results.total)}
                   </span>
                   {view === "favorites" && currentCollection && (
-                    <button
-                      className="scope-filter"
+                    <Button
+                      variant="secondary"
+                      size="xs"
+                      className="max-w-36 text-muted-foreground"
                       aria-label={`${t.clearCollection}: ${currentCollection.name}`}
                       onClick={() => setPrefix("")}
                     >
-                      <span>{currentCollection.name}</span>
-                      <X size={11} />
-                    </button>
+                      <span className="truncate">{currentCollection.name}</span>
+                      <X />
+                    </Button>
                   )}
                 </div>
                 <div className="result-controls">
                   {filtered && (
-                    <button className="clear-filters" onClick={resetFilters}>
-                      {t.clear}
-                      <X size={12} />
-                    </button>
-                  )}
-                  <label className="category-select">
-                    <SlidersHorizontal size={14} />
-                    <select
-                      aria-label={t.category}
-                      value={category}
-                      onChange={(event) => {
-                        setCategory(event.target.value);
-                        setPrefix("");
-                      }}
+                    <Button
+                      variant="ghost"
+                      size="xs"
+                      className="clear-filters text-muted-foreground"
+                      onClick={resetFilters}
                     >
-                      <option value="">{t.allCategories}</option>
+                      {t.clear}
+                      <X />
+                    </Button>
+                  )}
+                  <Select
+                    value={category || "all"}
+                    onValueChange={(value) => {
+                      setCategory(value === "all" ? "" : value);
+                      setPrefix("");
+                    }}
+                  >
+                    <SelectTrigger
+                      size="sm"
+                      className="category-select max-w-44 text-xs"
+                      aria-label={t.category}
+                    >
+                      <SlidersHorizontal className="size-3.5 text-muted-foreground" />
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">{t.allCategories}</SelectItem>
                       {categories.map((item) => (
-                        <option key={item} value={item}>
+                        <SelectItem key={item} value={item}>
                           {categoryLabel(item)}
-                        </option>
+                        </SelectItem>
                       ))}
-                    </select>
-                    <ChevronDown size={12} />
-                  </label>
+                    </SelectContent>
+                  </Select>
                   <div className="copy-format">
                     <span>{t.copyAs}</span>
-                    <div className="format-switch" aria-label={t.format}>
+                    <ToggleGroup
+                      type="single"
+                      size="sm"
+                      value={format}
+                      onValueChange={(value) => {
+                        if (value) setFormat(value as CodeFormat);
+                      }}
+                      className="format-switch"
+                      aria-label={t.format}
+                    >
                       {(["go", "tsx", "svg"] as const).map((item) => (
-                        <button
+                        <ToggleGroupItem
                           key={item}
-                          aria-pressed={format === item}
-                          onClick={() => setFormat(item)}
+                          value={item}
+                          className="font-mono text-xs"
                         >
                           {item === "go" ? "Go" : item.toUpperCase()}
-                        </button>
+                        </ToggleGroupItem>
                       ))}
-                    </div>
+                    </ToggleGroup>
                   </div>
                 </div>
               </div>
 
               {currentCollection?.subset && (
-                <div className="inline-notice">
-                  {t.subset}
-                  <a
-                    href={currentCollection.attribution}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {t.source}
-                    <ArrowUpRight size={12} />
-                  </a>
-                </div>
+                <Alert className="inline-notice mb-2.5" role="status">
+                  <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
+                    {t.subset}
+                    <Button variant="link" size="xs" asChild>
+                      <a
+                        href={currentCollection.attribution}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t.source}
+                        <ArrowUpRight />
+                      </a>
+                    </Button>
+                  </AlertDescription>
+                </Alert>
               )}
               {favoritesError && (
-                <div className="inline-notice warning" role="status">
-                  {locale === "zh" ? favoritesError : t.storageError}
-                </div>
+                <Alert className="inline-notice mb-2.5" role="status">
+                  <AlertDescription className="text-xs">
+                    {locale === "zh" ? favoritesError : t.storageError}
+                  </AlertDescription>
+                </Alert>
               )}
               {results.error && (
-                <div className="inline-notice warning" role="alert">
-                  {locale === "zh" ? results.error : t.searchError}
-                  <button onClick={results.retry}>{t.retry}</button>
-                </div>
+                <Alert variant="destructive" className="inline-notice mb-2.5">
+                  <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
+                    {locale === "zh" ? results.error : t.searchError}
+                    <Button variant="outline" size="xs" onClick={results.retry}>
+                      {t.retry}
+                    </Button>
+                  </AlertDescription>
+                </Alert>
               )}
               {svgError && (
-                <div className="inline-notice warning" role="alert">
-                  {t.previewError}
-                  <button onClick={retrySvg}>{t.retryPreview}</button>
-                </div>
+                <Alert variant="destructive" className="inline-notice mb-2.5">
+                  <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
+                    {t.previewError}
+                    <Button variant="outline" size="xs" onClick={retrySvg}>
+                      {t.retryPreview}
+                    </Button>
+                  </AlertDescription>
+                </Alert>
               )}
 
               <div
@@ -775,7 +894,10 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                               svg={svgs[icon.id]}
                               favorite={favorites.has(icon.id)}
                               onFavorite={() => toggle(icon.id)}
-                              onSelect={() => setSelected(icon)}
+                              onSelect={(event) => {
+                                selectedTrigger.current = event.currentTarget;
+                                setSelected(icon);
+                              }}
                               onCopy={() => copyIcon(icon)}
                               query={query}
                               locale={locale}
@@ -795,50 +917,57 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
                     aria-label={t.loading}
                   >
                     {Array.from({ length: columns * 5 }, (_, i) => (
-                      <div className="skeleton-card" key={i}>
-                        <span />
-                        <i />
+                      <div
+                        className="flex h-[108px] flex-col items-center justify-center gap-3.5"
+                        key={i}
+                      >
+                        <Skeleton className="size-7" />
+                        <Skeleton className="h-2 w-3/5" />
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="empty-state">
-                    <span className="empty-icon">
-                      {view === "favorites" ? (
-                        <Heart size={28} strokeWidth={1.4} />
-                      ) : (
-                        <Search size={28} strokeWidth={1.4} />
-                      )}
-                    </span>
-                    <h2>
-                      {view === "favorites" && favorites.size === 0
-                        ? t.emptyFavorites
-                        : t.empty}
-                    </h2>
-                    <p>
-                      {view === "favorites" && favorites.size === 0
-                        ? t.favoriteHint
-                        : t.emptyHint}
-                    </p>
-                    <Button
-                      variant="outline"
-                      onClick={() => {
-                        resetFilters();
-                        if (!favorites.size) setView("all");
-                      }}
-                    >
-                      {view === "favorites" && !favorites.size
-                        ? t.explore
-                        : t.clear}
-                      <ArrowRight size={14} />
-                    </Button>
-                  </div>
+                  <Empty className="h-full min-h-56">
+                    <EmptyHeader>
+                      <EmptyMedia variant="icon">
+                        {view === "favorites" ? <Heart /> : <Search />}
+                      </EmptyMedia>
+                      <EmptyTitle>
+                        {view === "favorites" && favorites.size === 0
+                          ? t.emptyFavorites
+                          : t.empty}
+                      </EmptyTitle>
+                      <EmptyDescription>
+                        {view === "favorites" && favorites.size === 0
+                          ? t.favoriteHint
+                          : t.emptyHint}
+                      </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          resetFilters();
+                          if (!favorites.size) setView("all");
+                        }}
+                      >
+                        {view === "favorites" && !favorites.size
+                          ? t.explore
+                          : t.clear}
+                        <ArrowRight />
+                      </Button>
+                    </EmptyContent>
+                  </Empty>
                 )}
                 {results.hasMore && !results.loading && (
-                  <button className="load-more" onClick={results.loadMore}>
+                  <Button
+                    variant="secondary"
+                    className="mx-auto my-4 flex"
+                    onClick={results.loadMore}
+                  >
                     {t.more}
-                    <ArrowDown size={14} />
-                  </button>
+                    <ArrowDown />
+                  </Button>
                 )}
               </div>
               <footer className="results-footer">
@@ -871,25 +1000,37 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
             if (selected) toggle(selected.id);
           }}
           onClose={() => setSelected(null)}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            const trigger = selectedTrigger.current;
+            (trigger?.isConnected ? trigger : searchInput.current)?.focus({
+              preventScroll: true,
+            });
+          }}
           format={format}
           onFormatChange={setFormat}
           locale={locale}
         />
       </div>
-      <Drawer.Portal>
-        <Drawer.Overlay className="sidebar-backdrop" />
-        <Drawer.Content
-          className="sidebar mobile-sidebar"
-          aria-describedby={undefined}
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
-            menuButton.current?.focus();
-          }}
-        >
-          <Drawer.Title className="sr-only">{t.filterCollections}</Drawer.Title>
-          {sidebarContent}
-        </Drawer.Content>
-      </Drawer.Portal>
-    </Drawer.Root>
+      <SheetContent
+        side="left"
+        showCloseButton={false}
+        className="mobile-sidebar gap-0 bg-background px-3 pb-3 pt-12 data-[side=left]:w-[min(290px,85vw)]"
+        aria-describedby={undefined}
+      >
+        <SheetTitle className="sr-only">{t.filterCollections}</SheetTitle>
+        {sidebarContent}
+        <SheetClose asChild>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="absolute right-3 top-3"
+            aria-label={t.closeMenu}
+          >
+            <X />
+          </Button>
+        </SheetClose>
+      </SheetContent>
+    </Sheet>
   );
 }

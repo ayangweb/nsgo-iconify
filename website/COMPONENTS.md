@@ -1,13 +1,37 @@
 # Component sources
 
-The website keeps a small set of source components in the repository and imports the animation primitives it uses. It does not install overlapping full component libraries.
+The website uses shadcn/ui as its component foundation. `components.json` selects the official `radix-nova` registry style. Source components live in `src/components/ui/`; Radix UI provides the underlying interaction and accessibility behavior. Standard component animations come from `shadcn/tailwind.css` and `tw-animate-css`; Motion adds short application feedback.
 
-- `src/components/ui/`: local shadcn/ui-style components built with Radix UI's accessible primitives, Tailwind CSS and class-variance-authority. Dialog focus containment, keyboard navigation, dismissal, and tabs semantics are provided by Radix. The mobile collection drawer in `icon-explorer.tsx` also uses Radix Dialog for focus management and dismissal. Reference: https://ui.shadcn.com/docs/components; https://www.radix-ui.com/primitives.
-- `src/components/ui/button.tsx` and `src/components/animate-ui/favorite-button.tsx`: use the actual stable Animate UI React Button primitive, `@animate-ui/react/primitives/buttons/button`. Animate UI supplies its spring press interaction and reduced-motion support. Favorite-state feedback and content transitions are implemented with Motion. Reference: https://animate-ui.com/docs/primitives/animate-ui/button.
-- Additional short entrances and transitions use Motion. Grid cards use CSS hover transitions and no continuously running animation.
+| Interface                          | Shared components                  |
+| ---------------------------------- | ---------------------------------- |
+| Actions and links                  | Button; `asChild` for links        |
+| Search and shortcuts               | Input Group, Input, Kbd            |
+| Collection filters and copy format | Select, Toggle Group               |
+| Mobile collection navigation       | Sheet                              |
+| Icon details and format panels     | Dialog, Tabs, Tabs Content         |
+| Preview settings                   | Slider, Toggle Group               |
+| Code and installation commands     | Code Block, Code Block Copy Button |
+| Hints and notifications            | Tooltip, Alert, Sonner             |
+| Loading and empty results          | Skeleton, Empty                    |
+
+Code Block uses the official `useHighlightedCode` hook and Shiki for language-aware Go, TSX and SVG highlighting. The highlighter loads only Go, TSX, XML and shell grammars as needed. Code longer than 100,000 characters stays selectable as plain text to avoid excessive token rendering. Raw code, copied SVG and downloaded SVG remain independent of preview size and color settings.
+
+Keep local changes to registry components small when updating them: Code Block Copy Button adds localized labels and success/error callbacks, and Slider forwards its accessible name to the thumb. Failed clipboard writes must report an error without displaying success. Class composition uses the registry's `cn` dependency, re-exported from `src/lib/utils.ts`; no separate `clsx` or `tailwind-merge` dependency is needed.
+
+Component sources: [shadcn/ui documentation](https://ui.shadcn.com/docs/components), [official registry](https://ui.shadcn.com/r/styles/radix-nova/), and [Radix Primitives](https://www.radix-ui.com/primitives). shadcn/ui source is distributed under its [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
+
+## Component conventions
+
+- Reuse installed shadcn/ui components first. Add a component from the official registry when the site needs an existing capability. Keep Radix imports inside the shared UI components so application code uses one API.
+- Compose existing components directly. Add a wrapper only when it removes repeated application behavior; avoid a parallel set of button, menu, dialog, tooltip or code-preview implementations.
+- Keep component variants, focus indicators and disabled states in `src/components/ui/`. Application classes should primarily handle layout and domain-specific presentation, such as SVG size and color swatches.
+- Use Tabs with matching Tabs Content for panels, Select for category choices, and a single-selection Toggle Group for persistent format and color choices. Preserve their keyboard navigation and accessible labels.
+- Use Dialog and Sheet for focus containment, Escape dismissal and focus return. Controlled dialogs opened from virtualized cards must still restore focus to the opening control when it remains mounted.
+- Use Tooltip for contextual hints and keep an accessible name on icon-only controls. Place a shared Tooltip Provider at the application boundary.
+- Restrict Motion to transitions and interaction feedback. Honor reduced-motion preferences; leave focus management, selection, dismissal and clipboard behavior to the shared components.
 
 ## Interface conventions
 
 The explorer uses a compact persistent search bar, a single collection/navigation sidebar, and a dense virtual grid. Cards have no persistent border; hover, focus, favorite, and copy states provide feedback. Collection labels are omitted when the collection is already selected. Interface language is independent of search language and is stored locally.
 
-Layout references are Lucide's official icon browser (https://lucide.dev/icons/) and the open-source Icônes project (https://github.com/antfu-collective/icones). These inform search and browsing interactions; they are not additional component dependencies. Icon data retains each collection's generated license and attribution independently of these UI sources.
+Layout references are [Lucide's official icon browser](https://lucide.dev/icons/) and the open-source [Icônes project](https://github.com/antfu-collective/icones). These inform search and browsing interactions; they are not additional component dependencies. Icon data retains each collection's generated license and attribution independently of these UI sources.

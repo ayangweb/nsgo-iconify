@@ -1,21 +1,10 @@
 "use client";
 
-import { ThemeProvider, useTheme } from "next-themes";
+import { ThemeProvider } from "next-themes";
 import { MotionConfig } from "motion/react";
-import { Toaster } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import type { ReactNode } from "react";
-
-function Notifications() {
-  const { resolvedTheme } = useTheme();
-  return (
-    <Toaster
-      theme={resolvedTheme === "dark" ? "dark" : "light"}
-      position="bottom-center"
-      richColors
-      closeButton
-    />
-  );
-}
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -26,8 +15,10 @@ export function Providers({ children }: { children: ReactNode }) {
       storageKey="nsgo-iconify:theme"
     >
       <MotionConfig reducedMotion="user">
-        {children}
-        <Notifications />
+        <TooltipProvider delayDuration={400}>
+          {children}
+          <Toaster position="bottom-center" richColors closeButton />
+        </TooltipProvider>
       </MotionConfig>
     </ThemeProvider>
   );

@@ -1,9 +1,23 @@
 "use client";
 
-import { memo, useEffect, useId, useMemo, useState } from "react";
+import {
+  memo,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type MouseEventHandler,
+} from "react";
 import { Check, Copy } from "lucide-react";
 import type { CodeFormat, IconRecord } from "@/lib/types";
-import { FavoriteButton } from "@/components/animate-ui/favorite-button";
+import { FavoriteButton } from "@/components/favorite-button";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { svgForPreview } from "@/lib/svg-preview";
 import { highlightParts } from "@/lib/search";
 
@@ -12,7 +26,7 @@ interface IconCardProps {
   svg?: string;
   favorite: boolean;
   onFavorite: () => void;
-  onSelect: () => void;
+  onSelect: MouseEventHandler<HTMLButtonElement>;
   query?: string;
   locale?: "zh" | "en";
   showCollection?: boolean;
@@ -61,7 +75,6 @@ export const IconCard = memo(function IconCard({
   const [copied, setCopied] = useState<{
     id: string;
     format: CodeFormat;
-    at: number;
   } | null>(null);
   const [copying, setCopying] = useState(false);
   const isCopied = copied?.id === icon.id && copied.format === format;
@@ -82,7 +95,7 @@ export const IconCard = memo(function IconCard({
     if (!onCopy || copying) return;
     setCopying(true);
     try {
-      if (await onCopy()) setCopied({ id: icon.id, format, at: Date.now() });
+      if (await onCopy()) setCopied({ id: icon.id, format });
     } finally {
       setCopying(false);
     }
@@ -90,48 +103,63 @@ export const IconCard = memo(function IconCard({
 
   return (
     <article className="icon-card group relative h-[108px] min-w-0 overflow-hidden rounded-lg transition-colors duration-150 hover:bg-muted/70 focus-within:bg-muted/70">
-      <button
-        type="button"
-        aria-label={`${locale === "zh" ? "查看" : "View"} ${icon.id}`}
-        title={icon.id}
-        onClick={onSelect}
-        className="flex size-full flex-col items-center justify-end gap-2 rounded-lg px-2 pb-2 pt-7 text-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
-      >
-        <span
-          aria-hidden="true"
-          className="icon-preview flex size-8 shrink-0 items-center justify-center text-foreground [&>svg]:h-full [&>svg]:w-full"
-          dangerouslySetInnerHTML={preview ? { __html: preview } : undefined}
-        >
-          {svg ? undefined : (
-            <span className="size-6 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
-          )}
-        </span>
-        <span className="block h-[30px] w-full min-w-0 shrink-0">
-          <span className="block truncate text-[11px] leading-4 text-foreground/85">
-            <HighlightName text={icon.name} query={query} />
-          </span>
-          {(chineseMatch || showCollection) && (
-            <span className="block truncate text-[10px] leading-3.5 text-muted-foreground">
-              {chineseMatch ? (
-                <HighlightName text={icon.label} query={query} />
-              ) : (
-                icon.prefix
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            aria-label={`${locale === "zh" ? "查看" : "View"} ${icon.id}`}
+            onClick={onSelect}
+            className="size-full flex-col justify-end gap-2 px-2 pb-2 pt-7 text-center hover:bg-transparent focus-visible:ring-inset"
+          >
+            <span
+              aria-hidden="true"
+              className="icon-preview flex size-8 shrink-0 items-center justify-center text-foreground [&>svg]:size-full!"
+              dangerouslySetInnerHTML={
+                preview ? { __html: preview } : undefined
+              }
+            >
+              {svg ? undefined : <Skeleton className="size-6" />}
+            </span>
+            <span className="block h-[30px] w-full min-w-0 shrink-0">
+              <span className="block truncate text-[11px] leading-4 text-foreground/85">
+                <HighlightName text={icon.name} query={query} />
+              </span>
+              {(chineseMatch || showCollection) && (
+                <span className="block truncate text-[10px] leading-3.5 text-muted-foreground">
+                  {chineseMatch ? (
+                    <HighlightName text={icon.label} query={query} />
+                  ) : (
+                    icon.prefix
+                  )}
+                </span>
               )}
             </span>
-          )}
-        </span>
-      </button>
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{icon.id}</TooltipContent>
+      </Tooltip>
       {onCopy && (
-        <button
-          type="button"
-          aria-label={copyLabel}
-          title={copyLabel}
-          disabled={copying || (format === "svg" && !svg)}
-          onClick={() => void copy()}
-          className={`absolute left-1 top-1 inline-flex size-6 items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,opacity,background-color] hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-wait disabled:opacity-40 ${isCopied ? "text-primary" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"}`}
-        >
-          {isCopied ? <Check size={13} /> : <Copy size={13} />}
-        </button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label={copyLabel}
+              disabled={copying || (format === "svg" && !svg)}
+              onClick={() => void copy()}
+              className={`absolute left-1 top-1 text-muted-foreground hover:bg-background ${isCopied ? "text-primary" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"}`}
+            >
+              {isCopied ? (
+                <Check className="size-3.5" />
+              ) : (
+                <Copy className="size-3.5" />
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{copyLabel}</TooltipContent>
+        </Tooltip>
       )}
       <FavoriteButton
         active={favorite}

@@ -1,9 +1,13 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const FAVORITES_KEY = "nsgo-iconify:favorites:v1";
 const searchIcon = (page: Page) =>
   page.getByRole("button", { name: "查看 lucide:search", exact: true });
 const cards = (page: Page) => page.locator(".icon-card");
+const codePreview = (dialog: Locator) =>
+  dialog.getByLabel(/^(GO|TSX|SVG) (代码预览|code preview)$/);
+const lucideCollection = (scope: Page | Locator) =>
+  scope.locator(".collection-item").filter({ hasText: /^Lucide\s*[\d,]+\s*$/ });
 
 async function openSearch(page: Page) {
   await page.goto("/?set=lucide&q=search");
@@ -39,9 +43,10 @@ test("real collection data renders in a bounded virtual grid", async ({
   await expect(page).toHaveTitle(/NSGo Iconify/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("全部图标");
   await expect(cards(page).first()).toBeVisible();
-  await expect(
-    cards(page).first().locator(".icon-preview > svg"),
-  ).toBeVisible();
+  const firstPreview = cards(page).first().locator(".icon-preview > svg");
+  await expect(firstPreview).toBeVisible();
+  await expect(firstPreview).toHaveCSS("width", "32px");
+  await expect(firstPreview).toHaveCSS("height", "32px");
   await waitForCompleteIndex(page);
 
   const manifest = await (await page.request.get("/data/manifest.json")).json();
@@ -121,13 +126,14 @@ test("English, Chinese, typos, collection names and category filters compose", a
   await page
     .getByRole("textbox", { name: "搜索图标集", exact: true })
     .fill("Lucide");
-  await expect(page.getByTitle(/^Lucide ·/)).toBeVisible();
+  await expect(lucideCollection(page)).toBeVisible();
   expect(
     await page.locator(".collection-list .collection-item").count(),
   ).toBeGreaterThan(0);
   await page.getByRole("button", { name: "清空图标集搜索" }).click();
 
-  await page.getByRole("combobox", { name: "图标分类" }).selectOption("Logos");
+  await page.getByRole("combobox", { name: "图标分类" }).click();
+  await page.getByRole("option", { name: "品牌标志", exact: true }).click();
   await enterQuery(page, "github");
   await expect(cards(page).first()).toBeVisible();
   await waitForCompleteIndex(page);
@@ -232,20 +238,33 @@ test("details show and copy runnable Go, NSGo TSX and original SVG", async ({
   await expect(
     dialog.getByRole("heading", { name: "search", exact: true }),
   ).toBeVisible();
-  await expect(dialog.locator("pre")).toContainText("iconpack.Search()");
-  await expect(dialog.locator("pre")).toContainText(
+  await expect(
+    dialog.getByRole("tabpanel", { name: "Go", exact: true }),
+  ).toBeVisible();
+  await expect(codePreview(dialog)).toContainText("iconpack.Search()");
+  await expect(codePreview(dialog)).toContainText(
     "github.com/ayangweb/nsgo-iconify/icons/lucide",
   );
+  await expect(
+    codePreview(dialog).locator('[style*="--shiki-light"]').first(),
+  ).toBeVisible();
   await dialog.getByRole("button", { name: "复制完整代码" }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain("core.Icon{");
 
-  await dialog.getByRole("tab", { name: "TSX", exact: true }).click();
-  await expect(dialog.locator("pre")).toContainText(
+  await dialog.getByRole("tab", { name: "Go", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    dialog.getByRole("tab", { name: "TSX", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  await expect(
+    dialog.getByRole("tabpanel", { name: "TSX", exact: true }),
+  ).toBeVisible();
+  await expect(codePreview(dialog)).toContainText(
     'import { Image } from "nsgo"',
   );
-  await expect(dialog.locator("pre")).toContainText(
+  await expect(codePreview(dialog)).toContainText(
     "./assets/icons/lucide/search.svg",
   );
   await expect(dialog).toContainText(
@@ -257,8 +276,14 @@ test("details show and copy runnable Go, NSGo TSX and original SVG", async ({
     .toContain("<Image");
 
   await dialog.getByRole("tab", { name: "SVG", exact: true }).click();
-  await expect(dialog.locator("pre")).toContainText("<svg");
+  await expect(
+    dialog.getByRole("tabpanel", { name: "SVG", exact: true }),
+  ).toBeVisible();
+  await expect(codePreview(dialog)).toContainText("<svg");
   await dialog.getByRole("button", { name: "复制完整代码" }).click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("<svg");
   const copiedSvg = await page.evaluate(() => navigator.clipboard.readText());
   expect(copiedSvg).toContain("<svg");
   expect(copiedSvg).toContain('viewBox="0 0 24 24"');
@@ -269,9 +294,58 @@ test("details show and copy runnable Go, NSGo TSX and original SVG", async ({
   await dialog.getByRole("slider", { name: "预览尺寸" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(dialog).toContainText("68px");
+  const colors = dialog.getByRole("radiogroup", {
+    name: "图标颜色",
+    exact: true,
+  });
+  await colors.getByRole("radio", { name: "默认颜色", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  const green = colors.getByRole("radio", { name: "颜色 #167c55", exact: true });
+  await expect(green).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(green).toHaveAttribute("aria-checked", "true");
+  await expect(dialog.locator(".icon-preview")).toHaveCSS(
+    "color",
+    "rgb(22, 124, 85)",
+  );
+  await dialog
+    .getByRole("tabpanel", { name: "SVG", exact: true })
+    .getByRole("button")
+    .click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe(copiedSvg);
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(searchIcon(page)).toBeFocused();
+
+  await enterQuery(page, "heart");
+  const heart = page.getByRole("button", {
+    name: "查看 lucide:heart",
+    exact: true,
+  });
+  await heart.click();
+  await expect(
+    dialog.getByRole("heading", { name: "heart", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("tab", { name: "SVG", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  const heartCopy = dialog.getByRole("button", {
+    name: "复制完整代码",
+    exact: true,
+  });
+  await expect(heartCopy).not.toHaveAttribute("data-copied", "true");
+  await heartCopy.click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .not.toBe(copiedSvg);
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("<svg");
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(heart).toBeFocused();
 });
 
 test("grid quick copy uses the selected format without opening details", async ({
@@ -280,7 +354,7 @@ test("grid quick copy uses the selected format without opening details", async (
   await openSearch(page);
   await page
     .locator(".format-switch")
-    .getByRole("button", { name: "SVG", exact: true })
+    .getByRole("radio", { name: "SVG", exact: true })
     .click();
   const searchCard = cards(page).filter({ has: searchIcon(page) });
   await searchCard.hover();
@@ -333,6 +407,93 @@ test("failed quick copy reports the error without claiming success", async ({
     }),
   ).toHaveCount(0);
   await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+
+test("failed detail copies report an error and keep the copy action available", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new DOMException("Clipboard write denied", "NotAllowedError");
+        },
+      },
+    });
+  });
+  await openSearch(page);
+  await searchIcon(page).click();
+  const dialog = page.getByRole("dialog");
+  for (const [index, label] of ["复制完整代码", "复制安装命令"].entries()) {
+    const copy = dialog.getByRole("button", { name: label, exact: true });
+    await copy.click();
+    await expect(
+      page.getByText("无法访问剪贴板，请选中代码手动复制。", { exact: true }),
+    ).toHaveCount(index + 1);
+    await expect(copy).toBeEnabled();
+    await expect(copy).not.toHaveAttribute("data-copied", "true");
+  }
+  await expect(dialog.getByText("已复制", { exact: true })).toHaveCount(0);
+  await expect(codePreview(dialog)).toContainText("iconpack.Search()");
+});
+
+test("shared filters, format choices and tooltips work with the keyboard", async ({
+  page,
+}) => {
+  await openSearch(page);
+  const category = page.getByRole("combobox", {
+    name: "图标分类",
+    exact: true,
+  });
+  await category.focus();
+  await page.keyboard.press("Enter");
+  const options = page.getByRole("listbox");
+  await expect(options).toBeVisible();
+  await expect(
+    options.getByRole("option", { name: "全部分类", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  const nextOption = options.getByRole("option").nth(1);
+  await expect(nextOption).toBeFocused();
+  const nextCategory = await nextOption.innerText();
+  await page.keyboard.press("Enter");
+  await expect(options).not.toBeVisible();
+  await expect(category).toContainText(nextCategory);
+  await expect(category).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(options).toBeVisible();
+  await expect(nextOption).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(
+    options.getByRole("option", { name: "全部分类", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(options).not.toBeVisible();
+  await expect(category).toContainText("全部分类");
+  await expect(category).toBeFocused();
+
+  const format = page.getByRole("radiogroup", {
+    name: "默认复制格式",
+    exact: true,
+  });
+  await format.getByRole("radio", { name: "Go", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  const tsx = format.getByRole("radio", { name: "TSX", exact: true });
+  await expect(tsx).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(tsx).toHaveAttribute("aria-checked", "true");
+  await expect(
+    format.getByRole("radio", { name: "Go", exact: true }),
+  ).toHaveAttribute("aria-checked", "false");
+  await page.keyboard.press("Space");
+  await expect(tsx).toHaveAttribute("aria-checked", "true");
+
+  await page.getByRole("button", { name: "切换明暗主题", exact: true }).focus();
+  const tooltip = page.getByRole("tooltip");
+  await expect(tooltip).toHaveText("切换明暗主题");
+  await page.keyboard.press("Escape");
+  await expect(tooltip).not.toBeVisible();
 });
 
 test("single collection browsing omits repeated collection labels", async ({
@@ -395,7 +556,7 @@ test("language switching updates the workspace and survives reload", async ({
   await expect(
     dialog.getByRole("link", { name: "Attribution", exact: true }),
   ).toBeVisible();
-  await expect(dialog.locator("pre")).toContainText("iconpack.Search()");
+  await expect(codePreview(dialog)).toContainText("iconpack.Search()");
   await dialog
     .getByRole("button", { name: "Close details", exact: true })
     .click();
@@ -457,10 +618,13 @@ test("mobile collection navigation and detail fit without horizontal overflow", 
   const firstNavigation = drawer
     .locator(".workspace-nav")
     .getByRole("button", { name: "全部图标", exact: true });
-  const lastCollection = drawer.locator(".collection-item").last();
+  const closeMenu = drawer.getByRole("button", {
+    name: "关闭菜单",
+    exact: true,
+  });
   await firstNavigation.focus();
   await page.keyboard.press("Shift+Tab");
-  await expect(lastCollection).toBeFocused();
+  await expect(closeMenu).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(firstNavigation).toBeFocused();
   await expect(
@@ -476,7 +640,7 @@ test("mobile collection navigation and detail fit without horizontal overflow", 
   await drawer
     .getByRole("textbox", { name: "搜索图标集", exact: true })
     .fill("Lucide");
-  await drawer.getByTitle(/^Lucide ·/).click();
+  await lucideCollection(drawer).click();
   await expect(drawer).not.toBeVisible();
   await enterQuery(page, "搜索");
   await expect(searchIcon(page)).toBeVisible();
@@ -494,7 +658,7 @@ test("mobile collection navigation and detail fit without horizontal overflow", 
     ),
   ).toBe(true);
   await dialog.getByRole("tab", { name: "TSX", exact: true }).click();
-  await expect(dialog.locator("pre")).toContainText("<Image");
+  await expect(codePreview(dialog)).toContainText("<Image");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,

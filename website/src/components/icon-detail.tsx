@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ComponentProps } from "react";
 import {
   Check,
-  CheckCheck,
   Code2,
-  Copy,
   Download,
   ExternalLink,
   Package,
   ShieldCheck,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { Collection, IconRecord, CodeFormat } from "@/lib/types";
@@ -18,14 +17,30 @@ import { cn } from "@/lib/utils";
 import { svgForPreview } from "@/lib/svg-preview";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
+  DialogHeader,
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { FavoriteButton } from "@/components/animate-ui/favorite-button";
-import { AnimatedPanel } from "@/components/animate-ui/animated-panel";
+import { FavoriteButton } from "@/components/favorite-button";
+import { Badge } from "@/components/ui/badge";
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "@/components/ui/code-block";
+import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Slider } from "@/components/ui/slider";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useHighlightedCode } from "@/hooks/use-highlighted-code";
 
 interface IconDetailProps {
   icon: IconRecord | null;
@@ -34,6 +49,7 @@ interface IconDetailProps {
   favorite: boolean;
   onFavorite: () => void;
   onClose: () => void;
+  onCloseAutoFocus?: ComponentProps<typeof DialogContent>["onCloseAutoFocus"];
   format: CodeFormat;
   onFormatChange: (format: CodeFormat) => void;
   locale?: "zh" | "en";
@@ -59,7 +75,6 @@ const messages = {
     format: "代码格式",
     copyFull: "复制完整代码",
     copied: "已复制",
-    copyCode: "复制代码",
     loading: "图标加载中…",
     install: "在你的 NSGo 项目中安装",
     generate: "在本仓库根目录生成 SVG 资源",
@@ -94,7 +109,6 @@ const messages = {
     format: "Code format",
     copyFull: "Copy full code",
     copied: "Copied",
-    copyCode: "Copy code",
     loading: "Loading icon…",
     install: "Install in your NSGo project",
     generate: "Generate SVG assets from this repository root",
@@ -126,36 +140,6 @@ function externalUrl(url?: string) {
   return url && /^https?:\/\//i.test(url) ? url : undefined;
 }
 
-function CodePreview({ code, label }: { code: string; label: string }) {
-  const parts = code.split(
-    /("(?:[^"\\]|\\.)*"|\b(?:import|from|export|function|return|var|core|style|width|height|SVG|Label|Style|FontSize)\b)/g,
-  );
-  return (
-    <pre
-      className="max-h-[320px] min-h-44 overflow-auto px-4 py-4 font-mono text-xs leading-[1.8] text-foreground/85 selection:bg-primary/20"
-      tabIndex={0}
-      aria-label={label}
-    >
-      <code>
-        {parts.map((part, index) => (
-          <span
-            key={index}
-            className={
-              part.startsWith('"')
-                ? "text-emerald-700 dark:text-emerald-400"
-                : /^(import|from|export|function|return|var)$/.test(part)
-                  ? "text-violet-600 dark:text-violet-400"
-                  : undefined
-            }
-          >
-            {part}
-          </span>
-        ))}
-      </code>
-    </pre>
-  );
-}
-
 export function IconDetail({
   icon,
   collection,
@@ -163,6 +147,7 @@ export function IconDetail({
   favorite,
   onFavorite,
   onClose,
+  onCloseAutoFocus,
   format,
   onFormatChange,
   locale = "zh",
@@ -175,29 +160,6 @@ export function IconDetail({
   );
   const [size, setSize] = useState(64);
   const [color, setColor] = useState("currentColor");
-  const [copied, setCopied] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(null), 1800);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  async function copy(value: string, key: string) {
-    try {
-      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(value);
-      setCopied(`${icon?.id}::${key}`);
-      toast.success(
-        key === "command"
-          ? t.commandCopied
-          : `${key.toUpperCase()} ${t.codeCopied}`,
-        { duration: 1800 },
-      );
-    } catch {
-      toast.error(t.clipboardError);
-    }
-  }
 
   function download() {
     if (!svg || !icon) return;
@@ -213,9 +175,16 @@ export function IconDetail({
 
   const code = icon ? generateCode(icon, format, svg) : "";
   const command = icon ? installationCommand(icon, format) : "";
-  const copiedForIcon = copied?.startsWith(`${icon?.id}::`)
-    ? copied.slice(`${icon?.id}::`.length)
-    : null;
+  // Large SVGs stay selectable as plain text without creating thousands of tokens.
+  const lines = useHighlightedCode(
+    code || t.loading,
+    icon && code.length <= 100_000
+      ? format === "svg"
+        ? "xml"
+        : format
+      : "text",
+  );
+  const clipboardError = () => toast.error(t.clipboardError);
 
   return (
     <Dialog
@@ -224,10 +193,14 @@ export function IconDetail({
         if (!open) onClose();
       }}
     >
-      <DialogContent closeLabel={t.close}>
+      <DialogContent
+        showCloseButton={false}
+        onCloseAutoFocus={onCloseAutoFocus}
+        className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-3xl"
+      >
         {icon && (
           <>
-            <header className="border-b border-border px-5 py-5 sm:px-6">
+            <DialogHeader className="gap-1 border-b px-5 py-5 sm:px-6">
               <DialogTitle className="max-w-[calc(100%-2.5rem)] break-all font-mono text-lg font-semibold tracking-tight">
                 {icon.name}
               </DialogTitle>
@@ -235,7 +208,7 @@ export function IconDetail({
                 {collection?.name ?? icon.prefix}
                 {locale === "zh" && icon.label ? ` · ${icon.label}` : ""}
               </DialogDescription>
-            </header>
+            </DialogHeader>
 
             <div className="grid sm:grid-cols-[224px_minmax(0,1fr)]">
               <section
@@ -252,7 +225,7 @@ export function IconDetail({
                     }
                   >
                     {svg ? undefined : (
-                      <span className="size-16 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />
+                      <Skeleton className="size-16 rounded-xl" />
                     )}
                   </span>
                   <span className="absolute bottom-2.5 right-3 font-mono text-[10px] text-muted-foreground">
@@ -260,45 +233,45 @@ export function IconDetail({
                   </span>
                 </div>
                 <div className="mt-5">
-                  <label
-                    htmlFor="preview-size"
-                    className="mb-2.5 flex justify-between text-[11px] font-medium text-muted-foreground"
-                  >
-                    <span>{t.size}</span>
+                  <div className="mb-3 flex justify-between text-[11px] text-muted-foreground">
+                    <Label htmlFor="preview-size" className="text-[11px]">
+                      {t.size}
+                    </Label>
                     <span className="font-mono">{size}px</span>
-                  </label>
-                  <input
+                  </div>
+                  <Slider
                     id="preview-size"
                     aria-label={t.size}
-                    type="range"
                     min={24}
                     max={112}
                     step={4}
-                    value={size}
-                    onChange={(event) => setSize(Number(event.target.value))}
-                    className="block h-2 w-full cursor-pointer accent-primary"
+                    value={[size]}
+                    onValueChange={([value]) => setSize(value)}
                   />
                 </div>
                 <div className="mt-5 flex items-center justify-between">
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {t.color}
                   </span>
-                  <div className="flex gap-1.5" aria-label={t.colors}>
+                  <ToggleGroup
+                    type="single"
+                    value={color}
+                    onValueChange={(value) => {
+                      if (value) setColor(value);
+                    }}
+                    spacing={1}
+                    aria-label={t.colors}
+                  >
                     {previewColors.map((swatch) => (
-                      <button
-                        type="button"
+                      <ToggleGroupItem
+                        value={swatch}
                         key={swatch}
                         aria-label={
                           swatch === "currentColor"
                             ? t.defaultColor
                             : `${t.color} ${swatch}`
                         }
-                        aria-pressed={color === swatch}
-                        onClick={() => setColor(swatch)}
-                        className={cn(
-                          "flex size-5 items-center justify-center rounded-full border border-border outline-none ring-offset-2 ring-offset-background transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-primary",
-                          color === swatch && "ring-1 ring-primary",
-                        )}
+                        className="size-6 min-w-6 rounded-full border p-0 ring-offset-2 ring-offset-background data-[state=on]:ring-1 data-[state=on]:ring-primary"
                         style={{
                           backgroundColor:
                             swatch === "currentColor"
@@ -310,14 +283,14 @@ export function IconDetail({
                           aria-hidden="true"
                           size={11}
                           className={cn(
-                            "text-white",
+                            "size-3 text-white",
                             swatch === "currentColor" && "dark:text-black",
                             color !== swatch && "invisible",
                           )}
                         />
-                      </button>
+                      </ToggleGroupItem>
                     ))}
-                  </div>
+                  </ToggleGroup>
                 </div>
                 {collection?.palette && (
                   <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
@@ -345,98 +318,107 @@ export function IconDetail({
               </section>
 
               <section className="min-w-0 p-5 sm:p-6" aria-label={t.usage}>
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2 text-xs font-semibold">
-                    <Code2 size={15} className="text-primary" />
-                    {t.start}
-                  </span>
-                  <Tabs
-                    value={format}
-                    onValueChange={(value) =>
-                      onFormatChange(value as CodeFormat)
-                    }
-                  >
+                <Tabs
+                  value={format}
+                  onValueChange={(value) => onFormatChange(value as CodeFormat)}
+                >
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 text-xs font-semibold">
+                      <Code2 size={15} className="text-primary" />
+                      {t.start}
+                    </span>
                     <TabsList aria-label={t.format}>
                       <TabsTrigger value="go">Go</TabsTrigger>
                       <TabsTrigger value="tsx">TSX</TabsTrigger>
                       <TabsTrigger value="svg">SVG</TabsTrigger>
                     </TabsList>
-                  </Tabs>
-                </div>
-                <AnimatedPanel
-                  panelKey={`${icon.id}:${format}`}
-                  className="overflow-hidden rounded-lg border border-border bg-muted/20"
-                >
-                  <div className="flex h-9 items-center justify-between border-b border-border bg-muted/40 px-3.5">
-                    <span className="font-mono text-[10px] text-muted-foreground">
-                      {format === "go"
-                        ? "main.go"
-                        : format === "tsx"
-                          ? "src/App.tsx"
-                          : `${icon.name}.svg`}
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      aria-label={t.copyFull}
-                      className="h-6 gap-1.5 px-2 text-[10px]"
-                      disabled={format === "svg" && !svg}
-                      onClick={() => void copy(code, format)}
-                    >
-                      {copiedForIcon === format ? (
-                        <CheckCheck className="text-primary" />
-                      ) : (
-                        <Copy />
-                      )}{" "}
-                      {copiedForIcon === format ? t.copied : t.copyCode}
-                    </Button>
                   </div>
-                  <CodePreview
-                    code={code || t.loading}
-                    label={`${format.toUpperCase()} ${t.codePreview}`}
-                  />
-                </AnimatedPanel>
-                {command && (
-                  <div className="mt-4">
-                    <p className="mb-2 flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground">
-                      <Package size={12} />
-                      {format === "go" ? t.install : t.generate}
-                    </p>
-                    <div className="flex items-start gap-1 rounded-lg border border-border bg-muted/30 p-3">
-                      <code className="min-w-0 flex-1 break-all font-mono text-[10px] leading-5 text-muted-foreground">
-                        {command}
-                      </code>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={t.copyCommand}
-                        className="size-6 shrink-0 [&_svg]:size-3"
-                        onClick={() => void copy(command, "command")}
+                  <TabsContent value={format} className="min-w-0">
+                    <CodeBlock size="sm">
+                      <CodeBlockHeader>
+                        <CodeBlockTitle className="font-mono">
+                          {format === "go"
+                            ? "main.go"
+                            : format === "tsx"
+                              ? "src/App.tsx"
+                              : `${icon.name}.svg`}
+                        </CodeBlockTitle>
+                        <CodeBlockActions>
+                          <CodeBlockCopyButton
+                            key={`${icon.id}:${format}`}
+                            value={code}
+                            copyLabel={t.copyFull}
+                            copiedLabel={t.copied}
+                            disabled={format === "svg" && !svg}
+                            onCopy={() =>
+                              toast.success(
+                                `${format.toUpperCase()} ${t.codeCopied}`,
+                                { duration: 1800 },
+                              )
+                            }
+                            onCopyError={clipboardError}
+                          />
+                        </CodeBlockActions>
+                      </CodeBlockHeader>
+                      <CodeBlockContent
+                        aria-label={`${format.toUpperCase()} ${t.codePreview}`}
+                        className="max-h-80 min-h-44 selection:bg-primary/20"
                       >
-                        {copiedForIcon === "command" ? (
-                          <Check className="text-primary" />
-                        ) : (
-                          <Copy />
+                        {lines.map((line, index) => (
+                          <CodeBlockLine key={index}>{line}</CodeBlockLine>
+                        ))}
+                      </CodeBlockContent>
+                    </CodeBlock>
+                    {command && (
+                      <div className="mt-4">
+                        <p className="mb-2 flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground">
+                          <Package size={12} />
+                          {format === "go" ? t.install : t.generate}
+                        </p>
+                        <CodeBlock size="sm">
+                          <CodeBlockActions>
+                            <CodeBlockCopyButton
+                              key={`${icon.id}:command:${format}`}
+                              value={command}
+                              copyLabel={t.copyCommand}
+                              copiedLabel={t.copied}
+                              onCopy={() =>
+                                toast.success(t.commandCopied, {
+                                  duration: 1800,
+                                })
+                              }
+                              onCopyError={clipboardError}
+                            />
+                          </CodeBlockActions>
+                          <CodeBlockContent
+                            wrap
+                            aria-label={
+                              format === "go" ? t.install : t.generate
+                            }
+                            className="pr-10 text-[11px] text-muted-foreground"
+                          >
+                            {command}
+                          </CodeBlockContent>
+                        </CodeBlock>
+                        {format === "tsx" && (
+                          <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
+                            {t.tsxLocation}
+                          </p>
                         )}
-                      </Button>
-                    </div>
+                      </div>
+                    )}
                     {format === "tsx" && (
-                      <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
-                        {t.tsxLocation}
+                      <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
+                        {t.tsxColor}
                       </p>
                     )}
-                  </div>
-                )}
-                {format === "tsx" && (
-                  <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
-                    {t.tsxColor}
-                  </p>
-                )}
-                {format === "svg" && (
-                  <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
-                    {t.svgNote}
-                  </p>
-                )}
+                    {format === "svg" && (
+                      <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
+                        {t.svgNote}
+                      </p>
+                    )}
+                  </TabsContent>
+                </Tabs>
               </section>
             </div>
 
@@ -450,9 +432,7 @@ export function IconDetail({
                   <span>by {collection.author.name}</span>
                 )}
                 {collection?.subset && (
-                  <span className="rounded-md bg-amber-500/10 px-1.5 py-0.5 text-amber-700 dark:text-amber-400">
-                    {t.subset}
-                  </span>
+                  <Badge variant="secondary">{t.subset}</Badge>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -502,6 +482,16 @@ export function IconDetail({
                 )}
               </div>
             </footer>
+            <DialogClose asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t.close}
+                className="absolute right-3 top-3"
+              >
+                <X />
+              </Button>
+            </DialogClose>
           </>
         )}
       </DialogContent>
