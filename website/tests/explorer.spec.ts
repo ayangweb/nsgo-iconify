@@ -656,7 +656,7 @@ test("theme choices follow the system live and preserve explicit choices", async
   await page.goto("/?set=lucide&q=search");
   await expect(searchIcon(page)).toBeVisible();
   const theme = page.getByRole("button", { name: "主题", exact: true });
-  await expect(theme.locator("svg")).toHaveClass(/lucide-monitor/);
+  await expect(theme.locator("svg:visible")).toHaveClass(/lucide-monitor/);
   await expect(theme).toHaveText("");
   await expect(page.locator("html")).toHaveClass(/light/);
   await page.emulateMedia({ colorScheme: "dark" });
@@ -686,7 +686,7 @@ test("theme choices follow the system live and preserve explicit choices", async
   await page.getByRole("menuitemradio", { name: "跟随系统", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/light/);
   await page.reload();
-  await expect(theme.locator("svg")).toHaveClass(/lucide-monitor/);
+  await expect(theme.locator("svg:visible")).toHaveClass(/lucide-monitor/);
   await expect(theme).toHaveText("");
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("nsgo-iconify:theme")))

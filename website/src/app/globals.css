@@ -3,6 +3,15 @@
 @import "shadcn/tailwind.css";
 @custom-variant dark (&:is(.dark *));
 
+[data-theme-icon] {
+  display: none;
+}
+:root[data-theme-preference="light"] [data-theme-icon="light"],
+:root[data-theme-preference="dark"] [data-theme-icon="dark"],
+:root:not([data-theme-preference="light"]):not([data-theme-preference="dark"]) [data-theme-icon="system"] {
+  display: block;
+}
+
 :root {
   --background: #fff;
   --foreground: #242729;

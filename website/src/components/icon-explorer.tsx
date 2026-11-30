@@ -30,6 +30,7 @@ import { IconGrid } from "@/components/icon-grid";
 import { IconDetail } from "@/components/icon-detail";
 import { generateCode } from "@/lib/codegen";
 import { normalize } from "@/lib/search";
+import { resolveThemePreference } from "@/lib/theme";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -149,14 +150,7 @@ function SettingsDropdown({
 function ThemeDropdown() {
   const t = useTranslations("Explorer");
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    // next-themes reads stored preferences in the browser; keep hydration stable.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
-  const value = mounted ? theme : "system";
-  const Icon = value === "light" ? Sun : value === "dark" ? Moon : Monitor;
+  const value = resolveThemePreference(theme);
   const label =
     value === "light"
       ? t("themeLight")
@@ -168,8 +162,11 @@ function ThemeDropdown() {
     <SettingsDropdown
       label={t("theme")}
       hint={t("themeHint", { label: t("theme"), theme: label })}
-      icon={<Icon />}
-      disabled={!mounted}
+      icon={<>
+        <Sun data-theme-icon="light" />
+        <Moon data-theme-icon="dark" />
+        <Monitor data-theme-icon="system" />
+      </>}
     >
       <DropdownMenuRadioGroup value={value} onValueChange={setTheme}>
         <DropdownMenuRadioItem value="light">

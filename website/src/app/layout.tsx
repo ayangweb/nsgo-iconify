@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { legacyLocaleScript } from "@/i18n/legacy-locale";
 import { Providers } from "@/components/providers";
+import { themePreferenceScript } from "@/lib/theme";
 import "./globals.css";
 
 const domain =
@@ -52,6 +53,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themePreferenceScript }} />
         <script dangerouslySetInnerHTML={{ __html: legacyLocaleScript }} />
       </head>
       <body>
