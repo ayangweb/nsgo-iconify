@@ -8,28 +8,27 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Box,
+  BookOpen,
   Check,
   ChevronDown,
-  Code2,
   Command,
   GitFork,
   Grid2X2,
   Heart,
-  Layers3,
+  Languages,
   LoaderCircle,
   Menu,
   Moon,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Sun,
   X,
 } from "lucide-react";
-import { motion } from "motion/react";
+import { Dialog as Drawer } from "radix-ui";
+import { toast } from "sonner";
 import { IconCard } from "@/components/icon-card";
 import { IconDetail } from "@/components/icon-detail";
-import { NumberTicker } from "@/components/magicui/number-ticker";
+import { generateCode } from "@/lib/codegen";
 import { Button } from "@/components/ui/button";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useIconSearch } from "@/hooks/use-icon-search";
@@ -43,7 +42,110 @@ import {
 } from "@/lib/types";
 
 const nf = new Intl.NumberFormat("en-US");
-const suggestions = ["搜索", "用户", "箭头", "文件夹", "天气", "heart"];
+type Locale = "zh" | "en";
+const LOCALE_KEY = "nsgo-iconify:locale";
+const messages = {
+  zh: {
+    skip: "跳到图标结果",
+    home: "NSGo Iconify 首页",
+    all: "全部图标",
+    favorites: "我的收藏",
+    navigation: "图标导航",
+    collections: "图标集",
+    filterCollections: "图标集筛选",
+    searchCollections: "搜索图标集",
+    collectionPlaceholder: "查找图标集…",
+    clearCollections: "清空图标集搜索",
+    noCollections: "没有匹配的图标集",
+    closeMenu: "关闭菜单",
+    openMenu: "打开图标集筛选",
+    docs: "文档",
+    github: "GitHub 仓库",
+    theme: "切换明暗主题",
+    search: "搜索图标",
+    searchPlaceholder: "搜索图标，支持中文、英文与图标名称…",
+    clearSearch: "清空搜索",
+    searching: "搜索中",
+    category: "图标分类",
+    allCategories: "全部分类",
+    copyAs: "复制为",
+    format: "默认复制格式",
+    clear: "清空筛选",
+    clearCollection: "清除图标集筛选",
+    subset: "当前展示经 NSGo 验证的兼容子集，不代表上游完整图标集。",
+    source: "查看来源",
+    retry: "重试加载",
+    previewError: "部分图标预览加载失败。",
+    retryPreview: "重试预览",
+    results: "图标结果列表",
+    loading: "正在载入图标",
+    emptyFavorites: "还没有收藏图标",
+    empty: "还没有找到合适的图标",
+    favoriteHint: "点击图标上的爱心，保存常用图标。",
+    emptyHint: "试试更简短的关键词，或清除图标集与分类筛选。",
+    explore: "浏览全部图标",
+    more: "继续加载图标",
+    indexing: "索引加载中",
+    ready: "索引就绪",
+    temporaryFavorites: "收藏保存在当前浏览器",
+    usage: "点击预览 · 悬停复制",
+    clipboardError: "复制失败，请打开详情后选中代码手动复制。",
+    searchError: "部分搜索索引加载失败，请重试。",
+    storageError: "本地存储不可用，收藏仅保留在当前页面。",
+  },
+  en: {
+    skip: "Skip to icons",
+    home: "NSGo Iconify home",
+    all: "All icons",
+    favorites: "Favorites",
+    navigation: "Icon navigation",
+    collections: "Collections",
+    filterCollections: "Filter collections",
+    searchCollections: "Search collections",
+    collectionPlaceholder: "Find a collection…",
+    clearCollections: "Clear collection search",
+    noCollections: "No matching collections",
+    closeMenu: "Close menu",
+    openMenu: "Open collection filters",
+    docs: "Docs",
+    github: "GitHub repository",
+    theme: "Toggle color theme",
+    search: "Search icons",
+    searchPlaceholder: "Search icons by name or keyword…",
+    clearSearch: "Clear search",
+    searching: "Searching",
+    category: "Icon category",
+    allCategories: "All categories",
+    copyAs: "Copy as",
+    format: "Default copy format",
+    clear: "Reset filters",
+    clearCollection: "Clear collection filter",
+    subset:
+      "This is an NSGo-verified compatible subset of the upstream collection.",
+    source: "View source",
+    retry: "Retry loading",
+    previewError: "Some icon previews failed to load.",
+    retryPreview: "Retry previews",
+    results: "Icon results",
+    loading: "Loading icons",
+    emptyFavorites: "No favorites yet",
+    empty: "No icons found",
+    favoriteHint: "Use the heart on an icon to save it here.",
+    emptyHint:
+      "Try a shorter keyword or reset your collection and category filters.",
+    explore: "Browse all icons",
+    more: "Load more icons",
+    indexing: "Loading index",
+    ready: "Index ready",
+    temporaryFavorites: "Favorites stay in this browser",
+    usage: "Click to preview · Hover to copy",
+    clipboardError:
+      "Copy failed. Open the icon details to copy the code manually.",
+    searchError: "Some search indexes failed to load. Please retry.",
+    storageError:
+      "Local storage is unavailable. Favorites will only last for this session.",
+  },
+} as const;
 const categoryLabels: Record<string, string> = {
   "UI 16px / 32px": "界面 · 16/32px",
   "UI 16px": "界面 · 16px",
@@ -62,9 +164,9 @@ const categoryLabels: Record<string, string> = {
   Other: "其他图标",
 };
 
-function Brand({ small = false }: { small?: boolean }) {
+function Brand() {
   return (
-    <span className={`brand ${small ? "brand-small" : ""}`}>
+    <span className="brand">
       <span className="brand-symbol" aria-hidden="true">
         <span />
         <span />
@@ -78,14 +180,14 @@ function Brand({ small = false }: { small?: boolean }) {
   );
 }
 
-function ThemeToggle() {
+function ThemeToggle({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   return (
     <Button
       variant="ghost"
       size="icon"
-      aria-label="切换明暗主题"
-      title="切换明暗主题"
+      aria-label={label}
+      title={label}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <Sun className="theme-sun size-[18px]" />
@@ -95,6 +197,8 @@ function ThemeToggle() {
 }
 
 export function IconExplorer({ manifest }: { manifest: Manifest }) {
+  const [locale, setLocale] = useState<Locale>("zh");
+  const t = messages[locale];
   const [query, setQuery] = useState("");
   const [prefix, setPrefix] = useState("");
   const [category, setCategory] = useState("");
@@ -106,6 +210,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
   const [locationReady, setLocationReady] = useState(false);
   const [columns, setColumns] = useState(7);
   const searchInput = useRef<HTMLInputElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const scrollElement = useRef<HTMLDivElement>(null);
   const {
     favorites,
@@ -158,7 +263,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
   const virtualizer = useVirtualizer({
     count: Math.ceil(results.icons.length / columns),
     getScrollElement: () => scrollElement.current,
-    estimateSize: () => 140,
+    estimateSize: () => 116,
     overscan: 3,
     initialRect: { width: 1000, height: 500 },
   });
@@ -178,12 +283,21 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
       setColumns(
         Math.max(
           2,
-          Math.min(10, Math.floor((entry.contentRect.width + 12) / 124)),
+          Math.min(16, Math.floor((entry.contentRect.width + 8) / 112)),
         ),
       ),
     );
     observer.observe(element);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 821px)");
+    const onChange = () => {
+      if (desktop.matches) setSidebarOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
   }, []);
 
   useEffect(() => {
@@ -234,6 +348,11 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
 
   useEffect(() => {
     let active = true;
+    try {
+      if (localStorage.getItem(LOCALE_KEY) === "en") setLocale("en");
+    } catch {
+      // Language switching still works when storage is unavailable.
+    }
     const params = new URLSearchParams(window.location.search);
     setQuery((params.get("q") || "").slice(0, 160));
     const initialPrefix = params.get("set") || "";
@@ -297,520 +416,480 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
     setSidebarOpen(false);
   };
   const title =
-    view === "favorites"
-      ? "你的灵感收藏夹"
-      : currentCollection?.name || "探索全部图标";
+    view === "favorites" ? t.favorites : currentCollection?.name || t.all;
   const filtered = !!query || !!prefix || !!category;
+  const categoryLabel = (value: string) =>
+    locale === "zh" ? categoryLabels[value] || value : value;
 
-  return (
-    <div className="app-shell">
-      <a className="skip-link" href="#icon-results">
-        跳到图标结果
-      </a>
-      <header className="site-header">
-        <Link
-          href="/"
-          className="brand-link"
-          aria-label="NSGo Iconify 首页"
-          onClick={() => {
-            resetFilters();
-            setView("all");
-          }}
-        >
-          <Brand />
-        </Link>
-        <span className="header-divider" />
-        <span className="header-caption">图标，触手可及。</span>
-        <nav aria-label="主导航" className="header-nav">
+  useEffect(() => {
+    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+  }, [locale]);
+
+  function toggleLocale() {
+    const next = locale === "zh" ? "en" : "zh";
+    setLocale(next);
+    try {
+      localStorage.setItem(LOCALE_KEY, next);
+    } catch {
+      // Persistence is optional; keep the current page usable.
+    }
+  }
+
+  async function copyIcon(icon: IconRecord): Promise<boolean> {
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      const svg = svgs[icon.id];
+      if (format === "svg" && !svg) return false;
+      await navigator.clipboard.writeText(generateCode(icon, format, svg));
+      return true;
+    } catch {
+      toast.error(t.clipboardError);
+      return false;
+    }
+  }
+
+  const sidebarContent = (
+    <>
+      <div className="sidebar-top">
+        <nav aria-label={t.navigation} className="workspace-nav">
           <button
-            onClick={() => changeView("all")}
+            className={`sidebar-main-item ${view === "all" ? "selected" : ""}`}
             aria-current={view === "all" ? "page" : undefined}
-            className={view === "all" ? "nav-item active" : "nav-item"}
-          >
-            探索图标
-          </button>
-          <button
-            onClick={() => changeView("favorites")}
-            aria-current={view === "favorites" ? "page" : undefined}
-            className={view === "favorites" ? "nav-item active" : "nav-item"}
-          >
-            <Heart size={15} />
-            我的收藏
-            {favoritesReady && favorites.size > 0 && (
-              <span className="nav-count">{favorites.size}</span>
-            )}
-          </button>
-        </nav>
-        <div className="header-actions">
-          <a
-            className="docs-link"
-            href="https://github.com/ayangweb/nsgo-iconify#installation-and-usage"
-            target="_blank"
-            rel="noreferrer"
-          >
-            使用文档
-            <ArrowUpRight size={13} />
-          </a>
-          <a
-            href="https://github.com/ayangweb/nsgo-iconify"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-link"
-            aria-label="GitHub 仓库"
-          >
-            <GitFork size={19} />
-          </a>
-          <span className="header-divider" />
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <div className="workspace">
-        {sidebarOpen && (
-          <button
-            className="sidebar-backdrop"
-            aria-label="关闭图标集菜单"
-            onClick={() => setSidebarOpen(false)}
-          />
-        )}
-        <aside
-          className={`sidebar ${sidebarOpen ? "is-open" : ""}`}
-          aria-label="图标集筛选"
-        >
-          <div className="sidebar-heading">
-            <span className="eyebrow">YOUR ICON WORKSPACE</span>
-            <button
-              className="mobile-close"
-              onClick={() => setSidebarOpen(false)}
-              aria-label="关闭菜单"
-            >
-              <X size={19} />
-            </button>
-          </div>
-          <button
-            className={`sidebar-main-item ${view === "all" && !prefix && !category ? "selected" : ""}`}
             onClick={() => {
               changeView("all");
               setPrefix("");
               setCategory("");
             }}
           >
-            <Grid2X2 size={17} />
-            <span>全部图标</span>
-            <span className="sidebar-badge">
-              {Math.floor(manifest.totalIcons / 1000)}k
-            </span>
+            <Grid2X2 size={16} />
+            <span>{t.all}</span>
           </button>
           <button
             className={`sidebar-main-item ${view === "favorites" ? "selected" : ""}`}
+            aria-current={view === "favorites" ? "page" : undefined}
             onClick={() => changeView("favorites")}
           >
-            <Heart size={17} />
-            <span>我的收藏</span>
-            <span className="sidebar-badge">
-              {favoritesReady ? favorites.size : "—"}
-            </span>
+            <Heart size={16} />
+            <span>{t.favorites}</span>
+            {favoritesReady && favorites.size > 0 && (
+              <span className="sidebar-badge">{nf.format(favorites.size)}</span>
+            )}
           </button>
-          <div className="collection-heading">
-            <span>图标集</span>
-            <span>{manifest.collections.length}</span>
+        </nav>
+        <Drawer.Close className="mobile-close" aria-label={t.closeMenu}>
+          <X size={18} />
+        </Drawer.Close>
+      </div>
+      <div className="collection-heading">
+        <span>{t.collections}</span>
+        <span>{manifest.collections.length}</span>
+      </div>
+      <label className="collection-search">
+        <Search size={14} />
+        <input
+          aria-label={t.searchCollections}
+          placeholder={t.collectionPlaceholder}
+          value={collectionQuery}
+          onChange={(event) => setCollectionQuery(event.target.value)}
+        />
+        {collectionQuery && (
+          <button
+            aria-label={t.clearCollections}
+            onClick={() => setCollectionQuery("")}
+          >
+            <X size={13} />
+          </button>
+        )}
+      </label>
+      <div className="collection-list">
+        {collections.length === 0 ? (
+          <p className="collection-empty">{t.noCollections}</p>
+        ) : (
+          collections.map((collection) => (
+            <button
+              key={collection.prefix}
+              title={`${collection.name} · ${nf.format(collection.count)} ${locale === "zh" ? "个图标" : "icons"}${collection.subset ? (locale === "zh" ? " · 兼容子集" : " · compatible subset") : ""}`}
+              className={`collection-item ${prefix === collection.prefix ? "selected" : ""}`}
+              aria-pressed={prefix === collection.prefix}
+              onClick={() =>
+                chooseCollection(
+                  prefix === collection.prefix ? "" : collection.prefix,
+                )
+              }
+            >
+              <span className="collection-name">{collection.name}</span>
+              <span className="collection-count">
+                {nf.format(collection.count)}
+              </span>
+              {prefix === collection.prefix && <Check size={13} />}
+            </button>
+          ))
+        )}
+      </div>
+    </>
+  );
+
+  return (
+    <Drawer.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
+      <div className="app-shell">
+        <a className="skip-link" href="#icon-results">
+          {t.skip}
+        </a>
+        <header className="site-header">
+          <div className="header-brand">
+            <button
+              ref={menuButton}
+              type="button"
+              className="mobile-menu"
+              aria-label={t.openMenu}
+              aria-expanded={sidebarOpen}
+              onClick={() => setSidebarOpen(true)}
+            >
+              <Menu size={19} />
+            </button>
+            <Link
+              href="/"
+              className="brand-link"
+              aria-label={t.home}
+              onClick={() => {
+                resetFilters();
+                setView("all");
+              }}
+            >
+              <Brand />
+            </Link>
           </div>
-          <label className="collection-search">
-            <Search size={14} />
+          <div className="primary-search" role="search" aria-label={t.search}>
+            <Search size={19} strokeWidth={1.8} />
             <input
-              aria-label="搜索图标集"
-              placeholder="查找图标集…"
-              value={collectionQuery}
-              onChange={(event) => setCollectionQuery(event.target.value)}
+              ref={searchInput}
+              type="search"
+              aria-label={t.search}
+              placeholder={t.searchPlaceholder}
+              maxLength={160}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              autoComplete="off"
+              spellCheck={false}
             />
-            {collectionQuery && (
-              <button
-                aria-label="清空图标集搜索"
-                onClick={() => setCollectionQuery("")}
-              >
-                <X size={13} />
-              </button>
+            {results.loading && (
+              <LoaderCircle
+                className="search-spinner"
+                size={16}
+                aria-label={t.searching}
+              />
             )}
-          </label>
-          <div className="collection-list">
-            {collections.length === 0 ? (
-              <p className="collection-empty">没有匹配的图标集</p>
+            {query ? (
+              <button
+                aria-label={t.clearSearch}
+                onClick={() => {
+                  setQuery("");
+                  searchInput.current?.focus();
+                }}
+              >
+                <X size={16} />
+              </button>
             ) : (
-              collections.map((collection) => (
-                <button
-                  key={collection.prefix}
-                  title={`${collection.name} · ${nf.format(collection.count)} 个图标${collection.subset ? " · 兼容子集" : ""}`}
-                  className={`collection-item ${prefix === collection.prefix ? "selected" : ""}`}
-                  onClick={() => chooseCollection(collection.prefix)}
-                >
-                  <span
-                    className={`collection-avatar ${collection.palette ? "colored" : ""}`}
-                  >
-                    {collection.name.slice(0, 1)}
-                  </span>
-                  <span className="collection-name">{collection.name}</span>
-                  <span className="collection-count">
-                    {nf.format(collection.count)}
-                  </span>
-                  {prefix === collection.prefix && <Check size={13} />}
-                </button>
-              ))
+              <kbd>
+                <Command size={11} />K
+              </kbd>
             )}
           </div>
-          <div className="sidebar-footer">
-            <span className="status-dot" />
-            <span>开源图标 · 本地优先</span>
+          <div className="header-actions">
+            <a
+              className="docs-link"
+              aria-label={t.docs}
+              title={t.docs}
+              href="https://github.com/ayangweb/nsgo-iconify#installation-and-usage"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <BookOpen size={15} />
+              <span>{t.docs}</span>
+            </a>
             <a
               href="https://github.com/ayangweb/nsgo-iconify"
               target="_blank"
               rel="noreferrer"
-              aria-label="访问源代码"
+              className="icon-link"
+              aria-label={t.github}
+              title={t.github}
             >
-              <ArrowUpRight size={14} />
+              <GitFork size={18} />
             </a>
-          </div>
-        </aside>
-
-        <main className="main-content">
-          <section className="intro-section" aria-labelledby="page-title">
-            <div className="intro-copy">
-              <div className="intro-kicker">
-                <span className="kicker-line" />
-                SMALL ICONS. BIG POSSIBILITIES.
-              </div>
-              <h1 id="page-title">
-                为下一个灵感，<span>找到图标。</span>
-              </h1>
-              <p>从一个小图标，到一个好作品。为 Go 与 NSGo TSX 而准备。</p>
-              <div className="intro-stats">
-                <span>
-                  <Layers3 size={14} />
-                  <strong>
-                    <NumberTicker value={manifest.collections.length} />
-                  </strong>
-                  个图标集
-                </span>
-                <span className="stat-divider" />
-                <span>
-                  <Box size={14} />
-                  <strong>{nf.format(manifest.totalIcons)}</strong>个图标
-                </span>
-                <span className="availability">
-                  <span className="status-dot" />
-                  随时可用
-                </span>
-              </div>
-            </div>
-            <div className="intro-art" aria-hidden="true">
-              <div className="art-dots" />
-              <div className="art-orbit orbit-one" />
-              <div className="art-tile tile-back">
-                <Command size={36} strokeWidth={1.5} />
-              </div>
-              <div className="art-tile tile-front">
-                <Sparkles size={48} strokeWidth={1.3} />
-              </div>
-              <div className="art-tile tile-side">
-                <Code2 size={27} strokeWidth={1.5} />
-              </div>
-              <span className="art-label">
-                made for your next idea <ArrowUpRight size={12} />
-              </span>
-              <span className="art-cross cross-one">+</span>
-              <span className="art-cross cross-two">+</span>
-            </div>
-          </section>
-
-          <section className="search-section" aria-label="图标搜索">
-            <div className="primary-search">
-              <Search size={22} strokeWidth={1.7} />
-              <input
-                ref={searchInput}
-                type="search"
-                aria-label="搜索图标"
-                placeholder="搜索图标，试试「搜索」「用户」或 arrow…"
-                maxLength={160}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                autoComplete="off"
-                spellCheck={false}
-              />
-              {query ? (
-                <button
-                  aria-label="清空搜索"
-                  onClick={() => {
-                    setQuery("");
-                    searchInput.current?.focus();
-                  }}
-                >
-                  <X size={18} />
-                </button>
-              ) : (
-                <kbd>
-                  <Command size={12} />K
-                </kbd>
-              )}
-              {results.loading && (
-                <LoaderCircle
-                  className="search-spinner"
-                  size={17}
-                  aria-label="搜索中"
-                />
-              )}
-            </div>
-            <div className="search-bottom">
-              <div className="suggestions">
-                <span>试试搜索</span>
-                {suggestions.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    className={query === suggestion ? "active" : ""}
-                    onClick={() => setQuery(suggestion)}
-                  >
-                    {suggestion}
-                  </button>
-                ))}
-              </div>
-              <span className="search-hint">中文语义 · 英文 · 模糊匹配</span>
-            </div>
-          </section>
-
-          <section className="results-section" aria-labelledby="results-title">
-            <div className="results-toolbar">
-              <div className="results-heading">
-                <button
-                  className="mobile-menu"
-                  aria-label="打开图标集筛选"
-                  onClick={() => setSidebarOpen(true)}
-                >
-                  <Menu size={18} />
-                </button>
-                <h2 id="results-title">{title}</h2>
-                <span className="result-number" data-testid="result-count">
-                  {nf.format(results.total)}
-                </span>
-                {results.loading && (
-                  <span className="sr-only" role="status">
-                    正在搜索
-                  </span>
-                )}
-              </div>
-              <div className="result-controls">
-                <label className="category-select">
-                  <SlidersHorizontal size={14} />
-                  <select
-                    aria-label="图标分类"
-                    value={category}
-                    onChange={(event) => {
-                      setCategory(event.target.value);
-                      setPrefix("");
-                    }}
-                  >
-                    <option value="">全部分类</option>
-                    {categories.map((item) => (
-                      <option key={item} value={item}>
-                        {categoryLabels[item] || item}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown size={12} />
-                </label>
-                <div className="format-switch" aria-label="默认复制格式">
-                  {(["go", "tsx", "svg"] as const).map((item) => (
-                    <button
-                      key={item}
-                      aria-pressed={format === item}
-                      onClick={() => setFormat(item)}
-                    >
-                      {item === "go" ? "Go" : item.toUpperCase()}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            {(filtered || currentCollection) && (
-              <div className="active-filters">
-                {prefix && (
-                  <button onClick={() => setPrefix("")}>
-                    {currentCollection?.name || prefix}
-                    <X size={12} />
-                  </button>
-                )}
-                {category && (
-                  <button onClick={() => setCategory("")}>
-                    {categoryLabels[category] || category}
-                    <X size={12} />
-                  </button>
-                )}
-                {query && <span>匹配「{query}」</span>}
-                <button className="clear-filters" onClick={resetFilters}>
-                  清空筛选
-                </button>
-              </div>
-            )}
-            {currentCollection?.subset && (
-              <div className="inline-notice">
-                当前展示经 NSGo 验证的兼容子集，不代表上游完整图标集。
-                <a
-                  href={currentCollection.attribution}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  查看来源 <ArrowUpRight size={12} />
-                </a>
-              </div>
-            )}
-            {favoritesError && (
-              <div className="inline-notice warning" role="status">
-                {favoritesError}
-              </div>
-            )}
-            {results.error && (
-              <div className="inline-notice warning" role="alert">
-                {results.error}
-                <button onClick={results.retry}>重试加载</button>
-              </div>
-            )}
-            {svgError && (
-              <div className="inline-notice warning" role="alert">
-                部分图标预览加载失败。
-                <button onClick={retrySvg}>重试预览</button>
-              </div>
-            )}
-
-            <div
-              className="grid-scroll"
-              ref={scrollElement}
-              id="icon-results"
-              tabIndex={0}
-              aria-label="图标结果列表"
-              aria-busy={results.loading && results.icons.length === 0}
+            <button
+              type="button"
+              className="locale-toggle"
+              onClick={toggleLocale}
+              aria-label={locale === "zh" ? "切换为英文" : "Switch to Chinese"}
+              title={locale === "zh" ? "English" : "简体中文"}
             >
-              {results.icons.length > 0 ? (
-                <motion.div
-                  className="virtual-grid"
-                  initial={false}
-                  animate={{ opacity: results.loading ? 0.65 : 1 }}
-                  transition={{ duration: 0.15 }}
-                  style={{ height: virtualizer.getTotalSize() }}
-                >
-                  {virtualRows.map((row) => (
-                    <div
-                      key={row.key}
-                      className="virtual-row"
-                      style={{
-                        transform: `translateY(${row.start}px)`,
-                        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+              <Languages size={16} />
+              <span>{locale === "zh" ? "EN" : "中"}</span>
+            </button>
+            <ThemeToggle label={t.theme} />
+          </div>
+        </header>
+
+        <div className="workspace">
+          <aside
+            className="sidebar desktop-sidebar"
+            aria-label={t.filterCollections}
+          >
+            {sidebarContent}
+          </aside>
+          <main className="main-content">
+            <section
+              className="results-section"
+              aria-labelledby="results-title"
+            >
+              <div className="results-toolbar">
+                <div className="results-heading">
+                  <h1 id="results-title" title={title}>
+                    {title}
+                  </h1>
+                  <span
+                    className="result-number"
+                    data-testid="result-count"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    aria-busy={results.loading || results.indexing}
+                    aria-label={`${nf.format(results.total)} ${locale === "zh" ? "个图标" : "icons"}`}
+                  >
+                    {nf.format(results.total)}
+                  </span>
+                  {view === "favorites" && currentCollection && (
+                    <button
+                      className="scope-filter"
+                      aria-label={`${t.clearCollection}: ${currentCollection.name}`}
+                      onClick={() => setPrefix("")}
+                    >
+                      <span>{currentCollection.name}</span>
+                      <X size={11} />
+                    </button>
+                  )}
+                </div>
+                <div className="result-controls">
+                  {filtered && (
+                    <button className="clear-filters" onClick={resetFilters}>
+                      {t.clear}
+                      <X size={12} />
+                    </button>
+                  )}
+                  <label className="category-select">
+                    <SlidersHorizontal size={14} />
+                    <select
+                      aria-label={t.category}
+                      value={category}
+                      onChange={(event) => {
+                        setCategory(event.target.value);
+                        setPrefix("");
                       }}
                     >
-                      {results.icons
-                        .slice(row.index * columns, (row.index + 1) * columns)
-                        .map((icon) => (
-                          <IconCard
-                            key={icon.id}
-                            icon={icon}
-                            svg={svgs[icon.id]}
-                            favorite={favorites.has(icon.id)}
-                            onFavorite={() => toggle(icon.id)}
-                            onSelect={() => setSelected(icon)}
-                            query={query}
-                          />
-                        ))}
+                      <option value="">{t.allCategories}</option>
+                      {categories.map((item) => (
+                        <option key={item} value={item}>
+                          {categoryLabel(item)}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={12} />
+                  </label>
+                  <div className="copy-format">
+                    <span>{t.copyAs}</span>
+                    <div className="format-switch" aria-label={t.format}>
+                      {(["go", "tsx", "svg"] as const).map((item) => (
+                        <button
+                          key={item}
+                          aria-pressed={format === item}
+                          onClick={() => setFormat(item)}
+                        >
+                          {item === "go" ? "Go" : item.toUpperCase()}
+                        </button>
+                      ))}
                     </div>
-                  ))}
-                </motion.div>
-              ) : results.loading || results.pending ? (
-                <div
-                  className="skeleton-grid"
-                  style={{
-                    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-                  }}
-                  aria-label="正在载入图标"
-                >
-                  {Array.from({ length: columns * 3 }, (_, i) => (
-                    <div className="skeleton-card" key={i}>
-                      <span />
-                      <i />
-                      <i />
-                    </div>
-                  ))}
+                  </div>
                 </div>
-              ) : (
-                <div className="empty-state">
-                  <span className="empty-icon">
-                    {view === "favorites" ? (
-                      <Heart size={30} strokeWidth={1.3} />
-                    ) : (
-                      <Search size={30} strokeWidth={1.3} />
-                    )}
-                  </span>
-                  <h3>
-                    {view === "favorites" && favorites.size === 0
-                      ? "把喜欢的图标，留在这里"
-                      : "还没有找到合适的图标"}
-                  </h3>
-                  <p>
-                    {view === "favorites" && favorites.size === 0
-                      ? "点击图标右上角的爱心，创建属于你的灵感收藏。"
-                      : "试试更简短的关键词，或清除图标集与分类筛选。"}
-                  </p>
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      resetFilters();
-                      if (!favorites.size) setView("all");
-                    }}
+              </div>
+
+              {currentCollection?.subset && (
+                <div className="inline-notice">
+                  {t.subset}
+                  <a
+                    href={currentCollection.attribution}
+                    target="_blank"
+                    rel="noreferrer"
                   >
-                    {view === "favorites" && !favorites.size
-                      ? "去发现图标"
-                      : "清空筛选"}
-                    <ArrowRight size={14} />
-                  </Button>
+                    {t.source}
+                    <ArrowUpRight size={12} />
+                  </a>
                 </div>
               )}
-              {results.hasMore && !results.loading && (
-                <button className="load-more" onClick={results.loadMore}>
-                  继续加载图标
-                  <ArrowDown size={14} />
-                </button>
+              {favoritesError && (
+                <div className="inline-notice warning" role="status">
+                  {locale === "zh" ? favoritesError : t.storageError}
+                </div>
               )}
-            </div>
-            <footer className="results-footer">
-              <span className="index-status" role="status">
-                {results.indexing ? (
-                  <>
-                    <LoaderCircle size={12} className="animate-spin" />
-                    索引加载中 {Math.round(results.progress * 100)}%
-                  </>
+              {results.error && (
+                <div className="inline-notice warning" role="alert">
+                  {locale === "zh" ? results.error : t.searchError}
+                  <button onClick={results.retry}>{t.retry}</button>
+                </div>
+              )}
+              {svgError && (
+                <div className="inline-notice warning" role="alert">
+                  {t.previewError}
+                  <button onClick={retrySvg}>{t.retryPreview}</button>
+                </div>
+              )}
+
+              <div
+                className="grid-scroll"
+                ref={scrollElement}
+                id="icon-results"
+                tabIndex={0}
+                aria-label={t.results}
+                aria-busy={results.loading && results.icons.length === 0}
+              >
+                {results.icons.length > 0 ? (
+                  <div
+                    className="virtual-grid"
+                    style={{ height: virtualizer.getTotalSize() }}
+                  >
+                    {virtualRows.map((row) => (
+                      <div
+                        key={row.key}
+                        className="virtual-row"
+                        style={{
+                          transform: `translateY(${row.start}px)`,
+                          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                        }}
+                      >
+                        {results.icons
+                          .slice(row.index * columns, (row.index + 1) * columns)
+                          .map((icon) => (
+                            <IconCard
+                              key={icon.id}
+                              icon={icon}
+                              svg={svgs[icon.id]}
+                              favorite={favorites.has(icon.id)}
+                              onFavorite={() => toggle(icon.id)}
+                              onSelect={() => setSelected(icon)}
+                              onCopy={() => copyIcon(icon)}
+                              query={query}
+                              locale={locale}
+                              showCollection={!prefix}
+                              format={format}
+                            />
+                          ))}
+                      </div>
+                    ))}
+                  </div>
+                ) : results.loading || results.pending ? (
+                  <div
+                    className="skeleton-grid"
+                    style={{
+                      gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                    }}
+                    aria-label={t.loading}
+                  >
+                    {Array.from({ length: columns * 5 }, (_, i) => (
+                      <div className="skeleton-card" key={i}>
+                        <span />
+                        <i />
+                      </div>
+                    ))}
+                  </div>
                 ) : (
-                  <>
-                    <span className="status-dot" />
-                    {query ? "已完成本地搜索" : "为你的下一个作品，寻找灵感"}
-                  </>
+                  <div className="empty-state">
+                    <span className="empty-icon">
+                      {view === "favorites" ? (
+                        <Heart size={28} strokeWidth={1.4} />
+                      ) : (
+                        <Search size={28} strokeWidth={1.4} />
+                      )}
+                    </span>
+                    <h2>
+                      {view === "favorites" && favorites.size === 0
+                        ? t.emptyFavorites
+                        : t.empty}
+                    </h2>
+                    <p>
+                      {view === "favorites" && favorites.size === 0
+                        ? t.favoriteHint
+                        : t.emptyHint}
+                    </p>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        resetFilters();
+                        if (!favorites.size) setView("all");
+                      }}
+                    >
+                      {view === "favorites" && !favorites.size
+                        ? t.explore
+                        : t.clear}
+                      <ArrowRight size={14} />
+                    </Button>
+                  </div>
                 )}
-              </span>
-              <span className="footer-tip">
-                {view === "favorites"
-                  ? "收藏保存在当前浏览器"
-                  : "点击图标，预览并复制代码"}
-                <span>↵</span>
-              </span>
-            </footer>
-          </section>
-        </main>
+                {results.hasMore && !results.loading && (
+                  <button className="load-more" onClick={results.loadMore}>
+                    {t.more}
+                    <ArrowDown size={14} />
+                  </button>
+                )}
+              </div>
+              <footer className="results-footer">
+                <span className="index-status" role="status">
+                  {results.indexing ? (
+                    <>
+                      <LoaderCircle size={11} className="animate-spin" />
+                      {t.indexing} {Math.round(results.progress * 100)}%
+                    </>
+                  ) : (
+                    <>
+                      <Check size={11} />
+                      {t.ready}
+                    </>
+                  )}
+                </span>
+                <span className="footer-tip">
+                  {view === "favorites" ? t.temporaryFavorites : t.usage}
+                </span>
+              </footer>
+            </section>
+          </main>
+        </div>
+        <IconDetail
+          icon={selected}
+          collection={selected ? collectionMap.get(selected.prefix) : undefined}
+          svg={selected ? svgs[selected.id] : undefined}
+          favorite={!!selected && favorites.has(selected.id)}
+          onFavorite={() => {
+            if (selected) toggle(selected.id);
+          }}
+          onClose={() => setSelected(null)}
+          format={format}
+          onFormatChange={setFormat}
+          locale={locale}
+        />
       </div>
-      <IconDetail
-        icon={selected}
-        collection={selected ? collectionMap.get(selected.prefix) : undefined}
-        svg={selected ? svgs[selected.id] : undefined}
-        favorite={!!selected && favorites.has(selected.id)}
-        onFavorite={() => {
-          if (selected) toggle(selected.id);
-        }}
-        onClose={() => setSelected(null)}
-        format={format}
-        onFormatChange={setFormat}
-      />
-    </div>
+      <Drawer.Portal>
+        <Drawer.Overlay className="sidebar-backdrop" />
+        <Drawer.Content
+          className="sidebar mobile-sidebar"
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            menuButton.current?.focus();
+          }}
+        >
+          <Drawer.Title className="sr-only">{t.filterCollections}</Drawer.Title>
+          {sidebarContent}
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
   );
 }

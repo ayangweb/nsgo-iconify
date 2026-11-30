@@ -34,11 +34,10 @@ test("real collection data renders in a bounded virtual grid", async ({
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await expect(page).toHaveTitle(/NSGo Iconify/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "找到图标",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("全部图标");
   await expect(cards(page).first()).toBeVisible();
   await expect(
     cards(page).first().locator(".icon-preview > svg"),
@@ -52,6 +51,27 @@ test("real collection data renders in a bounded virtual grid", async ({
     manifest.totalIcons.toLocaleString("en-US"),
   );
   expect(await cards(page).count()).toBeLessThan(160);
+
+  const grid = page.locator("#icon-results");
+  const gridBounds = await grid.boundingBox();
+  expect(gridBounds).not.toBeNull();
+  expect(gridBounds!.y).toBeLessThan(160);
+  await expect
+    .poll(() =>
+      grid.evaluate((element) => {
+        const viewport = element.getBoundingClientRect();
+        return [...element.querySelectorAll(".icon-card")].filter((card) => {
+          const bounds = card.getBoundingClientRect();
+          return (
+            bounds.top >= viewport.top &&
+            bounds.bottom <= Math.min(viewport.bottom, window.innerHeight) &&
+            bounds.left >= viewport.left &&
+            bounds.right <= viewport.right
+          );
+        }).length;
+      }),
+    )
+    .toBeGreaterThan(45);
 
   const firstName = await cards(page)
     .first()
@@ -154,11 +174,11 @@ test("favorites survive search, view changes and reload, and support quick remov
     .getByRole("button", { name: "收藏 lucide:heart", exact: true })
     .click();
   await page
-    .locator(".header-nav")
+    .locator(".workspace-nav")
     .getByRole("button", { name: /我的收藏/ })
     .click();
   await expect(
-    page.getByRole("heading", { name: "你的灵感收藏夹" }),
+    page.getByRole("heading", { name: "我的收藏", exact: true }),
   ).toBeVisible();
   await expect(page.getByTestId("result-count")).toHaveText("1");
   await enterQuery(page, "search");
@@ -175,7 +195,7 @@ test("favorites survive search, view changes and reload, and support quick remov
 
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "你的灵感收藏夹" }),
+    page.getByRole("heading", { name: "我的收藏", exact: true }),
   ).toBeVisible();
   await expect(searchIcon(page)).toBeVisible();
   await expect(
@@ -194,9 +214,7 @@ test("favorites survive search, view changes and reload, and support quick remov
   await page
     .getByRole("button", { name: "取消收藏 lucide:heart", exact: true })
     .click();
-  await expect(
-    page.getByText("把喜欢的图标，留在这里", { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText("还没有收藏图标", { exact: true })).toBeVisible();
   await expect
     .poll(() =>
       page.evaluate((key) => localStorage.getItem(key), FAVORITES_KEY),
@@ -256,6 +274,152 @@ test("details show and copy runnable Go, NSGo TSX and original SVG", async ({
   await expect(searchIcon(page)).toBeFocused();
 });
 
+test("grid quick copy uses the selected format without opening details", async ({
+  page,
+}) => {
+  await openSearch(page);
+  await page
+    .locator(".format-switch")
+    .getByRole("button", { name: "SVG", exact: true })
+    .click();
+  const searchCard = cards(page).filter({ has: searchIcon(page) });
+  await searchCard.hover();
+  await searchCard
+    .getByRole("button", { name: "复制 SVG 代码 lucide:search", exact: true })
+    .click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain('viewBox="0 0 24 24"');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain("<svg");
+  await expect(
+    searchCard.getByRole("button", {
+      name: "已复制 lucide:search",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+
+test("failed quick copy reports the error without claiming success", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new DOMException("Clipboard write denied", "NotAllowedError");
+        },
+      },
+    });
+  });
+  await openSearch(page);
+  const searchCard = cards(page).filter({ has: searchIcon(page) });
+  await searchCard.hover();
+  const copy = searchCard.getByRole("button", {
+    name: "复制 Go 代码 lucide:search",
+    exact: true,
+  });
+  await copy.click();
+  await expect(
+    page.getByText("复制失败，请打开详情后选中代码手动复制。", { exact: true }),
+  ).toBeVisible();
+  await expect(copy).toBeEnabled();
+  await expect(
+    searchCard.getByRole("button", {
+      name: "已复制 lucide:search",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+
+test("single collection browsing omits repeated collection labels", async ({
+  page,
+}) => {
+  await openSearch(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lucide");
+  const searchCard = cards(page).filter({ has: searchIcon(page) });
+  await expect(searchCard.getByText("lucide", { exact: true })).toHaveCount(0);
+
+  await page
+    .locator(".workspace-nav")
+    .getByRole("button", { name: /^全部图标/ })
+    .click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("set"))
+    .toBeNull();
+  await expect(searchCard.getByText("lucide", { exact: true })).toBeVisible();
+});
+
+test("language switching updates the workspace and survives reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("全部图标");
+  await page.getByRole("button", { name: "切换为英文", exact: true }).click();
+  const englishSearch = page.getByRole("searchbox", {
+    name: "Search icons",
+    exact: true,
+  });
+  await expect(englishSearch).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("All icons");
+  await englishSearch.fill("lucide:search");
+  await expect(
+    page.getByRole("button", { name: "View lucide:search", exact: true }),
+  ).toBeVisible();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("q"))
+    .toBe("lucide:search");
+
+  await page.reload();
+  await expect(englishSearch).toHaveValue("lucide:search");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("All icons");
+  await page
+    .getByRole("button", { name: "View lucide:search", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("heading", { name: "search", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("slider", { name: "Preview size", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "Copy full code", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "License", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "Attribution", exact: true }),
+  ).toBeVisible();
+  await expect(dialog.locator("pre")).toContainText("iconpack.Search()");
+  await dialog
+    .getByRole("button", { name: "Close details", exact: true })
+    .click();
+  await expect(dialog).not.toBeVisible();
+  await page
+    .getByRole("button", { name: "Switch to Chinese", exact: true })
+    .click();
+  await expect(
+    page.getByRole("searchbox", { name: "搜索图标", exact: true }),
+  ).toHaveValue("lucide:search");
+  await expect(searchIcon(page)).toBeVisible();
+  await searchIcon(page).click();
+  await expect(
+    dialog.getByRole("slider", { name: "预览尺寸", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "复制完整代码", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "许可证", exact: true }),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "关闭详情", exact: true }).click();
+});
+
 test("keyboard search and a persistent dark theme work", async ({ page }) => {
   await page.goto("/");
   await expect(cards(page).first()).toBeVisible();
@@ -268,6 +432,10 @@ test("keyboard search and a persistent dark theme work", async ({ page }) => {
   await expect(page).toHaveURL(/q=lucide%3Asearch/);
   await page.getByRole("button", { name: "切换明暗主题", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator(".primary-search")).toHaveCSS(
+    "background-color",
+    "rgb(36, 39, 42)",
+  );
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(searchIcon(page)).toBeVisible();
@@ -279,15 +447,37 @@ test("mobile collection navigation and detail fit without horizontal overflow", 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(cards(page).first()).toBeVisible();
-  await page.getByRole("button", { name: "打开图标集筛选" }).click();
+  const collectionMenu = page.getByRole("button", { name: "打开图标集筛选" });
+  await collectionMenu.click();
+  const drawer = page.getByRole("dialog", { name: "图标集筛选", exact: true });
+  await expect(drawer).toBeVisible();
+  const drawerBounds = await drawer.boundingBox();
+  expect(drawerBounds!.width).toBeGreaterThan(260);
+  expect(drawerBounds!.width).toBeLessThan(390);
+  const firstNavigation = drawer
+    .locator(".workspace-nav")
+    .getByRole("button", { name: "全部图标", exact: true });
+  const lastCollection = drawer.locator(".collection-item").last();
+  await firstNavigation.focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(lastCollection).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(firstNavigation).toBeFocused();
   await expect(
-    page.getByRole("textbox", { name: "搜索图标集", exact: true }),
+    drawer.getByRole("textbox", { name: "搜索图标集", exact: true }),
   ).toBeVisible();
-  await page
+  await page.keyboard.press("Escape");
+  await expect(drawer).not.toBeVisible();
+  await expect(collectionMenu).toBeFocused();
+  await collectionMenu.click();
+  await expect(
+    drawer.getByRole("textbox", { name: "搜索图标集", exact: true }),
+  ).toBeVisible();
+  await drawer
     .getByRole("textbox", { name: "搜索图标集", exact: true })
     .fill("Lucide");
-  await page.getByTitle(/^Lucide ·/).click();
-  await expect(page.locator(".sidebar")).not.toBeVisible();
+  await drawer.getByTitle(/^Lucide ·/).click();
+  await expect(drawer).not.toBeVisible();
   await enterQuery(page, "搜索");
   await expect(searchIcon(page)).toBeVisible();
   expect(
@@ -345,7 +535,8 @@ test("desktop, dark and mobile visual QA captures", async ({
     if (
       message.type() === "error" &&
       /hydrat|server.rendered|didn.t match/i.test(message.text())
-    ) errors.push(message.text());
+    )
+      errors.push(message.text());
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

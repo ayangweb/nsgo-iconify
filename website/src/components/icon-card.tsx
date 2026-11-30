@@ -1,7 +1,8 @@
 "use client";
 
-import { memo, useId, useMemo } from "react";
-import type { IconRecord } from "@/lib/types";
+import { memo, useEffect, useId, useMemo, useState } from "react";
+import { Check, Copy } from "lucide-react";
+import type { CodeFormat, IconRecord } from "@/lib/types";
 import { FavoriteButton } from "@/components/animate-ui/favorite-button";
 import { svgForPreview } from "@/lib/svg-preview";
 import { highlightParts } from "@/lib/search";
@@ -13,6 +14,10 @@ interface IconCardProps {
   onFavorite: () => void;
   onSelect: () => void;
   query?: string;
+  locale?: "zh" | "en";
+  showCollection?: boolean;
+  format?: CodeFormat;
+  onCopy?: () => Promise<boolean>;
 }
 
 function HighlightName({ text, query }: { text: string; query?: string }) {
@@ -39,6 +44,10 @@ export const IconCard = memo(function IconCard({
   onFavorite,
   onSelect,
   query,
+  locale = "zh",
+  showCollection = true,
+  format = "go",
+  onCopy,
 }: IconCardProps) {
   const instance = useId();
   const preview = useMemo(
@@ -49,41 +58,86 @@ export const IconCard = memo(function IconCard({
     !!query &&
     /[\u4e00-\u9fff]/.test(query) &&
     highlightParts(icon.label, query).some((part) => part.match);
+  const [copied, setCopied] = useState<{
+    id: string;
+    format: CodeFormat;
+    at: number;
+  } | null>(null);
+  const [copying, setCopying] = useState(false);
+  const isCopied = copied?.id === icon.id && copied.format === format;
+  const formatLabel = format === "go" ? "Go" : format.toUpperCase();
+  const copyLabel = isCopied
+    ? `${locale === "zh" ? "已复制" : "Copied"} ${icon.id}`
+    : locale === "zh"
+      ? `复制 ${formatLabel} 代码 ${icon.id}`
+      : `Copy ${formatLabel} code for ${icon.id}`;
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(null), 1800);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  async function copy() {
+    if (!onCopy || copying) return;
+    setCopying(true);
+    try {
+      if (await onCopy()) setCopied({ id: icon.id, format, at: Date.now() });
+    } finally {
+      setCopying(false);
+    }
+  }
+
   return (
-    <article className="icon-card group relative h-32 overflow-hidden rounded-xl border border-border bg-card transition-[border-color,background-color,box-shadow] duration-150 hover:border-primary/40 hover:bg-primary/[0.025] hover:shadow-[0_4px_16px_-10px_rgba(22,124,85,0.3)] focus-within:border-primary/60">
+    <article className="icon-card group relative h-[108px] min-w-0 overflow-hidden rounded-lg transition-colors duration-150 hover:bg-muted/70 focus-within:bg-muted/70">
       <button
         type="button"
-        aria-label={`查看 ${icon.id}`}
+        aria-label={`${locale === "zh" ? "查看" : "View"} ${icon.id}`}
+        title={icon.id}
         onClick={onSelect}
-        className="flex size-full flex-col items-center justify-center gap-3 px-2 pb-3 pt-5 text-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50"
+        className="flex size-full flex-col items-center justify-end gap-2 rounded-lg px-2 pb-2 pt-7 text-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
       >
         <span
           aria-hidden="true"
-          className="icon-preview flex size-9 items-center justify-center text-foreground transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:scale-110 motion-reduce:transform-none [&>svg]:h-full [&>svg]:w-full"
+          className="icon-preview flex size-8 shrink-0 items-center justify-center text-foreground [&>svg]:h-full [&>svg]:w-full"
           dangerouslySetInnerHTML={preview ? { __html: preview } : undefined}
         >
           {svg ? undefined : (
             <span className="size-6 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
           )}
         </span>
-        <span className="block w-full min-w-0">
-          <span className="block truncate text-[11px] font-medium leading-4 text-foreground">
+        <span className="block h-[30px] w-full min-w-0 shrink-0">
+          <span className="block truncate text-[11px] leading-4 text-foreground/85">
             <HighlightName text={icon.name} query={query} />
           </span>
-          <span className="mt-0.5 block truncate text-[10px] leading-3.5 text-muted-foreground">
-            {chineseMatch ? (
-              <HighlightName text={icon.label} query={query} />
-            ) : (
-              icon.prefix
-            )}
-          </span>
+          {(chineseMatch || showCollection) && (
+            <span className="block truncate text-[10px] leading-3.5 text-muted-foreground">
+              {chineseMatch ? (
+                <HighlightName text={icon.label} query={query} />
+              ) : (
+                icon.prefix
+              )}
+            </span>
+          )}
         </span>
       </button>
+      {onCopy && (
+        <button
+          type="button"
+          aria-label={copyLabel}
+          title={copyLabel}
+          disabled={copying || (format === "svg" && !svg)}
+          onClick={() => void copy()}
+          className={`absolute left-1 top-1 inline-flex size-6 items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,opacity,background-color] hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-wait disabled:opacity-40 ${isCopied ? "text-primary" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"}`}
+        >
+          {isCopied ? <Check size={13} /> : <Copy size={13} />}
+        </button>
+      )}
       <FavoriteButton
         active={favorite}
         onToggle={onFavorite}
-        label={`${favorite ? "取消收藏" : "收藏"} ${icon.id}`}
-        className={`absolute right-1 top-1 size-7 bg-card/80 backdrop-blur-sm ${favorite ? "" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"}`}
+        label={`${locale === "zh" ? (favorite ? "取消收藏" : "收藏") : favorite ? "Unfavorite" : "Favorite"} ${icon.id}`}
+        className={`absolute right-1 top-1 size-6 rounded-md ${favorite ? "" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"}`}
       />
     </article>
   );

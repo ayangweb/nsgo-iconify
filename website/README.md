@@ -33,11 +33,18 @@ pnpm start
 - 搜索英文名称、Go 访问器、`lucide:search` 等标识符、中文同义词和拼写近似词。
 - 组合图标集、分类、搜索词及收藏视图；匹配内容高亮，筛选状态同步到 URL。
 - 使用浏览器 `localStorage` 保存收藏，支持刷新恢复、多个标签页同步和快速取消收藏，无需账号。
-- 详情内切换 Go、NSGo TSX、原始 SVG，预览、复制完整代码或下载 SVG。
-- 明暗主题、移动端图标集导航、键盘搜索快捷键及可访问的详情对话框。
+- 按当前 Go、NSGo TSX 或 SVG 格式从图标卡片快捷复制，或打开详情调整预览、复制完整代码、下载原始 SVG。
+- 中英文界面切换、明暗主题及刷新恢复；界面语言与搜索语言相互独立。
+- 移动端 Radix 图标集抽屉、键盘搜索快捷键及可访问的详情对话框。
 - 轻量悬停、收藏、弹层和操作反馈动画，遵循 `prefers-reduced-motion`。
 
 试试 `搜索`、`用户设置`、`serach`、`SearchOutlined` 或 `lucide:search`。按 `⌘K` / `Ctrl+K` 聚焦搜索框。
+
+## 界面布局
+
+顶部保留紧凑且固定的搜索入口与文档、语言、主题操作。全部图标、收藏和图标集统一放在侧栏；移动端通过支持焦点管理、Esc 关闭和返回触发按钮的抽屉访问。结果区只展示当前范围、结果数量、分类和复制格式，删除宣传横幅、重复统计与装饰区域。
+
+图标使用高密度虚拟网格，平时不显示卡片边框，悬停或键盘聚焦时展示操作反馈。跨集合浏览显示所属集合，选定集合后省去重复前缀；收藏与快捷复制在触屏上保持可见。设计参考 [Lucide 的图标浏览](https://lucide.dev/icons/)和开源 [Icônes](https://github.com/antfu-collective/icones) 的搜索优先与紧凑浏览思路。
 
 ## 技术栈
 
@@ -48,10 +55,9 @@ pnpm start
 | 样式       | Tailwind CSS 4                                                           |
 | 基础组件   | 本地 shadcn/ui 风格源码、Radix UI 可访问性原语                           |
 | 交互动画   | 实际使用 `@animate-ui/react` 按钮原语、Motion 14                         |
-| 特色动画   | 按需改编 Magic UI Number Ticker                                          |
 | 大列表     | TanStack Virtual 虚拟网格                                                |
 | 搜索       | Web Worker、倒排索引、中文语义映射、有界 Damerau–Levenshtein 模糊匹配    |
-| 收藏与主题 | 本地存储、next-themes                                                    |
+| 偏好与收藏 | `localStorage` 保存语言与收藏，next-themes 保存主题                       |
 | 质量检查   | ESLint、Vitest、Playwright                                               |
 
 组件来源与相关许可见 [COMPONENTS.md](./COMPONENTS.md)。没有同时引入多个职责重叠的完整动画组件库。
