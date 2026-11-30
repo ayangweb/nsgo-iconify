@@ -13,7 +13,7 @@ import {
 import { toast } from "sonner";
 import type { Collection, IconRecord, CodeFormat } from "@/lib/types";
 import { generateCode, installationCommand } from "@/lib/codegen";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { svgForPreview } from "@/lib/svg-preview";
 import {
   Dialog,
@@ -309,10 +309,10 @@ export function IconDetail({
                     SVG
                   </Button>
                   <FavoriteButton
+                    variant="outline"
                     active={favorite}
                     onToggle={onFavorite}
                     label={`${favorite ? t.unfavorite : t.favorite} ${icon.id}`}
-                    className="border border-border bg-background"
                   />
                 </div>
               </section>
@@ -487,7 +487,7 @@ export function IconDetail({
                 variant="ghost"
                 size="icon-sm"
                 aria-label={t.close}
-                className="absolute right-3 top-3"
+                className="absolute right-4 top-4 bg-secondary"
               >
                 <X />
               </Button>

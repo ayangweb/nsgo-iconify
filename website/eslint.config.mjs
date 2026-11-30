@@ -5,6 +5,18 @@ import nextTypeScript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
+  {
+    files: ["src/**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXAttribute[name.name='className'] TemplateLiteral",
+          message: "Use cn(...) arguments instead of template strings.",
+        },
+      ],
+    },
+  },
   globalIgnores([
     ".next/**",
     "public/data/**",

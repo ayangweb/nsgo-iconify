@@ -2,15 +2,17 @@
 
 import { Heart } from "lucide-react";
 import { motion } from "motion/react";
+import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
-interface FavoriteButtonProps {
+interface FavoriteButtonProps
+  extends Pick<ComponentProps<typeof Button>, "size" | "variant"> {
   active: boolean;
   onToggle: () => void;
   label: string;
@@ -22,14 +24,16 @@ export function FavoriteButton({
   onToggle,
   label,
   className,
+  size = "icon",
+  variant = "ghost",
 }: FavoriteButtonProps) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
           type="button"
-          variant="ghost"
-          size="icon"
+          variant={variant}
+          size={size}
           aria-label={label}
           aria-pressed={active}
           className={cn(

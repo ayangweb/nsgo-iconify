@@ -54,7 +54,7 @@ make website-start
 | 框架       | Next.js 16.4.6、App Router、React 19                                     |
 | 类型       | TypeScript 7 原生编译器；TypeScript 6 API 兼容层供 Next.js / ESLint 使用 |
 | 样式       | Tailwind CSS 4                                                           |
-| 基础组件   | shadcn/ui 官方 `radix-nova` registry 源码、Radix UI 可访问性原语         |
+| 基础组件   | shadcn/ui 官方 `radix-luma` registry 源码、Radix UI 可访问性原语         |
 | 代码预览   | shadcn Code Block、官方 `useHighlightedCode` 与 Shiki                    |
 | 交互动画   | Motion 14，仅补充收藏反馈与内容过渡                                      |
 | 大列表     | TanStack Virtual 虚拟网格                                                |
@@ -62,7 +62,7 @@ make website-start
 | 偏好与收藏 | `localStorage` 保存语言与收藏，next-themes 保存主题                      |
 | 质量检查   | ESLint、Vitest、Playwright                                               |
 
-组件来源、使用规范与相关许可见 [COMPONENTS.md](./COMPONENTS.md)。按钮、输入框、选择器、弹层、提示与代码预览统一复用 shadcn/ui；新增界面时先检查现有组件及官方 registry。
+组件来源、使用规范与相关许可见 [COMPONENTS.md](./COMPONENTS.md)。按钮、输入框、选择器、弹层、提示与代码预览统一复用 shadcn/ui **Luma**；新增或更新组件必须使用 `radix-luma`，不要混用其他 Style。
 
 ## 图标数据与加载方式
 

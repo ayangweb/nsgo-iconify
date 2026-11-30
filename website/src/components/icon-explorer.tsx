@@ -524,7 +524,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
         <span>{t.collections}</span>
         <span>{manifest.collections.length}</span>
       </div>
-      <InputGroup className="collection-search mb-2.5 h-8 shrink-0 bg-background">
+      <InputGroup className="collection-search mb-2.5 shrink-0">
         <InputGroupInput
           aria-label={t.searchCollections}
           placeholder={t.collectionPlaceholder}
@@ -618,7 +618,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
             </Link>
           </div>
           <InputGroup
-            className="primary-search h-10 bg-muted dark:bg-muted focus-within:bg-background dark:focus-within:bg-background"
+            className="primary-search"
             role="search"
             aria-label={t.search}
           >
@@ -1024,7 +1024,7 @@ export function IconExplorer({ manifest }: { manifest: Manifest }) {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="absolute right-3 top-3"
+            className="absolute right-4 top-4 bg-secondary"
             aria-label={t.closeMenu}
           >
             <X />

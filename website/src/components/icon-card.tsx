@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/tooltip";
 import { svgForPreview } from "@/lib/svg-preview";
 import { highlightParts } from "@/lib/search";
+import { cn } from "cn";
 
 interface IconCardProps {
   icon: IconRecord;
@@ -149,7 +150,12 @@ export const IconCard = memo(function IconCard({
               aria-label={copyLabel}
               disabled={copying || (format === "svg" && !svg)}
               onClick={() => void copy()}
-              className={`absolute left-1 top-1 text-muted-foreground hover:bg-background ${isCopied ? "text-primary" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"}`}
+              className={cn(
+                "absolute left-1 top-1 text-muted-foreground hover:bg-background",
+                isCopied
+                  ? "text-primary"
+                  : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100",
+              )}
             >
               {isCopied ? (
                 <Check className="size-3.5" />
@@ -162,10 +168,15 @@ export const IconCard = memo(function IconCard({
         </Tooltip>
       )}
       <FavoriteButton
+        size="icon-xs"
         active={favorite}
         onToggle={onFavorite}
         label={`${locale === "zh" ? (favorite ? "取消收藏" : "收藏") : favorite ? "Unfavorite" : "Favorite"} ${icon.id}`}
-        className={`absolute right-1 top-1 size-6 rounded-md ${favorite ? "" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"}`}
+        className={cn(
+          "absolute right-1 top-1",
+          !favorite &&
+            "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100",
+        )}
       />
     </article>
   );

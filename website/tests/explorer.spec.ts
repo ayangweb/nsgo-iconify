@@ -582,6 +582,7 @@ test("language switching updates the workspace and survives reload", async ({
 });
 
 test("keyboard search and a persistent dark theme work", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(cards(page).first()).toBeVisible();
   await page.keyboard.press("Control+k");
@@ -591,14 +592,23 @@ test("keyboard search and a persistent dark theme work", async ({ page }) => {
   await page.keyboard.type("lucide:search");
   await expect(searchIcon(page)).toBeVisible();
   await expect(page).toHaveURL(/q=lucide%3Asearch/);
+  const searchGroup = page.locator(".primary-search");
+  const lightBackground = await searchGroup.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
   await page.getByRole("button", { name: "切换明暗主题", exact: true }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
-  await expect(page.locator(".primary-search")).toHaveCSS(
+  await expect(searchGroup).not.toHaveCSS("background-color", lightBackground);
+  const darkBackground = await searchGroup.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+  await expect(page.locator(".collection-search")).toHaveCSS(
     "background-color",
-    "rgb(36, 39, 42)",
+    darkBackground,
   );
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(searchGroup).toHaveCSS("background-color", darkBackground);
   await expect(searchIcon(page)).toBeVisible();
 });
 
