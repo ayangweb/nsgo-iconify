@@ -11,10 +11,11 @@ NSGo Iconify 的独立在线图标工作台。浏览仓库中已集成的全部�
 在仓库根目录执行：
 
 ```sh
-cd website
-pnpm install --frozen-lockfile
-pnpm dev
+make website-install
+make website
 ```
+
+`make website`（等同于 `make website-dev`）启动开发服务器。Makefile 会自动在 `website/` 内执行对应的 pnpm 命令；也可以进入该目录直接使用 pnpm。
 
 打开终端提示的本地地址，默认是 `http://127.0.0.1:3000`。
 
@@ -23,8 +24,8 @@ pnpm dev
 生产构建与本地预览：
 
 ```sh
-pnpm build
-pnpm start
+make website-build
+make website-start
 ```
 
 ## 功能
@@ -90,7 +91,7 @@ public/data/<prefix>-license* / attribution*
 如需单独生成数据：
 
 ```sh
-pnpm data
+make website-data
 ```
 
 请保留完整仓库目录结构。只复制 `website/` 而没有相邻的 `icons/` 和 `data/`，无法重新构建数据。正常构建使用已检出的本地文件，不需要访问 Iconify 上游。
@@ -102,6 +103,8 @@ Go 代码来自真实包路径和访问器，使用明确的导入别名，再�
 `core.Icon` 的颜色继承与 TSX 静态图片渲染行为可能不同，具体用法见仓库 [Go / TSX 指南](../README.zh-CN.md)。剪贴板复制需要 HTTPS 或浏览器认可的本地安全上下文。
 
 ## 检查与测试
+
+在仓库根目录执行 `make website-check`，一次运行类型检查、ESLint 和单元 / 集成测试。也可以分别运行 `make website-typecheck`、`make website-lint`、`make website-test`。生产构建完成并安装 Chromium 后，使用 `make website-test-e2e` 运行浏览器测试。
 
 在 `website/` 内执行：
 
