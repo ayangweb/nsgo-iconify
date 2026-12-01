@@ -7,11 +7,9 @@ import {
   Code2,
   Download,
   ExternalLink,
-  Package,
   ShieldCheck,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
 import type { Collection, IconRecord, CodeFormat } from "@/lib/types";
 import { generateCode, installationCommand } from "@/lib/codegen";
 import { cn } from "cn";
@@ -26,22 +24,13 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { DetailCodeBlock } from "@/components/detail-code-block";
 import { FavoriteButton } from "@/components/favorite-button";
 import { Badge } from "@/components/ui/badge";
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockLine,
-  CodeBlockTitle,
-} from "@/components/ui/code-block";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { useHighlightedCode } from "@/hooks/use-highlighted-code";
 import { useSvgData } from "@/hooks/use-svg-data";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
@@ -105,16 +94,6 @@ export function IconDetail({
 
   const code = icon ? generateCode(icon, format, svg) : "";
   const command = icon ? installationCommand(icon, format) : "";
-  // Large SVGs stay selectable as plain text without creating thousands of tokens.
-  const lines = useHighlightedCode(
-    code || t("loading"),
-    icon && code.length <= 100_000
-      ? format === "svg"
-        ? "xml"
-        : format
-      : "text",
-  );
-  const clipboardError = () => toast.error(t("clipboardError"));
 
   return (
     <Dialog
@@ -276,72 +255,34 @@ export function IconDetail({
                     </TabsList>
                   </div>
                   <TabsContent value={format} className="min-w-0">
-                    <CodeBlock size="sm">
-                      <CodeBlockHeader>
-                        <CodeBlockTitle className="font-mono">
-                          {format === "go"
-                            ? "main.go"
-                            : format === "tsx"
-                              ? "src/App.tsx"
-                              : `${icon.name}.svg`}
-                        </CodeBlockTitle>
-                        <CodeBlockActions>
-                          <CodeBlockCopyButton
-                            key={`${icon.id}:${format}`}
-                            value={code}
-                            copyLabel={t("copyFull")}
-                            copiedLabel={t("copied")}
-                            disabled={format === "svg" && !svg}
-                            onCopy={() =>
-                              toast.success(
-                                t("codeCopied", { format: format.toUpperCase() }),
-                                { duration: 1800 },
-                              )
-                            }
-                            onCopyError={clipboardError}
-                          />
-                        </CodeBlockActions>
-                      </CodeBlockHeader>
-                      <CodeBlockContent
-                        aria-label={t("codePreview", { format: format.toUpperCase() })}
-                        className="max-h-80 min-h-44 selection:bg-primary/20"
-                      >
-                        {lines.map((line, index) => (
-                          <CodeBlockLine key={index}>{line}</CodeBlockLine>
-                        ))}
-                      </CodeBlockContent>
-                    </CodeBlock>
+                    <DetailCodeBlock
+                      key={`${icon.id}:${format}`}
+                      title={
+                        format === "go"
+                          ? "main.go"
+                          : format === "tsx"
+                            ? "src/App.tsx"
+                            : `${icon.name}.svg`
+                      }
+                      value={code}
+                      language={format === "svg" ? "xml" : format}
+                      label={t("codePreview", { format: format.toUpperCase() })}
+                      copyLabel={t("copyFull")}
+                      copyMessage={t("codeCopied", { format: format.toUpperCase() })}
+                      disabled={format === "svg" && !svg}
+                      contentClassName="min-h-44"
+                    />
                     {command && (
                       <div className="mt-4">
-                        <p className="mb-2 flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground">
-                          <Package size={12} />
-                          {format === "go" ? t("install") : t("generate")}
-                        </p>
-                        <CodeBlock size="sm">
-                          <CodeBlockActions>
-                            <CodeBlockCopyButton
-                              key={`${icon.id}:command:${format}`}
-                              value={command}
-                              copyLabel={t("copyCommand")}
-                              copiedLabel={t("copied")}
-                              onCopy={() =>
-                                toast.success(t("commandCopied"), {
-                                  duration: 1800,
-                                })
-                              }
-                              onCopyError={clipboardError}
-                            />
-                          </CodeBlockActions>
-                          <CodeBlockContent
-                            wrap
-                            aria-label={
-                              format === "go" ? t("install") : t("generate")
-                            }
-                            className="pr-10 text-[11px] text-muted-foreground"
-                          >
-                            {command}
-                          </CodeBlockContent>
-                        </CodeBlock>
+                        <DetailCodeBlock
+                          key={`${icon.id}:command:${format}`}
+                          title={format === "go" ? t("install") : t("generate")}
+                          value={command}
+                          language="shell"
+                          label={format === "go" ? t("install") : t("generate")}
+                          copyLabel={t("copyCommand")}
+                          copyMessage={t("commandCopied")}
+                        />
                         {format === "tsx" && (
                           <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
                             {t("tsxLocation")}

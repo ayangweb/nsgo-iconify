@@ -293,10 +293,24 @@ test("details show and copy runnable Go, NSGo TSX and original SVG", async ({
   await expect(
     codePreview(dialog).locator('[style*="--shiki-light"]').first(),
   ).toBeVisible();
+  const commandBlock = dialog.locator('[data-slot="code-block"]').nth(1);
+  await page.mouse.move(0, 0);
+  for (const actions of await dialog.locator('[data-slot="code-block-actions"]').all()) {
+    await expect(actions).toHaveCSS("opacity", "1");
+  }
   await dialog.getByRole("button", { name: "复制完整代码" }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain("core.Icon{");
+  await commandBlock.getByRole("button", { name: "复制安装命令", exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("go get github.com/ayangweb/nsgo-iconify/icons/lucide@latest");
+  await expect(commandBlock.getByRole("button", { name: "已复制", exact: true }))
+    .toHaveAttribute("data-copied", "true");
+  await expect(commandBlock.getByRole("button", { name: "复制安装命令", exact: true }))
+    .toBeVisible();
+  await expect(commandBlock.locator('[style*="--shiki-light"]').first()).toBeVisible();
 
   await dialog.getByRole("tab", { name: "Go", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
@@ -319,6 +333,12 @@ test("details show and copy runnable Go, NSGo TSX and original SVG", async ({
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain("<Image");
+  const commandCopy = commandBlock.getByRole("button", { name: "复制安装命令", exact: true });
+  await expect(commandCopy).not.toHaveAttribute("data-copied", "true");
+  await commandCopy.click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("go run ./cmd/iconiforge generate -set lucide -icons search -svg-assets -out ../my-app/src/assets/icons");
 
   await dialog.getByRole("tab", { name: "SVG", exact: true }).click();
   await expect(
@@ -750,6 +770,23 @@ test("mobile collection navigation and detail fit without horizontal overflow", 
   ).toBe(true);
   await dialog.getByRole("tab", { name: "TSX", exact: true }).click();
   await expect(codePreview(dialog)).toContainText("<Image");
+  expect(
+    await dialog.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1,
+    ),
+  ).toBe(true);
+  const command = dialog.getByLabel("在本仓库根目录生成 SVG 资源", { exact: true });
+  await command.scrollIntoViewIfNeeded();
+  expect(await command.evaluate((element) => {
+    element.scrollLeft = element.scrollWidth;
+    return element.scrollLeft;
+  })).toBeGreaterThan(0);
+  const commandCopy = dialog.getByRole("button", { name: "复制安装命令", exact: true });
+  await expect(commandCopy).toBeInViewport();
+  await commandCopy.click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("go run ./cmd/iconiforge generate -set lucide -icons search -svg-assets -out ../my-app/src/assets/icons");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
