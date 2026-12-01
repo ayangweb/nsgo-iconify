@@ -20,7 +20,7 @@ test("first visit, saved locales and invalid cookies render correctly without Ja
       await expect(page.locator("html")).toHaveAttribute("lang", english ? "en-US" : "zh-CN");
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(english ? "All icons" : "全部图标");
       await expect(page.getByRole("searchbox")).toHaveAttribute("placeholder", english ? "Search icons or collections…" : "搜索图标或图标集，支持中文、英文…");
-      await expect(page.getByRole("link", { name: english ? "Docs" : "文档", exact: true })).toBeVisible();
+      await expect(page.getByRole("link", { name: english ? "GitHub repository" : "GitHub 仓库", exact: true })).toBeVisible();
       await expect(page).toHaveTitle(english ? "NSGo Iconify — Find icons for your next idea" : "NSGo Iconify — 为下一个灵感，找到图标");
       await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", english ? "en_US" : "zh_CN");
       await page.reload();

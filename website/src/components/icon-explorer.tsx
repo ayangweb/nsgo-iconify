@@ -10,7 +10,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Check,
   Command,
   Heart,
@@ -535,22 +534,6 @@ export function IconExplorer({
             </InputGroupAddon>
           </InputGroup>
           <div className="header-actions">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="sm" asChild>
-                  <a
-                    aria-label={t("docs")}
-                    href="https://github.com/ayangweb/nsgo-iconify#installation-and-usage"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <BookOpen />
-                    <span className="hidden sm:inline">{t("docs")}</span>
-                  </a>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>{t("docs")}</TooltipContent>
-            </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="icon" asChild>
