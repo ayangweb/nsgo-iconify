@@ -231,6 +231,7 @@ export function IconDetail({
                   </Button>
                   <FavoriteButton
                     variant="outline"
+                    size="icon-sm"
                     active={favorite}
                     onToggle={onFavorite}
                     label={t(favorite ? "unfavorite" : "favorite", { id: icon.id })}
