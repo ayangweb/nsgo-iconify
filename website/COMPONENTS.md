@@ -13,7 +13,9 @@ The website uses shadcn/ui as its component foundation. `components.json` select
 | Preview settings                   | Slider, Toggle Group               |
 | Code and installation commands     | Code Block, Code Block Copy Button |
 | Hints and notifications            | Tooltip, Alert, Sonner             |
-| Loading and empty results          | Skeleton, Empty                    |
+| Loading and empty results          | Shared top progress bar, Empty     |
+
+Foreground navigation and data loading share the top progress bar through `useLoadingProgress`. Collection switches show progress immediately, including cache hits; other brief tasks use a short display delay. Keep the previous complete collection visible until the next index and visible SVGs are ready, then commit its title, count and icons together. Background index warming and SVG prefetching do not start the bar.
 
 Code Block uses the official `useHighlightedCode` hook and Shiki for language-aware Go, TSX and SVG highlighting. The highlighter loads only Go, TSX, XML and shell grammars as needed. Code longer than 100,000 characters stays selectable as plain text to avoid excessive token rendering. Raw code, copied SVG and downloaded SVG remain independent of preview size and color settings.
 

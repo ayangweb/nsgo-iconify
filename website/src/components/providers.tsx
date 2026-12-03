@@ -4,6 +4,7 @@ import { ThemeProvider, useTheme } from "next-themes";
 import { MotionConfig } from "motion/react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { LoadingProgress } from "@/components/loading-progress";
 import { resolveThemePreference, themeStorageKey } from "@/lib/theme";
 import { useLayoutEffect, type ReactNode } from "react";
 
@@ -27,6 +28,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion="user">
         <TooltipProvider delayDuration={400}>
           {children}
+          <LoadingProgress />
           <Toaster position="bottom-center" richColors closeButton />
         </TooltipProvider>
       </MotionConfig>

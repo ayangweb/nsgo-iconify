@@ -28,10 +28,10 @@ import { DetailCodeBlock } from "@/components/detail-code-block";
 import { FavoriteButton } from "@/components/favorite-button";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useSvgData } from "@/hooks/use-svg-data";
+import { useLoadingProgress } from "@/hooks/use-loading-progress";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface IconDetailProps {
@@ -70,7 +70,8 @@ export function IconDetail({
   const locale = useLocale();
   const t = useTranslations("Detail");
   const icons = useMemo(() => icon ? [icon] : [], [icon]);
-  const { svgs, error, retry } = useSvgData(icons);
+  const { svgs, loading, error, retry } = useSvgData(icons);
+  useLoadingProgress(!!icon && loading);
   const svg = icon ? svgs[icon.id] : undefined;
   const instance = useId();
   const preview = useMemo(
@@ -134,6 +135,7 @@ export function IconDetail({
               <section
                 className="border-b border-border p-5 sm:border-b-0 sm:border-r"
                 aria-label={t("preview")}
+                aria-busy={loading}
               >
                 <div className="icon-preview-board relative flex h-36 items-center justify-center overflow-hidden rounded-lg bg-muted/60 sm:h-48">
                   <span
@@ -143,11 +145,7 @@ export function IconDetail({
                     dangerouslySetInnerHTML={
                       preview ? { __html: preview } : undefined
                     }
-                  >
-                    {svg ? undefined : (
-                      <Skeleton className="size-16 rounded-xl" />
-                    )}
-                  </span>
+                  />
                   <span className="absolute bottom-2.5 right-3 font-mono text-[10px] text-muted-foreground">
                     {size} × {size}
                   </span>
@@ -271,6 +269,7 @@ export function IconDetail({
                       copyLabel={t("copyFull")}
                       copyMessage={t("codeCopied", { format: format.toUpperCase() })}
                       disabled={format === "svg" && !svg}
+                      loading={format === "svg" && loading}
                       contentClassName="min-h-44"
                     />
                     {command && (

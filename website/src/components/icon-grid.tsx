@@ -2,6 +2,7 @@
 
 import {
   memo,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -15,18 +16,24 @@ import { ArrowDown } from "lucide-react";
 import { IconCard } from "@/components/icon-card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useSvgData } from "@/hooks/use-svg-data";
+import { useLoadingProgress } from "@/hooks/use-loading-progress";
+import { useSvgData, useSvgPrefetch } from "@/hooks/use-svg-data";
+import type { SearchSnapshot } from "@/lib/icon-search-state";
+import type { SvgChunk } from "@/lib/svg-data";
 import type { CodeFormat, IconRecord } from "@/lib/types";
 
 interface IconGridProps {
   icons: IconRecord[];
+  resultKey: string;
   active: boolean;
   loading: boolean;
-  pending: boolean;
+  failed: boolean;
+  candidate: SearchSnapshot | null;
+  onPrepared: (candidate: SearchSnapshot, status: "loading" | "error" | "ready") => void;
   hasMore: boolean;
   loadMore: () => void;
   resetKey: string;
+  initialSvgChunks: Record<string, SvgChunk>;
   favorites: Set<string>;
   onFavorite: (id: string) => void;
   onSelect: (icon: IconRecord, trigger: HTMLButtonElement) => void;
@@ -37,16 +44,24 @@ interface IconGridProps {
   emptyState: ReactNode;
 }
 
-// Keep scrolling and preview arrivals inside this boundary. Neither should
-// reconcile the page header or the full collection navigation.
+const columnStyles = Array.from({ length: 16 }, (_, index) => ({
+  gridColumn: index + 1,
+}));
+
+// Preview arrivals and scrolling stay inside this boundary, without updating
+// the page header or collection navigation.
 export const IconGrid = memo(function IconGrid({
   icons,
+  resultKey,
   active,
   loading,
-  pending,
+  failed,
+  candidate,
+  onPrepared,
   hasMore,
   loadMore,
   resetKey,
+  initialSvgChunks,
   favorites,
   onFavorite,
   onSelect,
@@ -59,8 +74,11 @@ export const IconGrid = memo(function IconGrid({
   const t = useTranslations("Explorer");
   const scrollElement = useRef<HTMLDivElement>(null);
   const [columns, setColumns] = useState(2);
+  const [measured, setMeasured] = useState(false);
+  // A ranked icon can move between virtual rows. Keep copy feedback here so
+  // remounting its card does not erase a completed clipboard action.
+  const [copied, setCopied] = useState<{ id: string; format: CodeFormat } | null>(null);
   const rowCount = Math.ceil(icons.length / columns);
-  // Fixed-height rows need no per-card measurements or measurement resets.
   const virtualizer = useVirtualizer({
     count: rowCount,
     getScrollElement: () => scrollElement.current,
@@ -71,27 +89,70 @@ export const IconGrid = memo(function IconGrid({
   });
   const virtualRows = virtualizer.getVirtualItems();
   const visibleIcons = useMemo(
-    () =>
-      virtualRows.flatMap((row) =>
-        icons.slice(row.index * columns, (row.index + 1) * columns),
-      ),
-    [virtualRows, icons, columns],
+    () => !measured
+      ? icons.slice(0, 128)
+      : virtualRows.flatMap((row) =>
+          icons.slice(row.index * columns, (row.index + 1) * columns),
+        ),
+    [measured, virtualRows, icons, columns],
   );
-  const { svgs, error, retry } = useSvgData(visibleIcons);
+  const shown = useSvgData(visibleIcons, initialSvgChunks);
+  const isCurrent = resultKey === resetKey;
+  const changingView = resultKey !== resetKey;
+  const viewportRows = Math.ceil((virtualizer.scrollRect?.height ?? 500) / 116);
+  // Prepare just the next visible viewport before committing a new result set.
+  // Already visible content stays usable while its replacement is loading.
+  const candidateIcons = useMemo(() => {
+    if (!active || !candidate) return [];
+    if (candidate.key !== resultKey || !measured)
+      return candidate.icons.slice(0, Math.max(2, columns) * (viewportRows + 3));
+    return virtualRows.flatMap((row) =>
+      candidate.icons.slice(row.index * columns, (row.index + 1) * columns),
+    );
+  }, [active, candidate, resultKey, measured, columns, viewportRows, virtualRows]);
+  const prepared = useSvgData(candidateIcons, initialSvgChunks);
+  useLayoutEffect(() => {
+    if (!active || !candidate) return;
+    // Readiness is reported to the request coordinator. Only it can commit
+    // title, total and records together after validating this exact candidate.
+    onPrepared(candidate, prepared.error ? "error" : prepared.loading ? "loading" : "ready");
+  }, [active, candidate, prepared.error, prepared.loading, onPrepared]);
+  const lastRow = virtualRows.at(-1)?.index ?? 0;
+  const ahead = useMemo(
+    () => active && !changingView
+      ? icons.slice((lastRow + 1) * columns, (lastRow + 1 + viewportRows * 2) * columns)
+      : [],
+    [active, changingView, icons, lastRow, columns, viewportRows],
+  );
+  useSvgPrefetch(ahead, initialSvgChunks);
+
+  const previewError = shown.error || prepared.error;
+  const scrolling = active && shown.loading && !shown.error;
+  const busy = active && (loading || scrolling);
+  useLoadingProgress(scrolling, resultKey);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(null), 1800);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  const copyIcon = useCallback(async (record: IconRecord, value?: string) => {
+    const success = await onCopy(record, value);
+    if (success) setCopied({ id: record.id, format });
+    return success;
+  }, [onCopy, format]);
 
   useLayoutEffect(() => {
     const element = scrollElement.current;
     if (!element) return;
     const updateColumns = (width: number) => {
-      // Match the skeleton's CSS auto-fill calculation. A hidden result tab
-      // has no width; preserve its last useful layout until it is shown.
       if (!width) return;
       const nextColumns = Math.max(2, Math.min(16, Math.floor((width + 8) / 112)));
       setColumns((current) => current === nextColumns ? current : nextColumns);
+      setMeasured(true);
     };
-
-    // Measure in the layout phase so content never paints with the fallback
-    // column count. Skeletons use CSS auto-fill and are correct even in SSR.
+    // The same CSS grid is used for SSR and hydration. Measure before the first
+    // client paint, then switch to the bounded virtual viewport.
     updateColumns(element.clientWidth);
     const observer = new ResizeObserver(([entry]) => {
       updateColumns(entry.contentRect.width);
@@ -101,22 +162,42 @@ export const IconGrid = memo(function IconGrid({
   }, []);
 
   useLayoutEffect(() => {
-    // Reset before painting a new filter, including when leaving a deep page.
     virtualizer.scrollToOffset(0);
-  }, [resetKey, virtualizer]);
+  }, [resultKey, virtualizer]);
 
-  const lastRow = virtualRows.at(-1)?.index ?? 0;
   useEffect(() => {
-    if (active && hasMore && !loading && lastRow >= rowCount - 4) loadMore();
-  }, [active, hasMore, loading, lastRow, rowCount, loadMore]);
+    if (active && isCurrent && hasMore && !loading && !candidate && lastRow >= rowCount - 4)
+      loadMore();
+  }, [active, isCurrent, hasMore, loading, candidate, lastRow, rowCount, loadMore]);
+
+  function renderIcon(icon: IconRecord, column?: number) {
+    const svg = shown.svgs[icon.id];
+    if (!svg) return null;
+    return (
+      <IconCard
+        key={icon.id}
+        icon={icon}
+        svg={svg}
+        style={column === undefined ? undefined : columnStyles[column]}
+        favorite={favorites.has(icon.id)}
+        onFavorite={onFavorite}
+        onSelect={onSelect}
+        copied={copied?.id === icon.id && copied.format === format}
+        onCopy={copyIcon}
+        query={query}
+        showCollection={showCollection}
+        format={format}
+      />
+    );
+  }
 
   return (
     <>
-      {error && active && (
+      {previewError && active && (
         <Alert variant="destructive" className="inline-notice mb-2.5">
           <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
             {t("previewError")}
-            <Button variant="outline" size="xs" onClick={retry}>
+            <Button variant="outline" size="xs" onClick={() => { shown.retry(); prepared.retry(); }}>
               {t("retryPreview")}
             </Button>
           </AlertDescription>
@@ -128,63 +209,32 @@ export const IconGrid = memo(function IconGrid({
         id="icon-results"
         tabIndex={0}
         aria-label={t("results")}
-        aria-busy={loading || pending}
+        aria-busy={busy}
       >
         {icons.length > 0 ? (
-          <div
-            className="virtual-grid"
-            style={{ height: virtualizer.getTotalSize() }}
-          >
-            {virtualRows.map((row) => (
-              <div
-                key={row.key}
-                className="virtual-row"
-                style={{
-                  transform: `translateY(${row.start}px)`,
-                  gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-                }}
-              >
-                {icons
-                  .slice(row.index * columns, (row.index + 1) * columns)
-                  .map((icon) => (
-                    <IconCard
-                      key={icon.id}
-                      icon={icon}
-                      svg={svgs[icon.id]}
-                      favorite={favorites.has(icon.id)}
-                      onFavorite={onFavorite}
-                      onSelect={onSelect}
-                      onCopy={onCopy}
-                      query={query}
-                      showCollection={showCollection}
-                      format={format}
-                    />
-                  ))}
-              </div>
-            ))}
-          </div>
-        ) : loading || pending ? (
-          <div
-            className="skeleton-grid"
-            aria-label={t("loading")}
-          >
-            {Array.from({ length: 16 * 5 }, (_, index) => (
-              <div
-                className="flex h-[108px] flex-col items-center justify-center gap-3.5"
-                key={index}
-              >
-                <Skeleton className="size-7" />
-                <Skeleton className="h-2 w-3/5" />
-              </div>
-            ))}
-          </div>
-        ) : emptyState}
-        {hasMore && !loading && (
-          <Button
-            variant="secondary"
-            className="mx-auto my-4 flex"
-            onClick={loadMore}
-          >
+          !measured ? (
+            <div className="initial-grid">{visibleIcons.map((icon) => renderIcon(icon))}</div>
+          ) : (
+            <div className="virtual-grid" style={{ height: virtualizer.getTotalSize() }}>
+              {virtualRows.map((row) => (
+                <div
+                  key={row.key}
+                  className="virtual-row"
+                  style={{
+                    transform: `translateY(${row.start}px)`,
+                    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                  }}
+                >
+                  {icons
+                    .slice(row.index * columns, (row.index + 1) * columns)
+                    .map((icon, column) => renderIcon(icon, column))}
+                </div>
+              ))}
+            </div>
+          )
+        ) : !busy && !failed ? emptyState : null}
+        {hasMore && !loading && !changingView && !candidate && (
+          <Button variant="secondary" className="mx-auto my-4 flex" onClick={loadMore}>
             {t("more")}
             <ArrowDown />
           </Button>

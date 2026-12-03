@@ -24,6 +24,7 @@ let latest: (SearchRequest & { requestId: number }) | null = null;
 let selection: number[] = [];
 let sentTotal = -1;
 let sentPending: boolean | null = null;
+let sentFailedCount = -1;
 let updateTimer: ReturnType<typeof setTimeout> | null = null;
 let generation = 0;
 
@@ -76,6 +77,7 @@ function runSearch(force = false): void {
           !index.hasCollection(collection.prefix) &&
           !failed.has(collection.index),
       );
+    const failedCount = needed.filter((collection) => failed.has(collection.index)).length;
     const next = index.select(request);
     const patch = selectionPatch(selection, next.indices);
     selection = next.indices;
@@ -84,13 +86,15 @@ function runSearch(force = false): void {
       patch.deleteCount ||
       patch.indices.length ||
       next.total !== sentTotal ||
-      pendingForQuery !== sentPending
+      pendingForQuery !== sentPending ||
+      failedCount !== sentFailedCount
     ) {
       worker.postMessage({
         type: "results",
         requestId: request.requestId,
         page: force,
         pending: pendingForQuery,
+        failedCount,
         total: next.total,
         offset: patch.offset,
         deleteCount: patch.deleteCount,
@@ -98,6 +102,7 @@ function runSearch(force = false): void {
       });
       sentTotal = next.total;
       sentPending = pendingForQuery;
+      sentFailedCount = failedCount;
     }
   } catch {
     worker.postMessage({
@@ -122,7 +127,10 @@ async function loadNext(): Promise<void> {
   if (!url) return;
   active++;
   try {
-    const response = await fetch(url, { cache: "force-cache" });
+    const response = await fetch(url, {
+      cache: "force-cache",
+      signal: AbortSignal.timeout(15_000),
+    });
     if (!response.ok)
       throw new Error(`Index request failed (${response.status})`);
     const shard = (await response.json()) as {
@@ -145,6 +153,9 @@ async function loadNext(): Promise<void> {
       );
     index.add(shard.prefix, [...shard.icons, ...additions]);
     failed.delete(url);
+    // A selected collection is now complete; only background index updates
+    // need the coalescing timer.
+    if (latest?.prefix === shard.prefix) runSearch();
     scheduleSearch();
   } catch {
     if (currentGeneration === generation) failed.add(url);
@@ -185,6 +196,7 @@ worker.onmessage = (event: MessageEvent<Incoming>) => {
     selection = [];
     sentTotal = -1;
     sentPending = null;
+    sentFailedCount = -1;
     if (updateTimer) clearTimeout(updateTimer);
     updateTimer = null;
     active = 0;
@@ -199,6 +211,7 @@ worker.onmessage = (event: MessageEvent<Incoming>) => {
     selection = [];
     sentTotal = -1;
     sentPending = null;
+    sentFailedCount = -1;
     if (message.favoritesOnly) {
       const prefixes = [
         ...new Set(message.favorites.map((id) => id.split(":")[0])),
@@ -221,7 +234,12 @@ worker.onmessage = (event: MessageEvent<Incoming>) => {
   } else if (message.type === "retry" && index) {
     for (const url of failed) if (!pending.includes(url)) pending.push(url);
     failed.clear();
+    if (latest) {
+      for (const prefix of [...queryPrefixes(latest.query)].reverse()) prioritize(prefix);
+      prioritize(latest.prefix);
+    }
     status();
+    runSearch();
     for (let slot = active; slot < 3 && pending.length; slot++) void loadNext();
   }
 };

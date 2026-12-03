@@ -2,17 +2,16 @@
 
 import {
   memo,
-  useEffect,
   useId,
   useMemo,
   useState,
+  type CSSProperties,
 } from "react";
 import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { CodeFormat, IconRecord } from "@/lib/types";
 import { FavoriteButton } from "@/components/favorite-button";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
   TooltipContent,
@@ -32,6 +31,8 @@ interface IconCardProps {
   showCollection?: boolean;
   format?: CodeFormat;
   onCopy?: (icon: IconRecord, svg?: string) => Promise<boolean>;
+  style?: CSSProperties;
+  copied?: boolean;
 }
 
 function HighlightName({ text, query }: { text: string; query?: string }) {
@@ -61,6 +62,8 @@ export const IconCard = memo(function IconCard({
   showCollection = true,
   format = "go",
   onCopy,
+  style,
+  copied = false,
 }: IconCardProps) {
   const t = useTranslations("Card");
   const instance = useId();
@@ -72,39 +75,29 @@ export const IconCard = memo(function IconCard({
     !!query &&
     /[\u4e00-\u9fff]/.test(query) &&
     highlightParts(icon.label, query).some((part) => part.match);
-  const [copied, setCopied] = useState<{
-    id: string;
-    format: CodeFormat;
-  } | null>(null);
   const [copying, setCopying] = useState(false);
-  const isCopied = copied?.id === icon.id && copied.format === format;
   const formatLabel = format === "go" ? "Go" : format.toUpperCase();
-  const copyLabel = isCopied
+  const copyLabel = copied
     ? t("copied", { id: icon.id })
     : t("copy", { id: icon.id, format: formatLabel });
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(null), 1800);
-    return () => clearTimeout(timer);
-  }, [copied]);
 
   async function copy() {
     if (!onCopy || copying) return;
     setCopying(true);
     try {
-      if (await onCopy(icon, svg)) setCopied({ id: icon.id, format });
+      await onCopy(icon, svg);
     } finally {
       setCopying(false);
     }
   }
 
   return (
-    <article className="icon-card group relative h-[108px] min-w-0 overflow-hidden rounded-lg transition-colors duration-150 hover:bg-muted/70 focus-within:bg-muted/70">
+    <article style={style} className="icon-card group relative h-[108px] min-w-0 overflow-hidden rounded-lg transition-colors duration-150 hover:bg-muted/70 focus-within:bg-muted/70">
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
             type="button"
+            data-icon-id={icon.id}
             variant="ghost"
             aria-label={t("view", { id: icon.id })}
             onClick={(event) => onSelect(icon, event.currentTarget)}
@@ -116,9 +109,7 @@ export const IconCard = memo(function IconCard({
               dangerouslySetInnerHTML={
                 preview ? { __html: preview } : undefined
               }
-            >
-              {svg ? undefined : <Skeleton className="size-6" />}
-            </span>
+            />
             <span className="block h-[30px] w-full min-w-0 shrink-0">
               <span className="block truncate text-[11px] leading-4 text-foreground/85">
                 <HighlightName text={icon.name} query={query} />
@@ -149,12 +140,12 @@ export const IconCard = memo(function IconCard({
               onClick={() => void copy()}
               className={cn(
                 "absolute left-1 top-1 text-muted-foreground hover:bg-background",
-                isCopied
+                copied
                   ? "text-primary"
                   : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100",
               )}
             >
-              {isCopied ? (
+              {copied ? (
                 <Check className="size-3.5" />
               ) : (
                 <Copy className="size-3.5" />

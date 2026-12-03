@@ -309,10 +309,10 @@
   height: 108px;
   contain: layout style;
 }
-.skeleton-grid {
+.initial-grid {
   display: grid;
   gap: 8px;
-  /* Mirror IconGrid's clamped (width + 8) / 112 column calculation. */
+  /* Match IconGrid's clamped (width + 8) / 112 column calculation in SSR. */
   grid-template-columns: repeat(
     auto-fill,
     minmax(
@@ -321,8 +321,20 @@
     )
   );
   grid-auto-rows: 108px;
-  height: 572px;
-  overflow: hidden;
+}
+.loading-progress {
+  pointer-events: none;
+  z-index: 100 !important;
+}
+.loading-progress .glow {
+  opacity: 0.35;
+  box-shadow: 0 0 4px var(--primary) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-progress,
+  .loading-progress > div {
+    transition-duration: 0.01ms !important;
+  }
 }
 .results-footer {
   height: 30px;

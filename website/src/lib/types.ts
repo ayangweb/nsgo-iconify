@@ -70,6 +70,17 @@ export interface IconRecord {
   chunk: string;
 }
 
+/** The small, already rendered first page shared by SSR and hydration. */
+export interface ExplorerBootstrap {
+  query: string;
+  prefix: string;
+  view: "all" | "favorites";
+  searchType: "icons" | "collections";
+  icons: IconRecord[];
+  total: number;
+  svgChunks: Record<string, Record<string, string>>;
+}
+
 export type CodeFormat = "go" | "tsx" | "svg";
 
 export function decodeIcon(

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type 
 import { useTheme } from "next-themes";
 import { setLocale } from "@/i18n/actions";
 import { isLocale, localeCookie } from "@/i18n/config";
-import Link from "next/link";
+import Link from "@/components/progress-link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,7 +14,6 @@ import {
   Command,
   Heart,
   Languages,
-  LoaderCircle,
   Menu,
   Monitor,
   Moon,
@@ -70,10 +69,12 @@ import {
 } from "@/components/ui/tooltip";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useIconSearch } from "@/hooks/use-icon-search";
+import { useLoadingProgress } from "@/hooks/use-loading-progress";
 import {
   decodeIcon,
   decodeAddedIcon,
   type CodeFormat,
+  type ExplorerBootstrap,
   type IconRecord,
   type Manifest,
   type SearchShard,
@@ -189,29 +190,33 @@ function ThemeDropdown() {
 export function IconExplorer({
   manifest: initialManifest,
   githubSvg,
+  bootstrap: initialBootstrap,
 }: {
   manifest: Manifest;
   githubSvg: string;
+  bootstrap: ExplorerBootstrap;
 }) {
   // A locale Server Action refreshes the RSC tree. Keep immutable build data
   // stable so it does not restart the search worker or restore the URL again.
   const [manifest] = useState(initialManifest);
+  const [bootstrap] = useState(initialBootstrap);
   const locale = useLocale();
   const t = useTranslations("Explorer");
   const nf = useFormatter();
   const [localePending, startLocaleTransition] = useTransition();
-  const [query, setQuery] = useState("");
-  const [searchType, setSearchType] = useState<"icons" | "collections">("icons");
+  const [query, setQuery] = useState(bootstrap.query);
+  const [searchType, setSearchType] = useState(bootstrap.searchType);
   const isSearching = !!query.trim();
   const showCollections = isSearching && searchType === "collections";
-  const [prefix, setPrefix] = useState("");
-  const [view, setView] = useState<"all" | "favorites">("all");
+  const [prefix, setPrefix] = useState(bootstrap.prefix);
+  const [view, setView] = useState(bootstrap.view);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selected, setSelected] = useState<IconRecord | null>(null);
   const [format, setFormat] = useState<CodeFormat>("go");
   const [locationReady, setLocationReady] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
   const selectedTrigger = useRef<HTMLButtonElement | null>(null);
+  const selectedIconId = useRef<string | null>(null);
   const {
     favorites,
     toggle,
@@ -224,7 +229,10 @@ export function IconExplorer({
     isSearching ? "" : prefix,
     !isSearching && view === "favorites",
     favorites,
+    bootstrap,
   );
+  useLoadingProgress(localePending || !locationReady);
+  useLoadingProgress(!showCollections && results.loading, results.requestId, results.immediateProgress);
   const collectionMap = useMemo(
     () =>
       new Map(
@@ -235,7 +243,11 @@ export function IconExplorer({
       ),
     [manifest],
   );
-  const currentCollection = collectionMap.get(prefix);
+  // The result region reads one committed transaction. Requested filters stay
+  // separate so loading a replacement never relabels the still-visible icons.
+  const resultIsSearching = !!results.query.trim();
+  const resultView = results.favoritesOnly ? "favorites" : "all";
+  const currentCollection = collectionMap.get(results.prefix);
   const collections = useMemo(() => {
     const normalizedQuery = normalize(query).replace(/\s+/g, " ");
     const matches = manifest.collections.filter((collection) =>
@@ -322,7 +334,7 @@ export function IconExplorer({
         setSelected(addedIcon);
       } else if (collection) {
         restoringIcon = true;
-        fetch(collection.index)
+        fetch(collection.index, { signal: AbortSignal.timeout(15_000) })
           .then(async (response) => {
             if (!response.ok) return;
             const data = (await response.json()) as SearchShard;
@@ -384,9 +396,9 @@ export function IconExplorer({
     setSearchType("icons");
     setSidebarOpen(false);
   }, []);
-  const title = isSearching
+  const title = resultIsSearching
     ? t("searchResults")
-    : view === "favorites" ? t("favorites") : currentCollection?.name || t("all");
+    : resultView === "favorites" ? t("favorites") : currentCollection?.name || t("all");
   const filtered = !!query || !!prefix;
 
   function changeLocale(next: string) {
@@ -405,6 +417,7 @@ export function IconExplorer({
 
   const selectIcon = useCallback((icon: IconRecord, trigger: HTMLButtonElement) => {
     selectedTrigger.current = trigger;
+    selectedIconId.current = icon.id;
     setSelected(icon);
   }, []);
 
@@ -424,15 +437,15 @@ export function IconExplorer({
     <Empty className="h-full min-h-56">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          {!isSearching && view === "favorites" ? <Heart /> : <Search />}
+          {!resultIsSearching && resultView === "favorites" ? <Heart /> : <Search />}
         </EmptyMedia>
         <EmptyTitle>
-          {!isSearching && view === "favorites" && favorites.size === 0
+          {!resultIsSearching && resultView === "favorites" && favorites.size === 0
             ? t("emptyFavorites")
             : t("empty")}
         </EmptyTitle>
         <EmptyDescription>
-          {!isSearching && view === "favorites" && favorites.size === 0
+          {!resultIsSearching && resultView === "favorites" && favorites.size === 0
             ? t("favoriteHint")
             : t("emptyHint")}
         </EmptyDescription>
@@ -455,13 +468,13 @@ export function IconExplorer({
         </Button>
       </EmptyContent>
     </Empty>
-  ), [isSearching, view, favorites.size, t, clearSearch, resetFilters]);
+  ), [isSearching, view, resultIsSearching, resultView, favorites.size, t, clearSearch, resetFilters]);
 
   const sidebarContent = (
     <CollectionNavigation
       collections={manifest.collections}
-      prefix={prefix}
-      view={view}
+      prefix={resultIsSearching ? prefix : results.prefix}
+      view={resultIsSearching ? view : resultView}
       favoritesCount={favorites.size}
       favoritesReady={favoritesReady}
       onViewChange={changeView}
@@ -522,12 +535,6 @@ export function IconExplorer({
               <Search />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
-              {results.loading && (
-                <LoaderCircle
-                  className="animate-spin"
-                  aria-label={t("searching")}
-                />
-              )}
               {query ? (
                 <InputGroupButton
                   size="icon-xs"
@@ -605,7 +612,7 @@ export function IconExplorer({
                     <TabsTrigger value="icons" aria-label={t("icons")}>
                       {t("icons")}
                       <span className="result-number" aria-hidden="true">
-                        {results.loading ? "…" : nf.number(results.total)}
+                        {nf.number(results.total)}
                       </span>
                     </TabsTrigger>
                     <TabsTrigger value="collections" aria-label={t("collections")}>
@@ -621,12 +628,12 @@ export function IconExplorer({
                     role="status"
                     aria-live="polite"
                     aria-atomic="true"
-                    aria-busy={!showCollections && (results.loading || results.pending)}
+                    aria-busy={!showCollections && results.loading}
                     aria-label={t(showCollections ? "collectionCount" : "iconCount", { count: showCollections ? collections.length : results.total })}
                   >
                     {nf.number(showCollections ? collections.length : results.total)}
                   </span>
-                  {!isSearching && view === "favorites" && currentCollection && (
+                  {!resultIsSearching && resultView === "favorites" && currentCollection && (
                     <Button
                       variant="secondary"
                       size="xs"
@@ -678,7 +685,7 @@ export function IconExplorer({
                 </div>
               </div>
 
-              {!isSearching && currentCollection?.subset && (
+              {!resultIsSearching && currentCollection?.subset && (
                 <Alert className="inline-notice mb-2.5" role="status">
                   <AlertDescription className="flex flex-wrap items-center gap-2 text-xs">
                     {t("subset")}
@@ -722,18 +729,22 @@ export function IconExplorer({
               >
                 <IconGrid
                   icons={results.icons}
+                  resultKey={results.key}
                   active={!showCollections}
                   loading={results.loading}
-                  pending={results.pending}
+                  candidate={results.candidate}
+                  onPrepared={results.prepare}
                   hasMore={results.hasMore}
                   loadMore={results.loadMore}
-                  resetKey={`${query}\u0000${prefix}\u0000${view}`}
+                  resetKey={results.targetKey}
+                  initialSvgChunks={bootstrap.svgChunks}
+                  failed={results.failed}
                   favorites={favorites}
                   onFavorite={toggle}
                   onSelect={selectIcon}
                   onCopy={copyIcon}
-                  query={query}
-                  showCollection={isSearching || !prefix}
+                  query={results.query}
+                  showCollection={resultIsSearching || !results.prefix}
                   format={format}
                   emptyState={emptyState}
                 />
@@ -780,10 +791,7 @@ export function IconExplorer({
               <footer className="results-footer">
                 <span className="index-status" role="status">
                   {results.indexing ? (
-                    <>
-                      <LoaderCircle size={11} className="animate-spin" />
-                      {t("progress", { progress: Math.round(results.progress * 100) })}
-                    </>
+                    t("progress", { progress: Math.round(results.progress * 100) })
                   ) : (
                     <>
                       <Check size={11} />
@@ -792,7 +800,7 @@ export function IconExplorer({
                   )}
                 </span>
                 <span className="footer-tip">
-                  {showCollections ? t("collectionHint") : !isSearching && view === "favorites" ? t("temporaryFavorites") : t("usage")}
+                  {showCollections ? t("collectionHint") : !resultIsSearching && resultView === "favorites" ? t("temporaryFavorites") : t("usage")}
                 </span>
               </footer>
             </Tabs>
@@ -809,7 +817,14 @@ export function IconExplorer({
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             const trigger = selectedTrigger.current;
-            (trigger?.isConnected ? trigger : searchInput.current)?.focus({
+            const id = selectedIconId.current;
+            const replacement = id ? document.querySelector<HTMLButtonElement>(
+              `#icon-results button[data-icon-id="${CSS.escape(id)}"]`,
+            ) : null;
+            const target = trigger?.isConnected && trigger.getClientRects().length
+              ? trigger
+              : replacement?.getClientRects().length ? replacement : searchInput.current;
+            target?.focus({
               preventScroll: true,
             });
           }}

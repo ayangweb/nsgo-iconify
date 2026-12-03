@@ -179,6 +179,7 @@ describe("viewport SVG data", () => {
     const unsubscribe = selection.subscribe(vi.fn());
     expect(network.fetcher).toHaveBeenCalledWith(
       "/icons/lucide/brand-new.svg",
+      { signal: expect.any(AbortSignal) },
     );
     network.finish(
       "/icons/lucide/brand-new.svg",
@@ -213,5 +214,70 @@ describe("viewport SVG data", () => {
       error: true,
     });
     unsubscribe();
+  });
+
+  it("renders request-local seeds before hydration and shares them without fetching", () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const chunks = { "/a": { "a:one": "one", "a:two": "two" } };
+    const first = createSvgSelection(cache, [["a:one", "/a"]], chunks);
+    expect(first.getServerSnapshot()).toEqual({
+      svgs: { "a:one": "one" }, loading: false, error: false,
+    });
+    expect(first.getServerSnapshot()).toBe(first.getServerSnapshot());
+    expect(first.getSnapshot()).toBe(first.getServerSnapshot());
+    // Merely rendering one request must not mutate the shared module cache.
+    expect(cache.get("/a")).toBeUndefined();
+    const otherRequest = createSvgSelection(cache, [["a:one", "/a"]]);
+    expect(otherRequest.getServerSnapshot().svgs).toEqual({});
+
+    const stop = first.subscribe(vi.fn());
+    const detail = createSvgSelection(cache, [["a:two", "/a"]]);
+    const stopDetail = detail.subscribe(vi.fn());
+    expect(detail.getSnapshot().svgs).toEqual({ "a:two": "two" });
+    expect(detail.getServerSnapshot().svgs).toEqual({});
+    expect(network.fetcher).not.toHaveBeenCalled();
+    stop();
+    stopDetail();
+  });
+
+  it("warms upcoming chunks once and cancels queued prefetches after direction changes", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 1, network.fetcher);
+    const stop = cache.prefetch(["/a", "/b", "/a"]);
+    expect(network.fetcher).toHaveBeenCalledTimes(1);
+    stop();
+    network.finish("/a", { "a:one": "one" });
+    await flush();
+    expect(network.fetcher).toHaveBeenCalledTimes(1);
+    const selection = createSvgSelection(cache, [["a:one", "/a"]]);
+    expect(selection.getSnapshot().svgs).toEqual({ "a:one": "one" });
+    const stopAgain = cache.prefetch(["/a"]);
+    expect(network.fetcher).toHaveBeenCalledTimes(1);
+    stopAgain();
+  });
+
+  it("uses a new server seed to recover a previous network error", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const detail = createSvgSelection(cache, [["a:one", "/a"]]);
+    const listener = vi.fn();
+    const stopDetail = detail.subscribe(listener);
+    network.finish("/a", {}, false);
+    await flush();
+    expect(detail.getSnapshot().error).toBe(true);
+
+    const page = createSvgSelection(cache, [["a:one", "/a"]], {
+      "/a": { "a:one": "restored" },
+    });
+    expect(page.getSnapshot().svgs).toEqual({ "a:one": "restored" });
+    const stopPage = page.subscribe(vi.fn());
+    expect(detail.getSnapshot()).toEqual({
+      svgs: { "a:one": "restored" }, loading: false, error: false,
+    });
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(network.fetcher).toHaveBeenCalledTimes(1);
+    stopPage();
+    stopDetail();
   });
 });

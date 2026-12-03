@@ -22,6 +22,7 @@ interface DetailCodeBlockProps {
   copyLabel: string;
   copyMessage: string;
   disabled?: boolean;
+  loading?: boolean;
   contentClassName?: string;
 }
 
@@ -33,17 +34,18 @@ export function DetailCodeBlock({
   copyLabel,
   copyMessage,
   disabled = false,
+  loading = false,
   contentClassName,
 }: DetailCodeBlockProps) {
   const t = useTranslations("Detail");
   // Large SVGs stay selectable without creating thousands of highlighted tokens.
   const lines = useHighlightedCode(
-    value || t("loading"),
-    !disabled && value.length <= 100_000 ? language : "text",
+    value,
+    !disabled && value && value.length <= 100_000 ? language : "text",
   );
 
   return (
-    <CodeBlock size="sm">
+    <CodeBlock size="sm" aria-busy={loading}>
       <CodeBlockHeader>
         <CodeBlockTitle className="font-mono" title={title}>
           {title}
@@ -53,7 +55,7 @@ export function DetailCodeBlock({
             value={value}
             copyLabel={copyLabel}
             copiedLabel={t("copied")}
-            disabled={disabled}
+            disabled={disabled || !value}
             onCopy={() => toast.success(copyMessage, { duration: 1800 })}
             onCopyError={() => toast.error(t("clipboardError"))}
           />
@@ -63,7 +65,7 @@ export function DetailCodeBlock({
         aria-label={label}
         className={cn("max-h-80 selection:bg-primary/20", contentClassName)}
       >
-        {lines.map((line, index) => (
+        {value && lines.map((line, index) => (
           <CodeBlockLine key={index}>{line}</CodeBlockLine>
         ))}
       </CodeBlockContent>

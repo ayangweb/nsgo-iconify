@@ -9,6 +9,7 @@ type ResultsMessage = {
   icons: IconRecord[];
   total: number;
   pending: boolean;
+  failedCount: number;
   page: boolean;
 };
 
@@ -34,6 +35,129 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.resetModules();
+});
+
+async function createWorkerHarness(collections: Collection[]) {
+  vi.useFakeTimers();
+  const messages: ResultsMessage[] = [];
+  const worker = {
+    postMessage: (message: ResultsMessage) => messages.push(message),
+    onmessage: null as ((event: { data: unknown }) => void) | null,
+  };
+  const responses = new Map<string, (response: Response) => void>();
+  const fetcher = vi.fn((url: string) => new Promise<Response>((resolve) => responses.set(url, resolve)));
+  vi.stubGlobal("self", worker);
+  vi.stubGlobal("fetch", fetcher);
+  await import("../src/workers/search.worker");
+  const send = (data: unknown) => worker.onmessage!({ data });
+  const results = () => messages.filter((message) => message.type === "results");
+  const manifest: Manifest = {
+    version: "test",
+    totalIcons: collections.reduce((total, item) => total + item.count, 0),
+    collections,
+    searchShards: collections.map((item) => item.index),
+    concepts: [],
+  };
+  send({ type: "init", manifest });
+  return {
+    messages,
+    fetcher,
+    send,
+    results,
+    search(requestId: number, overrides: Record<string, unknown> = {}) {
+      send({ type: "search", requestId, query: "", prefix: "", favoritesOnly: false, favorites: [], limit: 600, ...overrides });
+    },
+    respond(prefix: string, icons: IconTuple[], status = 200) {
+      const url = `/data/${prefix}.json`;
+      const resolve = responses.get(url);
+      if (!resolve) throw new Error(`No pending request for ${url}`);
+      responses.delete(url);
+      resolve(new Response(JSON.stringify({ prefix, icons }), { status }));
+    },
+  };
+}
+
+it("reports only failed indexes relevant to the current collection, query or favorites", async () => {
+  const harness = await createWorkerHarness([collection("lucide", 1), collection("tabler", 1)]);
+  harness.search(1, { prefix: "lucide" });
+  harness.respond("lucide", [["home", "Home", [], 0]]);
+  await vi.advanceTimersByTimeAsync(0);
+  harness.respond("tabler", [], 503);
+  await vi.advanceTimersByTimeAsync(220);
+  expect(harness.messages.filter((message) => message.type === "status").at(-1))
+    .toMatchObject({ failedCount: 1, indexing: false });
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 1, failedCount: 0, pending: false, total: 1 });
+
+  const cases = [
+    { options: { prefix: "lucide" }, failedCount: 0, total: 1 },
+    { options: { prefix: "tabler" }, failedCount: 1, total: 0 },
+    { options: { query: "lucide:home" }, failedCount: 0, total: 1 },
+    { options: { query: "tabler:home" }, failedCount: 1, total: 0 },
+    { options: { favoritesOnly: true, favorites: ["lucide:home"] }, failedCount: 0, total: 1 },
+    { options: { favoritesOnly: true, favorites: ["tabler:home"] }, failedCount: 1, total: 0 },
+    { options: { favoritesOnly: true, favorites: [] }, failedCount: 0, total: 0 },
+    { options: {}, failedCount: 1, total: 1 },
+  ];
+  for (const [index, scenario] of cases.entries()) {
+    const requestId = index + 2;
+    harness.search(requestId, scenario.options);
+    expect(harness.results().at(-1)).toMatchObject({
+      requestId,
+      failedCount: scenario.failedCount,
+      total: scenario.total,
+      pending: false,
+    });
+  }
+});
+
+it("publishes recovery for the current request and ignores a page from the failed request", async () => {
+  const harness = await createWorkerHarness([collection("lucide", 1), collection("tabler", 1)]);
+  harness.search(1, { prefix: "tabler" });
+  harness.respond("lucide", [["home", "Home", [], 0]]);
+  await vi.advanceTimersByTimeAsync(0);
+  harness.respond("tabler", [], 503);
+  await vi.advanceTimersByTimeAsync(220);
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 1, failedCount: 1, pending: false, total: 0 });
+
+  harness.send({ type: "retry" });
+  expect(harness.fetcher.mock.calls.map(([url]) => url))
+    .toEqual(["/data/lucide.json", "/data/tabler.json", "/data/tabler.json"]);
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 1, failedCount: 0, pending: true });
+
+  // A user changes the target while retrying. The shared index may finish, but
+  // neither the old page request nor the retry response can restore that target.
+  harness.search(2, { prefix: "lucide" });
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 2, failedCount: 0, pending: false, total: 1 });
+  const beforeStalePage = harness.messages.length;
+  harness.send({ type: "page", requestId: 1, offset: 600, limit: 600 });
+  expect(harness.messages).toHaveLength(beforeStalePage);
+  harness.respond("tabler", [["search", "Search", [], 0]]);
+  await vi.advanceTimersByTimeAsync(220);
+  expect(harness.messages.filter((message) => message.type === "status").at(-1))
+    .toMatchObject({ failedCount: 0, indexing: false });
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 2, failedCount: 0, total: 1 });
+  expect(harness.results().at(-1)?.icons.map((icon) => icon.id)).toEqual(["lucide:home"]);
+
+  harness.search(3, { prefix: "tabler" });
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 3, failedCount: 0, pending: false, total: 1 });
+  expect(harness.results().at(-1)?.icons.map((icon) => icon.id)).toEqual(["tabler:search"]);
+});
+
+it("notifies the current request when retry clears failures before its data changes", async () => {
+  const harness = await createWorkerHarness([collection("tabler", 1)]);
+  harness.search(1, { prefix: "tabler" });
+  harness.respond("tabler", [], 503);
+  await vi.advanceTimersByTimeAsync(220);
+  expect(harness.results().at(-1)).toMatchObject({ failedCount: 1, pending: false, total: 0 });
+  const beforeRetry = harness.results().length;
+
+  harness.send({ type: "retry" });
+  expect(harness.results()).toHaveLength(beforeRetry + 1);
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 1, failedCount: 0, pending: true, icons: [], total: 0 });
+  harness.respond("tabler", [["search", "Search", [], 0]]);
+  await vi.advanceTimersByTimeAsync(0);
+  expect(harness.results().at(-1)).toMatchObject({ requestId: 1, failedCount: 0, pending: false, total: 1 });
+  expect(harness.results().at(-1)?.icons.map((icon) => icon.id)).toEqual(["tabler:search"]);
 });
 
 it("pages with bounded transfers, coalesces shard progress and ignores superseded page requests", async () => {

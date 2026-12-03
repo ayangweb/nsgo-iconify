@@ -1,9 +1,14 @@
 import { IconExplorer } from "@/components/icon-explorer";
 import { githubMark } from "@/lib/brand-mark";
+import { createExplorerBootstrap, type ExplorerSearchParams } from "@/lib/explorer-bootstrap";
 import type { Manifest } from "@/lib/types";
 import staticManifest from "../../public/data/manifest.json";
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<ExplorerSearchParams>;
+}) {
   // Catalog assets are checked in under public/data, so dev/build never parse
   // the repository's Go icon packs. Individual additions are served from /icons.
   const source = staticManifest as Manifest;
@@ -24,5 +29,6 @@ export default async function Home() {
       count: collection.count + (additionsByPrefix.get(collection.prefix) ?? 0),
     })),
   };
-  return <IconExplorer manifest={manifest} githubSvg={githubMark} />;
+  const bootstrap = await createExplorerBootstrap(manifest, await searchParams);
+  return <IconExplorer manifest={manifest} githubSvg={githubMark} bootstrap={bootstrap} />;
 }

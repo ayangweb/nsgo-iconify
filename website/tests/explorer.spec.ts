@@ -21,7 +21,7 @@ async function waitForCompleteIndex(page: Page) {
   await expect(page.locator(".index-status")).not.toContainText("索引加载中", {
     timeout: 90_000,
   });
-  await expect(page.locator('[aria-label="搜索中"]')).toHaveCount(0);
+  await expect(page.locator("#icon-results")).toHaveAttribute("aria-busy", "false");
 }
 
 async function enterQuery(page: Page, value: string) {
@@ -32,7 +32,7 @@ async function enterQuery(page: Page, value: string) {
   await expect
     .poll(() => new URL(page.url()).searchParams.get("q"))
     .toBe(value || null);
-  await expect(page.locator('[aria-label="搜索中"]')).toHaveCount(0);
+  await expect(page.locator("#icon-results")).toHaveAttribute("aria-busy", "false");
 }
 
 test("category controls and legacy category filters are removed", async ({
@@ -47,14 +47,19 @@ test("category controls and legacy category filters are removed", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("搜索结果");
 });
 
-test("initial skeleton columns match the results width across viewport sizes", async ({
+test("pending searches retain real icons across viewport sizes without placeholders", async ({
   page,
 }) => {
   await page.addInitScript(() => {
     const NativeWorker = window.Worker;
+    let release = () => {};
+    Object.assign(window, { releaseSearch: () => release() });
     window.Worker = class extends NativeWorker {
-      postMessage() {
-        // Keep search pending so the initial skeleton stays mounted.
+      postMessage(message: { type?: string; query?: string }) {
+        if (message.type === "search" && message.query === "lucide:search") {
+          // Hold one foreground request while the real server-rendered icons stay visible.
+          release = () => super.postMessage(message);
+        } else super.postMessage(message);
       }
     };
   });
@@ -62,27 +67,36 @@ test("initial skeleton columns match the results width across viewport sizes", a
   await page.goto("/");
 
   const grid = page.locator("#icon-results");
-  const skeleton = grid.locator(".skeleton-grid");
-  await expect(skeleton).toBeVisible();
+  await expect(cards(page).first().locator(".icon-preview > svg")).toBeVisible();
+  await page.getByRole("searchbox").fill("lucide:search");
+  await expect(grid).toHaveAttribute("aria-busy", "true");
+  await expect(page.locator(".loading-progress.started")).toBeVisible();
 
   for (const width of [1440, 820, 580, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await expect
       .poll(() =>
-        skeleton.evaluate((element) => {
-          const scroll = element.parentElement!;
+        grid.evaluate((element) => {
           const expected = Math.max(
             2,
-            Math.min(16, Math.floor((scroll.clientWidth + 8) / 112)),
+            Math.min(16, Math.floor((element.clientWidth + 8) / 112)),
           );
-          const actual = getComputedStyle(element)
+          const row = element.querySelector(".virtual-row");
+          if (!row) return false;
+          const actual = getComputedStyle(row)
             .gridTemplateColumns.split(" ").length;
           return actual === expected;
         }),
       )
       .toBe(true);
-    await expect(skeleton.locator(":scope > div")).toHaveCount(80);
+    await expect(cards(page).first().locator(".icon-preview > svg")).toBeVisible();
+    await expect(page.locator('[data-slot="skeleton"], .skeleton-grid')).toHaveCount(0);
   }
+
+  await page.evaluate(() => Reflect.get(window, "releaseSearch")());
+  await expect(searchIcon(page).locator(".icon-preview > svg")).toBeVisible();
+  await expect(grid).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator(".loading-progress.started")).toHaveCount(0);
 });
 
 test("shared icon links restore details and survive reload", async ({ page }) => {
@@ -888,10 +902,12 @@ test("failed lazy previews expose a working retry action", async ({
     else await route.continue();
   });
   await page.goto("/?set=lucide&q=search");
-  await expect(searchIcon(page)).toBeVisible();
   await expect(page.locator('.inline-notice[role="alert"]')).toContainText(
     "部分图标预览加载失败",
   );
+  await expect(searchIcon(page)).toHaveCount(0);
+  await expect(page.locator('[data-slot="skeleton"], .skeleton-grid')).toHaveCount(0);
+  await expect(page.locator(".loading-progress.started")).toHaveCount(0);
   failPreviews = false;
   await page.getByRole("button", { name: "重试预览", exact: true }).click();
   await expect(searchIcon(page).locator("svg")).toBeVisible();
@@ -916,8 +932,15 @@ test("desktop, dark and mobile visual QA captures", async ({
     cards(page).first().locator(".icon-preview > svg"),
   ).toBeVisible();
   await waitForCompleteIndex(page);
-  // Wait for application data rather than development-server HMR connections.
-  await expect(page.locator(".icon-card .icon-preview > span")).toHaveCount(0);
+  // Wait for the real visible previews rather than background index requests.
+  await expect.poll(() => page.locator("#icon-results").evaluate((element) => {
+    const viewport = element.getBoundingClientRect();
+    const visible = [...element.querySelectorAll(".icon-card")].filter((card) => {
+      const bounds = card.getBoundingClientRect();
+      return bounds.bottom > viewport.top && bounds.top < viewport.bottom;
+    });
+    return visible.length > 0 && visible.every((card) => card.querySelector(".icon-preview > svg"));
+  })).toBe(true);
   await expect(page.locator("nextjs-portal")).toHaveCount(0);
   const desktop = testInfo.outputPath("desktop.png");
   await page.screenshot({ path: desktop, fullPage: true });
