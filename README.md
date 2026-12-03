@@ -1,5 +1,7 @@
 # NSGo Iconify
 
+[![Listed on Awesome NSGo](https://awesomensgo.dev/badge.svg)](https://awesomensgo.dev/ui)
+
 [中文](README.zh-CN.md) · English
 
 An offline Iconify icon library and Go code generator for [NSGo](https://github.com/nsgo-dev/nsgo). Icon accessors return `*core.SVG` directly for use with NSGo’s `core.Icon` and `core.SVGView`.

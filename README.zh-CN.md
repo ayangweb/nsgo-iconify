@@ -1,5 +1,7 @@
 # NSGo Iconify
 
+[![Listed on Awesome NSGo](https://awesomensgo.dev/badge.svg)](https://awesomensgo.dev/ui)
+
 中文 · [English](README.md)
 
 面向 [NSGo](https://github.com/nsgo-dev/nsgo) 的离线 Iconify 图标库与 Go 代码生成器。图标访问函数直接返回 `*core.SVG`，可用于 NSGo 的 `core.Icon` 和 `core.SVGView`。
