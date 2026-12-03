@@ -312,6 +312,17 @@
 .skeleton-grid {
   display: grid;
   gap: 8px;
+  /* Mirror IconGrid's clamped (width + 8) / 112 column calculation. */
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(min(104px, calc((100% - 8px) / 2)), calc((100% - 120px) / 16)),
+      1fr
+    )
+  );
+  grid-auto-rows: 108px;
+  height: 572px;
+  overflow: hidden;
 }
 .results-footer {
   height: 30px;

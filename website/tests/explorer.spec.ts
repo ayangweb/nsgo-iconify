@@ -47,6 +47,44 @@ test("category controls and legacy category filters are removed", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("搜索结果");
 });
 
+test("initial skeleton columns match the results width across viewport sizes", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const NativeWorker = window.Worker;
+    window.Worker = class extends NativeWorker {
+      postMessage() {
+        // Keep search pending so the initial skeleton stays mounted.
+      }
+    };
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const grid = page.locator("#icon-results");
+  const skeleton = grid.locator(".skeleton-grid");
+  await expect(skeleton).toBeVisible();
+
+  for (const width of [1440, 820, 580, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect
+      .poll(() =>
+        skeleton.evaluate((element) => {
+          const scroll = element.parentElement!;
+          const expected = Math.max(
+            2,
+            Math.min(16, Math.floor((scroll.clientWidth + 8) / 112)),
+          );
+          const actual = getComputedStyle(element)
+            .gridTemplateColumns.split(" ").length;
+          return actual === expected;
+        }),
+      )
+      .toBe(true);
+    await expect(skeleton.locator(":scope > div")).toHaveCount(80);
+  }
+});
+
 test("shared icon links restore details and survive reload", async ({ page }) => {
   await page.goto("/?icon=lucide:search");
   const dialog = page.getByRole("dialog");
@@ -144,6 +182,26 @@ test("real collection data renders in a bounded virtual grid", async ({
       }),
     )
     .toBeGreaterThan(45);
+
+  for (const width of [820, 580, 390, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await expect
+      .poll(() =>
+        grid.evaluate((element) => {
+          const row = element.querySelector(".virtual-row");
+          if (!row) return false;
+          const expected = Math.max(
+            2,
+            Math.min(16, Math.floor((element.clientWidth + 8) / 112)),
+          );
+          return (
+            getComputedStyle(row).gridTemplateColumns.split(" ").length ===
+            expected
+          );
+        }),
+      )
+      .toBe(true);
+  }
 
   const firstName = await cards(page)
     .first()

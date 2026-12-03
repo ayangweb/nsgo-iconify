@@ -58,7 +58,7 @@ export const IconGrid = memo(function IconGrid({
 }: IconGridProps) {
   const t = useTranslations("Explorer");
   const scrollElement = useRef<HTMLDivElement>(null);
-  const [columns, setColumns] = useState(7);
+  const [columns, setColumns] = useState(2);
   const rowCount = Math.ceil(icons.length / columns);
   // Fixed-height rows need no per-card measurements or measurement resets.
   const virtualizer = useVirtualizer({
@@ -79,15 +79,22 @@ export const IconGrid = memo(function IconGrid({
   );
   const { svgs, error, retry } = useSvgData(visibleIcons);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = scrollElement.current;
     if (!element) return;
+    const updateColumns = (width: number) => {
+      // Match the skeleton's CSS auto-fill calculation. A hidden result tab
+      // has no width; preserve its last useful layout until it is shown.
+      if (!width) return;
+      const nextColumns = Math.max(2, Math.min(16, Math.floor((width + 8) / 112)));
+      setColumns((current) => current === nextColumns ? current : nextColumns);
+    };
+
+    // Measure in the layout phase so content never paints with the fallback
+    // column count. Skeletons use CSS auto-fill and are correct even in SSR.
+    updateColumns(element.clientWidth);
     const observer = new ResizeObserver(([entry]) => {
-      // A hidden result tab has no width. Preserve its last useful layout.
-      if (!entry.contentRect.width) return;
-      setColumns(
-        Math.max(2, Math.min(16, Math.floor((entry.contentRect.width + 8) / 112))),
-      );
+      updateColumns(entry.contentRect.width);
     });
     observer.observe(element);
     return () => observer.disconnect();
@@ -159,12 +166,9 @@ export const IconGrid = memo(function IconGrid({
         ) : loading || pending ? (
           <div
             className="skeleton-grid"
-            style={{
-              gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-            }}
             aria-label={t("loading")}
           >
-            {Array.from({ length: columns * 5 }, (_, index) => (
+            {Array.from({ length: 16 * 5 }, (_, index) => (
               <div
                 className="flex h-[108px] flex-col items-center justify-center gap-3.5"
                 key={index}
