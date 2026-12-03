@@ -13,10 +13,15 @@ function requests() {
   });
   return {
     fetcher,
-    finish(url: string, value: SvgChunk = {}, ok = true) {
+    finish(url: string, value: SvgChunk | string = {}, ok = true) {
       const resolve = pending.get(url)?.shift();
       if (!resolve) throw new Error(`No request for ${url}`);
-      resolve({ ok, status: ok ? 200 : 500, json: async () => value } as Response);
+      resolve({
+        ok,
+        status: ok ? 200 : 500,
+        json: async () => value,
+        text: async () => typeof value === "string" ? value : JSON.stringify(value),
+      } as Response);
     },
   };
 }
@@ -163,5 +168,50 @@ describe("viewport SVG data", () => {
     });
     stopEmpty();
     stopMissing();
+  });
+
+  it("loads directly added SVG files without a JSON chunk", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const selection = createSvgSelection(cache, [
+      ["lucide:brand-new", "/icons/lucide/brand-new.svg"],
+    ]);
+    const unsubscribe = selection.subscribe(vi.fn());
+    expect(network.fetcher).toHaveBeenCalledWith(
+      "/icons/lucide/brand-new.svg",
+    );
+    network.finish(
+      "/icons/lucide/brand-new.svg",
+      '<svg viewBox="0 0 24 24"><path d="M0 0"/></svg>',
+    );
+    await flush();
+    expect(selection.getSnapshot()).toEqual({
+      svgs: {
+        "lucide:brand-new": '<svg viewBox="0 0 24 24"><path d="M0 0"/></svg>',
+      },
+      loading: false,
+      error: false,
+    });
+    unsubscribe();
+  });
+
+  it("rejects active or externally linked directly added SVGs", async () => {
+    const network = requests();
+    const cache = new SvgDataCache(48, 4, network.fetcher);
+    const selection = createSvgSelection(cache, [
+      ["lucide:unsafe", "/icons/lucide/unsafe.svg"],
+    ]);
+    const unsubscribe = selection.subscribe(vi.fn());
+    network.finish(
+      "/icons/lucide/unsafe.svg",
+      '<svg onload="alert(1)"><path d="M0 0"/></svg>',
+    );
+    await flush();
+    expect(selection.getSnapshot()).toEqual({
+      svgs: {},
+      loading: false,
+      error: true,
+    });
+    unsubscribe();
   });
 });

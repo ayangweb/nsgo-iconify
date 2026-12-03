@@ -4,32 +4,32 @@
 
 ## 推荐：关联现有 GitHub 仓库
 
-1. 将 `website/` 的源码、`pnpm-lock.yaml` 和配置提交并推送到当前 GitHub 仓库。不要提交 `node_modules/`、`.next/`、`public/data/` 或本地 `.vercel/`。
+1. 将 `website/` 的源码、`pnpm-lock.yaml`、`public/data/` 和 `public/icons/` 提交并推送到当前 GitHub 仓库。不要提交 `node_modules/`、`.next/` 或本地 `.vercel/`。
 2. 打开 [Vercel 新建项目](https://vercel.com/new)，选择 **Import Git Repository**，导入 `ayangweb/nsgo-iconify`，创建独立网站项目。
 3. 按下表配置构建；项目创建后，也可在 **Settings → Build and Deployment** 中检查设置。
-4. 确认允许构建读取项目根目录外的源文件，然后部署。
+4. 使用 GitHub 集成部署；网站构建只需要 `website/` 目录内的文件。
 5. 部署完成后，用 Vercel 实际返回的地址检查搜索、预览、收藏和代码复制，再按需要绑定正式域名。
 
 | 设置                                                                 | 值                                                            |
 | -------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Framework Preset                                                     | Next.js                                                       |
 | Root Directory                                                       | `website`                                                     |
-| Include source files outside of the Root Directory in the Build Step | **开启**                                                      |
+| Include source files outside of the Root Directory in the Build Step | 不需要                                                        |
 | Node.js Version                                                      | **24.x**                                                      |
 | Package manager                                                      | pnpm，版本由 `packageManager: pnpm@12.23.0` 指定              |
 | Install Command                                                      | `pnpm install --frozen-lockfile`                              |
 | Build Command                                                        | `pnpm build`                                                  |
 | Output Directory                                                     | 保持 Next.js 自动识别，默认 `.next`；不要设为 `dist` 或 `out` |
 
-`vercel.json` 已设置 Next.js 框架和安装、构建命令；**Root Directory 和包含根目录外源文件的开关需要在 Vercel 项目设置中配置**。
+`vercel.json` 已设置 Next.js 框架和安装、构建命令；**Root Directory 需要在 Vercel 项目设置中设为 `website`**。
 
-构建需要从 `../icons`、`../data` 读取完整仓库的既有图标与元信息，因此必须开启上述开关。[Vercel monorepo FAQ](https://vercel.com/docs/monorepos/monorepo-faq) 说明了该选项；新项目通常默认开启，仍应显式核实。
+静态索引和 SVG 资源已提交在 `website/public/`，构建不会读取 `../icons` 或 `../data`，也不需要启用根目录外源码读取。
 
 ## 构建过程与资源
 
-`pnpm build` 先运行数据导出，再运行 Next.js 生产构建。当前 259 个图标集、552,192 个访问器导出为约 678 MiB 的静态资源，数据导出在本地约需 2–3 分钟。云端耗时取决于构建机器、仓库检出及上传速度。
+`pnpm build` 只运行 Next.js 生产构建。当前 259 个图标集、552,192 个图标以约 123 MiB 的预压缩静态资源随项目提交；构建不解析 Go 图标源、不进行图标转换或数据打包。Vercel 直接提供 Brotli 文件并附加对应内容编码头，浏览器按协议自动解压。
 
-生成数据均来自检出的本地源文件，不需要构建时下载 Iconify 图标。SVG 与搜索索引不会打进首页 JavaScript：搜索索引渐进加载，SVG 按可见区域分块请求。内容哈希资源设置长期不可变缓存，manifest 要求重新验证。
+SVG 与搜索索引不会打进首页 JavaScript：搜索索引渐进加载，SVG 按可见区域分块请求。内容哈希资源设置长期不可变缓存，manifest 要求重新验证。新增单图可以直接放在 `public/icons/<prefix>/<name>.svg`，并在 manifest 的 `addedIcons` 添加搜索元数据；无需在部署前执行导出命令。
 
 首页由 Next.js 在服务端按语言 Cookie 渲染，避免刷新后先显示默认中文；SEO 标题、说明与 `html.lang` 使用同一请求语言。Open Graph 图片、`robots.txt` 和 sitemap 仍由 App Router 提供，不需要额外数据库。生产运行使用 Next.js / Vercel 原生部署方式；不能使用纯静态导出，也不要在 CDN 上将带语言偏好的首页强制缓存为公共 HTML。
 
@@ -55,16 +55,13 @@ pnpm dlx vercel link
 
 这两个命令只完成身份验证和本地项目关联，不构成部署。请关联上面创建的网站项目，并保留正确的 Root Directory 设置。
 
-不要将 `website/` 单独上传后直接期待云端构建成功：仅上传子目录会缺少 `../icons` 和 `../data`。上传整个仓库也需要考虑大量源文件的限制。
-
-[Vercel 限制文档](https://vercel.com/docs/limits) 当前说明：CLI 源文件上传最多 15,000 个文件，可使用归档方式规避文件数量限制；CLI 源文件大小上限为 Hobby 100 MB、Pro 1 GB。构建过程生成的输出文件不受同一个源文件数量上限约束。当前仓库包含超过 55 万个图标访问器，采用 Git 集成在构建阶段生成网站数据更合适。
+单次部署包含约 123 MiB 的压缩图标静态资源，低于旧方案约 678 MiB 的未压缩数据量。Vercel 的 [CLI 源文件限制](https://vercel.com/docs/limits) 对 Hobby 计划为 100 MB，因此应使用上面的 GitHub 集成部署，避免通过本地 CLI 上传整套静态资源。该部署流程只执行 Next.js 构建，不会重新生成图标数据。
 
 ## 部署检查与排错
 
-- **提示找不到 `../icons` 或 `../data`**：确认关联的是完整 GitHub 仓库、Root Directory 为 `website`，且允许读取根目录外源文件。
+- **旧部署仍提示找不到 `public/data/manifest.json`**：确认 `public/data/` 静态资源已提交并包含在当前部署版本中。
 - **锁文件不一致**：使用指定 pnpm 版本在本地安装并提交更新后的 `pnpm-lock.yaml`，保持部署安装命令为 `pnpm install --frozen-lockfile`。
-- **构建停留在 Exported 日志**：正在导出完整图标数据；先查看进度和错误信息，不要误认为 Next.js 已卡死。
-- **404 或预览加载失败**：检查部署输出包含自动生成的 `public/data/`；在浏览器重试预览或搜索索引请求，并检查网络请求。
+- **404 或预览加载失败**：检查部署输出包含 `public/data/` 的 `.br` 文件；检查搜索索引和 SVG 响应的 `Content-Encoding: br`，再重试相关请求。
 - **canonical 或 sitemap 域名不正确**：检查正式域名绑定、`NEXT_PUBLIC_SITE_URL` 的完整 HTTPS 地址，以及环境变量变更后是否已重新部署。
 - **复制按钮失败**：使用 HTTPS 部署地址，并允许浏览器访问剪贴板。
 

@@ -1,6 +1,7 @@
 /** Opt in after pnpm data: ICONIFY_BENCHMARK=1 pnpm exec vitest run tests/search-benchmark.test.ts */
 import fs from "node:fs/promises";
 import { performance } from "node:perf_hooks";
+import { brotliDecompressSync } from "node:zlib";
 import { expect, it } from "vitest";
 import {
   IconSearchIndex,
@@ -30,11 +31,11 @@ it.skipIf(process.env.ICONIFY_BENCHMARK !== "1")(
     const index = new IconSearchIndex(manifest);
     let firstReady: number | undefined;
     for (const collection of ordered) {
+      const encoded = await fs.readFile(
+        new URL(`../public${collection.index}`, import.meta.url),
+      );
       const shard: SearchShard = JSON.parse(
-        await fs.readFile(
-          new URL(`../public${collection.index}`, import.meta.url),
-          "utf8",
-        ),
+        brotliDecompressSync(encoded).toString("utf8"),
       );
       index.add(shard.prefix, shard.icons);
       if (firstReady === undefined) firstReady = performance.now() - started;

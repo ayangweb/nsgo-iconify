@@ -82,3 +82,47 @@ it("pages with bounded transfers, coalesces shard progress and ignores supersede
   send({ type: "page", requestId: 1, offset: 1800, limit: 600 });
   expect(messages).toHaveLength(beforeStalePage);
 });
+
+it("indexes directly added SVGs with their static resource URL", async () => {
+  vi.useFakeTimers();
+  const messages: ResultsMessage[] = [];
+  const worker = {
+    postMessage: (message: ResultsMessage) => messages.push(message),
+    onmessage: null as ((event: { data: unknown }) => void) | null,
+  };
+  const responses = new Map<string, (response: Response) => void>();
+  vi.stubGlobal("self", worker);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string) => new Promise<Response>((resolve) => responses.set(url, resolve))),
+  );
+  await import("../src/workers/search.worker");
+  const manifest: Manifest = {
+    version: "test",
+    totalIcons: 1,
+    addedIcons: [
+      { prefix: "lucide", name: "brand-new", accessor: "BrandNew", conceptIds: [] },
+    ],
+    collections: [collection("lucide", 0)],
+    searchShards: ["/data/lucide.json"],
+    concepts: [],
+  };
+  const send = (data: unknown) => worker.onmessage!({ data });
+  send({ type: "init", manifest });
+  send({ type: "search", requestId: 1, query: "brand-new", prefix: "", favoritesOnly: false, favorites: [], limit: 600 });
+  responses.get("/data/lucide.json")!(
+    new Response(JSON.stringify({ prefix: "lucide", icons: [] })),
+  );
+  await vi.advanceTimersByTimeAsync(220);
+  const results = messages.filter((message) => message.type === "results");
+  expect(results.at(-1)).toMatchObject({
+    total: 1,
+    icons: [
+      {
+        id: "lucide:brand-new",
+        accessor: "BrandNew",
+        chunk: "/icons/lucide/brand-new.svg",
+      },
+    ],
+  });
+});

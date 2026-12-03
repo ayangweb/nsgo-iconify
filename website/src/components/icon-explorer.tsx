@@ -72,6 +72,7 @@ import { useFavorites } from "@/hooks/use-favorites";
 import { useIconSearch } from "@/hooks/use-icon-search";
 import {
   decodeIcon,
+  decodeAddedIcon,
   type CodeFormat,
   type IconRecord,
   type Manifest,
@@ -313,9 +314,14 @@ export function IconExplorer({
     if (collectionMap.has(initialPrefix)) setPrefix(initialPrefix);
     if (params.get("view") === "favorites") setView("favorites");
     const id = params.get("icon");
+    let restoringIcon = false;
     if (id) {
       const collection = collectionMap.get(id.split(":")[0]);
-      if (collection)
+      const addedIcon = decodeAddedIcon(id, manifest);
+      if (addedIcon) {
+        setSelected(addedIcon);
+      } else if (collection) {
+        restoringIcon = true;
         fetch(collection.index)
           .then(async (response) => {
             if (!response.ok) return;
@@ -326,13 +332,17 @@ export function IconExplorer({
             if (active && tuple)
               setSelected(decodeIcon(tuple, collection, manifest.concepts));
           })
-          .catch(() => {});
+          .catch(() => {})
+          .finally(() => {
+            if (active) setLocationReady(true);
+          });
+      }
     }
-    setLocationReady(true);
+    if (!restoringIcon) setLocationReady(true);
     return () => {
       active = false;
     };
-  }, [collectionMap, manifest.concepts]);
+  }, [collectionMap, manifest]);
 
   useEffect(() => {
     if (!locationReady) return;

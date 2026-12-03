@@ -132,7 +132,18 @@ async function loadNext(): Promise<void> {
     if (currentGeneration !== generation) return;
     if (!Array.isArray(shard.icons) || typeof shard.prefix !== "string")
       throw new Error("Invalid icon index.");
-    index.add(shard.prefix, shard.icons);
+    const additions: IconTuple[] = (manifest.addedIcons ?? [])
+      .filter((icon) => icon.prefix === shard.prefix)
+      .map(
+        (icon) =>
+          [
+            icon.name,
+            icon.accessor,
+            icon.conceptIds ?? [],
+            `/icons/${encodeURIComponent(icon.prefix)}/${encodeURIComponent(icon.name)}.svg`,
+          ] as IconTuple,
+      );
+    index.add(shard.prefix, [...shard.icons, ...additions]);
     failed.delete(url);
     scheduleSearch();
   } catch {

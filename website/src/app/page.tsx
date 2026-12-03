@@ -1,18 +1,28 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { IconExplorer } from "@/components/icon-explorer";
 import { githubMark } from "@/lib/brand-mark";
 import type { Manifest } from "@/lib/types";
+import staticManifest from "../../public/data/manifest.json";
 
 export default async function Home() {
-  // The manifest is generated before dev/build. SVGs and indexes stay outside JS.
-  // Only files inside this project are readable on Vercel, so the header mark is
-  // imported from source instead of parsed from the icon packs at request time.
-  const manifest = JSON.parse(
-    await fs.readFile(
-      path.join(process.cwd(), "public/data/manifest.json"),
-      "utf8",
-    ),
-  ) as Manifest;
+  // Catalog assets are checked in under public/data, so dev/build never parse
+  // the repository's Go icon packs. Individual additions are served from /icons.
+  const source = staticManifest as Manifest;
+  const addedIcons = source.addedIcons ?? [];
+  const additionsByPrefix = new Map<string, number>();
+  for (const icon of addedIcons) {
+    additionsByPrefix.set(
+      icon.prefix,
+      (additionsByPrefix.get(icon.prefix) ?? 0) + 1,
+    );
+  }
+  const manifest: Manifest = {
+    ...source,
+    addedIcons,
+    totalIcons: source.totalIcons + addedIcons.length,
+    collections: source.collections.map((collection) => ({
+      ...collection,
+      count: collection.count + (additionsByPrefix.get(collection.prefix) ?? 0),
+    })),
+  };
   return <IconExplorer manifest={manifest} githubSvg={githubMark} />;
 }

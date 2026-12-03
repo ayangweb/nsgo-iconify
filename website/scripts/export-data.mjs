@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { brotliCompress, constants } from "node:zlib";
+import { promisify } from "node:util";
 import {
   readFile,
   writeFile,
@@ -9,63 +11,19 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { validateSvg } from "../src/lib/svg-safety.mjs";
+
+export { validateSvg };
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const websiteDirectory = path.dirname(scriptDirectory);
 const repositoryDirectory = path.dirname(websiteDirectory);
 const CHUNK_ICONS = 256;
 const CHUNK_BYTES = 4 * 1024 * 1024;
+const BROTLI_QUALITY = 9;
+const compress = promisify(brotliCompress);
 const digest = (value) =>
   createHash("sha256").update(value).digest("hex").slice(0, 16);
-
-function decodeEntities(value) {
-  return value
-    .replace(/&#(x[\da-f]+|\d+);?/gi, (_, code) =>
-      String.fromCodePoint(
-        code[0].toLowerCase() === "x"
-          ? Number.parseInt(code.slice(1), 16)
-          : Number.parseInt(code, 10),
-      ),
-    )
-    .replace(/&colon;/gi, ":")
-    .replace(/&Tab;/gi, "\t")
-    .replace(/&NewLine;/gi, "\n");
-}
-
-/** Fail closed rather than altering upstream geometry, transforms, paint or paths. */
-export function validateSvg(svg, id = "icon") {
-  if (!/^<svg\s/i.test(svg) || !/<\/svg>\s*$/.test(svg))
-    throw new Error(`${id}: invalid SVG root`);
-  // CSS escapes/comments may disguise url() or @import inside style rules.
-  // Decode only for validation; return the original authored SVG unchanged.
-  const decoded = decodeEntities(svg)
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\\([\da-f]{1,6})\s?/gi, (_, code) =>
-      String.fromCodePoint(Number.parseInt(code, 16)),
-    )
-    .replace(/\\(.)/g, "$1");
-  if (
-    /<\s*\/?\s*(?:[\w-]+:)?(?:script|foreignobject|iframe|object|embed|audio|video|link|meta|animate|animatetransform|animatemotion|set)\b/i.test(
-      decoded,
-    ) ||
-    /\son[\w-]*\s*=/i.test(decoded) ||
-    /<!DOCTYPE|<!ENTITY|<\?xml-stylesheet|@import/i.test(decoded) ||
-    /(?:javascript|vbscript)\s*:/i.test(decoded)
-  ) {
-    throw new Error(`${id}: unsafe SVG content`);
-  }
-  for (const match of decoded.matchAll(
-    /(?:^|[\s])(?:[\w-]+:)?href\s*=\s*(["'])([\s\S]*?)\1/gi,
-  )) {
-    if (!match[2].startsWith("#"))
-      throw new Error(`${id}: external SVG reference`);
-  }
-  for (const match of decoded.matchAll(/url\(\s*["']?([^\s)'";]+)/gi)) {
-    if (!match[1].startsWith("#"))
-      throw new Error(`${id}: external SVG paint reference`);
-  }
-  return svg;
-}
 
 export function parseAccessor(source, expectedName) {
   const marker = source.match(/^\/\/ Iconify icon: ([^\s]+)$/m)?.[1];
@@ -171,18 +129,27 @@ export async function exportData({
   await rm(staging, { recursive: true, force: true });
   await mkdir(staging, { recursive: true });
   let bytes = 0;
+  let sourceBytes = 0;
   let files = 0;
   const written = new Set();
   async function asset(prefix, value, suffix = "json") {
     const content = typeof value === "string" ? value : JSON.stringify(value);
-    const filename = `${prefix}.${digest(content)}.${suffix}`;
+    const source = Buffer.from(content);
+    const category = suffix === "json" ? "json" : "text";
+    const filename = `${prefix}.${digest(content)}.${suffix}.br`;
     if (!written.has(filename)) {
-      await writeFile(path.join(staging, filename), content);
+      const encoded = await compress(source, {
+        params: { [constants.BROTLI_PARAM_QUALITY]: BROTLI_QUALITY },
+      });
+      const destination = path.join(staging, category, filename);
+      await mkdir(path.dirname(destination), { recursive: true });
+      await writeFile(destination, encoded);
       written.add(filename);
-      bytes += Buffer.byteLength(content);
+      sourceBytes += source.byteLength;
+      bytes += encoded.byteLength;
       files++;
     }
-    return `/data/${filename}`;
+    return `/data/${category}/${filename}`;
   }
   const collections = [];
   for (const prefix of directories) {
@@ -318,26 +285,37 @@ export async function exportData({
         `Exported ${collections.length}/${directories.length} collections · ${(bytes / 1024 ** 2).toFixed(0)} MiB`,
       );
   }
+  let addedIcons = [];
+  try {
+    const existing = JSON.parse(
+      await readFile(path.join(output, "manifest.json"), "utf8"),
+    );
+    addedIcons = Array.isArray(existing.addedIcons) ? existing.addedIcons : [];
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
   // A version is a digest of all content-hashed assets, not a build timestamp.
-  const version = digest(JSON.stringify({ concepts, collections }));
+  const version = digest(JSON.stringify({ concepts, collections, addedIcons }));
   const manifest = {
     version,
     totalIcons: collections.reduce(
       (count, collection) => count + collection.count,
       0,
     ),
+    addedIcons,
     collections,
     searchShards: collections.map((collection) => collection.index),
     concepts,
   };
   const manifestContent = JSON.stringify(manifest);
   await writeFile(path.join(staging, "manifest.json"), manifestContent);
+  sourceBytes += Buffer.byteLength(manifestContent);
   bytes += Buffer.byteLength(manifestContent);
   files++;
   await rm(output, { recursive: true, force: true });
   await rename(staging, output);
   console.log(
-    `Exported ${manifest.totalIcons.toLocaleString("en")} icons / ${collections.length} collections / ${files} files / ${(bytes / 1024 ** 2).toFixed(1)} MiB in ${((performance.now() - started) / 1000).toFixed(1)}s`,
+    `Exported ${manifest.totalIcons.toLocaleString("en")} icons / ${collections.length} collections / ${files} files / ${(sourceBytes / 1024 ** 2).toFixed(1)} MiB source → ${(bytes / 1024 ** 2).toFixed(1)} MiB static in ${((performance.now() - started) / 1000).toFixed(1)}s`,
   );
   return manifest;
 }

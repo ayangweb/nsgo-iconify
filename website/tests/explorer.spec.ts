@@ -47,6 +47,26 @@ test("category controls and legacy category filters are removed", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("搜索结果");
 });
 
+test("shared icon links restore details and survive reload", async ({ page }) => {
+  await page.goto("/?icon=lucide:search");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "search", exact: true })).toBeVisible();
+  await expect(
+    dialog.locator('[aria-label="图标预览设置"] .icon-preview svg'),
+  ).toBeVisible();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("icon"))
+    .toBe("lucide:search");
+
+  await page.reload();
+  await expect(
+    page.getByRole("dialog").getByRole("heading", { name: "search", exact: true }),
+  ).toBeVisible();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("icon"))
+    .toBe("lucide:search");
+});
+
 test("repository link renders the existing Simple Icons GitHub brand mark", async ({
   page,
 }) => {
@@ -800,7 +820,7 @@ test("failed lazy previews expose a working retry action", async ({
   page,
 }) => {
   let failPreviews = true;
-  await page.route("**/data/*-svg-*.json", async (route) => {
+  await page.route("**/data/json/*-svg-*.json.br", async (route) => {
     if (failPreviews)
       await route.fulfill({
         status: 503,

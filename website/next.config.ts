@@ -10,8 +10,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/data/:path*",
+        source: "/data/json/:path*",
         headers: [
+          { key: "Content-Type", value: "application/json" },
+          { key: "Content-Encoding", value: "br" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/data/text/:path*",
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Content-Encoding", value: "br" },
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
@@ -20,6 +33,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/data/manifest.json",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
+      {
+        source: "/icons/:path*",
         headers: [
           { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
         ],

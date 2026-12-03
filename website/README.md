@@ -2,7 +2,7 @@
 
 NSGo Iconify 的独立在线图标工作台。浏览仓库中已集成的全部图标集，通过英文名称、访问器、中文语义和模糊关键词搜索，收藏常用图标，并复制符合 NSGo 实际用法的 Go、TSX 和 SVG 代码。
 
-网站位于 `website/`，拥有独立的依赖、构建和部署配置，不参与 Go 图标模块的生成、测试或发布。图标数据直接取自仓库现有资源。
+网站位于 `website/`，拥有独立的依赖、构建和部署配置，不参与 Go 图标模块的生成、测试或发布。网站图标和索引作为静态资源版本化保存在 `website/public/`。
 
 ## 本地运行
 
@@ -19,7 +19,7 @@ make website
 
 打开终端提示的本地地址，默认是 `http://127.0.0.1:3000`。
 
-`dev` 和 `build` 都会先从 `../icons` 与 `../data` 生成网站数据。当前完整导出在本地约需 **2–3 分钟**，实际耗时取决于磁盘和机器；看到导出进度时请等待。首次运行后，浏览器会渐进加载索引，已经加载的图标集可以立即搜索。
+`dev` 和 `build` 直接使用已提交的静态目录，不扫描 Go 图标包，也不生成或转换图标数据。首次页面请求由服务端读取小型 manifest；浏览器渐进加载索引，并只为当前虚拟视口和打开的详情请求 SVG。
 
 生产构建与本地预览：
 
@@ -81,37 +81,30 @@ make website-start
 
 ## 图标数据与加载方式
 
-当前仓库导出基线为 **259 个图标集、552,192 个访问器**，包括 182 个完整图标集和 77 个明确标注的兼容子集。网站展示的是仓库实际已生成、可调用的图标；子集的范围可能小于上游原始图标集。
+当前静态基线为 **259 个图标集、552,192 个图标**，包括 182 个完整图标集和 77 个明确标注的兼容子集。网站展示的是已经集成的图标；子集的范围可能小于上游原始图标集。
 
 ```text
-../icons/<prefix>/*.go + upstream.json + LICENSE + ATTRIBUTION.md
-../data/collections.json
-scripts/semantic-concepts.json
-             ↓ scripts/export-data.mjs
 public/data/manifest.json
-public/data/<prefix>-index.<hash>.json
-public/data/<prefix>-svg-<chunk>.<hash>.json
-public/data/<prefix>-license* / attribution*
+public/data/json/<prefix>-index.<hash>.json.br
+public/data/json/<prefix>-svg-<chunk>.<hash>.json.br
+public/data/text/<prefix>-license* / attribution*.br
+public/icons/<prefix>/<name>.svg  (可选的单图静态补充)
              ↓
 按语言服务端渲染首页 → 搜索 Worker 渐进加载索引 → 虚拟网格按需加载 SVG
 ```
 
-- 从实际 Go 文件读取导出函数名、包名和内嵌 SVG，不重新下载或手工维护另一套图标源文件。
-- 保留原始 SVG 几何、变换和绘制数据；构建时拒绝脚本、事件属性、外部引用等不安全内容。
-- 中文搜索使用 **185 组人工整理的语义及同义词**。它们用于语义检索，没有声称为所有专业、品牌或小众图标提供逐一中文翻译。维护映射只需修改 `scripts/semantic-concepts.json` 并重新构建。
+- 网站资源已经包含在项目中。`dev`、`build` 与 Vercel 构建只运行 Next.js，不再读取仓库外的 `icons/`、不生成图标导出目录，也不把图标数据打进 JavaScript。
+- 索引、SVG 分块、许可证和 attribution 以 Brotli 静态文件保存，Next.js 和 Vercel 通过 `Content-Encoding: br` 直接交付；浏览器自动解压。SVG 仍按可见区域分块按需加载，保留原始几何和绘制内容。
+- 新增单个 SVG 时，将资源放入 `public/icons/<prefix>/<name>.svg`，并在 `public/data/manifest.json` 的 `addedIcons` 中添加一条记录（`prefix`、`name`、Go `accessor` 和可选 `conceptIds`）。无需运行生成或导出命令；新增记录会参与搜索、计数和详情展示，SVG 文件只在图标进入视口或打开详情时请求。图标必须使用所属集合已声明的许可证与 attribution。
+- 中文搜索使用 **185 组人工整理的语义及同义词**。它们用于语义检索，没有声称为所有专业、品牌或小众图标提供逐一中文翻译。新增单图可通过 `conceptIds` 引用现有语义；维护整套语义索引时，修改 `scripts/semantic-concepts.json` 并显式刷新静态数据。
 - 索引采用紧凑元组，当前原始 JSON 合计约 **25 MiB**，在 Worker 中以有限并发渐进加载。输入有防抖，索引进度合并更新；分页每次追加 600 条，刷新仅传输变化区间，主线程复用未变的图标对象。
 - 虚拟网格独立管理滚动与预览更新，只挂载可见行和少量缓冲行；侧栏及卡片使用稳定属性，滚动不会重新渲染整个工作台。
-- SVG 按内容哈希分块，单块最多约 4 MiB，仅请求可见区域及详情所需的分块，限制并发并使用有界缓存。每块完成后立即展示对应预览；缓存命中时同步读取，只提取当前需要的图标。
-- 当前全部网站生成数据约 **678 MiB / 3,086 个文件**；这是完整服务端部署资源体积，不会在首屏一次性下载。
-- `public/data/` 及中间目录均被 Git 忽略，每次 `dev` / `build` 重新生成。完整重建会检查真实源文件，避免仅依赖元信息缓存而漏掉源 SVG 的变化。
+- 基础 SVG 按内容哈希分块，每块最多 256 个图标或约 4 MiB 原始 JSON；单图补充使用独立 `.svg` 文件。共享 LRU 限制并发和驻留分块数量，切换集合或滚动时只请求所需资源。
+- 静态导出原始数据约 **678.4 MiB**，预压缩后的完整资源约 **123 MiB / 3,086 个文件**。这批资源已经随项目版本管理，构建期间不再重复解析、压缩或生成。
 
-如需单独生成数据：
+如需把整个网站目录单独复制到另一个部署项目，请一并保留 `public/data/` 与 `public/icons/`。网站运行不再依赖仓库根目录中的 Go 图标包。
 
-```sh
-make website-data
-```
-
-请保留完整仓库目录结构。只复制 `website/` 而没有相邻的 `icons/` 和 `data/`，无法重新构建数据。正常构建使用已检出的本地文件，不需要访问 Iconify 上游。
+现有包的上游数据同步仍通过仓库的 icon pack 更新流程完成；只有需要刷新整套网站基线时，才运行显式的 `make website-data`。添加单个网站图标使用上面的静态资源和 manifest 记录，无需该流程。
 
 ## 代码复制规范
 
@@ -165,14 +158,15 @@ src/components/           工作台、图标卡片、详情与基础组件
 src/hooks/                搜索 Worker、收藏及 SVG 加载
 src/lib/                  类型、搜索引擎、代码生成与语义工具
 src/workers/              后台索引加载及搜索
-scripts/                  构建期数据导出和中文语义映射
+scripts/                  显式静态数据刷新工具、中文语义映射
 tests/                    单元、集成、浏览器及可选基准测试
-public/data/              自动生成，禁止手动维护或提交
+public/data/              版本化的搜索索引、Brotli SVG 分块及许可文件
+public/icons/             无需打包的单图 SVG 补充资源
 ```
 
 ## 部署与使用边界
 
-Vercel 的项目根目录设为 `website`，并允许构建时读取根目录外的图标源数据。完整步骤、Node.js 设置和域名配置见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
+Vercel 的项目根目录设为 `website`；构建无需访问根目录外的图标源数据。完整步骤、Node.js 设置和域名配置见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
 
 浏览器首次访问仍需联网获取本站索引和 SVG；未实现 Service Worker 或完整离线下载。索引加载时结果会继续补全，失败的请求可重试。收藏保存在当前浏览器和站点域名下，不会跨设备同步；清除站点数据会移除收藏。浏览器禁用本地存储时会显示提示，当前页面仍可临时收藏。
 

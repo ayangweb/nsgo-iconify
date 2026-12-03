@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFile, mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
+import { brotliDecompressSync } from "node:zlib";
 import {
   conceptIds,
   parseAccessor,
@@ -11,6 +12,34 @@ import {
 import concepts from "../scripts/semantic-concepts.json";
 
 describe("repository data export", () => {
+  it("ships the full catalog as Brotli static resources", async () => {
+    const manifest = JSON.parse(
+      await readFile(new URL("../public/data/manifest.json", import.meta.url), "utf8"),
+    );
+    expect(manifest.collections).toHaveLength(259);
+    expect(manifest.totalIcons).toBe(
+      manifest.collections.reduce(
+        (total: number, collection: { count: number }) => total + collection.count,
+        0,
+      ),
+    );
+
+    const collection = manifest.collections.find(
+      (entry: { prefix: string }) => entry.prefix === "lucide",
+    );
+    const readAsset = async (url: string) =>
+      brotliDecompressSync(
+        await readFile(new URL(`../public${url}`, import.meta.url)),
+      ).toString("utf8");
+    const shard = JSON.parse(await readAsset(collection.index));
+    const search = shard.icons.find((tuple: [string]) => tuple[0] === "search");
+    expect(search).toBeDefined();
+    const chunk = JSON.parse(
+      await readAsset(collection.svgChunks[search[3]]),
+    );
+    expect(chunk["lucide:search"]).toContain("<svg");
+  });
+
   it("reads the exact generated Go accessor and embedded SVG", async () => {
     const source = await readFile(
       new URL("../../icons/lucide/search.go", import.meta.url),
@@ -93,26 +122,37 @@ describe("repository data export", () => {
       expect(first.totalIcons).toBe(1);
       expect(first.collections[0].subset).toBe(true);
       expect(first.collections[0].licenseTerms).toMatch(
-        /license-terms\.[a-f0-9]+\.txt$/,
+        /license-terms\.[a-f0-9]+\.txt\.br$/,
       );
+      const readAsset = async (url: string) =>
+        brotliDecompressSync(
+          await readFile(path.join(output, url.replace("/data/", ""))),
+        ).toString("utf8");
       const shard = JSON.parse(
-        await readFile(
-          path.join(output, path.basename(first.searchShards[0])),
-          "utf8",
-        ),
+        await readAsset(first.searchShards[0]),
       );
       expect(shard.icons[0][0]).toBe("search");
       expect(shard.icons[0][1]).toBe("Search");
       const chunk = JSON.parse(
-        await readFile(
-          path.join(output, path.basename(first.collections[0].svgChunks[0])),
-          "utf8",
-        ),
+        await readAsset(first.collections[0].svgChunks[0]),
       );
       expect(chunk["lucide:search"]).toBe(parseAccessor(source, "search").svg);
       const second = await exportData({ repository, output });
       expect(second.version).toBe(first.version);
       expect(second).toEqual(first);
+      const addition = {
+        prefix: "lucide",
+        name: "custom",
+        accessor: "Custom",
+        conceptIds: [],
+      };
+      await writeFile(
+        path.join(output, "manifest.json"),
+        JSON.stringify({ ...second, addedIcons: [addition] }),
+      );
+      const refreshed = await exportData({ repository, output });
+      expect(refreshed.addedIcons).toEqual([addition]);
+      expect(refreshed.version).not.toBe(second.version);
       expect(await readFile(path.join(pack, "search.go"), "utf8")).toBe(source);
     } finally {
       await rm(temporary, { recursive: true, force: true });

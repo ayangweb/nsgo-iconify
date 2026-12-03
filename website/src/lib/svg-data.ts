@@ -1,3 +1,5 @@
+import { validateSvg } from "./svg-safety.mjs";
+
 export type SvgChunk = Record<string, string>;
 type ChunkState =
   | { status: "pending"; version: 0 }
@@ -88,9 +90,11 @@ export class SvgDataCache {
       request.started = true;
       this.active++;
       void this.fetcher(url)
-        .then(async (response) => {
+        .then(async (response): Promise<SvgChunk> => {
           if (!response.ok)
             throw new Error(`Preview request failed (${response.status})`);
+          if (url.endsWith(".svg"))
+            return { [url]: validateSvg(await response.text(), url) };
           return (await response.json()) as SvgChunk;
         })
         .then(
@@ -154,9 +158,17 @@ export function createSvgSelection(
         if (state?.status === "ready") {
           const svgs: SvgChunk = {};
           let error = false;
-          for (const id of groups.get(url)!) {
-            if (typeof state.value[id] === "string") svgs[id] = state.value[id];
+          const ids = groups.get(url)!;
+          if (url.endsWith(".svg")) {
+            const svg = state.value[url];
+            if (ids.length === 1 && typeof svg === "string")
+              svgs[ids[0]] = svg;
             else error = true;
+          } else {
+            for (const id of ids) {
+              if (typeof state.value[id] === "string") svgs[id] = state.value[id];
+              else error = true;
+            }
           }
           return { svgs, loading: false, error, version: state.version };
         }

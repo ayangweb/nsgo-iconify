@@ -9,8 +9,8 @@
   },
   "scripts": {
     "data": "node scripts/export-data.mjs",
-    "dev": "node scripts/export-data.mjs && next dev --hostname 127.0.0.1",
-    "build": "node scripts/export-data.mjs && next build",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "lint": "eslint .",

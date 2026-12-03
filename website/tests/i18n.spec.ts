@@ -198,7 +198,7 @@ test("a failed locale save keeps the current language and offers a translated re
 test("index failure counts translate immediately and retry restores search", async ({ page, context, baseURL }) => {
   await context.addCookies([{ name: localeCookie, value: "en-US", url: baseURL! }]);
   let failIndex = true;
-  await page.route("**/data/lucide-index.*.json", (route) => failIndex
+  await page.route("**/data/json/lucide-index.*.json.br", (route) => failIndex
     ? route.fulfill({ status: 503, contentType: "application/json", body: "{}" })
     : route.continue());
   await page.goto("/?q=lucide:search");

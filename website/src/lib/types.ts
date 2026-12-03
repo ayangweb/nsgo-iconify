@@ -33,9 +33,18 @@ export interface Collection {
 export interface Manifest {
   version: string;
   totalIcons: number;
+  addedIcons?: AddedIcon[];
   collections: Collection[];
   searchShards: string[];
   concepts: SemanticConcept[];
+}
+
+/** Small, directly added SVG resources that do not need a pack export. */
+export interface AddedIcon {
+  prefix: string;
+  name: string;
+  accessor: string;
+  conceptIds?: number[];
 }
 
 /** Compact wire representation, expanded only for the visible search results. */
@@ -43,7 +52,7 @@ export type IconTuple = [
   name: string,
   accessor: string,
   conceptIds: number[],
-  chunkIndex: number,
+  chunkIndexOrSvgUrl: number | string,
 ];
 export interface SearchShard {
   prefix: string;
@@ -85,6 +94,39 @@ export function decodeIcon(
           `${concept.label} ${concept.keywords} ${concept.english.join(" ")}`,
       )
       .join(" "),
-    chunk: collection.svgChunks[tuple[3]],
+    chunk:
+      typeof tuple[3] === "string"
+        ? tuple[3]
+        : collection.svgChunks[tuple[3]],
   };
+}
+
+/** Resolve a directly added icon without loading its collection search index. */
+export function decodeAddedIcon(
+  id: string,
+  manifest: Manifest,
+): IconRecord | undefined {
+  const separator = id.indexOf(":");
+  if (separator <= 0 || separator === id.length - 1) return undefined;
+
+  const prefix = id.slice(0, separator);
+  const name = id.slice(separator + 1);
+  const icon = manifest.addedIcons?.find(
+    (candidate) => candidate.prefix === prefix && candidate.name === name,
+  );
+  const collection = manifest.collections.find(
+    (candidate) => candidate.prefix === prefix,
+  );
+  if (!icon || !collection) return undefined;
+
+  return decodeIcon(
+    [
+      icon.name,
+      icon.accessor,
+      icon.conceptIds ?? [],
+      `/icons/${encodeURIComponent(icon.prefix)}/${encodeURIComponent(icon.name)}.svg`,
+    ],
+    collection,
+    manifest.concepts,
+  );
 }

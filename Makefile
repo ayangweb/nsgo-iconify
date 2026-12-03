@@ -28,13 +28,13 @@ website: website-dev ## Run the website development server
 website-install: ## Install website dependencies from the lockfile
 	@cd $(WEBSITE_DIR) && $(PNPM) install --frozen-lockfile
 
-website-dev: ## Export icon data and run the website development server
+website-dev: ## Run the website development server
 	@cd $(WEBSITE_DIR) && $(PNPM) dev
 
 website-data: ## Export website icon data from the local packs
 	@cd $(WEBSITE_DIR) && $(PNPM) data
 
-website-build: ## Export icon data and build the production website
+website-build: ## Build the production website
 	@cd $(WEBSITE_DIR) && $(PNPM) build
 
 website-start: ## Preview the production website after website-build
