@@ -151,11 +151,21 @@ export const IconGrid = memo(function IconGrid({
       setColumns((current) => current === nextColumns ? current : nextColumns);
       setMeasured(true);
     };
+    // The horizontal gutter is padding on the scroller, so the content box —
+    // not clientWidth — is the width the CSS grid actually fills.
+    const contentWidth = () => {
+      const styles = getComputedStyle(element);
+      return (
+        element.clientWidth -
+        parseFloat(styles.paddingLeft) -
+        parseFloat(styles.paddingRight)
+      );
+    };
     // The same CSS grid is used for SSR and hydration. Measure before the first
     // client paint, then switch to the bounded virtual viewport.
-    updateColumns(element.clientWidth);
-    const observer = new ResizeObserver(([entry]) => {
-      updateColumns(entry.contentRect.width);
+    updateColumns(contentWidth());
+    const observer = new ResizeObserver(() => {
+      updateColumns(contentWidth());
     });
     observer.observe(element);
     return () => observer.disconnect();

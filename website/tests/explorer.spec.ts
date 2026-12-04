@@ -77,12 +77,17 @@ test("pending searches retain real icons across viewport sizes without placehold
     await expect
       .poll(() =>
         grid.evaluate((element) => {
-          const expected = Math.max(
-            2,
-            Math.min(16, Math.floor((element.clientWidth + 8) / 112)),
-          );
           const row = element.querySelector(".virtual-row");
           if (!row) return false;
+          // The scroller keeps its gutter as padding, so rows fill its content
+          // box and are measured against their own width.
+          const expected = Math.max(
+            2,
+            Math.min(
+              16,
+              Math.floor((row.getBoundingClientRect().width + 8) / 112),
+            ),
+          );
           const actual = getComputedStyle(row)
             .gridTemplateColumns.split(" ").length;
           return actual === expected;
@@ -206,7 +211,10 @@ test("real collection data renders in a bounded virtual grid", async ({
           if (!row) return false;
           const expected = Math.max(
             2,
-            Math.min(16, Math.floor((element.clientWidth + 8) / 112)),
+            Math.min(
+              16,
+              Math.floor((row.getBoundingClientRect().width + 8) / 112),
+            ),
           );
           return (
             getComputedStyle(row).gridTemplateColumns.split(" ").length ===
@@ -234,6 +242,61 @@ test("real collection data renders in a bounded virtual grid", async ({
     .not.toBe(firstName);
   expect(await cards(page).count()).toBeLessThan(160);
   expect(errors).toEqual([]);
+});
+
+test("scrollbars keep a small inset while content keeps its gutter", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/?set=lucide");
+  await expect(cards(page).first().locator(".icon-preview > svg")).toBeVisible();
+  await expect(page.locator("#icon-results .virtual-row").first()).toBeVisible();
+
+  const edges = await page.evaluate(() => {
+    const measure = (element: Element) => {
+      const rect = element.getBoundingClientRect();
+      const box = element as HTMLElement;
+      const styles = getComputedStyle(element);
+      return {
+        right: rect.right,
+        // The padding box, so the scrollbar and border are excluded.
+        contentRight: rect.right - box.offsetWidth + box.clientWidth,
+        paddingRight: parseFloat(styles.paddingRight),
+        marginRight: parseFloat(styles.marginRight),
+      };
+    };
+    const main = document.querySelector(".main-content")!;
+    const sidebar = document.querySelector(".desktop-sidebar")!;
+    return {
+      main: measure(main),
+      sidebar: measure(sidebar),
+      grid: measure(document.querySelector("#icon-results")!),
+      row: measure(document.querySelector("#icon-results .virtual-row")!),
+      list: measure(sidebar.querySelector(".collection-list")!),
+      item: measure(sidebar.querySelector(".collection-item")!),
+    };
+  });
+
+  // Each scroller stops just inside its column, so its scrollbar is never
+  // flush with the edge and never pushed inward by an ancestor's padding.
+  const gridInset = edges.main.right - edges.grid.right;
+  const listInset = edges.sidebar.contentRight - edges.list.right;
+  expect(gridInset).toBeCloseTo(edges.grid.marginRight, 0);
+  expect(listInset).toBeCloseTo(edges.list.marginRight, 0);
+  expect(gridInset).toBeGreaterThan(0);
+  expect(gridInset).toBeLessThanOrEqual(8);
+  expect(listInset).toBeGreaterThan(0);
+  expect(listInset).toBeLessThanOrEqual(8);
+
+  // The gutter only insets content.
+  expect(edges.row.right).toBeCloseTo(
+    edges.grid.contentRight - edges.grid.paddingRight,
+    0,
+  );
+  expect(edges.item.right).toBeCloseTo(
+    edges.list.contentRight - edges.list.paddingRight,
+    0,
+  );
 });
 
 test("English, Chinese, typos and collection names compose", async ({

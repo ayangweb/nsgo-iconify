@@ -835,7 +835,7 @@ export function IconExplorer({
       <SheetContent
         side="left"
         showCloseButton={false}
-        className="mobile-sidebar gap-0 bg-background px-3 pb-3 pt-12 data-[side=left]:w-[min(290px,85vw)]"
+        className="mobile-sidebar gap-0 bg-background pt-12 data-[side=left]:w-[min(290px,85vw)]"
         aria-describedby={undefined}
       >
         <SheetTitle className="sr-only">{t("filterCollections")}</SheetTitle>
