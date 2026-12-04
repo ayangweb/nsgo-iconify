@@ -102,6 +102,15 @@ async function expectProgressStart(page: Page, starts: number) {
   await expect.poll(() => page.evaluate(() => Reflect.get(window, "collectionProgressStarts"))).toBe(starts);
 }
 
+/**
+ * A quick request keeps its bar up only for the minimum feedback interval, so
+ * polling the live DOM after the click can miss it. Observe the transition instead.
+ */
+async function expectObservedProgress(page: Page) {
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, "collectionProgressStarts")))
+    .toBeGreaterThan(0);
+}
+
 test("each successive cold collection switch starts and finishes its own progress feedback", async ({ page }) => {
   const source = collection("lucide");
   const targets = ["tabler", "mdi", "heroicons"].map(collection);
@@ -445,8 +454,9 @@ for (const stage of ["index", "svg"] as const) {
       await expectRetainedSnapshot(page, previous);
 
       fail = false;
+      await observeProgressStarts(page);
       await page.getByRole("button", { name: stage === "index" ? "重试加载" : "重试预览", exact: true }).click();
-      await expect(bar(page)).toBeVisible();
+      await expectObservedProgress(page);
       await expectCollection(page, target);
       await expect(grid(page)).toHaveAttribute("aria-busy", "false");
       await expect(bar(page)).toHaveCount(0);
